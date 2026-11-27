@@ -2096,7 +2096,9 @@ class NmrDpValidationMr(NmrDpValidationBase):
 
                         elif values == _values and isIdenticalRestraint(_atoms1, self._reg.nefT)\
                                 and isIdenticalRestraint(_atoms2, self._reg.nefT):
+
                             sf_item['id'] -= 1
+
                             duplicated = True
 
                 elif member_logic_code != 'AND':

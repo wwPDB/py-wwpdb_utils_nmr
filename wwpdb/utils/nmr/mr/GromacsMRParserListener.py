@@ -430,7 +430,7 @@ class GromacsMRParserListener(ParseTreeListener):
 
         def get_eff_digits(val):
             eff_digits = 0
-            if '.' in val:
+            if '.' in val and 'e' not in val and 'E' not in val:
                 period = val.index('.')
                 last = len(val) - 1
                 while val[last] == '0':

@@ -552,15 +552,16 @@ class BaseCSParserListener():
 
                             poly_seq_model = next(ps for ps in self.polySeq if ps[self.__chainIdName] == ref_chain_id)
                             poly_seq_rst = next(ps for ps in self.polySeqCs if ps['chain_id'] == test_chain_id)
+                            ps_cs_attempt = next((_ps for _ps in self.polySeqCsAttempt if _ps['chain_id'] == test_chain_id), None)
+                            if ps_cs_attempt is None and len(self.polySeq) == 1:
+                                ps_cs_attempt = self.polySeqCsAttempt[0]
 
-                            if sa['conflict'] == 0 and len(self.polySeq) == 1 and len(self.polySeqCsAttempt) == 1\
-                               and sa['length'] > len(self.polySeqCsAttempt[0])\
+                            if sa['conflict'] == 0 and ps_cs_attempt is not None and sa['length'] < len(ps_cs_attempt['seq_id'])\
                                and ('gap_in_auth_seq' not in poly_seq_model or not poly_seq_model['gap_in_auth_seq']):
                                 seqAlignAttempt, _ = alignPolymerSequence(self.pA, self.polySeq, self.polySeqCsAttempt)
-                                if len(seqAlignAttempt) == 1:
-                                    _sa = seqAlignAttempt[0]
-                                    if _sa['conflict'] == 0 and _sa['sequence_coverage'] > sa['sequence_coverage']:
-                                        ps_cs_attempt = self.polySeqCsAttempt[0]
+                                _sa = next((_sa for _sa in seqAlignAttempt if _sa['ref_chain_id'] == ref_chain_id), None)
+                                if _sa is not None:
+                                    if _sa['conflict'] == 0 and _sa['sequence_coverage'] >= sa['sequence_coverage']:
                                         ps_model_ext = copy.deepcopy(poly_seq_model)
                                         has_auth_seq_id = 'auth_seq_id' in poly_seq_model
                                         has_label_seq_id = 'label_seq_id' in poly_seq_model

@@ -560,7 +560,7 @@ class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
 
                     master_entry.add_saveframe(sf['saveframe'])
 
-            if len(self._reg.nmr_ext_poly_seq) > 0:
+            if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0:
 
                 if self._reg.cifChecked:
                     entity_assembly = self._reg.caC['entity_assembly']

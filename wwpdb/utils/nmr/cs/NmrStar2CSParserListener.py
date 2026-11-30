@@ -268,6 +268,8 @@ class NmrStar2CSParserListener(ParseTreeListener, BaseCSParserListener):
 
             L = concat_assignment(seq_id, comp_id, atom_id)
 
+            self.updatePolySeqCsAttemp(None, seq_id, comp_id)
+
             assignment = self.extractChemShiftAssignment(1, L, index, with_compid=comp_id, with_atomid=atom_id)
 
             if assignment is None:

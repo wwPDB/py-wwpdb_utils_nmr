@@ -176,8 +176,10 @@ class BaseCSParserListener():
                  'polySeqCs',
                  'polySeqCsFailed',
                  'polySeqCsFailedAmbig',
+                 'polySeqCsAttempt',
                  'compIdMap',
-                 'f')
+                 'f',
+                 'g')
 
     file_type = None
     software_name = None
@@ -189,6 +191,10 @@ class BaseCSParserListener():
     __csp = False
 
     __createSfDict = False
+
+    __chainIdName = 'auth_chain_id'
+    __seqIdName = 'auth_seq_id'
+    __compIdName = 'auth_comp_id'
 
     # data item names for auth_asym_id, auth_seq_id, auth_atom_id in 'atom_site' category
     __authSeqId = None
@@ -255,6 +261,32 @@ class BaseCSParserListener():
         # key=Entity_assembly_ID (str), value=dictionary of 'entity_id' (int) and 'auth_asym_id' (str)
         self.entityAssembly = entityAssembly
 
+        if self.polySeq is not None:
+            ps = self.polySeq[0]
+            self.__chainIdName = 'auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'
+            self.__seqIdName = 'auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'
+            self.__compIdName = 'auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'
+
+        self.g = []  # collect information regarding extended sequence
+
+        if reasons is not None and 'extended_poly_seq_model' in reasons and 'original_poly_seq_model' in reasons:
+            self.cur_subtype = 'chem_shift'
+            self.chemShifts = -1
+            for ps in reasons['original_poly_seq_model']:
+                _ps = next((_ps for _ps in reasons['extended_poly_seq_model']
+                            if _ps[self.__chainIdName] == ps[self.__chainIdName]), None)
+                if _ps is None:
+                    continue
+                chain_id = ps[self.__chainIdName]
+                for seq_id, comp_id in zip(_ps[self.__seqIdName], _ps['comp_id']):
+                    if seq_id not in ps[self.__seqIdName]:
+                        self.g.append(f"[Sequence mismatch warning] {self.getCurrentAssignment(n=-1)}"
+                                      f"The residue '{seq_id}:{comp_id}' is not present in polymer sequence "
+                                      f"of chain {chain_id} of the coordinates. {INSTRUCTION_FOR_FULL_SEQUENCE}")
+
+            self.polySeq = reasons['extended_poly_seq_model']
+            self.cur_subtype = ''
+
         self.nefT = nefT
         self.ccU = nefT.ccU
         self.csStat = nefT.csStat
@@ -270,7 +302,7 @@ class BaseCSParserListener():
             self.labelToAuthSeq = {}
             for ps in self.polySeq:
                 chainId = ps['chain_id']
-                authChainId = ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id']
+                authChainId = ps[self.__chainIdName]
                 if 'auth_seq_id' not in ps:
                     for seqId in ps['seq_id']:
                         self.labelToAuthSeq[(chainId, seqId)] = (authChainId, seqId)
@@ -327,6 +359,7 @@ class BaseCSParserListener():
         self.polySeqCs = []
         self.polySeqCsFailed = []
         self.polySeqCsFailedAmbig = []
+        self.polySeqCsAttempt = []
         self.compIdMap = {}
 
         self.f = []
@@ -457,8 +490,9 @@ class BaseCSParserListener():
         try:
 
             if self.hasPolySeq and self.polySeqCs is not None:
-                sortPolySeqRst(self.polySeqCs,
-                               None if self.reasons is None else self.reasons.get('non_poly_remap'))
+                sortPolySeqRst(self.polySeqCsAttempt, None if self.reasons is None else self.reasons.get('non_poly_remap'))
+
+                sortPolySeqRst(self.polySeqCs, None if self.reasons is None else self.reasons.get('non_poly_remap'))
 
                 self.seqAlign, _ = alignPolymerSequence(self.pA, self.polySeq, self.polySeqCs,
                                                         resolvedMultimer=self.reasons is not None)
@@ -516,10 +550,129 @@ class BaseCSParserListener():
                                       if sa['ref_chain_id'] == ref_chain_id
                                       and sa['test_chain_id'] == test_chain_id)
 
-                            poly_seq_model = next(ps for ps in self.polySeq
-                                                  if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'] == ref_chain_id)
-                            poly_seq_rst = next(ps for ps in self.polySeqCs
-                                                if ps['chain_id'] == test_chain_id)
+                            poly_seq_model = next(ps for ps in self.polySeq if ps[self.__chainIdName] == ref_chain_id)
+                            poly_seq_rst = next(ps for ps in self.polySeqCs if ps['chain_id'] == test_chain_id)
+
+                            if sa['conflict'] == 0 and len(self.polySeq) == 1 and len(self.polySeqCsAttempt) == 1\
+                               and sa['length'] > len(self.polySeqCsAttempt[0])\
+                               and ('gap_in_auth_seq' not in poly_seq_model or not poly_seq_model['gap_in_auth_seq']):
+                                seqAlignAttempt, _ = alignPolymerSequence(self.pA, self.polySeq, self.polySeqCsAttempt)
+                                if len(seqAlignAttempt) == 1:
+                                    _sa = seqAlignAttempt[0]
+                                    if _sa['conflict'] == 0 and _sa['sequence_coverage'] > sa['sequence_coverage']:
+                                        ps_cs_attempt = self.polySeqCsAttempt[0]
+                                        ps_model_ext = copy.deepcopy(poly_seq_model)
+                                        has_auth_seq_id = 'auth_seq_id' in poly_seq_model
+                                        has_label_seq_id = 'label_seq_id' in poly_seq_model
+                                        if has_label_seq_id and poly_seq_model['seq_id'] is poly_seq_model['label_seq_id']:
+                                            has_label_seq_id = False
+                                        has_auth_comp_id = 'auth_comp_id' in poly_seq_model
+                                        if has_auth_comp_id and poly_seq_model['comp_id'] is poly_seq_model['auth_comp_id']:
+                                            has_auth_comp_id = False
+                                        has_alt_comp_id = 'alt_comp_id' in poly_seq_model
+                                        if has_alt_comp_id and poly_seq_model['comp_id'] is poly_seq_model['alt_comp_id']:
+                                            has_alt_comp_id = False
+                                        has_cs_auth_comp_id = 'auth_comp_id' in ps_cs_attempt
+                                        model_offset = 0
+                                        cross_offset = None
+                                        if has_auth_seq_id:
+                                            model_offset = poly_seq_model['seq_id'][0] - poly_seq_model['auth_seq_id'][0]
+                                        for ref_seq_id, mid_code, test_seq_id\
+                                                in zip(_sa['ref_seq_id'], _sa['mid_code'], _sa['test_seq_id']):
+                                            if test_seq_id is None:
+                                                continue
+                                            if mid_code == '|':
+                                                if cross_offset is None:
+                                                    cross_offset = ref_seq_id - test_seq_id
+                                                continue
+                                            model_seq_ids = ps_model_ext[self.__seqIdName]
+                                            if ref_seq_id in model_seq_ids:
+                                                continue
+                                            cs_idx = ps_cs_attempt['seq_id'].index(test_seq_id)
+                                            comp_id = auth_comp_id = ps_cs_attempt['comp_id'][cs_idx]
+                                            if has_cs_auth_comp_id:
+                                                auth_comp_id = ps_cs_attempt['auth_comp_id'][cs_idx]
+                                            len_model_seq_ids = len(model_seq_ids)
+                                            idx = 0
+                                            while idx < len_model_seq_ids:
+                                                if model_seq_ids[idx] > ref_seq_id:
+                                                    break
+                                                idx += 1
+                                            if idx < len_model_seq_ids:
+                                                if has_auth_seq_id:
+                                                    ps_model_ext['auth_seq_id'].insert(idx, ref_seq_id)
+                                                ps_model_ext['seq_id'].insert(idx, ref_seq_id + model_offset)
+                                                if has_label_seq_id:
+                                                    ps_model_ext['label_seq_id'].insert(idx, ref_seq_id + model_offset)
+                                                if has_auth_comp_id:
+                                                    ps_model_ext['auth_comp_id'].insert(idx, auth_comp_id)
+                                                if has_alt_comp_id:
+                                                    ps_model_ext['alt_comp_id'].insert(idx, auth_comp_id)
+                                                ps_model_ext['comp_id'].insert(idx, comp_id)
+                                            else:
+                                                if has_auth_seq_id:
+                                                    ps_model_ext['auth_seq_id'].append(ref_seq_id)
+                                                ps_model_ext['seq_id'].append(ref_seq_id + model_offset)
+                                                if has_label_seq_id:
+                                                    ps_model_ext['label_seq_id'].append(ref_seq_id + model_offset)
+                                                if has_auth_comp_id:
+                                                    ps_model_ext['auth_comp_id'].append(auth_comp_id)
+                                                if has_alt_comp_id:
+                                                    ps_model_ext['alt_comp_id'].append(auth_comp_id)
+                                                ps_model_ext['comp_id'].append(comp_id)
+
+                                        for test_seq_id, comp_id in zip(ps_cs_attempt['seq_id'], ps_cs_attempt['comp_id']):
+                                            ref_seq_id = test_seq_id + cross_offset
+                                            model_seq_ids = ps_model_ext[self.__seqIdName]
+                                            if ref_seq_id in model_seq_ids or comp_id in EMPTY_VALUE:
+                                                continue
+                                            cs_idx = ps_cs_attempt['seq_id'].index(test_seq_id)
+                                            comp_id = auth_comp_id = ps_cs_attempt['comp_id'][cs_idx]
+                                            if has_cs_auth_comp_id:
+                                                auth_comp_id = ps_cs_attempt['auth_comp_id'][cs_idx]
+                                            len_model_seq_ids = len(model_seq_ids)
+                                            idx = 0
+                                            while idx < len_model_seq_ids:
+                                                if model_seq_ids[idx] > ref_seq_id:
+                                                    break
+                                                idx += 1
+                                            if idx < len_model_seq_ids:
+                                                if has_auth_seq_id:
+                                                    ps_model_ext['auth_seq_id'].insert(idx, ref_seq_id)
+                                                ps_model_ext['seq_id'].insert(idx, ref_seq_id + model_offset)
+                                                if has_label_seq_id:
+                                                    ps_model_ext['label_seq_id'].insert(idx, ref_seq_id + model_offset)
+                                                if has_auth_comp_id:
+                                                    ps_model_ext['auth_comp_id'].insert(idx, auth_comp_id)
+                                                if has_alt_comp_id:
+                                                    ps_model_ext['alt_comp_id'].insert(idx, auth_comp_id)
+                                                ps_model_ext['comp_id'].insert(idx, comp_id)
+                                            else:
+                                                if has_auth_seq_id:
+                                                    ps_model_ext['auth_seq_id'].append(ref_seq_id)
+                                                ps_model_ext['seq_id'].append(ref_seq_id + model_offset)
+                                                if has_label_seq_id:
+                                                    ps_model_ext['label_seq_id'].append(ref_seq_id + model_offset)
+                                                if has_auth_comp_id:
+                                                    ps_model_ext['auth_comp_id'].append(auth_comp_id)
+                                                if has_alt_comp_id:
+                                                    ps_model_ext['alt_comp_id'].append(auth_comp_id)
+                                                ps_model_ext['comp_id'].append(comp_id)
+
+                                        for p in range(len(ps_model_ext['auth_seq_id']) - 1):
+                                            s_p = ps_model_ext['auth_seq_id'][p]
+                                            s_q = ps_model_ext['auth_seq_id'][p + 1]
+                                            if None in (s_p, s_q):
+                                                continue
+                                            if s_p + 1 != s_q:
+                                                ps_model_ext['gap_in_auth_seq'] = True
+                                                break
+
+                                        if 'extended_poly_seq_model' not in self.reasonsForReParsing:
+                                            self.reasonsForReParsing['extended_poly_seq_model'] = []
+                                        self.reasonsForReParsing['extended_poly_seq_model'].append(ps_model_ext)
+
+                                        continue
 
                             seq_id_mapping = {}
                             offset = None
@@ -530,9 +683,7 @@ class BaseCSParserListener():
                                     try:
                                         seq_id_mapping[test_seq_id] =\
                                             next(auth_seq_id for auth_seq_id, seq_id
-                                                 in zip(poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model
-                                                                       else 'seq_id'],
-                                                        poly_seq_model['seq_id'])
+                                                 in zip(poly_seq_model[self.__seqIdName], poly_seq_model['seq_id'])
                                                  if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
                                         if offset is None:
                                             offset = seq_id_mapping[test_seq_id] - test_seq_id
@@ -544,9 +695,7 @@ class BaseCSParserListener():
                                         try:
                                             seq_id_mapping[test_seq_id] =\
                                                 next(auth_seq_id for auth_seq_id, seq_id
-                                                     in zip(poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model
-                                                                           else 'seq_id'],
-                                                            poly_seq_model['seq_id'])
+                                                     in zip(poly_seq_model[self.__seqIdName], poly_seq_model['seq_id'])
                                                      if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
                                         except StopIteration:
                                             pass
@@ -562,7 +711,7 @@ class BaseCSParserListener():
                             if any(True for k, v in seq_id_mapping.items() if k != v)\
                                and not any(True for k, v in seq_id_mapping.items()
                                            if v in poly_seq_model['seq_id']
-                                           and k == poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model else 'seq_id']
+                                           and k == poly_seq_model[self.__seqIdName]
                                            [poly_seq_model['seq_id'].index(v)]):
                                 offsets = [v - k for k, v in seq_id_mapping.items()]
                                 offsets = collections.Counter(offsets).most_common()
@@ -570,12 +719,12 @@ class BaseCSParserListener():
                                     offset = offsets[0][0]
                                     seq_id_mapping =\
                                         {ref_seq_id - offset: ref_seq_id for ref_seq_id
-                                         in poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model else 'seq_id']}
+                                         in poly_seq_model[self.__seqIdName]}
                                 item = {'chain_id': test_chain_id, 'seq_id_dict': seq_id_mapping}
                                 if item not in seqIdRemap:
                                     seqIdRemap.append(item)
 
-                        if len(seqIdRemap) > 0:
+                        if len(seqIdRemap) > 0 and 'extended_poly_seq_model' not in self.reasonsForReParsing:
                             if 'seq_id_remap' not in self.reasonsForReParsing:
                                 self.reasonsForReParsing['seq_id_remap'] = seqIdRemap
 
@@ -589,7 +738,7 @@ class BaseCSParserListener():
                                 if 'chain_id_clone' not in self.reasonsForReParsing:
                                     self.reasonsForReParsing['chain_id_clone'] = chainIdMapping
 
-                        if len(self.polySeqCsFailed) > 0:
+                        if len(self.polySeqCsFailed) > 0 and 'extended_poly_seq_model' not in self.reasonsForReParsing:
                             sortPolySeqRst(self.polySeqCsFailed)
                             if not any(True for f in self.f if '[Sequence mismatch]' in f):  # 2n6y
                                 syncCompIdOfPolySeqRst(self.polySeqCsFailed, self.compIdMap)  # 2mx9
@@ -617,8 +766,7 @@ class BaseCSParserListener():
                                         continue
 
                                     poly_seq_model =\
-                                        next(ps for ps in self.polySeq
-                                             if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'] == ref_chain_id)
+                                        next(ps for ps in self.polySeq if ps[self.__chainIdName] == ref_chain_id)
 
                                     seq_id_mapping = {}
                                     for ref_seq_id, mid_code, test_seq_id\
@@ -629,9 +777,7 @@ class BaseCSParserListener():
                                             try:
                                                 seq_id_mapping[test_seq_id] =\
                                                     next(auth_seq_id for auth_seq_id, seq_id
-                                                         in zip(poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model
-                                                                               else 'seq_id'],
-                                                                poly_seq_model['seq_id'])
+                                                         in zip(poly_seq_model[self.__seqIdName], poly_seq_model['seq_id'])
                                                          if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
                                             except StopIteration:
                                                 if uniq_ps:
@@ -663,23 +809,21 @@ class BaseCSParserListener():
                                     if any(True for k, v in seq_id_mapping.items() if k != v)\
                                        and not any(True for k, v in seq_id_mapping.items()
                                                    if v in poly_seq_model['seq_id']
-                                                   and k == poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model
-                                                                           else 'seq_id']
+                                                   and k == poly_seq_model[self.__seqIdName]
                                                    [poly_seq_model['seq_id'].index(v)]):
                                         offsets = [v - k for k, v in seq_id_mapping.items()]
                                         offsets = collections.Counter(offsets).most_common()
                                         if len(offsets) == 1:
                                             offset = offsets[0][0]
                                             seq_id_mapping = {ref_seq_id - offset: ref_seq_id for ref_seq_id
-                                                              in poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model
-                                                                                else 'seq_id']}
+                                                              in poly_seq_model[self.__seqIdName]}
                                         item = {'chain_id': ref_chain_id,
                                                 'seq_id_dict': seq_id_mapping,
                                                 'comp_id_set': list(set(poly_seq_model['comp_id']))}
                                         if item not in seqIdRemapFailed:
                                             seqIdRemapFailed.append(item)
 
-                                if len(seqIdRemapFailed) > 0:
+                                if len(seqIdRemapFailed) > 0 and 'extended_poly_seq_model' not in self.reasonsForReParsing:
                                     if 'chain_seq_id_remap' not in self.reasonsForReParsing:
                                         seqIdRemap =\
                                             self.reasonsForReParsing['seq_id_remap'] if 'seq_id_remap' in self.reasonsForReParsing\
@@ -706,8 +850,7 @@ class BaseCSParserListener():
                                                 continue
 
                                             poly_seq_model = next(ps for ps in self.polySeq
-                                                                  if ps['auth_chain_id' if 'auth_chain_id' in ps
-                                                                        else 'chain_id'] == ref_chain_id)
+                                                                  if ps[self.__chainIdName] == ref_chain_id)
 
                                             seq_id_mapping, comp_id_mapping = {}, {}
 
@@ -719,13 +862,12 @@ class BaseCSParserListener():
                                                     comp_id_mapping[seq_id] = comp_id
                                             if any(True for k, v in seq_id_mapping.items() if k != v)\
                                                or ('label_seq_scheme' not in self.reasonsForReParsing
-                                                   and all(v not in poly_seq_model['auth_seq_id' if 'auth_seq_id' in poly_seq_model
-                                                                                   else 'seq_id']
+                                                   and all(v not in poly_seq_model[self.__seqIdName]
                                                            for v in seq_id_mapping.values())):
                                                 seqIdRemapFailed.append({'chain_id': ref_chain_id, 'seq_id_dict': seq_id_mapping,
                                                                          'comp_id_dict': comp_id_mapping})
 
-                                    if len(seqIdRemapFailed) > 0:
+                                    if len(seqIdRemapFailed) > 0 and 'extended_poly_seq_model' not in self.reasonsForReParsing:
                                         if 'ext_chain_seq_id_remap' not in self.reasonsForReParsing:
                                             seqIdRemap = []
                                             if 'seq_id_remap' in self.reasonsForReParsing:
@@ -734,6 +876,16 @@ class BaseCSParserListener():
                                                or seqIdRemap[0]['chain_id'] != seqIdRemapFailed[0]['chain_id']\
                                                or not all(src_seq_id in seqIdRemap[0] for src_seq_id in seqIdRemapFailed[0]):
                                                 self.reasonsForReParsing['ext_chain_seq_id_remap'] = seqIdRemapFailed
+
+                if 'extended_poly_seq_model' in self.reasonsForReParsing:
+                    if len(self.polySeq) > len(self.reasonsForReParsing['extended_poly_seq_model']):
+                        for ps in self.polySeq:
+                            try:
+                                next(_ps for _ps in self.reasonsForReParsing['extended_poly_seq_model']
+                                     if _ps[self.__chainIdName] == ps[self.__chainIdName])
+                            except StopIteration:
+                                self.reasonsForReParsing['extended_poly_seq_model'].append(copy.deepcopy(ps))
+                    self.reasonsForReParsing['original_poly_seq_model'] = self.polySeq
 
                 if self.__createSfDict and len(self.cur_subtype) > 0:
                     sf = self.getSf()
@@ -744,6 +896,9 @@ class BaseCSParserListener():
                 sf['saveframe'].add_loop(sf['loop'])
 
         finally:
+            if len(self.g) > 0:
+                self.f.extend(self.g)
+
             self.warningMessage = sorted(list(set(self.f)), key=self.f.index)
 
             self.translateToStdResNameWrapper.cache_clear()
@@ -835,13 +990,13 @@ class BaseCSParserListener():
             return
 
         if chain_id is not None\
-           and any(True for ps in self.polySeq if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id']):
+           and any(True for ps in self.polySeq if ps[self.__chainIdName]):
 
             if chain_id in self.offset:
                 return
 
-            ps = next(ps for ps in self.polySeq if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'])
-            seq_ids = ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']
+            ps = next(ps for ps in self.polySeq if ps[self.__chainIdName])
+            seq_ids = ps[self.__seqIdName]
             min_seq_id, max_seq_id = seq_ids[0], seq_ids[-1]
 
             if seq_id < min_seq_id or seq_id > max_seq_id:
@@ -868,15 +1023,15 @@ class BaseCSParserListener():
 
         min_seq_id, max_seq_id = 1000, -1000
         for ps in self.polySeq:
-            min_seq_id = min(min_seq_id, ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'][0])
-            max_seq_id = max(max_seq_id, ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'][-1])
+            min_seq_id = min(min_seq_id, ps[self.__seqIdName][0])
+            max_seq_id = max(max_seq_id, ps[self.__seqIdName][-1])
 
         if seq_id < min_seq_id or seq_id > max_seq_id:
             offset = min_seq_id - seq_id
 
             if comp_id is not None:
                 for ps in self.polySeq:
-                    seq_ids = ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']
+                    seq_ids = ps[self.__seqIdName]
                     min_seq_id = seq_ids[0]
                     offset = min_seq_id - seq_id
 
@@ -887,7 +1042,7 @@ class BaseCSParserListener():
 
                 for shift in range(1, PERIPH_OFFSET_ATTEMPT):
                     for ps in self.polySeq:
-                        seq_ids = ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']
+                        seq_ids = ps[self.__seqIdName]
                         min_seq_id = seq_ids[0]
                         offset = min_seq_id - seq_id
 
@@ -1174,7 +1329,7 @@ class BaseCSParserListener():
                     _ligAtomId = term[resNameSpan[idx][1]:len(term) + 1]
                     for np in self.polySeq:
                         if np['comp_id'][0] == _ligCompId:
-                            _ligSeqId = np['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'][0]
+                            _ligSeqId = np[self.__seqIdName][0]
 
             if resIdLike[idx] and resIdSpan[idx][1] + 1 <= len(term) and _str_[idx][resIdSpan[idx][1]].islower()\
                and _str[idx][resIdSpan[idx][1]].isupper():
@@ -2365,52 +2520,45 @@ class BaseCSParserListener():
             if len(_compId) == 2 and _compId.startswith('D'):
                 _compId = compId[1]
         if not self.__preferAuthSeq:
-            seqKey = (ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId)
+            seqKey = (ps[self.__chainIdName], seqId)
             if seqKey in self.labelToAuthSeq:
                 _chainId, _seqId = self.labelToAuthSeq[seqKey]
-                if _seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']:
-                    return _chainId, _seqId, ps['comp_id'][ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(_seqId)]
+                if _seqId in ps[self.__seqIdName]:
+                    return _chainId, _seqId, ps['comp_id'][ps[self.__seqIdName].index(_seqId)]
                 if seqKey[1] in ps['seq_id']:  # resolve conflict between label/auth sequence schemes of polymer/non-polymer (2l90)
                     idx = ps['seq_id'].index(seqKey[1])
                     return _chainId, ps['auth_seq_id'][idx], ps['comp_id'][idx]
-        if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']:
+        if seqId in ps[self.__seqIdName]:
             if compId is None:
-                return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], \
-                    seqId, ps['comp_id'][ps['auth_seq_id'
-                                            if 'auth_seq_id' in ps else 'seq_id'].index(seqId)]
-            for idx in [_idx for _idx, _seqId in enumerate(ps['auth_seq_id'
-                                                              if 'auth_seq_id' in ps else 'seq_id']) if _seqId == seqId]:
+                return ps[self.__chainIdName], \
+                    seqId, ps['comp_id'][ps[self.__seqIdName].index(seqId)]
+            for idx in [_idx for _idx, _seqId in enumerate(ps[self.__seqIdName]) if _seqId == seqId]:
                 if 'alt_comp_id' in ps and idx < len(ps['alt_comp_id']):
-                    if compId in (ps['comp_id'][idx], ps['auth_comp_id'
-                                                         if 'auth_comp_id' in ps else 'comp_id'][idx], ps['alt_comp_id'][idx]):
-                        return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId, ps['comp_id'][idx]
+                    if compId in (ps['comp_id'][idx], ps[self.__compIdName][idx], ps['alt_comp_id'][idx]):
+                        return ps[self.__chainIdName], seqId, ps['comp_id'][idx]
                     if compId != _compId\
-                       and _compId in (ps['comp_id'][idx], ps['auth_comp_id'
-                                                              if 'auth_comp_id' in ps else 'comp_id'][idx], ps['alt_comp_id'][idx]):
-                        return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId, ps['comp_id'][idx]
-                if compId in (ps['comp_id'][idx], ps['auth_comp_id'
-                                                     if 'auth_comp_id' in ps else 'comp_id'][idx])\
+                       and _compId in (ps['comp_id'][idx], ps[self.__compIdName][idx], ps['alt_comp_id'][idx]):
+                        return ps[self.__chainIdName], seqId, ps['comp_id'][idx]
+                if compId in (ps['comp_id'][idx], ps[self.__compIdName][idx])\
                    or (isPolySeq and seqId == 1
                        and ((compId.endswith('-N') and all(c in ps['comp_id'][idx] for c in compId.split('-')[0]))
                             or (ps['comp_id'][idx] == 'PCA' and 'P' == compId[0] and ('GL' in compId or 'N' in compId)))):
-                    return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId, ps['comp_id'][idx]
-                if compId != _compId and _compId in (ps['comp_id'][idx],
-                                                     ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]):
-                    return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId, ps['comp_id'][idx]
+                    return ps[self.__chainIdName], seqId, ps['comp_id'][idx]
+                if compId != _compId and _compId in (ps['comp_id'][idx], ps[self.__compIdName][idx]):
+                    return ps[self.__chainIdName], seqId, ps['comp_id'][idx]
         if self.reasons is not None and 'extend_seq_scheme' in self.reasons:
             _ps = next((_ps for _ps in self.reasons['extend_seq_scheme']
-                        if _ps['chain_id'] == ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id']), None)
+                        if _ps['chain_id'] == ps[self.__chainIdName]), None)
             if _ps is not None:
                 if seqId in _ps['seq_id']:
-                    return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], \
+                    return ps[self.__chainIdName], \
                         seqId, _ps['comp_id'][_ps['seq_id'].index(seqId)]
         if 'Check the 1th row of' in self.getCurrentAssignment(-1) and isFirstTrial and isPolySeq\
            and (self.reasons is None
                 or not ('seq_id_remap' in self.reasons or 'chain_seq_id_remap' in self.reasons
                         or 'ext_chain_seq_id_remap' in self.reasons)):
             try:
-                if not any(_ps['auth_seq_id' if 'auth_seq_id' in _ps else 'seq_id'][0] - len(_ps['seq_id']) <= seqId
-                           <= _ps['auth_seq_id' if 'auth_seq_id' in _ps else 'seq_id'][-1] + len(_ps['seq_id'])
+                if not any(_ps[self.__seqIdName][0] - len(_ps['seq_id']) <= seqId <= _ps[self.__seqIdName][-1] + len(_ps['seq_id'])
                            for _ps in self.polySeq):
                     self.__preferAuthSeq = not self.__preferAuthSeq
                     trial = self.getRealChainSeqId(ps, seqId, compId, isPolySeq, False)
@@ -2419,7 +2567,7 @@ class BaseCSParserListener():
                     self.__preferAuthSeq = not self.__preferAuthSeq
             except ValueError:
                 pass
-        return ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId, None
+        return ps[self.__chainIdName], seqId, None
 
     @functools.lru_cache(maxsize=256)
     def translateToStdResNameWrapper(self, seqId: int, compId: str, preferNonPoly: bool = False) -> str:
@@ -2527,7 +2675,7 @@ class BaseCSParserListener():
             return types != self.csStat.getTypeOfCompId(cif_comp_id)
 
         if refChainId is not None or refChainId != _refChainId:
-            if any(True for ps in self.polySeq if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'] == _refChainId):
+            if any(True for ps in self.polySeq if ps[self.__chainIdName] == _refChainId):
                 fixedChainId = _refChainId
 
         for ps in self.polySeq:
@@ -2547,38 +2695,38 @@ class BaseCSParserListener():
                     seqId = fixedSeqId
             if seqId <= 0 and self.__shiftNonPosSeq is not None and chainId in self.__shiftNonPosSeq:
                 seqId -= 1
-            if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'] or fixedCompId is not None:
+            if seqId in ps[self.__seqIdName] or fixedCompId is not None:
                 if fixedCompId is not None:
                     cifCompId = origCompId = fixedCompId
                 else:
                     if cifCompId is not None:
                         idx = next((_idx for _idx, (_seqId_, _cifCompId_)
-                                    in enumerate(zip(ps['auth_seq_id'if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id']))
+                                    in enumerate(zip(ps[self.__seqIdName], ps['comp_id']))
                                     if _seqId_ == seqId and _cifCompId_ == cifCompId),
-                                   ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId))
+                                   ps[self.__seqIdName].index(seqId))
                     else:
-                        idx = ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId)
+                        idx = ps[self.__seqIdName].index(seqId)
                     cifCompId = ps['comp_id'][idx]
-                    origCompId = ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]
+                    origCompId = ps[self.__compIdName][idx]
                     if comp_id_unmatched_with(ps, cifCompId):
                         continue
                 if cifCompId != compId:
                     if (self.__shiftNonPosSeq is None or chainId not in self.__shiftNonPosSeq)\
-                       and seqId <= 0 and seqId - 1 in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']\
-                       and compId == ps['comp_id'][ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId - 1)]:
+                       and seqId <= 0 and seqId - 1 in ps[self.__seqIdName]\
+                       and compId == ps['comp_id'][ps[self.__seqIdName].index(seqId - 1)]:
                         seqId -= 1
                         if self.__shiftNonPosSeq is None:
                             self.__shiftNonPosSeq = {}
                         self.__shiftNonPosSeq[chainId] = True
                     compIds = [_compId for _seqId, _compId
-                               in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                               in zip(ps[self.__seqIdName], ps['comp_id'])
                                if _seqId == seqId]
                     if compId in compIds:
                         cifCompId = compId
                         origCompId = next(origCompId for _seqId, _compId, origCompId
-                                          in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'],
+                                          in zip(ps[self.__seqIdName],
                                                  ps['comp_id'],
-                                                 ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'])
+                                                 ps[self.__compIdName])
                                           if _seqId == seqId and _compId == compId)
                 if compId in (cifCompId, origCompId, 'MTS', 'ORI'):
                     if len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
@@ -2657,32 +2805,28 @@ class BaseCSParserListener():
                     if seqId in ps['seq_id']:
                         idx = ps['seq_id'].index(seqId)
                         cifCompId = ps['comp_id'][idx]
-                        origCompId = ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]
+                        origCompId = ps[self.__compIdName][idx]
                         if comp_id_unmatched_with(ps, cifCompId):
                             continue
                         if cifCompId != compId:
                             compIds = [_compId for _seqId, _compId
-                                       in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                                       in zip(ps[self.__seqIdName], ps['comp_id'])
                                        if _seqId == seqId]
                             if compId in compIds:
                                 cifCompId = compId
                                 origCompId =\
                                     next(origCompId for _seqId, _compId, origCompId
-                                         in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'],
-                                                ps['comp_id'],
-                                                ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'])
+                                         in zip(ps[self.__seqIdName], ps['comp_id'], ps[self.__compIdName])
                                          if _seqId == seqId and _compId == compId)
                         if compId in (cifCompId, origCompId, 'MTS', 'ORI'):
                             if len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 _seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], _seqId, cifCompId, True))
                                 if refChainId is not None and refChainId != chainId and refChainId not in self.chainNumberDict:
                                     self.chainNumberDict[refChainId] = chainId
                         else:
                             _atomId, _, details = self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)
                             if len(_atomId) > 0 and (details is None or _compId not in STD_MON_DICT):
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 _seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], _seqId, cifCompId, True))
                                 if refChainId is not None and refChainId != chainId and refChainId not in self.chainNumberDict:
                                     self.chainNumberDict[refChainId] = chainId
 
@@ -2700,28 +2844,25 @@ class BaseCSParserListener():
                 seqKey = (chainId, _seqId)
                 if seqKey in self.labelToAuthSeq:
                     _, seqId = self.labelToAuthSeq[seqKey]
-                    if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']:
+                    if seqId in ps[self.__seqIdName]:
                         idx = ps['seq_id'].index(_seqId)
                         cifCompId = ps['comp_id'][idx]
-                        origCompId = ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]
+                        origCompId = ps[self.__compIdName][idx]
                         if comp_id_unmatched_with(ps, cifCompId):
                             continue
                         if cifCompId != compId:
                             compIds = [_compId for _seqId, _compId
-                                       in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                                       in zip(ps[self.__seqIdName], ps['comp_id'])
                                        if _seqId == seqId]
                             if compId in compIds:
                                 cifCompId = compId
                                 origCompId =\
                                     next(origCompId for _seqId, _compId, origCompId
-                                         in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'],
-                                                ps['comp_id'],
-                                                ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'])
+                                         in zip(ps[self.__seqIdName], ps['comp_id'], ps[self.__compIdName])
                                          if _seqId == seqId and _compId == compId)
                         if compId in (cifCompId, origCompId, 'MTS', 'ORI'):
                             if len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], seqId, cifCompId, True))
                                 if compId in (cifCompId, origCompId):
                                     self.__authSeqId = 'label_seq_id'
                                     self.__setLocalSeqScheme()
@@ -2730,15 +2871,14 @@ class BaseCSParserListener():
                         else:
                             _atomId, _, details = self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)
                             if len(_atomId) > 0 and (details is None or _compId not in STD_MON_DICT):
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], seqId, cifCompId, True))
                                 self.__authSeqId = 'label_seq_id'
                                 self.__setLocalSeqScheme()
                                 if refChainId is not None and refChainId != chainId and refChainId not in self.chainNumberDict:
                                     self.chainNumberDict[refChainId] = chainId
 
         if len(chainAssign) == 0:
-            auth_seq_id_list = list(filter(None, self.polySeq[0]['auth_seq_id' if 'auth_seq_id' in self.polySeq[0] else 'seq_id']))
+            auth_seq_id_list = list(filter(None, self.polySeq[0][self.__seqIdName]))
             min_auth_seq_id = max_auth_seq_id = UNREAL_AUTH_SEQ_NUM
             if len(auth_seq_id_list) > 0:
                 min_auth_seq_id = min(auth_seq_id_list)
@@ -2749,7 +2889,7 @@ class BaseCSParserListener():
                     or (compId == 'NH2' and seqId == max_auth_seq_id + 1)
                     or (compId in STD_MON_DICT
                         and self.__preferAuthSeqCount - self.__preferLabelSeqCount >= MAX_PREF_LABEL_SCHEME_COUNT)):
-                refChainId = self.polySeq[0]['auth_chain_id' if 'auth_chain_id' in self.polySeq[0] else 'chain_id']
+                refChainId = self.polySeq[0][self.__chainIdName]
                 if (compId == 'ACE' and seqId == min_auth_seq_id - 1)\
                    or (compId == 'NH2' and seqId == max_auth_seq_id + 1)\
                    or (compId in STD_MON_DICT
@@ -2779,7 +2919,7 @@ class BaseCSParserListener():
                     _auth_seq_id_list = auth_seq_id_list
                     for idx, ps in enumerate(self.polySeq):
                         if idx > 0:
-                            auth_seq_id_list = list(filter(None, ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']))
+                            auth_seq_id_list = list(filter(None, ps[self.__seqIdName]))
                             _auth_seq_id_list.extend(auth_seq_id_list)
                         if len(auth_seq_id_list) > 0:
                             if idx > 0:
@@ -2787,11 +2927,11 @@ class BaseCSParserListener():
                                 max_auth_seq_id = max(auth_seq_id_list)
                             if min_auth_seq_id - MAX_ALLOWED_EXT_SEQ <= seqId < min_auth_seq_id\
                                and (compId in STD_MON_DICT or (compId == 'ACE' and seqId == min_auth_seq_id - 1)):
-                                refChainIds.append(ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'])
+                                refChainIds.append(ps[self.__chainIdName])
                                 ext_seq = True
                             if max_auth_seq_id < seqId <= max_auth_seq_id + MAX_ALLOWED_EXT_SEQ\
                                and (compId in STD_MON_DICT or (compId == 'NH2' and seqId == max_auth_seq_id + 1)):
-                                refChainIds.append(ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'])
+                                refChainIds.append(ps[self.__chainIdName])
                                 ext_seq = True
                     if ext_seq and seqId in _auth_seq_id_list:
                         ext_seq = False
@@ -2906,9 +3046,8 @@ class BaseCSParserListener():
             return types != self.csStat.getTypeOfCompId(cif_comp_id)
 
         if refChainId is not None or refChainId != _refChainId:
-            if any(True for ps in self.polySeq if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'] == _refChainId):
+            if any(True for ps in self.polySeq if ps[self.__chainIdName] == _refChainId):
                 fixedChainId = _refChainId
-
         for ps in self.polySeq:
             if preferNonPoly:
                 continue
@@ -2926,38 +3065,36 @@ class BaseCSParserListener():
                     seqId = fixedSeqId
             if seqId <= 0 and self.__shiftNonPosSeq is not None and chainId in self.__shiftNonPosSeq:
                 seqId -= 1
-            if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'] or fixedCompId is not None:
+            if seqId in ps[self.__seqIdName] or fixedCompId is not None:
                 if fixedCompId is not None:
                     cifCompId = origCompId = fixedCompId
                 else:
                     if cifCompId is not None:
                         idx = next((_idx for _idx, (_seqId_, _cifCompId_)
-                                    in enumerate(zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id']))
+                                    in enumerate(zip(ps[self.__seqIdName], ps['comp_id']))
                                     if _seqId_ == seqId and _cifCompId_ == cifCompId),
-                                   ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId))
+                                   ps[self.__seqIdName].index(seqId))
                     else:
-                        idx = ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId)
+                        idx = ps[self.__seqIdName].index(seqId)
                     cifCompId = ps['comp_id'][idx]
-                    origCompId = ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]
+                    origCompId = ps[self.__compIdName][idx]
                     if comp_id_unmatched_with(ps, cifCompId):
                         continue
                 if cifCompId != compId:
                     if (self.__shiftNonPosSeq is None or chainId not in self.__shiftNonPosSeq)\
-                       and seqId <= 0 and seqId - 1 in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']\
-                       and compId == ps['comp_id'][ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId - 1)]:
+                       and seqId <= 0 and seqId - 1 in ps[self.__seqIdName]\
+                       and compId == ps['comp_id'][ps[self.__seqIdName].index(seqId - 1)]:
                         seqId -= 1
                         if self.__shiftNonPosSeq is None:
                             self.__shiftNonPosSeq = {}
                         self.__shiftNonPosSeq[chainId] = True
                     compIds = [_compId for _seqId, _compId
-                               in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                               in zip(ps[self.__seqIdName], ps['comp_id'])
                                if _seqId == seqId]
                     if compId in compIds:
                         cifCompId = compId
                         origCompId = next(origCompId for _seqId, _compId, origCompId
-                                          in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'],
-                                                 ps['comp_id'],
-                                                 ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'])
+                                          in zip(ps[self.__seqIdName], ps['comp_id'], ps[self.__compIdName])
                                           if _seqId == seqId and _compId == compId)
                 if compId in (cifCompId, origCompId, 'MTS', 'ORI'):
                     if len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
@@ -3030,32 +3167,28 @@ class BaseCSParserListener():
                     if seqId in ps['seq_id']:
                         idx = ps['seq_id'].index(seqId)
                         cifCompId = ps['comp_id'][idx]
-                        origCompId = ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]
+                        origCompId = ps[self.__compIdName][idx]
                         if comp_id_unmatched_with(ps, cifCompId):
                             continue
                         if cifCompId != compId:
                             compIds = [_compId for _seqId, _compId
-                                       in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                                       in zip(ps[self.__seqIdName], ps['comp_id'])
                                        if _seqId == seqId]
                             if compId in compIds:
                                 cifCompId = compId
                                 origCompId =\
                                     next(origCompId for _seqId, _compId, origCompId
-                                         in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'],
-                                                ps['comp_id'],
-                                                ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'])
+                                         in zip(ps[self.__seqIdName], ps['comp_id'], ps[self.__compIdName])
                                          if _seqId == seqId and _compId == compId)
                         if compId in (cifCompId, origCompId, 'MTS', 'ORI'):
                             if len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 _seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], _seqId, cifCompId, True))
                                 if refChainId is not None and refChainId != chainId and refChainId not in self.chainNumberDict:
                                     self.chainNumberDict[refChainId] = chainId
                         else:
                             _atomId, _, details = self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)
                             if len(_atomId) > 0 and (details is None or _compId not in STD_MON_DICT):
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 _seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], _seqId, cifCompId, True))
                                 if refChainId is not None and refChainId != chainId and refChainId not in self.chainNumberDict:
                                     self.chainNumberDict[refChainId] = chainId
 
@@ -3073,28 +3206,25 @@ class BaseCSParserListener():
                 seqKey = (chainId, _seqId)
                 if seqKey in self.labelToAuthSeq:
                     _, seqId = self.labelToAuthSeq[seqKey]
-                    if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']:
+                    if seqId in ps[self.__seqIdName]:
                         idx = ps['seq_id'].index(_seqId)
                         cifCompId = ps['comp_id'][idx]
-                        origCompId = ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'][idx]
+                        origCompId = ps[self.__compIdName][idx]
                         if comp_id_unmatched_with(ps, cifCompId):
                             continue
                         if cifCompId != compId:
                             compIds = [_compId for _seqId, _compId
-                                       in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                                       in zip(ps[self.__seqIdName], ps['comp_id'])
                                        if _seqId == seqId]
                             if compId in compIds:
                                 cifCompId = compId
                                 origCompId =\
                                     next(origCompId for _seqId, _compId, origCompId
-                                         in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'],
-                                                ps['comp_id'],
-                                                ps['auth_comp_id' if 'auth_comp_id' in ps else 'comp_id'])
+                                         in zip(ps[self.__seqIdName], ps['comp_id'], ps[self.__compIdName])
                                          if _seqId == seqId and _compId == compId)
                         if compId in (cifCompId, origCompId, 'MTS', 'ORI'):
                             if len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], seqId, cifCompId, True))
                                 if compId in (cifCompId, origCompId):
                                     self.__authSeqId = 'label_seq_id'
                                     self.__setLocalSeqScheme()
@@ -3103,15 +3233,14 @@ class BaseCSParserListener():
                         else:
                             _atomId, _, details = self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)
                             if len(_atomId) > 0 and (details is None or _compId not in STD_MON_DICT):
-                                chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'],
-                                                 seqId, cifCompId, True))
+                                chainAssign.add((ps[self.__chainIdName], seqId, cifCompId, True))
                                 self.__authSeqId = 'label_seq_id'
                                 self.__setLocalSeqScheme()
                                 if refChainId is not None and refChainId != chainId and refChainId not in self.chainNumberDict:
                                     self.chainNumberDict[refChainId] = chainId
 
         if len(chainAssign) == 0:
-            auth_seq_id_list = list(filter(None, self.polySeq[0]['auth_seq_id' if 'auth_seq_id' in self.polySeq[0] else 'seq_id']))
+            auth_seq_id_list = list(filter(None, self.polySeq[0][self.__seqIdName]))
             min_auth_seq_id = max_auth_seq_id = UNREAL_AUTH_SEQ_NUM
             if len(auth_seq_id_list) > 0:
                 min_auth_seq_id = min(auth_seq_id_list)
@@ -3122,7 +3251,7 @@ class BaseCSParserListener():
                     or (compId == 'NH2' and seqId == max_auth_seq_id + 1)
                     or (compId in STD_MON_DICT
                         and self.__preferAuthSeqCount - self.__preferLabelSeqCount >= MAX_PREF_LABEL_SCHEME_COUNT)):
-                refChainId = self.polySeq[0]['auth_chain_id' if 'auth_chain_id' in self.polySeq[0] else 'chain_id']
+                refChainId = self.polySeq[0][self.__chainIdName]
                 if (compId == 'ACE' and seqId == min_auth_seq_id - 1)\
                    or (compId == 'NH2' and seqId == max_auth_seq_id + 1)\
                    or (compId in STD_MON_DICT
@@ -3152,7 +3281,7 @@ class BaseCSParserListener():
                     _auth_seq_id_list = auth_seq_id_list
                     for idx, ps in enumerate(self.polySeq):
                         if idx > 0:
-                            auth_seq_id_list = list(filter(None, ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']))
+                            auth_seq_id_list = list(filter(None, ps[self.__seqIdName]))
                             _auth_seq_id_list.extend(auth_seq_id_list)
                         if len(auth_seq_id_list) > 0:
                             if idx > 0:
@@ -3160,11 +3289,11 @@ class BaseCSParserListener():
                                 max_auth_seq_id = max(auth_seq_id_list)
                             if min_auth_seq_id - MAX_ALLOWED_EXT_SEQ <= seqId < min_auth_seq_id\
                                and (compId in STD_MON_DICT or (compId == 'ACE' and seqId == min_auth_seq_id - 1)):
-                                refChainIds.append(ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'])
+                                refChainIds.append(ps[self.__chainIdName])
                                 ext_seq = True
                             if max_auth_seq_id < seqId <= max_auth_seq_id + MAX_ALLOWED_EXT_SEQ\
                                and (compId in STD_MON_DICT or (compId == 'NH2' and seqId == max_auth_seq_id + 1)):
-                                refChainIds.append(ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'])
+                                refChainIds.append(ps[self.__chainIdName])
                                 ext_seq = True
                     if ext_seq and seqId in _auth_seq_id_list:
                         ext_seq = False
@@ -3246,17 +3375,17 @@ class BaseCSParserListener():
                         _, fixedSeqId = retrieveRemappedSeqId(self.reasons['seq_id_remap'], chainId, seqId)
                         if fixedSeqId is not None:
                             seqId = _seqId = fixedSeqId
-            if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'] or fixedCompId is not None:
+            if seqId in ps[self.__seqIdName] or fixedCompId is not None:
                 if fixedCompId is not None:
                     cifCompId = fixedCompId
                 else:
                     if cifCompId is not None:
                         idx = next((_idx for _idx, (_seqId_, _cifCompId_)
-                                    in enumerate(zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id']))
+                                    in enumerate(zip(ps[self.__seqIdName], ps['comp_id']))
                                     if _seqId_ == seqId and _cifCompId_ == cifCompId),
-                                   ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId))
+                                   ps[self.__seqIdName].index(seqId))
                     else:
-                        idx = ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId)
+                        idx = ps[self.__seqIdName].index(seqId)
                     cifCompId = ps['comp_id'][idx]
                 if self.reasons is not None:
                     if 'non_poly_remap' in self.reasons and cifCompId in self.reasons['non_poly_remap']\
@@ -3266,7 +3395,7 @@ class BaseCSParserListener():
                         if fixedSeqId is not None:
                             seqId = _seqId = fixedSeqId
                         if (remapChainId is not None and remapChainId != chainId)\
-                           or seqId not in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']:
+                           or seqId not in ps[self.__seqIdName]:
                             continue
                 updatePolySeqRst(self.polySeqCs, chainId, _seqId, cifCompId)
                 if atomId is None or len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
@@ -3311,7 +3440,7 @@ class BaseCSParserListener():
                         cifCompId = ps['comp_id'][ps['seq_id'].index(seqId)]
                         updatePolySeqRst(self.polySeqCs, chainId, _seqId, cifCompId)
                         if atomId is None or len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
-                            chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], _seqId, cifCompId, True))
+                            chainAssign.add((ps[self.__chainIdName], _seqId, cifCompId, True))
 
         if len(chainAssign) == 0 and (self.__preferAuthSeqCount - self.__preferLabelSeqCount < MAX_PREF_LABEL_SCHEME_COUNT
                                       or len(self.polySeq) > 1):
@@ -3322,11 +3451,11 @@ class BaseCSParserListener():
                 seqKey = (chainId, _seqId)
                 if seqKey in self.labelToAuthSeq:
                     _, seqId = self.labelToAuthSeq[seqKey]
-                    if seqId in ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id']:
-                        cifCompId = ps['comp_id'][ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'].index(seqId)]
+                    if seqId in ps[self.__seqIdName]:
+                        cifCompId = ps['comp_id'][ps[self.__seqIdName].index(seqId)]
                         updatePolySeqRst(self.polySeqCs, chainId, seqId, cifCompId)
                         if atomId is None or len(self.nefT.get_valid_star_atom_in_xplor(cifCompId, atomId)[0]) > 0:
-                            chainAssign.add((ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'], seqId, cifCompId, True))
+                            chainAssign.add((ps[self.__chainIdName], seqId, cifCompId, True))
                             self.__authSeqId = 'label_seq_id'
                             self.__setLocalSeqScheme()
 
@@ -3338,7 +3467,7 @@ class BaseCSParserListener():
                                   f"{_chainId_}{_seqId}:?:{atomId} is not present in the coordinates.")
             elif atomId is not None:
                 if len(self.polySeq) == 1 and seqId < 1:
-                    refChainId = self.polySeq[0]['auth_chain_id' if 'auth_chain_id' in self.polySeq[0] else 'chain_id']
+                    refChainId = self.polySeq[0][self.__chainIdName]
                     if self.no_extra_comment:
                         self.f.append(f"[Atom not found] {self.getCurrentAssignment(n=index)}"
                                       f"{_seqId}:?:{atomId} is not present in the coordinates. "
@@ -3459,10 +3588,10 @@ class BaseCSParserListener():
                     chainIds = [ca[0] for ca in chainAssign]
                     multiChain = len(collections.Counter(chainIds).most_common()) > 1
                 ps = next((ps for ps in self.polySeq
-                           if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'] == chainId), None)
+                           if ps[self.__chainIdName] == chainId), None)
                 if ps is not None:
                     compIds = [_compId for _seqId, _compId
-                               in zip(ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'], ps['comp_id'])
+                               in zip(ps[self.__seqIdName], ps['comp_id'])
                                if _seqId == cifSeqId]
                     if compId in compIds:
                         insCode = True
@@ -3716,10 +3845,9 @@ class BaseCSParserListener():
         if self.ccU.updateChemCompDict(compId):
             cca = next((cca for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId), None)
             if cca is not None and self.ccU.lastChemCompDict['release_status'] == 'REL':
-                ps = next((ps for ps in self.polySeq
-                           if ps['auth_chain_id' if 'auth_chain_id' in ps else 'chain_id'] == chainId), None)
+                ps = next((ps for ps in self.polySeq if ps[self.__chainIdName] == chainId), None)
                 auth_seq_id_list =\
-                    list(filter(None, ps['auth_seq_id' if 'auth_seq_id' in ps else 'seq_id'])) if ps is not None else None
+                    list(filter(None, ps[self.__seqIdName])) if ps is not None else None
                 min_auth_seq_id = max_auth_seq_id = UNREAL_AUTH_SEQ_NUM
                 if auth_seq_id_list is not None and len(auth_seq_id_list) > 0:
                     min_auth_seq_id = min(auth_seq_id_list)
@@ -3812,6 +3940,12 @@ class BaseCSParserListener():
                     if compId is None or compId == _compId:
                         return seqKey, get_dummy_coord_atom_site(compId)
         return seqKey, None
+
+    def updatePolySeqCsAttemp(self, chainId: Optional[str], seqId: int, compId: str) -> None:
+        """ Update polymer sequence of chemical shifts for the purpose of sequence extension.
+        """
+
+        updatePolySeqRst(self.polySeqCsAttempt, chainId, seqId, translateToStdResName(compId, ccU=self.ccU), compId)
 
     def getCurrentAssignment(self, n: int) -> str:
         """ Retrieve indicator of the current chemical shift.

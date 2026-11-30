@@ -2692,7 +2692,7 @@ class NmrDpMrSplitter:
             fileListId += 1
 
             if file_type is None or file_type in ('nmr-star', 'nm-res-mr', 'nm-res-bar', 'nm-res-oth', 'nm-res-sax')\
-               or file_type.startswith('nm-pea'):
+               or file_type.startswith('nm-shi') or file_type.startswith('nm-pea'):
                 continue
 
             if (content_subtype is not None and 'dist_restraint' in content_subtype)\

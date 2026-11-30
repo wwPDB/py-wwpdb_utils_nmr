@@ -308,6 +308,8 @@ class BareCSParserListener(ParseTreeListener, BaseCSParserListener):
                 if seq_id is None or len(atom_ids) == 0:
                     return
 
+                self.updatePolySeqCsAttemp(chain_id, seq_id, comp_id)
+
                 _seq_id = seq_id
                 auth_seq_id_map = {}
 
@@ -447,6 +449,8 @@ class BareCSParserListener(ParseTreeListener, BaseCSParserListener):
 
                 if seq_id is None or len(atom_ids) == 0:
                     return
+
+                self.updatePolySeqCsAttemp(chain_id, seq_id, comp_id)
 
                 _seq_id = seq_id
                 auth_seq_id_map = {}

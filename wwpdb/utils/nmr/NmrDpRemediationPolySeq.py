@@ -260,6 +260,27 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                 formula_weight = '.'
                 break
 
+        has_dummy = False
+        nmr_ext_fw = 0.0
+        if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0:
+            nmr_ext_seq_keys = []
+            for d in self._reg.nmr_ext_poly_seq:
+                auth_chain_id = d['auth_chain_id']
+                auth_seq_id = d['auth_seq_id']
+                seq_key = (auth_chain_id, auth_seq_id)
+                if seq_key not in nmr_ext_seq_keys:
+                    nmr_ext_fw += self._reg.ccU.getEffectiveFormulaWeight(d['auth_comp_id'])
+                    if d['auth_comp_id'] in ('UNK', 'DN', 'N'):
+                        has_dummy = True
+                    ps = next((ps for ps in self._reg.caC['polymer_sequence'] if ps['auth_chain_id'] == auth_chain_id), None)
+                    if ps is not None and 'identical_auth_chain_id' in ps:
+                        for _auth_chain_id in ps['identical_auth_chain_id']:
+                            _seq_key = (_auth_chain_id, auth_seq_id)
+                            nmr_ext_seq_keys.append(_seq_key)
+
+        if nmr_ext_fw > 0.0 and isinstance(formula_weight, float):
+            formula_weight += nmr_ext_fw
+
         ec_numbers = []
         for item in entity_assembly:
             if 'entity_ec' in item and item['entity_ec'] not in EMPTY_VALUE and item['entity_ec'] not in ec_numbers:
@@ -312,7 +333,9 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             asm_sf.add_tag('Molecules_in_chemical_exchange', None)  # filled 'yes' if conformational isomers exist
             asm_sf.add_tag('Paramagnetic', 'yes' if self._paramag else 'no')
             asm_sf.add_tag('Thiol_state', thiol_state)
-            asm_sf.add_tag('Molecular_mass', f'{formula_weight:.3f}' if isinstance(formula_weight, float) else None)
+            asm_sf.add_tag('Molecular_mass',
+                           f'{formula_weight:.3f}' if isinstance(formula_weight, float) and not has_dummy
+                           else '?' if isinstance(formula_weight, float) else None)
             asm_sf.add_tag('Enzyme_commission_number', ec_number)
             asm_sf.add_tag('Details', details)
             asm_sf.add_tag('DB_query_date', None)
@@ -523,6 +546,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
 
                 seq_keys.add(seq_key)
 
+                row = None
+
                 if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0\
                    and any(True for d in self._reg.nmr_ext_poly_seq
                            if d['auth_chain_id'] == auth_asym_id and d['auth_seq_id'] < auth_seq_id):
@@ -553,6 +578,10 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                          if _k == (auth_seq_id, comp_id)), comp_id)
                 else:
                     auth_comp_id = comp_id
+
+                _row = None
+                if row is not None:
+                    _row = row
 
                 row = [None] * len(loop.tags)
 
@@ -587,6 +616,9 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                             elif label_seq_id - 1 == ps['seq_id'][j - 1] and label_seq_id + 1 == ps['seq_id'][j + 1]:
                                 row[seq_link_col] = 'middle'
                             elif label_seq_id == 1:
+                                row[seq_link_col] = 'middle'
+                            elif _row is not None\
+                                    and _row[chain_id_col] == row[chain_id_col] and _row[seq_id_col] + 1 == row[seq_id_col]:
                                 row[seq_link_col] = 'middle'
                             else:
                                 row[seq_link_col] = 'break'
@@ -783,6 +815,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
 
                 seq_keys.add(seq_key)
 
+                row = None
+
                 if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0\
                    and any(True for d in self._reg.nmr_ext_poly_seq
                            if d['auth_chain_id'] == auth_asym_id and d['auth_seq_id'] < auth_seq_id):
@@ -823,6 +857,10 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                 else:
                     auth_comp_id = comp_id
 
+                _row = None
+                if row is not None:
+                    _row = row
+
                 row = [None] * len(loop.tags)
 
                 row[chain_id_col], row[ent_id_col] = entity_assembly_id, entity_id
@@ -861,6 +899,9 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                     elif label_seq_id - 1 == ps['seq_id'][j - 1] and label_seq_id + 1 == ps['seq_id'][j + 1]:
                                         row[seq_link_col] = 'middle'
                                     elif label_seq_id == 1:
+                                        row[seq_link_col] = 'middle'
+                                    elif _row is not None\
+                                            and _row[chain_id_col] == row[chain_id_col] and _row[seq_id_col] + 1 == row[seq_id_col]:
                                         row[seq_link_col] = 'middle'
                                     else:
                                         row[seq_link_col] = 'break'
@@ -1479,32 +1520,7 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
         sf_framecode = 'assembly'
 
         has_cys = any(True for ps in poly_seq if 'CYS' in ps['comp_id'] or 'DCY' in ps['comp_id'])
-
         thiol_state = 'unknown' if has_cys else 'not present'
-
-        asm_sf = pynmrstar.Saveframe.from_scratch(sf_framecode)
-        asm_sf.set_tag_prefix(SF_TAG_PREFIXES[file_type][content_subtype])
-
-        asm_sf.add_tag('Sf_category', SF_CATEGORIES[file_type][content_subtype])
-        asm_sf.add_tag('Sf_framecode', sf_framecode)
-        asm_sf.add_tag('Entry_ID', self._reg.entry_id)
-        asm_sf.add_tag('ID', 1)
-        asm_sf.add_tag('Name', self._reg.assembly_name)
-        asm_sf.add_tag('BMRB_code', None)
-        asm_sf.add_tag('Number_of_components', len(poly_seq))
-        asm_sf.add_tag('Organic_ligands', None)
-        asm_sf.add_tag('Metal_ions', None)
-        asm_sf.add_tag('Non_standard_bonds', None)  # filled 'yes' if the assembly contains non-standard bonds
-        asm_sf.add_tag('Ambiguous_conformational_states', None)
-        asm_sf.add_tag('Ambiguous_chem_comp_sites', None)
-        asm_sf.add_tag('Molecules_in_chemical_exchange', None)  # filled 'yes' if conformational isomers exist
-        asm_sf.add_tag('Paramagnetic', 'no')
-        asm_sf.add_tag('Thiol_state', thiol_state)
-        asm_sf.add_tag('Molecular_mass', None)
-        asm_sf.add_tag('Enzyme_commission_number', None)
-        asm_sf.add_tag('Details', None)
-        asm_sf.add_tag('DB_query_date', None)
-        asm_sf.add_tag('DB_query_revised_last_date', None)
 
         entity_type_of, entity_total, entity_id_mapping = {}, {}, {}
 
@@ -1569,6 +1585,42 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
 
             except KeyError:
                 pass
+
+        fw = 0.0
+        if not has_cys:
+            if all(comp_type.startswith('polypeptide')
+                   or comp_type.startswith('polydeoxyribonucleotide')
+                   or comp_type.startswith('polyribonucleotide')for comp_type in entity_type_of.values())\
+               and all(ps['seq_id'][-1] - ps['seq_id'][0] + 1 == len(ps['seq_id']) for ps in poly_seq)\
+               and all(all(comp_id in STD_MON_DICT and self._reg.ccU.getEffectiveFormulaWeight(comp_id) > 0.0
+                           for comp_id in ps['comp_id']) for ps in poly_seq):
+                for ps in poly_seq:
+                    for comp_id in ps['comp_id']:
+                        fw += self._reg.ccU.getEffectiveFormulaWeight(comp_id)
+
+        asm_sf = pynmrstar.Saveframe.from_scratch(sf_framecode)
+        asm_sf.set_tag_prefix(SF_TAG_PREFIXES[file_type][content_subtype])
+
+        asm_sf.add_tag('Sf_category', SF_CATEGORIES[file_type][content_subtype])
+        asm_sf.add_tag('Sf_framecode', sf_framecode)
+        asm_sf.add_tag('Entry_ID', self._reg.entry_id)
+        asm_sf.add_tag('ID', 1)
+        asm_sf.add_tag('Name', self._reg.assembly_name)
+        asm_sf.add_tag('BMRB_code', None)
+        asm_sf.add_tag('Number_of_components', len(poly_seq))
+        asm_sf.add_tag('Organic_ligands', None)
+        asm_sf.add_tag('Metal_ions', None)
+        asm_sf.add_tag('Non_standard_bonds', None)  # filled 'yes' if the assembly contains non-standard bonds
+        asm_sf.add_tag('Ambiguous_conformational_states', None)
+        asm_sf.add_tag('Ambiguous_chem_comp_sites', None)
+        asm_sf.add_tag('Molecules_in_chemical_exchange', None)  # filled 'yes' if conformational isomers exist
+        asm_sf.add_tag('Paramagnetic', 'no')
+        asm_sf.add_tag('Thiol_state', thiol_state)
+        asm_sf.add_tag('Molecular_mass', f'{fw:.3f}' if fw > 0.0 else '?')
+        asm_sf.add_tag('Enzyme_commission_number', None)
+        asm_sf.add_tag('Details', None)
+        asm_sf.add_tag('DB_query_date', None)
+        asm_sf.add_tag('DB_query_revised_last_date', None)
 
         entity_total = {k: len(v) for k, v in entity_id_mapping.items()}
         entity_count = {entity_id: 0 for entity_id in entity_type_of}
@@ -1861,6 +1913,7 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             one_letter_code_can = one_letter_code = None
             nmr_ext_monomers = 0
             nmr_ext_fw = 0.0
+            has_dummy = False
             if entity_type == 'polymer':
                 one_letter_code_can = item['one_letter_code_can']
                 one_letter_code = item['one_letter_code']
@@ -1877,6 +1930,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                 comp_ids.append(d['auth_comp_id'])
                                 nmr_ext_monomers += 1
                                 nmr_ext_fw += self._reg.ccU.getEffectiveFormulaWeight(d['auth_comp_id'])
+                                if d['auth_comp_id'] in ('UNK', 'DN', 'N'):
+                                    has_dummy = True
                     comp_ids.extend(ps['comp_id'])
                     for d in self._reg.nmr_ext_poly_seq:
                         if d['auth_chain_id'] in auth_asym_ids:
@@ -1884,6 +1939,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                 comp_ids.append(d['auth_comp_id'])
                                 nmr_ext_monomers += 1
                                 nmr_ext_fw += self._reg.ccU.getEffectiveFormulaWeight(d['auth_comp_id'])
+                                if d['auth_comp_id'] in ('UNK', 'DN', 'N'):
+                                    has_dummy = True
                     one_letter_code_can = getOneLetterCodeCanSequence(comp_ids)
                     one_letter_code = getOneLetterCodeSequence(comp_ids)
 
@@ -1968,7 +2025,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             ent_sf.add_tag('EC_number', None if entity_type != 'polymer' else item['entity_ec'])
             ent_sf.add_tag('Calc_isoelectric_point', None)
             ent_sf.add_tag('Formula_weight',
-                           item['entity_fw'] if nmr_ext_monomers == 0 else round(item['entity_fw'] + nmr_ext_fw, 3))
+                           item['entity_fw'] if nmr_ext_monomers == 0
+                           else f"{item['entity_fw'] + nmr_ext_fw:.3f}" if not has_dummy else '?')
             ent_sf.add_tag('Formula_weight_exptl', None)
             ent_sf.add_tag('Formula_weight_exptl_meth', None)
             ent_sf.add_tag('Details', item['entity_details'])
@@ -2442,10 +2500,19 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                 auth_asym_id_list = auth_asym_id_list[:max_len] + last_asym_id
             ent_sf.add_tag('Polymer_strand_ID', auth_asym_id_list)
 
+            has_cys = 'CYS' in ps['comp_id'] or 'DCY' in ps['comp_id']
+            thiol_state = 'unknown' if has_cys else 'not present'
+
             one_letter_code_can = one_letter_code = None
+            fw = 0.0
             if is_polymer and common_type != 'polysaccharide':
                 one_letter_code_can = getOneLetterCodeCanSequence(ps['comp_id'])
                 one_letter_code = getOneLetterCodeSequence(ps['comp_id'])
+                if not has_cys and ps['seq_id'][-1] - ps['seq_id'][0] + 1 == len(ps['seq_id'])\
+                   and all(comp_id in STD_MON_DICT and self._reg.ccU.getEffectiveFormulaWeight(comp_id) > 0.0
+                           for comp_id in ps['comp_id']):
+                    for comp_id in ps['comp_id']:
+                        fw += self._reg.ccU.getEffectiveFormulaWeight(comp_id)
 
             ent_sf.add_tag('Polymer_seq_one_letter_code_can', one_letter_code_can)
             ent_sf.add_tag('Polymer_seq_one_letter_code', one_letter_code)
@@ -2462,10 +2529,6 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             ent_sf.add_tag('Number_of_monomers', len(ps['seq_id']) if is_polymer else None)
             ent_sf.add_tag('Number_of_nonpolymer_components', None if is_polymer else 1)
             ent_sf.add_tag('Paramagnetic', 'no' if is_polymer or ps['comp_id'][0] not in PARAMAGNETIC_ELEMENTS else 'yes')
-
-            has_cys = 'CYS' in ps['comp_id'] or 'DCY' in ps['comp_id']
-            thiol_state = 'unknown' if has_cys else 'not present'
-
             ent_sf.add_tag('Thiol_state', thiol_state)
             ent_sf.add_tag('Src_method', None)
             ent_sf.add_tag('Parent_entity_ID', None)
@@ -2473,7 +2536,7 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             ent_sf.add_tag('Mutation', None)
             ent_sf.add_tag('EC_number', None)
             ent_sf.add_tag('Calc_isoelectric_point', None)
-            ent_sf.add_tag('Formula_weight', None)
+            ent_sf.add_tag('Formula_weight', f'{fw:.3f}' if fw > 0.0 else '?')
             ent_sf.add_tag('Formula_weight_exptl', None)
             ent_sf.add_tag('Formula_weight_exptl_meth', None)
             ent_sf.add_tag('Details', None)

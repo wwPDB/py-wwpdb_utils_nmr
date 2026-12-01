@@ -2587,12 +2587,14 @@ class NmrDpMrSplitter:
 
             if flags.has_rdc_origins:
 
-                hint = 'assign ( resid # and name OO ) ( resid # and name X ) ( resid # and name Y ) ( resid # and name Z ) "\
-                    "( segid $ and resid # and name $ ) ( segid $ and resid # and name $ ) #.# #.#'
+                hint = "assign ( resid # and name OO ) ( resid # and name Z ) ( resid # and name X ) ( resid # and name Y ) "\
+                    "( segid $ and resid # and name $ ) ( segid $ and resid # and name $ ) #.# #.#"
 
                 self.__report('content_mismatch', file_name,
                               f"The restraint file {file_name!r} may be a malformed XPLOR-NIH RDC restraint file. "
                               f"Tips for XPLOR-NIH RDC restraints: {hint!r} pattern must be present in the file. "
+                              "These restraints should be explicitly placed within a SANIsotoropy block; "
+                              "'sani {class <name>}? {coef <real>*3}? {assi <sel>*6 <real>*2}*n end'. "
                               "Did you accidentally select wrong format? Please re-upload the restraint file.")
 
                 flags.has_chem_shift = False

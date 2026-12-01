@@ -16,10 +16,10 @@ public:
     Res_ID = 5, Res_type = 6, Prev_type = 7, Cur_type = 8, Spin_system_ID = 9, 
     Heterogeneity = 10, End_res_def = 11, Type_pred = 12, Note_begin = 13, 
     Integer = 14, Float = 15, SHARP_COMMENT = 16, EXCLM_COMMENT = 17, Simple_name = 18, 
-    CONTINUE = 19, SPACE = 20, RETURN = 21, SECTION_COMMENT = 22, LINE_COMMENT = 23, 
-    Res_ID_ = 24, Label = 25, Exp_par_fl = 26, Peak_pick_fl = 27, Cross_ref = 28, 
-    Simple_name_ET = 29, SPACE_ET = 30, RETURN_ET = 31, Note = 32, Note_end = 33, 
-    SPACE_MN = 34
+    CONTINUE = 19, SPACE = 20, RETURN = 21, CSTYLE_COMMENT = 22, SECTION_COMMENT = 23, 
+    LINE_COMMENT = 24, Res_ID_ = 25, Label = 26, Exp_par_fl = 27, Peak_pick_fl = 28, 
+    Cross_ref = 29, Simple_name_ET = 30, SPACE_ET = 31, RETURN_ET = 32, 
+    Note = 33, Note_end = 34, SPACE_MN = 35
   };
 
   enum {

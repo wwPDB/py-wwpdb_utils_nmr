@@ -58,12 +58,12 @@ void ppmcsparserParserInitialize() {
     },
     std::vector<std::string>{
       "", "Integer", "Float", "SHARP_COMMENT", "EXCLM_COMMENT", "Atom_selection_2d_ex", 
-      "Atom_selection_3d_ex", "Simple_name", "SPACE", "RETURN", "SECTION_COMMENT", 
-      "LINE_COMMENT"
+      "Atom_selection_3d_ex", "Simple_name", "SPACE", "RETURN", "CSTYLE_COMMENT", 
+      "SECTION_COMMENT", "LINE_COMMENT"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,11,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,0,12,
+  	4,1,12,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,0,12,
   	0,12,1,0,5,0,16,8,0,10,0,12,0,19,9,0,1,0,1,0,1,1,1,1,1,1,3,1,26,8,1,1,
   	1,3,1,29,8,1,1,2,1,2,1,2,0,0,3,0,2,4,0,3,1,0,5,7,1,1,9,9,2,0,1,2,7,7,
   	34,0,7,1,0,0,0,2,22,1,0,0,0,4,30,1,0,0,0,6,8,5,9,0,0,7,6,1,0,0,0,7,8,

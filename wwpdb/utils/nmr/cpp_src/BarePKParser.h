@@ -14,10 +14,10 @@ public:
   enum {
     Peak = 1, X_PPM = 2, Y_PPM = 3, Z_PPM = 4, A_PPM = 5, Integer = 6, Float = 7, 
     Real = 8, Ambig_float = 9, SHARP_COMMENT = 10, EXCLM_COMMENT = 11, Simple_name = 12, 
-    SPACE = 13, RETURN = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16, X_ppm = 17, 
-    Y_ppm = 18, Z_ppm = 19, A_ppm = 20, X_width = 21, Y_width = 22, Z_width = 23, 
-    A_width = 24, Amplitude = 25, Volume = 26, Label = 27, Comment = 28, 
-    SPACE_FO = 29, RETURN_FO = 30
+    SPACE = 13, RETURN = 14, CSTYLE_COMMENT = 15, SECTION_COMMENT = 16, 
+    LINE_COMMENT = 17, X_ppm = 18, Y_ppm = 19, Z_ppm = 20, A_ppm = 21, X_width = 22, 
+    Y_width = 23, Z_width = 24, A_width = 25, Amplitude = 26, Volume = 27, 
+    Label = 28, Comment = 29, SPACE_FO = 30, RETURN_FO = 31
   };
 
   enum {

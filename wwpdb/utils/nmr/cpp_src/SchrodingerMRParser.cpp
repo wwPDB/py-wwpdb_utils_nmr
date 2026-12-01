@@ -89,14 +89,15 @@ void schrodingermrparserParserInitialize() {
       "IntRange", "Float", "FloatRange", "Slash_quote_string", "SMCLN_COMMENT", 
       "COMMENT", "Simple_name", "Simple_names", "Integers", "L_paren", "R_paren", 
       "Lt_op", "Gt_op", "Leq_op", "Geq_op", "Equ_op", "SPACE", "ENCLOSE_COMMENT", 
-      "SECTION_COMMENT", "LINE_COMMENT", "Param_name", "Equ_op_SM", "SPACE_SM", 
-      "RETURN_SM", "End_SM", "Hydrophilic", "Hydrophobic", "Non_polar", 
-      "Polar", "Charged", "Positive", "Negative", "IGNORE_SPACE_PM", "Helix_or_strand", 
-      "Strand_or_loop", "Helix_or_loop", "Helix", "Strand", "Loop", "IGNORE_SPACE_SSM"
+      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", "Param_name", 
+      "Equ_op_SM", "SPACE_SM", "RETURN_SM", "End_SM", "Hydrophilic", "Hydrophobic", 
+      "Non_polar", "Polar", "Charged", "Positive", "Negative", "IGNORE_SPACE_PM", 
+      "Helix_or_strand", "Strand_or_loop", "Helix_or_loop", "Helix", "Strand", 
+      "Loop", "IGNORE_SPACE_SSM"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,107,593,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
+  	4,1,108,593,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
   	7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,2,14,7,
   	14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,7,20,2,21,7,
   	21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,2,27,7,27,2,28,7,
@@ -145,7 +146,7 @@ void schrodingermrparserParserInitialize() {
   	30,1,31,1,31,1,32,1,32,1,33,1,33,1,33,1,33,1,33,0,0,34,0,2,4,6,8,10,12,
   	14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,
   	60,62,64,66,0,11,2,0,20,20,31,31,1,0,74,75,2,0,21,21,32,32,1,0,79,83,
-  	2,0,22,22,37,37,2,0,67,67,74,75,2,0,23,23,38,38,1,0,93,99,1,0,101,106,
+  	2,0,22,22,37,37,2,0,67,67,74,75,2,0,23,23,38,38,1,0,94,100,1,0,102,107,
   	2,0,24,24,47,47,2,0,67,67,69,69,676,0,82,1,0,0,0,2,87,1,0,0,0,4,95,1,
   	0,0,0,6,100,1,0,0,0,8,104,1,0,0,0,10,108,1,0,0,0,12,128,1,0,0,0,14,130,
   	1,0,0,0,16,136,1,0,0,0,18,159,1,0,0,0,20,161,1,0,0,0,22,168,1,0,0,0,24,
@@ -161,8 +162,8 @@ void schrodingermrparserParserInitialize() {
   	76,1,0,0,0,80,77,1,0,0,0,80,78,1,0,0,0,80,79,1,0,0,0,81,84,1,0,0,0,82,
   	80,1,0,0,0,82,83,1,0,0,0,83,85,1,0,0,0,84,82,1,0,0,0,85,86,5,0,0,1,86,
   	1,1,0,0,0,87,89,5,2,0,0,88,90,3,4,2,0,89,88,1,0,0,0,90,91,1,0,0,0,91,
-  	89,1,0,0,0,91,92,1,0,0,0,92,93,1,0,0,0,93,94,5,92,0,0,94,3,1,0,0,0,95,
-  	96,5,88,0,0,96,97,5,89,0,0,97,98,5,88,0,0,98,99,5,91,0,0,99,5,1,0,0,0,
+  	89,1,0,0,0,91,92,1,0,0,0,92,93,1,0,0,0,93,94,5,93,0,0,94,3,1,0,0,0,95,
+  	96,5,89,0,0,96,97,5,90,0,0,97,98,5,89,0,0,98,99,5,92,0,0,99,5,1,0,0,0,
   	100,101,5,3,0,0,101,102,3,12,6,0,102,103,5,6,0,0,103,7,1,0,0,0,104,105,
   	5,4,0,0,105,106,3,18,9,0,106,107,5,6,0,0,107,9,1,0,0,0,108,109,5,5,0,
   	0,109,110,3,24,12,0,110,111,5,6,0,0,111,11,1,0,0,0,112,129,3,66,33,0,
@@ -3908,8 +3909,8 @@ SchrodingerMRParser::FactorContext* SchrodingerMRParser::factor() {
         match(SchrodingerMRParser::Residue_polarity);
         setState(442);
         _la = _input->LA(1);
-        if (!(((((_la - 93) & ~ 0x3fULL) == 0) &&
-          ((1ULL << (_la - 93)) & 127) != 0))) {
+        if (!(((((_la - 94) & ~ 0x3fULL) == 0) &&
+          ((1ULL << (_la - 94)) & 127) != 0))) {
         _errHandler->recoverInline(this);
         }
         else {
@@ -3925,8 +3926,8 @@ SchrodingerMRParser::FactorContext* SchrodingerMRParser::factor() {
         match(SchrodingerMRParser::Residue_secondary_structure);
         setState(444);
         _la = _input->LA(1);
-        if (!(((((_la - 101) & ~ 0x3fULL) == 0) &&
-          ((1ULL << (_la - 101)) & 63) != 0))) {
+        if (!(((((_la - 102) & ~ 0x3fULL) == 0) &&
+          ((1ULL << (_la - 102)) & 63) != 0))) {
         _errHandler->recoverInline(this);
         }
         else {

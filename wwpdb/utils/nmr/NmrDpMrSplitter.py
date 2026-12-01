@@ -3690,8 +3690,7 @@ class NmrDpMrSplitter:
                     has_str_format = has_cif_format = False
 
                 # split STAR and others
-                if has_str_format and not has_mr_header:
-
+                if has_str_format:  # and not has_mr_header:
                     remediated = True
 
                     mrPath = self.testPathWithSuffix(os.path.splitext(src_file)[0], '-ignored.str', True)
@@ -3902,7 +3901,7 @@ class NmrDpMrSplitter:
                         # to read the same file hereafter
                         self.__reg.nefT.release()
 
-                elif has_cif_format and not has_mr_header:
+                elif has_cif_format:  # and not has_mr_header:
 
                     remediated = True
 

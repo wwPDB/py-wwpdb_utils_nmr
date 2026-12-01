@@ -10,7 +10,7 @@
 #                           overwriting it with in-loop sequence remap lookups, which recorded the assignment under
 #                           chain None or spread it to every chain with that residue number; the chain-assignment index
 #                           of extractChemShiftAssignment() no longer clobbers the term index of its loop (DAOTHER-7829)
-# 30-Nov-2026  M. Yokochi - add updatePolySeqCsAttemp() and 'extended_poly_seq_model' request to allow sequence extension (1.3.0)
+# 30-Nov-2026  M. Yokochi - add updatePolySeqCsAttemp() and 'extended_poly_seq_model' request to allow sequence extension
 """ ParserLister base class for any chemical shift file.
     @author: Masashi Yokochi
 """
@@ -18,7 +18,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "1.3.0"
+__version__ = "1.2.0"
 
 import collections
 import copy

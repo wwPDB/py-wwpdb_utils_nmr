@@ -2477,7 +2477,7 @@ class NmrDpMrSplitter:
                             s = '. ' if _err.startswith('Do you') else ':\n'
                             err = err[:len_err] +\
                                 ("However, the error may be due to missing statement "
-                                 "(e.g. 'noe', 'restraint dihedral', 'sanisotropy') "
+                                 "(e.g. 'noe', 'restraint dihedral', 'sanisotropy', 'coupling') "
                                  f"at the beginning of {_err.strip().split(' ')[0]!r} "
                                  "and note that the statement should be ended with 'end' tag "
                                  if _err.lower().strip().startswith('class')

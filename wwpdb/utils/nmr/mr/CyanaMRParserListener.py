@@ -9191,6 +9191,8 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             else:
                 seq_id_offset = 2
                 atomId2 = _split[1].upper()
+                if translateToStdResName(atomId2, ccU=self.ccU) in STD_MON_DICT:  # 1ttx
+                    atomId2 = None
 
             for p in range(seq_id_offset, len_split):
                 if not _split[p].isdecimal():

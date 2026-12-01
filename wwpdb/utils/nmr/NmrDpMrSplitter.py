@@ -1600,6 +1600,14 @@ def get_prompt_file_format(line: str
     return None
 
 
+def is_pdb_mr_footer(line: str) -> bool:
+    """ Return whether a given string indicates public PDB-MR footer begins.
+    """
+
+    return 'Submitted Coord H atom name' in line or 'Entry H atom name' in line\
+        or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line
+
+
 class NmrDpMrSplitter:
     """ File splitter for public PDB-MR formatted restraint file.
     """
@@ -3368,9 +3376,7 @@ class NmrDpMrSplitter:
                 if file_type in LINEAR_MR_FILE_TYPES:
                     with open(src_file, 'r', encoding='utf-8', errors='ignore') as ifh:
                         for line in ifh:
-                            if 'Submitted Coord H atom name' in line\
-                               or 'Entry H atom name' in line\
-                               or 'Start of MODEL' in line:
+                            if is_pdb_mr_footer(line):
                                 input_source.setItemValue('file_type', 'nm-res-mr')
                                 return self.extractPublicMrFileIntoLegacyMr()
 
@@ -3601,9 +3607,7 @@ class NmrDpMrSplitter:
                                 has_cif_format = True
 
                         # skip MR footer
-                        if 'Submitted Coord H atom name' in line\
-                           or 'Entry H atom name' in line\
-                           or 'Start of MODEL' in line:
+                        if is_pdb_mr_footer(line):
                             fofh.write(line)
                             footer = True
                             continue
@@ -3735,9 +3739,7 @@ class NmrDpMrSplitter:
                                     continue
 
                                 # skip MR footer
-                                if 'Submitted Coord H atom name' in line\
-                                   or 'Entry H atom name' in line\
-                                   or 'Start of MODEL' in line:
+                                if is_pdb_mr_footer(line):
                                     break
 
                                 ofh.write(line)
@@ -3952,9 +3954,7 @@ class NmrDpMrSplitter:
                                             continue
 
                                 # skip MR footer
-                                if 'Submitted Coord H atom name' in line\
-                                   or 'Entry H atom name' in line\
-                                   or 'Start of MODEL' in line:
+                                if is_pdb_mr_footer(line):
                                     break
 
                                 ofh.write(line)

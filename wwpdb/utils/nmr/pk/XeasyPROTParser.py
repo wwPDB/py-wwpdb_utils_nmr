@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,11,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,
+        4,1,12,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,
         0,12,0,12,1,0,5,0,16,8,0,10,0,12,0,19,9,0,1,0,1,0,1,1,1,1,1,1,1,
         1,1,1,1,1,3,1,29,8,1,1,2,1,2,1,2,0,0,3,0,2,4,0,2,1,1,8,8,2,0,1,1,
         6,6,33,0,7,1,0,0,0,2,22,1,0,0,0,4,30,1,0,0,0,6,8,5,8,0,0,7,6,1,0,
@@ -37,7 +37,8 @@ class XeasyPROTParser ( Parser ):
 
     symbolicNames = [ "<INVALID>", "Integer", "Float", "SHARP_COMMENT", 
                       "EXCLM_COMMENT", "SMCLN_COMMENT", "Simple_name", "SPACE", 
-                      "RETURN", "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "RETURN", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT" ]
 
     RULE_xeasy_prot = 0
     RULE_prot = 1
@@ -55,8 +56,9 @@ class XeasyPROTParser ( Parser ):
     SPACE=7
     RETURN=8
     ENCLOSE_COMMENT=9
-    SECTION_COMMENT=10
-    LINE_COMMENT=11
+    CSTYLE_COMMENT=10
+    SECTION_COMMENT=11
+    LINE_COMMENT=12
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

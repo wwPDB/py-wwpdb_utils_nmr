@@ -15,12 +15,12 @@ public:
     Integer = 1, Float = 2, Float_DecimalComma = 3, Real = 4, SHARP_COMMENT = 5, 
     EXCLM_COMMENT = 6, SMCLN_COMMENT = 7, Chiral_code = 8, Atom_selection = 9, 
     Ordinal = 10, Or = 11, Restraint = 12, Mixing_times = 13, SPACE = 14, 
-    RETURN = 15, ENCLOSE_COMMENT = 16, SECTION_COMMENT = 17, LINE_COMMENT = 18, 
-    Integer_II = 19, Float_II = 20, Create = 21, Function = 22, Target = 23, 
-    Distance = 24, Torsion = 25, Quadratic = 26, Flat_bottomed = 27, Relative = 28, 
-    Trans = 29, Simple_name_II = 30, Double_quote_string_II = 31, CONTINUE = 32, 
-    SPACE_II = 33, RETURN_II = 34, Real_MT = 35, Float_MT = 36, Integer_MT = 37, 
-    And_MR = 38, SPACE_MT = 39, RETURN_MT = 40
+    RETURN = 15, ENCLOSE_COMMENT = 16, CSTYLE_COMMENT = 17, SECTION_COMMENT = 18, 
+    LINE_COMMENT = 19, Integer_II = 20, Float_II = 21, Create = 22, Function = 23, 
+    Target = 24, Distance = 25, Torsion = 26, Quadratic = 27, Flat_bottomed = 28, 
+    Relative = 29, Trans = 30, Simple_name_II = 31, Double_quote_string_II = 32, 
+    CONTINUE = 33, SPACE_II = 34, RETURN_II = 35, Real_MT = 36, Float_MT = 37, 
+    Integer_MT = 38, And_MR = 39, SPACE_MT = 40, RETURN_MT = 41
   };
 
   enum {

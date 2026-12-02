@@ -14,7 +14,7 @@ public:
   enum {
     Distance = 1, Integer = 2, Float = 3, SHARP_COMMENT = 4, EXCLM_COMMENT = 5, 
     SMCLN_COMMENT = 6, Atom_selection = 7, SPACE = 8, ENCLOSE_COMMENT = 9, 
-    SECTION_COMMENT = 10, LINE_COMMENT = 11
+    CSTYLE_COMMENT = 10, SECTION_COMMENT = 11, LINE_COMMENT = 12
   };
 
   enum {

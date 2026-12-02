@@ -10,7 +10,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 
 import copy
 import itertools
@@ -34,7 +34,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.BiosymMRParser import BiosymMRParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (getTypeOfDihedralRestraint,
                                                        fixBackboneAtomsOfDihedralRestraint,
                                                        isIdenticalRestraint,
@@ -67,7 +68,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.BiosymMRParser import BiosymMRParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (getTypeOfDihedralRestraint,
                                            fixBackboneAtomsOfDihedralRestraint,
                                            isIdenticalRestraint,
@@ -162,17 +164,10 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             self.retrieveLocalSeqScheme()
 
-            def get_rep_atom_id(name):
-                if '|' in name:
-                    return name.split('|', 1)[0]
-                if ',' in name:
-                    return name.split(',', 1)[0]
-                return name
-
             chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                             get_rep_atom_id(atomId1))
+                                                                             convertAtomNameToList(atomId1, 1)[0])
             chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                             get_rep_atom_id(atomId2))
+                                                                             convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -293,9 +288,9 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         continue
 
                     chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                     get_rep_atom_id(atomId1))
+                                                                                     convertAtomNameToList(atomId1, 1)[0])
                     chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                     get_rep_atom_id(atomId2))
+                                                                                     convertAtomNameToList(atomId2, 1)[0])
 
                     if 0 in (len(chainAssign1), len(chainAssign2)):
                         continue
@@ -403,17 +398,10 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             self.retrieveLocalSeqScheme()
 
-            def get_rep_atom_id(name):
-                if '|' in name:
-                    return name.split('|', 1)[0]
-                if ',' in name:
-                    return name.split(',', 1)[0]
-                return name
-
             chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                             get_rep_atom_id(atomId1))
+                                                                             convertAtomNameToList(atomId1, 1)[0])
             chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                             get_rep_atom_id(atomId2))
+                                                                             convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -534,9 +522,9 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         continue
 
                     chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                     get_rep_atom_id(atomId1))
+                                                                                     convertAtomNameToList(atomId1, 1)[0])
                     chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                     get_rep_atom_id(atomId2))
+                                                                                     convertAtomNameToList(atomId2, 1)[0])
 
                     if 0 in (len(chainAssign1), len(chainAssign2)):
                         continue
@@ -1737,17 +1725,10 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
         if not any(True for ps in self.polySeq if ps['auth_chain_id'] == chainId2):
             chainId2 = None
 
-        def get_rep_atom_id(name):
-            if '|' in name:
-                return name.split('|', 1)[0]
-            if ',' in name:
-                return name.split(',', 1)[0]
-            return name
-
         chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1,
-                                                                               get_rep_atom_id(atomId1))
+                                                                               convertAtomNameToList(atomId1, 1)[0])
         chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2,
-                                                                               get_rep_atom_id(atomId2))
+                                                                               convertAtomNameToList(atomId2, 1)[0])
 
         if 0 in (len(chainAssign1), len(chainAssign2)):
             return

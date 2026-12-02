@@ -308,6 +308,8 @@ class BareCSParserListener(ParseTreeListener, BaseCSParserListener):
                 if seq_id is None or len(atom_ids) == 0:
                     return
 
+                self.updatePolySeqCsAttemp(chain_id, seq_id, comp_id)
+
                 _seq_id = seq_id
                 auth_seq_id_map = {}
 
@@ -448,11 +450,13 @@ class BareCSParserListener(ParseTreeListener, BaseCSParserListener):
                 if seq_id is None or len(atom_ids) == 0:
                     return
 
+                self.updatePolySeqCsAttemp(chain_id, seq_id, comp_id)
+
                 _seq_id = seq_id
                 auth_seq_id_map = {}
 
-                for atom_id, value, value_uncertainty, occupancy, figure_of_merit in zip(atom_ids, values, value_uncertainties,
-                                                                                         occupancies, figure_of_merits):
+                for atom_id, value, value_uncertainty, occupancy, figure_of_merit\
+                        in zip_longest(atom_ids, values, value_uncertainties, occupancies, figure_of_merits):
                     self.atomSelectionSets.clear()
 
                     dstFunc = self.validateCsValue(self.cur_line_num, value, value_uncertainty, occupancy, figure_of_merit)

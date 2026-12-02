@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,10,44,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,3,0,12,8,0,
+        4,1,11,44,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,3,0,12,8,0,
         1,0,4,0,15,8,0,11,0,12,0,16,1,0,5,0,20,8,0,10,0,12,0,23,9,0,1,0,
         1,0,1,1,1,1,1,1,1,1,4,1,31,8,1,11,1,12,1,32,1,2,1,2,1,3,1,3,1,3,
         3,3,40,8,3,1,4,1,4,1,4,0,0,5,0,2,4,6,8,0,2,2,0,1,1,6,6,2,0,1,2,6,
@@ -40,7 +40,7 @@ class GarretCSParser ( Parser ):
 
     symbolicNames = [ "<INVALID>", "Integer", "Float", "SHARP_COMMENT", 
                       "EXCLM_COMMENT", "SMCLN_COMMENT", "Simple_name", "SPACE", 
-                      "RETURN", "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "RETURN", "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_garret_cs = 0
     RULE_residue_list = 1
@@ -60,8 +60,9 @@ class GarretCSParser ( Parser ):
     Simple_name=6
     SPACE=7
     RETURN=8
-    SECTION_COMMENT=9
-    LINE_COMMENT=10
+    CSTYLE_COMMENT=9
+    SECTION_COMMENT=10
+    LINE_COMMENT=11
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

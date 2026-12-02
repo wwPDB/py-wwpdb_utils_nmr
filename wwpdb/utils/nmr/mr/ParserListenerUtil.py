@@ -7637,7 +7637,7 @@ def getRow(mrSubtype: str, id: int, indexId: int,  # pylint: disable=redefined-b
         max_eff_digits = 0
         for idx in float_row_idx:
             val = row[idx]
-            if '.' in val and val[-1] == '0':
+            if '.' in val and val[-1] == '0' and 'e' not in val and 'E' not in val:
                 period = val.index('.')
                 last = len(val) - 1
                 while val[last] == '0':
@@ -7647,7 +7647,7 @@ def getRow(mrSubtype: str, id: int, indexId: int,  # pylint: disable=redefined-b
                     max_eff_digits = eff_digits
         for idx in float_row_idx:
             val = row[idx]
-            if '.' in val and val[-1] == '0':
+            if '.' in val and val[-1] == '0' and 'e' not in val and 'E' not in val:
                 first_digit = val.index('.') + 1
                 eff_digits = len(val) - first_digit
                 if 0 < max_eff_digits < eff_digits:
@@ -8174,7 +8174,7 @@ def getMaxEffDigits(vals: List[str]) -> int:
 
     max_eff_digits = 0
     for val in vals:
-        if '.' in val:
+        if '.' in val and 'e' not in val and 'E' not in val:
             period = val.index('.')
             last = len(val) - 1
             while val[last] == '0':
@@ -8189,7 +8189,7 @@ def roundString(string: str, maxEffDigits: int) -> str:
     """ Return rounded float string for a given maximum effective precision.
     """
 
-    if '.' in string:
+    if '.' in string and 'e' not in string and 'E' not in string:
         first_digit = string.index('.') + 1
         eff_digits = len(string) - first_digit
         if 0 < maxEffDigits < eff_digits:
@@ -9347,7 +9347,7 @@ def getRowForStrMr(contentSubtype: str, id: int, indexId: int, memberId: Optiona
         max_eff_digits = 0
         for idx in float_row_idx:
             val = row[idx]
-            if '.' in val and val[-1] == '0':
+            if '.' in val and val[-1] == '0' and 'e' not in val and 'E' not in val:
                 period = val.index('.')
                 last = len(val) - 1
                 while val[last] == '0':
@@ -9357,7 +9357,7 @@ def getRowForStrMr(contentSubtype: str, id: int, indexId: int, memberId: Optiona
                     max_eff_digits = eff_digits
         for idx in float_row_idx:
             val = row[idx]
-            if '.' in val and val[-1] == '0':
+            if '.' in val and val[-1] == '0' and 'e' not in val and 'E' not in val:
                 first_digit = val.index('.') + 1
                 eff_digits = len(val) - first_digit
                 if 0 < max_eff_digits < eff_digits:

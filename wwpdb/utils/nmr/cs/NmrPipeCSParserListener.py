@@ -205,6 +205,8 @@ class NmrPipeCSParserListener(ParseTreeListener, BaseCSParserListener):
 
         L = f'{seq_id}:{comp_id}:{atom_id}'
 
+        self.updatePolySeqCsAttemp(None, seq_id, comp_id)
+
         assignment = self.extractChemShiftAssignment(1, L, index, with_compid=comp_id, with_atomid=atom_id)
 
         if assignment is None:
@@ -285,6 +287,8 @@ class NmrPipeCSParserListener(ParseTreeListener, BaseCSParserListener):
 
         L = f'{chain_id}:{seq_id}:{comp_id}:{atom_id}'
 
+        self.updatePolySeqCsAttemp(chain_id, seq_id, comp_id)
+
         assignment = self.extractChemShiftAssignment(1, L, index, chain_id, comp_id, atom_id)
 
         if assignment is None:
@@ -364,6 +368,8 @@ class NmrPipeCSParserListener(ParseTreeListener, BaseCSParserListener):
             auth_seq_id_map[seq_id] = _seq_id
 
         L = f'{chain_id}:{seq_id}:{comp_id}:{atom_id}'
+
+        self.updatePolySeqCsAttemp(chain_id, seq_id, comp_id)
 
         assignment = self.extractChemShiftAssignment(1, L, index, chain_id, comp_id, atom_id)
 

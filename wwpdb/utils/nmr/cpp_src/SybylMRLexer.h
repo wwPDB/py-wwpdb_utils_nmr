@@ -14,8 +14,8 @@ public:
   enum {
     Atom1 = 1, Atom2 = 2, Lower = 3, Upper = 4, Integer = 5, Float = 6, 
     Float_DecimalComma = 7, SHARP_COMMENT = 8, EXCLM_COMMENT = 9, SMCLN_COMMENT = 10, 
-    Atom_selection = 11, SPACE = 12, ENCLOSE_COMMENT = 13, SECTION_COMMENT = 14, 
-    LINE_COMMENT = 15
+    Atom_selection = 11, SPACE = 12, ENCLOSE_COMMENT = 13, CSTYLE_COMMENT = 14, 
+    SECTION_COMMENT = 15, LINE_COMMENT = 16
   };
 
   explicit SybylMRLexer(antlr4::CharStream *input);

@@ -15,6 +15,7 @@ __version__ = "5.4.9"
 
 import copy
 import os
+from operator import itemgetter
 from typing import List, Optional, Tuple
 
 import pynmrstar
@@ -558,6 +559,92 @@ class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
                             continue
 
                     master_entry.add_saveframe(sf['saveframe'])
+
+            if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0:
+
+                if self._reg.cifChecked:
+                    entity_assembly = self._reg.caC['entity_assembly']
+                    auth_chain_ids = list(set(d['auth_chain_id'] for d in self._reg.nmr_ext_poly_seq))
+                    for auth_chain_id in auth_chain_ids:
+                        try:
+                            item = next(item for item in entity_assembly if auth_chain_id in item['auth_asym_id'].split(','))
+                        except StopIteration:
+                            continue
+                        if item['entity_type'] == 'polymer':
+                            poly_type = item['entity_poly_type']
+                            if poly_type.startswith('polypeptide'):
+                                unknown_residue = 'UNK'
+                            elif any(True for comp_id in item['comp_id_set'] if comp_id in ('DA', 'DC', 'DG', 'DT'))\
+                                    and any(True for comp_id in item['comp_id_set'] if comp_id in ('A', 'C', 'G', 'U')):
+                                unknown_residue = 'DN'
+                            elif poly_type == 'polydeoxyribonucleotide':
+                                unknown_residue = 'DN'
+                            elif poly_type == 'polyribonucleotide':
+                                unknown_residue = 'N'
+                            else:
+                                continue
+                            ps = next(ps for ps in self._reg.caC['polymer_sequence']
+                                      if ps['auth_chain_id'] == auth_chain_id)
+                            auth_seq_ids = [d['auth_seq_id'] for d in self._reg.nmr_ext_poly_seq
+                                            if d['auth_chain_id'] == auth_chain_id]
+                            auth_seq_ids.extend(list(filter(None, ps['auth_seq_id'])))
+                            min_auth_seq_id = min(auth_seq_ids)
+                            max_auth_seq_id = max(auth_seq_ids)
+                            for auth_seq_id in range(min_auth_seq_id, max_auth_seq_id + 1):
+                                if auth_seq_id not in ps['auth_seq_id']\
+                                   and not any(True for d in self._reg.nmr_ext_poly_seq
+                                               if d['auth_chain_id'] == auth_chain_id and d['auth_seq_id'] == auth_seq_id):
+                                    self._reg.nmr_ext_poly_seq.append({'auth_chain_id': auth_chain_id,
+                                                                       'auth_seq_id': auth_seq_id,
+                                                                       'auth_comp_id': unknown_residue})
+
+                    self._reg.nmr_ext_poly_seq = sorted(self._reg.nmr_ext_poly_seq, key=itemgetter('auth_chain_id', 'auth_seq_id'))
+
+                else:
+                    chain_id_name = 'auth_chain_id' if 'auth_chain_id' in nmr_poly_seq[0] else 'chain_id'
+                    seq_id_name = 'auth_seq_id' if 'auth_seq_id' in nmr_poly_seq[0] else 'seq_id'
+
+                    has_auth_seq_id = 'auth_seq_id' in nmr_poly_seq[0]
+
+                    for ps in nmr_poly_seq:
+                        ext_seq = [d for d in self._reg.nmr_ext_poly_seq if d['auth_chain_id'] == ps[chain_id_name]]
+                        if len(ext_seq) == 0:
+                            continue
+                        offset = 0
+                        if has_auth_seq_id:
+                            offset = ps['seq_id'][0] - ps['auth_seq_id'][0]
+                        ext_seq_ids = [d['auth_seq_id'] for d in ext_seq]
+                        ext_comp_ids = [d['auth_comp_id'] for d in ext_seq]
+                        for ext_seq_id, comp_id in zip(ext_seq_ids, ext_comp_ids):
+                            if ext_seq_id in ps[seq_id_name] or comp_id in ('UNK', 'DN', 'N', 'X'):
+                                continue
+                            len_seq_ids = len(ps['seq_id'])
+                            idx = 0
+                            while idx < len_seq_ids:
+                                if ps[seq_id_name][idx] > ext_seq_id:
+                                    break
+                                idx += 1
+                            if idx < len_seq_ids:
+                                if has_auth_seq_id:
+                                    ps['auth_seq_id'].insert(idx, ext_seq_id)
+                                ps['seq_id'].insert(idx, ext_seq_id + offset)
+                                ps['comp_id'].insert(idx, comp_id)
+                            else:
+                                if has_auth_seq_id:
+                                    ps['auth_seq_id'].append(ext_seq_id)
+                                ps['seq_id'].append(ext_seq_id + offset)
+                                ps['comp_id'].append(comp_id)
+
+                        for p in range(len(ps['auth_seq_id']) - 1):
+                            s_p = ps['auth_seq_id'][p]
+                            s_q = ps['auth_seq_id'][p + 1]
+                            if None in (s_p, s_q):
+                                continue
+                            if s_p + 1 != s_q:
+                                ps['gap_in_auth_seq'] = True
+                                break
+
+                    self._reg.nmr_ext_poly_seq.clear()
 
             return not self._reg.report.isError()
 

@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,27,127,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,28,127,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,1,0,3,0,18,8,0,1,0,1,0,1,0,3,0,23,8,0,1,0,1,0,1,0,5,0,
         28,8,0,10,0,12,0,31,9,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,3,1,40,8,1,1,
         1,3,1,43,8,1,1,1,1,1,3,1,47,8,1,1,1,4,1,50,8,1,11,1,12,1,51,1,1,
@@ -78,8 +78,8 @@ class NmrStar2CSParser ( Parser ):
                       "Atom_name", "Atom_type", "Chem_shift_value", "Chem_shift_value_error", 
                       "Chem_shift_ambiguity_code", "Integer", "Float", "SHARP_COMMENT", 
                       "EXCLM_COMMENT", "SMCLN_COMMENT", "Simple_name", "Double_quote_string", 
-                      "Single_quote_string", "SPACE", "RETURN", "SECTION_COMMENT", 
-                      "LINE_COMMENT" ]
+                      "Single_quote_string", "SPACE", "RETURN", "CSTYLE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_nmrstar2_cs = 0
     RULE_seq_loop = 1
@@ -119,8 +119,9 @@ class NmrStar2CSParser ( Parser ):
     Single_quote_string=23
     SPACE=24
     RETURN=25
-    SECTION_COMMENT=26
-    LINE_COMMENT=27
+    CSTYLE_COMMENT=26
+    SECTION_COMMENT=27
+    LINE_COMMENT=28
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

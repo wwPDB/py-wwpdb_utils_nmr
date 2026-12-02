@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,40,158,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,41,158,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,1,0,1,0,
         5,0,29,8,0,10,0,12,0,32,9,0,1,0,1,0,1,1,4,1,37,8,1,11,1,12,1,38,
         1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,
@@ -29,11 +29,11 @@ def serializedATN():
         0,0,29,32,1,0,0,0,30,28,1,0,0,0,30,31,1,0,0,0,31,33,1,0,0,0,32,30,
         1,0,0,0,33,34,5,0,0,1,34,1,1,0,0,0,35,37,3,4,2,0,36,35,1,0,0,0,37,
         38,1,0,0,0,38,36,1,0,0,0,38,39,1,0,0,0,39,3,1,0,0,0,40,41,5,8,0,
-        0,41,42,5,30,0,0,42,43,5,9,0,0,43,44,5,2,0,0,44,45,5,10,0,0,45,46,
+        0,41,42,5,31,0,0,42,43,5,9,0,0,43,44,5,2,0,0,44,45,5,10,0,0,45,46,
         5,2,0,0,46,47,5,11,0,0,47,48,3,22,11,0,48,49,5,12,0,0,49,50,3,22,
         11,0,50,51,5,13,0,0,51,52,3,22,11,0,52,53,5,14,0,0,53,54,3,22,11,
-        0,54,55,5,15,0,0,55,56,5,33,0,0,56,57,5,16,0,0,57,58,5,36,0,0,58,
-        59,5,17,0,0,59,61,5,39,0,0,60,62,3,6,3,0,61,60,1,0,0,0,62,63,1,0,
+        0,54,55,5,15,0,0,55,56,5,34,0,0,56,57,5,16,0,0,57,58,5,37,0,0,58,
+        59,5,17,0,0,59,61,5,40,0,0,60,62,3,6,3,0,61,60,1,0,0,0,62,63,1,0,
         0,0,63,61,1,0,0,0,63,64,1,0,0,0,64,5,1,0,0,0,65,73,3,8,4,0,66,67,
         5,11,0,0,67,68,3,24,12,0,68,69,5,19,0,0,69,70,3,24,12,0,70,71,5,
         18,0,0,71,72,3,24,12,0,72,74,1,0,0,0,73,66,1,0,0,0,73,74,1,0,0,0,
@@ -81,9 +81,9 @@ class AriaMRParser ( Parser ):
                       "RefSpec", "RefPeak", "Id", "D", "U", "UViol", "PViol", 
                       "Viol", "Reliable", "AType", "Weight", "PlusMinus", 
                       "Hyphen", "P_code", "A_code", "C_code", "Simple_name", 
-                      "SPACE", "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
-                      "SPACE_RS", "RefSpecName", "RETURN_RS", "SPACE_V", 
-                      "ViolFlag", "RETURN_V", "SPACE_R", "ReliableFlag", 
+                      "SPACE", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT", "SPACE_RS", "RefSpecName", "RETURN_RS", 
+                      "SPACE_V", "ViolFlag", "RETURN_V", "SPACE_R", "ReliableFlag", 
                       "RETURN_R", "SPACE_A", "ATypeFlag", "RETURN_A" ]
 
     RULE_aria_mr = 0
@@ -132,20 +132,21 @@ class AriaMRParser ( Parser ):
     Simple_name=24
     SPACE=25
     ENCLOSE_COMMENT=26
-    SECTION_COMMENT=27
-    LINE_COMMENT=28
-    SPACE_RS=29
-    RefSpecName=30
-    RETURN_RS=31
-    SPACE_V=32
-    ViolFlag=33
-    RETURN_V=34
-    SPACE_R=35
-    ReliableFlag=36
-    RETURN_R=37
-    SPACE_A=38
-    ATypeFlag=39
-    RETURN_A=40
+    CSTYLE_COMMENT=27
+    SECTION_COMMENT=28
+    LINE_COMMENT=29
+    SPACE_RS=30
+    RefSpecName=31
+    RETURN_RS=32
+    SPACE_V=33
+    ViolFlag=34
+    RETURN_V=35
+    SPACE_R=36
+    ReliableFlag=37
+    RETURN_R=38
+    SPACE_A=39
+    ATypeFlag=40
+    RETURN_A=41
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

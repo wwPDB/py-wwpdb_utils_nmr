@@ -10,7 +10,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 
 import copy
 import itertools
@@ -27,7 +27,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.CyanaNOAParser import CyanaNOAParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                                        hasIntraChainRestraint,
                                                        isAmbigAtomSelection,
@@ -45,7 +46,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.CyanaNOAParser import CyanaNOAParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                            hasIntraChainRestraint,
                                            isAmbigAtomSelection,
@@ -278,8 +280,8 @@ class CyanaNOAParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 self.retrieveLocalSeqScheme()
 
-                chainAssign1, asis1 = self.assignCoordPolymerSequence(seqId1, compId1, atomId1.split('|', 1)[0])
-                chainAssign2, asis2 = self.assignCoordPolymerSequence(seqId2, compId2, atomId2.split('|', 1)[0])
+                chainAssign1, asis1 = self.assignCoordPolymerSequence(seqId1, compId1, convertAtomNameToList(atomId1, 1)[0])
+                chainAssign2, asis2 = self.assignCoordPolymerSequence(seqId2, compId2, convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     return

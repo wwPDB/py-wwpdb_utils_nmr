@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,34,151,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,35,151,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,1,0,3,0,20,8,0,1,0,1,0,5,0,24,8,0,10,0,12,0,27,
         9,0,1,0,1,0,1,1,1,1,1,1,3,1,34,8,1,1,1,1,1,1,1,3,1,39,8,1,1,1,3,
         1,42,8,1,1,1,4,1,45,8,1,11,1,12,1,46,1,2,1,2,1,2,1,2,1,2,1,2,1,2,
@@ -21,7 +21,7 @@ def serializedATN():
         10,4,12,4,110,9,4,1,4,1,4,1,4,1,5,1,5,1,6,1,6,1,7,1,7,1,7,3,7,122,
         8,7,1,7,1,7,5,7,126,8,7,10,7,12,7,129,9,7,1,7,3,7,132,8,7,1,7,3,
         7,135,8,7,1,7,1,7,5,7,139,8,7,10,7,12,7,142,9,7,1,7,3,7,145,8,7,
-        1,7,1,7,1,8,1,8,1,8,0,0,9,0,2,4,6,8,10,12,14,16,0,5,2,0,5,5,24,24,
+        1,7,1,7,1,8,1,8,1,8,0,0,9,0,2,4,6,8,10,12,14,16,0,5,2,0,5,5,25,25,
         1,1,21,21,2,0,14,14,18,18,2,0,12,12,18,18,1,0,14,15,162,0,19,1,0,
         0,0,2,33,1,0,0,0,4,48,1,0,0,0,6,60,1,0,0,0,8,66,1,0,0,0,10,114,1,
         0,0,0,12,116,1,0,0,0,14,118,1,0,0,0,16,148,1,0,0,0,18,20,5,21,0,
@@ -33,10 +33,10 @@ def serializedATN():
         0,0,38,35,1,0,0,0,38,39,1,0,0,0,39,41,1,0,0,0,40,42,3,4,2,0,41,40,
         1,0,0,0,41,42,1,0,0,0,42,44,1,0,0,0,43,45,3,8,4,0,44,43,1,0,0,0,
         45,46,1,0,0,0,46,44,1,0,0,0,46,47,1,0,0,0,47,3,1,0,0,0,48,49,5,4,
-        0,0,49,50,5,31,0,0,50,51,5,25,0,0,51,52,5,26,0,0,52,53,5,27,0,0,
-        53,54,5,28,0,0,54,56,5,31,0,0,55,57,3,6,3,0,56,55,1,0,0,0,57,58,
-        1,0,0,0,58,56,1,0,0,0,58,59,1,0,0,0,59,5,1,0,0,0,60,61,5,29,0,0,
-        61,62,5,29,0,0,62,63,5,29,0,0,63,64,5,29,0,0,64,65,5,31,0,0,65,7,
+        0,0,49,50,5,32,0,0,50,51,5,26,0,0,51,52,5,27,0,0,52,53,5,28,0,0,
+        53,54,5,29,0,0,54,56,5,32,0,0,55,57,3,6,3,0,56,55,1,0,0,0,57,58,
+        1,0,0,0,58,56,1,0,0,0,58,59,1,0,0,0,59,5,1,0,0,0,60,61,5,30,0,0,
+        61,62,5,30,0,0,62,63,5,30,0,0,63,64,5,30,0,0,64,65,5,32,0,0,65,7,
         1,0,0,0,66,67,7,0,0,0,67,68,3,10,5,0,68,69,5,21,0,0,69,73,5,6,0,
         0,70,72,3,12,6,0,71,70,1,0,0,0,72,75,1,0,0,0,73,71,1,0,0,0,73,74,
         1,0,0,0,74,76,1,0,0,0,75,73,1,0,0,0,76,85,5,21,0,0,77,81,5,7,0,0,
@@ -52,13 +52,13 @@ def serializedATN():
         112,5,11,0,0,112,113,7,1,0,0,113,9,1,0,0,0,114,115,7,2,0,0,115,11,
         1,0,0,0,116,117,7,3,0,0,117,13,1,0,0,0,118,119,5,18,0,0,119,121,
         3,16,8,0,120,122,3,16,8,0,121,120,1,0,0,0,121,122,1,0,0,0,122,131,
-        1,0,0,0,123,127,5,13,0,0,124,126,5,32,0,0,125,124,1,0,0,0,126,129,
+        1,0,0,0,123,127,5,13,0,0,124,126,5,33,0,0,125,124,1,0,0,0,126,129,
         1,0,0,0,127,125,1,0,0,0,127,128,1,0,0,0,128,130,1,0,0,0,129,127,
-        1,0,0,0,130,132,5,33,0,0,131,123,1,0,0,0,131,132,1,0,0,0,132,134,
+        1,0,0,0,130,132,5,34,0,0,131,123,1,0,0,0,131,132,1,0,0,0,132,134,
         1,0,0,0,133,135,3,16,8,0,134,133,1,0,0,0,134,135,1,0,0,0,135,144,
-        1,0,0,0,136,140,5,13,0,0,137,139,5,32,0,0,138,137,1,0,0,0,139,142,
+        1,0,0,0,136,140,5,13,0,0,137,139,5,33,0,0,138,137,1,0,0,0,139,142,
         1,0,0,0,140,138,1,0,0,0,140,141,1,0,0,0,141,143,1,0,0,0,142,140,
-        1,0,0,0,143,145,5,33,0,0,144,136,1,0,0,0,144,145,1,0,0,0,145,146,
+        1,0,0,0,143,145,5,34,0,0,144,136,1,0,0,0,144,145,1,0,0,0,145,146,
         1,0,0,0,146,147,5,21,0,0,147,15,1,0,0,0,148,149,7,4,0,0,149,17,1,
         0,0,0,21,19,23,25,33,38,41,46,58,73,81,85,91,95,103,108,121,127,
         131,134,140,144
@@ -80,19 +80,19 @@ class PippCSParser ( Parser ):
                      "'END_RES_DEF'", "<INVALID>", "'('", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "'Label'", "'Exp Par Fl'", "'Peak-Pick Fl'", 
-                     "'#-Cross-Ref'", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "')'" ]
+                     "<INVALID>", "<INVALID>", "'Label'", "'Exp Par Fl'", 
+                     "'Peak-Pick Fl'", "'#-Cross-Ref'", "<INVALID>", "<INVALID>", 
+                     "<INVALID>", "<INVALID>", "')'" ]
 
     symbolicNames = [ "<INVALID>", "Shift_fl_frmt", "Res_siad", "First_res_in_seq", 
                       "Exp_peak_pick_tbl", "Res_ID", "Res_type", "Prev_type", 
                       "Cur_type", "Spin_system_ID", "Heterogeneity", "End_res_def", 
                       "Type_pred", "Note_begin", "Integer", "Float", "SHARP_COMMENT", 
                       "EXCLM_COMMENT", "Simple_name", "CONTINUE", "SPACE", 
-                      "RETURN", "SECTION_COMMENT", "LINE_COMMENT", "Res_ID_", 
-                      "Label", "Exp_par_fl", "Peak_pick_fl", "Cross_ref", 
-                      "Simple_name_ET", "SPACE_ET", "RETURN_ET", "Note", 
-                      "Note_end", "SPACE_MN" ]
+                      "RETURN", "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
+                      "Res_ID_", "Label", "Exp_par_fl", "Peak_pick_fl", 
+                      "Cross_ref", "Simple_name_ET", "SPACE_ET", "RETURN_ET", 
+                      "Note", "Note_end", "SPACE_MN" ]
 
     RULE_pipp_cs = 0
     RULE_pipp_format = 1
@@ -129,19 +129,20 @@ class PippCSParser ( Parser ):
     CONTINUE=19
     SPACE=20
     RETURN=21
-    SECTION_COMMENT=22
-    LINE_COMMENT=23
-    Res_ID_=24
-    Label=25
-    Exp_par_fl=26
-    Peak_pick_fl=27
-    Cross_ref=28
-    Simple_name_ET=29
-    SPACE_ET=30
-    RETURN_ET=31
-    Note=32
-    Note_end=33
-    SPACE_MN=34
+    CSTYLE_COMMENT=22
+    SECTION_COMMENT=23
+    LINE_COMMENT=24
+    Res_ID_=25
+    Label=26
+    Exp_par_fl=27
+    Peak_pick_fl=28
+    Cross_ref=29
+    Simple_name_ET=30
+    SPACE_ET=31
+    RETURN_ET=32
+    Note=33
+    Note_end=34
+    SPACE_MN=35
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -207,11 +208,11 @@ class PippCSParser ( Parser ):
             self.state = 25
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 18874426) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 35651642) != 0):
                 self.state = 23
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [1, 3, 4, 5, 24]:
+                if token in [1, 3, 4, 5, 25]:
                     self.state = 21
                     self.pipp_format()
                     pass
@@ -428,7 +429,7 @@ class PippCSParser ( Parser ):
                 self.state = 58 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==29):
+                if not (_la==30):
                     break
 
         except RecognitionException as re:
@@ -582,7 +583,7 @@ class PippCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 66
             _la = self._input.LA(1)
-            if not(_la==5 or _la==24):
+            if not(_la==5 or _la==25):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -871,7 +872,7 @@ class PippCSParser ( Parser ):
                 self.state = 127
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                while _la==32:
+                while _la==33:
                     self.state = 124
                     self.match(PippCSParser.Note)
                     self.state = 129
@@ -899,7 +900,7 @@ class PippCSParser ( Parser ):
                 self.state = 140
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                while _la==32:
+                while _la==33:
                     self.state = 137
                     self.match(PippCSParser.Note)
                     self.state = 142

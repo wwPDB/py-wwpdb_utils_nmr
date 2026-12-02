@@ -33,7 +33,7 @@
 #                           a CIF file and parsing it back, which cost about 100 s on 6cc9; write the CIF file only when
 #                           its path is given (DAOTHER-7829, 9785)
 # 02-Dec-2026  M. Yokochi - Fix restraint collection for violation analysis when Combination_ID, Member_ID are filled.
-#                           The bug caused large violation value for combinational restraints (D_1300082841, v1.3.4)
+#                           The bug caused large violation value for combinational restraints (DAOTHER-11239, v1.3.4)
 ##
 """ Wrapper class for NMR chemical shifts and restraints analysis.
     @author: Masashi Yokochi

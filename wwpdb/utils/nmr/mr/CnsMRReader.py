@@ -273,6 +273,12 @@ if __name__ == "__main__":
     reader = CnsMRReader(True)
     reader.setDebugMode(True)
     reader_listener, _, _ =\
+        reader.parse('../../tests-nmr/mock-data-remediation/2k9i/restraint.tbl',
+                     '../../tests-nmr/mock-data-remediation/2k9i/2k9i.cif')
+
+    reader = CnsMRReader(True)
+    reader.setDebugMode(True)
+    reader_listener, _, _ =\
         reader.parse('../../tests-nmr/mock-data-remediation/2stt/restraint.tbl',
                      '../../tests-nmr/mock-data-remediation/2stt/2stt.cif')
     print(reader_listener.getReasonsForReparsing())

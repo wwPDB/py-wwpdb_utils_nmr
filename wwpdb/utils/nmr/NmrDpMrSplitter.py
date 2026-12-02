@@ -3532,7 +3532,7 @@ class NmrDpMrSplitter:
                 mr_part_paths.append({'header': header_file})
                 mr_part_paths.append({'footer': footer_file})
 
-            has_mr_header = has_pdb_format = has_cif_format = has_str_format = has_cs_str = False
+            has_mr_header = has_sel_header = has_pdb_format = has_cif_format = has_str_format = has_cs_str = False
 
             try:
 
@@ -3569,11 +3569,13 @@ class NmrDpMrSplitter:
                                 in_header = False
                                 continue
 
-                        if PDB_MR_FILE_HEADER_PAT.match(line)\
-                           or SEL_MR_FILE_HEADER_PAT.match(line)\
+                        if PDB_MR_FILE_HEADER_PAT.match(line):
+                            has_mr_header = True
+
+                        if SEL_MR_FILE_HEADER_PAT.match(line)\
                            or SEL_PK_FILE_HEADER_PAT.match(line)\
                            or SEL_CS_FILE_HEADER_PAT.match(line):
-                            has_mr_header = True
+                            has_sel_header = True
 
                         # skip legacy PDB
                         if startsWithPdbRecord(line):
@@ -3694,7 +3696,7 @@ class NmrDpMrSplitter:
                     has_str_format = has_cif_format = False
 
                 # split STAR and others
-                if has_str_format:  # and not has_mr_header:
+                if has_str_format and not has_mr_header:
                     remediated = True
 
                     mrPath = self.testPathWithSuffix(os.path.splitext(src_file)[0], '-ignored.str', True)
@@ -3903,8 +3905,7 @@ class NmrDpMrSplitter:
                         # to read the same file hereafter
                         self.__reg.nefT.release()
 
-                elif has_cif_format:  # and not has_mr_header:
-
+                elif has_cif_format and not has_mr_header:
                     remediated = True
 
                     mrPath = self.testPathWithSuffix(os.path.splitext(src_file)[0], '-ignored.cif', True)
@@ -4330,7 +4331,7 @@ class NmrDpMrSplitter:
             mr_core_path = dst_file
 
             # has no MR header
-            if not has_mr_header:
+            if not has_mr_header and not has_sel_header:
 
                 dst_name_prefix = os.path.splitext(os.path.basename(dst_file))[0]
                 dst_file_list = [os.path.join(dir_path, div_name) for div_name in div_file_names

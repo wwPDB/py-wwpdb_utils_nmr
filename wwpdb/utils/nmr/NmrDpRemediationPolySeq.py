@@ -11,7 +11,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.8"
+__version__ = "5.4.10"
 
 import copy
 import os
@@ -32,9 +32,12 @@ try:
                                                UNKNOWN_RESIDUE,
                                                PARAMAGNETIC_ELEMENTS)
     from wwpdb.utils.nmr.AlignUtil import (getOneLetterCodeCanSequence,
-                                           getOneLetterCodeSequence)
+                                           getOneLetterCodeSequence,
+                                           indexToLetter,
+                                           letterToDigit)
     from wwpdb.utils.nmr.CifToNmrStar import (get_first_sf_tag,
-                                              set_sf_tag)
+                                              set_sf_tag,
+                                              has_key_value)
     from wwpdb.utils.nmr.NmrVrptUtility import write_as_pickle
     from wwpdb.utils.nmr.NmrDpRemediationBase import (NmrDpRemediationBase,
                                                       CCA_TAGS)
@@ -50,9 +53,12 @@ except ImportError:
                                    UNKNOWN_RESIDUE,
                                    PARAMAGNETIC_ELEMENTS)
     from nmr.AlignUtil import (getOneLetterCodeCanSequence,
-                               getOneLetterCodeSequence)
+                               getOneLetterCodeSequence,
+                               indexToLetter,
+                               letterToDigit)
     from nmr.CifToNmrStar import (get_first_sf_tag,
-                                  set_sf_tag)
+                                  set_sf_tag,
+                                  has_key_value)
     from nmr.NmrVrptUtility import write_as_pickle
     from nmr.NmrDpRemediationBase import (NmrDpRemediationBase,
                                           CCA_TAGS)
@@ -254,6 +260,27 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                 formula_weight = '.'
                 break
 
+        has_dummy = False
+        nmr_ext_fw = 0.0
+        if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0:
+            nmr_ext_seq_keys = []
+            for d in self._reg.nmr_ext_poly_seq:
+                auth_chain_id = d['auth_chain_id']
+                auth_seq_id = d['auth_seq_id']
+                seq_key = (auth_chain_id, auth_seq_id)
+                if seq_key not in nmr_ext_seq_keys:
+                    nmr_ext_fw += self._reg.ccU.getEffectiveFormulaWeight(d['auth_comp_id'])
+                    if d['auth_comp_id'] in ('UNK', 'DN', 'N'):
+                        has_dummy = True
+                    ps = next((ps for ps in self._reg.caC['polymer_sequence'] if ps['auth_chain_id'] == auth_chain_id), None)
+                    if ps is not None and 'identical_auth_chain_id' in ps:
+                        for _auth_chain_id in ps['identical_auth_chain_id']:
+                            _seq_key = (_auth_chain_id, auth_seq_id)
+                            nmr_ext_seq_keys.append(_seq_key)
+
+        if nmr_ext_fw > 0.0 and isinstance(formula_weight, float):
+            formula_weight += nmr_ext_fw
+
         ec_numbers = []
         for item in entity_assembly:
             if 'entity_ec' in item and item['entity_ec'] not in EMPTY_VALUE and item['entity_ec'] not in ec_numbers:
@@ -306,7 +333,9 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             asm_sf.add_tag('Molecules_in_chemical_exchange', None)  # filled 'yes' if conformational isomers exist
             asm_sf.add_tag('Paramagnetic', 'yes' if self._paramag else 'no')
             asm_sf.add_tag('Thiol_state', thiol_state)
-            asm_sf.add_tag('Molecular_mass', f'{formula_weight:.3f}' if isinstance(formula_weight, float) else None)
+            asm_sf.add_tag('Molecular_mass',
+                           f'{formula_weight:.3f}' if isinstance(formula_weight, float) and not has_dummy
+                           else '?' if isinstance(formula_weight, float) else None)
             asm_sf.add_tag('Enzyme_commission_number', ec_number)
             asm_sf.add_tag('Details', details)
             asm_sf.add_tag('DB_query_date', None)
@@ -484,8 +513,6 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
         # DAOTHER-9644: sort by Entity_assembly_ID and Comp_index_ID due to inserted sequence for truncated loop
         _auth_to_star_seq = dict(sorted(auth_to_star_seq.items(), key=lambda item: item[1]))
 
-        entity_type_of = {item['entity_id']: item['entity_type'] for item in entity_assembly}
-
         seq_keys = set()
 
         nef_index = 1
@@ -519,6 +546,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
 
                 seq_keys.add(seq_key)
 
+                row = None
+
                 if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0\
                    and any(True for d in self._reg.nmr_ext_poly_seq
                            if d['auth_chain_id'] == auth_asym_id and d['auth_seq_id'] < auth_seq_id):
@@ -549,6 +578,10 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                          if _k == (auth_seq_id, comp_id)), comp_id)
                 else:
                     auth_comp_id = comp_id
+
+                _row = None
+                if row is not None:
+                    _row = row
 
                 row = [None] * len(loop.tags)
 
@@ -583,6 +616,9 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                             elif label_seq_id - 1 == ps['seq_id'][j - 1] and label_seq_id + 1 == ps['seq_id'][j + 1]:
                                 row[seq_link_col] = 'middle'
                             elif label_seq_id == 1:
+                                row[seq_link_col] = 'middle'
+                            elif _row is not None\
+                                    and _row[chain_id_col] == row[chain_id_col] and _row[seq_id_col] + 1 == row[seq_id_col]:
                                 row[seq_link_col] = 'middle'
                             else:
                                 row[seq_link_col] = 'break'
@@ -779,6 +815,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
 
                 seq_keys.add(seq_key)
 
+                row = None
+
                 if self._reg.nmr_ext_poly_seq is not None and len(self._reg.nmr_ext_poly_seq) > 0\
                    and any(True for d in self._reg.nmr_ext_poly_seq
                            if d['auth_chain_id'] == auth_asym_id and d['auth_seq_id'] < auth_seq_id):
@@ -819,6 +857,10 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                 else:
                     auth_comp_id = comp_id
 
+                _row = None
+                if row is not None:
+                    _row = row
+
                 row = [None] * len(loop.tags)
 
                 row[chain_id_col], row[ent_id_col] = entity_assembly_id, entity_id
@@ -857,6 +899,9 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                     elif label_seq_id - 1 == ps['seq_id'][j - 1] and label_seq_id + 1 == ps['seq_id'][j + 1]:
                                         row[seq_link_col] = 'middle'
                                     elif label_seq_id == 1:
+                                        row[seq_link_col] = 'middle'
+                                    elif _row is not None\
+                                            and _row[chain_id_col] == row[chain_id_col] and _row[seq_id_col] + 1 == row[seq_id_col]:
                                         row[seq_link_col] = 'middle'
                                     else:
                                         row[seq_link_col] = 'break'
@@ -1447,6 +1492,299 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
 
         return True, asm_sf
 
+    def generatePolymerSequence(self) -> Tuple[bool, Optional[pynmrstar.Saveframe]]:
+        """ Generate polymer sequence for BMRB Only.
+        """
+
+        input_source = self._reg.report.input_sources[0]
+        input_source_dic = input_source.get()
+
+        has_poly_seq = has_key_value(input_source_dic, 'polymer_sequence')
+
+        if not has_poly_seq:
+            return False, None
+
+        poly_seq = input_source_dic['polymer_sequence']
+
+        file_type = 'nmr-star'
+
+        master_entry = self._reg.star_data[0]
+
+        content_subtype = 'poly_seq'
+
+        key_items = self._reg.key_items[file_type][content_subtype]
+        data_items = DATA_ITEMS[file_type][content_subtype]
+
+        has_nef_index = has_entry_id = False
+
+        sf_framecode = 'assembly'
+
+        has_cys = any(True for ps in poly_seq if 'CYS' in ps['comp_id'] or 'DCY' in ps['comp_id'])
+        thiol_state = 'unknown' if has_cys else 'not present'
+
+        entity_type_of, entity_total, entity_id_mapping = {}, {}, {}
+
+        for sf in master_entry.get_saveframes_by_category('assigned_chemical_shifts'):
+
+            try:
+
+                _loop = sf.get_loop('_Atom_chem_shift')
+
+                tags = ['Entity_assembly_ID', 'Entity_ID', 'Comp_ID']
+
+                dat = _loop.get_tag(tags)
+
+                for row in dat:
+                    entity_assembly_id, entity_id, comp_id = row
+                    entity_assembly_id = entity_assembly_id\
+                        if entity_assembly_id not in EMPTY_VALUE and entity_assembly_id.isdigit() else '1'
+                    if not isinstance(entity_id, int):
+                        entity_id = int(entity_id) if entity_id not in EMPTY_VALUE and entity_id.isdigit() else 1
+
+                    if entity_id not in entity_id_mapping:
+                        entity_id_mapping[entity_id] = set()
+                        entity_type_of[entity_id] = None
+                        entity_total[entity_id] = 0
+
+                    entity_id_mapping[entity_id].add(entity_assembly_id)
+
+                    peptide, nucleotide, carbohydrate = self._reg.csStat.getTypeOfCompId(comp_id)
+
+                    if self._reg.ccU.updateChemCompDict(comp_id):
+                        _comp_type = self._reg.ccU.lastChemCompDict['type']
+
+                        if peptide:
+                            comp_type = 'polypeptide(L)' if _comp_type == 'L-PEPTIDE LINKING'\
+                                else 'polypeptide(D)' if _comp_type == 'D-PEPTIDE LINKING' else None
+
+                            if comp_type is not None:
+                                if entity_type_of[entity_id] is None:
+                                    entity_type_of[entity_id] = comp_type
+                                elif entity_type_of[entity_id] != comp_type and comp_type == 'L-PEPTIDE LINKING':
+                                    entity_type_of[entity_id] = comp_type
+
+                        elif nucleotide:
+                            comp_type = 'polydeoxyribonucleotide' if _comp_type == 'DNA LINKING'\
+                                else 'polyribonucleotide' if _comp_type == 'RNA LINKING' else None
+
+                            if comp_type is not None:
+                                if entity_type_of[entity_id] is None:
+                                    entity_type_of[entity_id] = comp_type
+                                elif entity_type_of[entity_id] != comp_type:
+                                    entity_type_of[entity_id] = 'polydeoxyribonucleotide/polyribonucleotide hybrid'
+
+                        elif carbohydrate:
+                            comp_type = 'polysaccharide(D)' if _comp_type.startswith('D-saccharide')\
+                                else 'polysaccharide(L)' if _comp_type.startswith('L-saccharide') else None
+
+                            if comp_type is not None:
+                                if entity_type_of[entity_id] is None:
+                                    entity_type_of[entity_id] = comp_type
+                                elif entity_type_of[entity_id] != comp_type and comp_type == 'polysaccharide(D)':
+                                    entity_type_of[entity_id] = comp_type
+
+            except KeyError:
+                pass
+
+        fw = 0.0
+        if not has_cys:
+            if all(comp_type.startswith('polypeptide')
+                   or comp_type.startswith('polydeoxyribonucleotide')
+                   or comp_type.startswith('polyribonucleotide')for comp_type in entity_type_of.values())\
+               and all(ps['seq_id'][-1] - ps['seq_id'][0] + 1 == len(ps['seq_id']) for ps in poly_seq)\
+               and all(all(comp_id in STD_MON_DICT and self._reg.ccU.getEffectiveFormulaWeight(comp_id) > 0.0
+                           for comp_id in ps['comp_id']) for ps in poly_seq):
+                for ps in poly_seq:
+                    for comp_id in ps['comp_id']:
+                        fw += self._reg.ccU.getEffectiveFormulaWeight(comp_id)
+
+        asm_sf = pynmrstar.Saveframe.from_scratch(sf_framecode)
+        asm_sf.set_tag_prefix(SF_TAG_PREFIXES[file_type][content_subtype])
+
+        asm_sf.add_tag('Sf_category', SF_CATEGORIES[file_type][content_subtype])
+        asm_sf.add_tag('Sf_framecode', sf_framecode)
+        asm_sf.add_tag('Entry_ID', self._reg.entry_id)
+        asm_sf.add_tag('ID', 1)
+        asm_sf.add_tag('Name', self._reg.assembly_name)
+        asm_sf.add_tag('BMRB_code', None)
+        asm_sf.add_tag('Number_of_components', len(poly_seq))
+        asm_sf.add_tag('Organic_ligands', None)
+        asm_sf.add_tag('Metal_ions', None)
+        asm_sf.add_tag('Non_standard_bonds', None)  # filled 'yes' if the assembly contains non-standard bonds
+        asm_sf.add_tag('Ambiguous_conformational_states', None)
+        asm_sf.add_tag('Ambiguous_chem_comp_sites', None)
+        asm_sf.add_tag('Molecules_in_chemical_exchange', None)  # filled 'yes' if conformational isomers exist
+        asm_sf.add_tag('Paramagnetic', 'no')
+        asm_sf.add_tag('Thiol_state', thiol_state)
+        asm_sf.add_tag('Molecular_mass', f'{fw:.3f}' if fw > 0.0 else '?')
+        asm_sf.add_tag('Enzyme_commission_number', None)
+        asm_sf.add_tag('Details', None)
+        asm_sf.add_tag('DB_query_date', None)
+        asm_sf.add_tag('DB_query_revised_last_date', None)
+
+        entity_total = {k: len(v) for k, v in entity_id_mapping.items()}
+        entity_count = {entity_id: 0 for entity_id in entity_type_of}
+
+        # refresh _Entity_assembly loop
+
+        lp_category = '_Entity_assembly'
+
+        ea_loop = pynmrstar.Loop.from_scratch(lp_category)
+
+        ea_key_items = [{'name': 'ID', 'type': 'positive-int'},
+                        {'name': 'Entity_assembly_name', 'type': 'str'},
+                        {'name': 'Entity_ID', 'type': 'positive-int', 'default': '1'},
+                        {'name': 'Entity_label', 'type': 'str'},
+                        ]
+        ea_data_items = [{'name': 'Asym_ID', 'type': 'str', 'mandatory': False},  # label_asym_id
+                         {'name': 'PDB_chain_ID', 'type': 'str', 'mandatory': False},  # auth_asym_id
+                         {'name': 'Experimental_data_reported', 'type': 'enum', 'mandatory': False,
+                          'enum': ('no', 'yes')},
+                         {'name': 'Physical_state', 'type': 'enum', 'mandatory': False,
+                          'enum': ('native', 'denatured', 'molten globule', 'unfolded',
+                                   'intrinsically disordered', 'partially disordered', 'na')},
+                         {'name': 'Conformational_isomer', 'type': 'enum', 'mandatory': False,
+                          'enum': ('no', 'yes')},
+                         {'name': 'Chemical_exchange_state', 'type': 'enum', 'mandatory': False,
+                          'enum': ('no', 'yes')},
+                         {'name': 'Magnetic_equivalence_group_code', 'type': 'str', 'mandatory': False},
+                         {'name': 'Role', 'type': 'str', 'mandatory': False},
+                         {'name': 'Details', 'type': 'str', 'default': '.', 'mandatory': False},
+                         {'name': 'Assembly_ID', 'type': 'pointer-index', 'mandatory': False,
+                          'default': '1', 'default-from': 'parent'},
+                         {'name': 'Entry_ID', 'type': 'str', 'mandatory': False}
+                         ]
+
+        tags = [f"{lp_category}.{_item['name']}" for _item in ea_key_items]
+        tags.extend([f"{lp_category}.{_item['name']}" for _item in ea_data_items])
+
+        ea_loop.add_tag(tags)
+
+        for entity_id in entity_type_of:
+            for entity_assembly_id in sorted(list(entity_id_mapping[entity_id])):
+                entity_count[entity_id] += 1
+
+                row = [None] * len(tags)
+
+                row[0] = entity_assembly_id
+                row[1] = f'entity_{entity_id}' + ('' if entity_total[entity_id] == 1 else f'_{entity_count[entity_id]}')
+                row[2] = entity_id
+                row[3] = f'$entity_{entity_id}'
+                row[4] = row[5] = indexToLetter(int(entity_assembly_id) - 1)
+                row[6] = 'yes'
+                row[13], row[14] = 1, self._reg.entry_id
+
+                ea_loop.add_data(row)
+
+        asm_sf.add_loop(ea_loop)
+
+        # refresh _nef_sequence or _Chem_comp_assembly loop
+
+        lp_category = LP_CATEGORIES[file_type][content_subtype]
+
+        loop = pynmrstar.Loop.from_scratch(lp_category)
+
+        has_index_tag = INDEX_TAGS[file_type][content_subtype] is not None
+
+        if has_index_tag:
+            loop.add_tag(INDEX_TAGS[file_type][content_subtype])
+
+        for key_item in key_items:
+            loop.add_tag(key_item['name'])
+
+        for data_item in data_items:
+            data_name = data_item['name']
+            if data_name != 'NEF_index' or (data_name == 'NEF_index' and has_nef_index):
+                loop.add_tag(data_name)
+
+        if has_entry_id:
+            loop.add_tag('Entry_ID')
+
+        index = 1
+
+        chain_id_col = loop.tags.index('Entity_assembly_ID')
+        ent_id_col = loop.tags.index('Entity_ID')
+        seq_id_col = loop.tags.index('Comp_index_ID')
+        alt_seq_id_col = loop.tags.index('Seq_ID')
+        comp_id_col = loop.tags.index('Comp_ID')
+        auth_asym_id_col = loop.tags.index('Auth_asym_ID')
+        auth_seq_id_col = loop.tags.index('Auth_seq_ID')
+        auth_comp_id_col = loop.tags.index('Auth_comp_ID')
+        seq_link_col = loop.tags.index('Sequence_linking')
+        asm_id_col = loop.tags.index('Assembly_ID')
+        idx_col = loop.tags.index('NEF_index') if 'NEF_index' in loop.tags else -1
+        entry_id_col = loop.tags.index('Entry_ID') if 'Entry_ID' in loop.tags else -1
+
+        for ps in poly_seq:
+            for seq_id, comp_id in zip(ps['seq_id'], ps['comp_id']):
+                row = [None] * len(loop.tags)
+
+                entity_assembly_id = ps['chain_id']
+                try:
+                    entity_id = next(k for k, v in entity_id_mapping.items() if entity_assembly_id in v)
+                except StopIteration:
+                    try:
+                        entity_assembly_id = str(letterToDigit(entity_assembly_id))
+                        entity_id = next(k for k, v in entity_id_mapping.items() if entity_assembly_id in v)
+                    except StopIteration:
+                        return False, None
+
+                row[chain_id_col], row[ent_id_col] = entity_assembly_id, entity_id
+                row[seq_id_col] = row[alt_seq_id_col] = seq_id
+
+                row[comp_id_col], row[auth_asym_id_col], row[auth_seq_id_col], row[auth_comp_id_col] =\
+                    comp_id, indexToLetter(int(entity_assembly_id) - 1), seq_id, comp_id
+
+                if len(ps['seq_id']) > 0:
+
+                    try:
+
+                        j = ps['seq_id'].index(seq_id)
+                        label_seq_id = ps['seq_id'][j]
+                        try:
+                            length = len(ps['seq_id'])
+                            if label_seq_id == 1 and length == 1:
+                                row[seq_link_col] = 'single'
+                            elif index == 1:
+                                row[seq_link_col] = 'start'
+                            elif j == length - 1:
+                                row[seq_link_col] = 'end'
+                            elif label_seq_id - 1 == ps['seq_id'][j - 1] and label_seq_id + 1 == ps['seq_id'][j + 1]:
+                                row[seq_link_col] = 'middle'
+                            elif label_seq_id == 1:
+                                row[seq_link_col] = 'middle'
+                            else:
+                                row[seq_link_col] = 'break'
+                        except IndexError:
+                            pass
+
+                    except ValueError:
+                        pass
+
+                row[asm_id_col] = 1
+
+                if idx_col != -1:
+                    row[idx_col] = index
+
+                if entry_id_col != -1:
+                    row[entry_id_col] = self._reg.entry_id
+
+                if comp_id not in EMPTY_VALUE:
+                    loop.add_data(row)
+
+                    index += 1
+
+        asm_sf.add_loop(loop)
+
+        for sf in master_entry.frame_list:
+            if sf.name == sf_framecode:
+                master_entry.remove_saveframe(sf.name)
+                break
+
+        master_entry.add_saveframe(asm_sf)
+
+        return True, asm_sf
+
     def updateEntitySaveframe(self) -> bool:
         """ Update entity saveframe(s).
         """
@@ -1575,6 +1913,7 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             one_letter_code_can = one_letter_code = None
             nmr_ext_monomers = 0
             nmr_ext_fw = 0.0
+            has_dummy = False
             if entity_type == 'polymer':
                 one_letter_code_can = item['one_letter_code_can']
                 one_letter_code = item['one_letter_code']
@@ -1591,6 +1930,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                 comp_ids.append(d['auth_comp_id'])
                                 nmr_ext_monomers += 1
                                 nmr_ext_fw += self._reg.ccU.getEffectiveFormulaWeight(d['auth_comp_id'])
+                                if d['auth_comp_id'] in ('UNK', 'DN', 'N'):
+                                    has_dummy = True
                     comp_ids.extend(ps['comp_id'])
                     for d in self._reg.nmr_ext_poly_seq:
                         if d['auth_chain_id'] in auth_asym_ids:
@@ -1598,6 +1939,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                                 comp_ids.append(d['auth_comp_id'])
                                 nmr_ext_monomers += 1
                                 nmr_ext_fw += self._reg.ccU.getEffectiveFormulaWeight(d['auth_comp_id'])
+                                if d['auth_comp_id'] in ('UNK', 'DN', 'N'):
+                                    has_dummy = True
                     one_letter_code_can = getOneLetterCodeCanSequence(comp_ids)
                     one_letter_code = getOneLetterCodeSequence(comp_ids)
 
@@ -1682,7 +2025,8 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
             ent_sf.add_tag('EC_number', None if entity_type != 'polymer' else item['entity_ec'])
             ent_sf.add_tag('Calc_isoelectric_point', None)
             ent_sf.add_tag('Formula_weight',
-                           item['entity_fw'] if nmr_ext_monomers == 0 else round(item['entity_fw'] + nmr_ext_fw, 3))
+                           item['entity_fw'] if nmr_ext_monomers == 0
+                           else f"{item['entity_fw'] + nmr_ext_fw:.3f}" if not has_dummy else '?')
             ent_sf.add_tag('Formula_weight_exptl', None)
             ent_sf.add_tag('Formula_weight_exptl_meth', None)
             ent_sf.add_tag('Details', item['entity_details'])
@@ -2000,3 +2344,309 @@ class NmrDpRemediationPolySeq(NmrDpRemediationBase):
                 ent_sf.add_loop(eps_loop)
 
             master_entry.add_saveframe(ent_sf)
+
+    def generateEntitySaveframe(self) -> bool:
+        """ Generate entity saveframe(s) for BMRB Only.
+        """
+
+        input_source = self._reg.report.input_sources[0]
+        input_source_dic = input_source.get()
+
+        has_poly_seq = has_key_value(input_source_dic, 'polymer_sequence')
+
+        if not has_poly_seq:
+            return False
+
+        poly_seq = input_source_dic['polymer_sequence']
+
+        file_type = 'nmr-star'
+
+        master_entry = self._reg.star_data[0]
+
+        # refresh _Entity saveframe
+
+        content_subtype = 'entity'
+
+        ent_sfs = master_entry.get_saveframes_by_category(SF_CATEGORIES[file_type][content_subtype])
+
+        for sf in reversed(ent_sfs):
+            master_entry.remove_saveframe(sf.name)
+
+        entity_type_of, entity_id_mapping = {}, {}
+
+        for sf in master_entry.get_saveframes_by_category('assigned_chemical_shifts'):
+
+            try:
+
+                _loop = sf.get_loop('_Atom_chem_shift')
+
+                tags = ['Entity_assembly_ID', 'Entity_ID', 'Comp_ID']
+
+                dat = _loop.get_tag(tags)
+
+                for row in dat:
+                    entity_assembly_id, entity_id, comp_id = row
+                    entity_assembly_id = entity_assembly_id\
+                        if entity_assembly_id not in EMPTY_VALUE and entity_assembly_id.isdigit() else '1'
+                    if not isinstance(entity_id, int):
+                        entity_id = int(entity_id) if entity_id not in EMPTY_VALUE and entity_id.isdigit() else 1
+
+                    if entity_id not in entity_id_mapping:
+                        entity_id_mapping[entity_id] = set()
+                        entity_type_of[entity_id] = None
+
+                    entity_id_mapping[entity_id].add(entity_assembly_id)
+
+                    peptide, nucleotide, carbohydrate = self._reg.csStat.getTypeOfCompId(comp_id)
+
+                    if self._reg.ccU.updateChemCompDict(comp_id):
+                        _comp_type = self._reg.ccU.lastChemCompDict['type']
+
+                        if peptide:
+                            comp_type = 'polypeptide(L)' if _comp_type == 'L-PEPTIDE LINKING'\
+                                else 'polypeptide(D)' if _comp_type == 'D-PEPTIDE LINKING' else None
+
+                            if comp_type is not None:
+                                if entity_type_of[entity_id] is None:
+                                    entity_type_of[entity_id] = comp_type
+                                elif entity_type_of[entity_id] != comp_type and comp_type == 'L-PEPTIDE LINKING':
+                                    entity_type_of[entity_id] = comp_type
+
+                        elif nucleotide:
+                            comp_type = 'polydeoxyribonucleotide' if _comp_type == 'DNA LINKING'\
+                                else 'polyribonucleotide' if _comp_type == 'RNA LINKING' else None
+
+                            if comp_type is not None:
+                                if entity_type_of[entity_id] is None:
+                                    entity_type_of[entity_id] = comp_type
+                                elif entity_type_of[entity_id] != comp_type:
+                                    entity_type_of[entity_id] = 'polydeoxyribonucleotide/polyribonucleotide hybrid'
+
+                        elif carbohydrate:
+                            comp_type = 'polysaccharide(D)' if _comp_type.startswith('D-saccharide')\
+                                else 'polysaccharide(L)' if _comp_type.startswith('L-saccharide') else None
+
+                            if comp_type is not None:
+                                if entity_type_of[entity_id] is None:
+                                    entity_type_of[entity_id] = comp_type
+                                elif entity_type_of[entity_id] != comp_type and comp_type == 'polysaccharide(D)':
+                                    entity_type_of[entity_id] = comp_type
+
+            except KeyError:
+                pass
+
+        entity_ids = []
+
+        for entity_id, _auth_asym_ids in entity_id_mapping.items():
+
+            if entity_id in entity_ids:
+                continue
+
+            entity_ids.append(entity_id)
+
+            try:
+                ps = next(ps for ps in poly_seq if ps['chain_id'] in _auth_asym_ids)
+                __auth_asym_ids = _auth_asym_ids
+            except StopIteration:
+                try:
+                    __auth_asym_ids = set(indexToLetter(int(_auth_asym_id) - 1) for _auth_asym_id in _auth_asym_ids)
+                    ps = next(ps for ps in poly_seq if ps['chain_id'] in __auth_asym_ids)
+                except (ValueError, StopIteration):
+                    return False
+
+            entity_type = entity_type_of[entity_id]
+
+            is_polymer = len(ps['seq_id']) > 1
+
+            sf_framecode = f'entity_{entity_id}' if is_polymer else f"entity_{ps['comp_id'][0]}"
+
+            ent_sf = pynmrstar.Saveframe.from_scratch(sf_framecode)
+            ent_sf.set_tag_prefix(SF_TAG_PREFIXES[file_type][content_subtype])
+            ent_sf.add_tag('Sf_category', SF_CATEGORIES[file_type][content_subtype])
+            ent_sf.add_tag('Sf_framecode', sf_framecode)
+            ent_sf.add_tag('Entry_ID', self._reg.entry_id)
+            ent_sf.add_tag('ID', entity_id)
+            ent_sf.add_tag('BMRB_code', None)
+            ent_sf.add_tag('Name', '?')
+            ent_sf.add_tag('Type', 'polymer' if is_polymer else 'non-polymer')
+
+            if entity_type.startswith('polypeptide'):
+                common_type = 'protein'
+            elif entity_type == 'polydeoxyribonucleotide':
+                common_type = 'DNA'
+            elif entity_type == 'polyribonucleotide':
+                common_type = 'RNA'
+            elif entity_type == 'polydeoxyribonucleotide/polyribonucleotide hybrid':
+                common_type = 'DNA/RNA hybrid'
+            elif entity_type.startswith('polysaccharide'):
+                common_type = 'polysaccharide'
+            else:
+                common_type = None
+
+            ent_sf.add_tag('Polymer_common_type', common_type)
+
+            ent_sf.add_tag('Polymer_type', entity_type)
+            ent_sf.add_tag('Polymer_type_details', None)
+
+            auth_asym_ids = [indexToLetter(int(entity_assembly_id) - 1) for entity_assembly_id in sorted(list(_auth_asym_ids))]
+            auth_asym_id_list = ','.join(auth_asym_ids)
+            if len(auth_asym_id_list) > 12 and ',' in auth_asym_id_list:
+                last_asym_id = f",..,{auth_asym_id_list.rsplit(',', maxsplit=1)[-1]}"
+                max_len = 11 - len(last_asym_id)
+                while True:
+                    if auth_asym_id_list[max_len] == ',':
+                        break
+                    max_len -= 1
+                auth_asym_id_list = auth_asym_id_list[:max_len] + last_asym_id
+            ent_sf.add_tag('Polymer_strand_ID', auth_asym_id_list)
+
+            has_cys = 'CYS' in ps['comp_id'] or 'DCY' in ps['comp_id']
+            thiol_state = 'unknown' if has_cys else 'not present'
+
+            one_letter_code_can = one_letter_code = None
+            fw = 0.0
+            if is_polymer and common_type != 'polysaccharide':
+                one_letter_code_can = getOneLetterCodeCanSequence(ps['comp_id'])
+                one_letter_code = getOneLetterCodeSequence(ps['comp_id'])
+                if not has_cys and ps['seq_id'][-1] - ps['seq_id'][0] + 1 == len(ps['seq_id'])\
+                   and all(comp_id in STD_MON_DICT and self._reg.ccU.getEffectiveFormulaWeight(comp_id) > 0.0
+                           for comp_id in ps['comp_id']):
+                    for comp_id in ps['comp_id']:
+                        fw += self._reg.ccU.getEffectiveFormulaWeight(comp_id)
+
+            ent_sf.add_tag('Polymer_seq_one_letter_code_can', one_letter_code_can)
+            ent_sf.add_tag('Polymer_seq_one_letter_code', one_letter_code)
+            ent_sf.add_tag('Target_identifier', None)
+            ent_sf.add_tag('Polymer_author_defined_seq', None)
+            ent_sf.add_tag('Polymer_author_seq_details', None)
+            ent_sf.add_tag('Ambiguous_conformational_states', None)
+            ent_sf.add_tag('Ambiguous_chem_comp_sites', None)
+            ent_sf.add_tag('Nstd_monomer', None if one_letter_code_can is None else 'yes' if 'X' in one_letter_code_can else 'no')
+            ent_sf.add_tag('Nstd_chirality', None)
+            ent_sf.add_tag('Nstd_linkage', None)
+            ent_sf.add_tag('Nonpolymer_comp_ID', None if is_polymer else ps['comp_id'][0])
+            ent_sf.add_tag('Nonpolymer_comp_label', None if is_polymer else f"$chem_comp_{ps['comp_id'][0]}")
+            ent_sf.add_tag('Number_of_monomers', len(ps['seq_id']) if is_polymer else None)
+            ent_sf.add_tag('Number_of_nonpolymer_components', None if is_polymer else 1)
+            ent_sf.add_tag('Paramagnetic', 'no' if is_polymer or ps['comp_id'][0] not in PARAMAGNETIC_ELEMENTS else 'yes')
+            ent_sf.add_tag('Thiol_state', thiol_state)
+            ent_sf.add_tag('Src_method', None)
+            ent_sf.add_tag('Parent_entity_ID', None)
+            ent_sf.add_tag('Fragment', None)
+            ent_sf.add_tag('Mutation', None)
+            ent_sf.add_tag('EC_number', None)
+            ent_sf.add_tag('Calc_isoelectric_point', None)
+            ent_sf.add_tag('Formula_weight', f'{fw:.3f}' if fw > 0.0 else '?')
+            ent_sf.add_tag('Formula_weight_exptl', None)
+            ent_sf.add_tag('Formula_weight_exptl_meth', None)
+            ent_sf.add_tag('Details', None)
+            ent_sf.add_tag('DB_query_date', None)
+            ent_sf.add_tag('DB_query_revised_last_date', None)
+
+            # refresh _Entity_comp_index loop
+
+            lp_category = '_Entity_comp_index'
+            eci_loop = pynmrstar.Loop.from_scratch(lp_category)
+
+            eci_key_items = [{'name': 'ID', 'type': 'positive-int'},
+                             {'name': 'Auth_seq_ID', 'type': 'int'},
+                             {'name': 'Comp_ID', 'type': 'str'}
+                             ]
+            eci_data_items = [{'name': 'Comp_label', 'type': 'str'},
+                              {'name': 'Entity_ID', 'type': 'pointer-index', 'mandatory': True,
+                               'default': '1', 'default-from': 'parent'},
+                              {'name': 'Entry_ID', 'type': 'str', 'mandatory': False}
+                              ]
+
+            tags = [f"{lp_category}.{_item['name']}" for _item in eci_key_items]
+            tags.extend([f"{lp_category}.{_item['name']}" for _item in eci_data_items])
+
+            eci_loop.add_tag(tags)
+
+            for seq_id, comp_id in zip(ps['seq_id'], ps['comp_id']):
+
+                row = [None] * len(tags)
+
+                row[0], row[1], row[2] = seq_id, seq_id, comp_id
+
+                if comp_id not in STD_MON_DICT and comp_id != 'HOH':
+                    row[3] = f"$chem_comp_{comp_id}"
+
+                row[4], row[5] = entity_id, self._reg.entry_id
+
+                if comp_id not in EMPTY_VALUE:
+                    eci_loop.add_data(row)
+
+            if not is_polymer:
+
+                for _ps in poly_seq:
+                    if _ps['chain_id'] in __auth_asym_ids and _ps != ps\
+                       and len(_ps['seq_id']) == 1 and ps['comp_id'][0] == _ps['comp_id'][0]:
+
+                        for seq_id, comp_id in zip(_ps['seq_id'], _ps['comp_id']):
+
+                            row = [None] * len(tags)
+
+                            row[0], row[1], row[2] = seq_id, seq_id, comp_id
+
+                            if comp_id not in STD_MON_DICT and comp_id != 'HOH':
+                                row[3] = f"$chem_comp_{comp_id}"
+
+                            row[4], row[5] = entity_id, self._reg.entry_id
+
+                            if comp_id not in EMPTY_VALUE:
+                                eci_loop.add_data(row)
+
+            ent_sf.add_loop(eci_loop)
+
+            # refresh _Entity_poly_seq loop
+
+            lp_category = '_Entity_poly_seq'
+            eps_loop = pynmrstar.Loop.from_scratch(lp_category)
+
+            eps_key_items = [{'name': 'Hetero', 'type': 'str'},
+                             {'name': 'Mon_ID', 'type': 'str'},
+                             {'name': 'Num', 'type': 'int'},
+                             {'name': 'Comp_index_ID', 'type': 'int'}
+                             ]
+            eps_data_items = [{'name': 'Entity_ID', 'type': 'pointer-index', 'mandatory': True,
+                               'default': '1', 'default-from': 'parent'},
+                              {'name': 'Entry_ID', 'type': 'str', 'mandatory': False}
+                              ]
+
+            tags = [f"{lp_category}.{_item['name']}" for _item in eps_key_items]
+            tags.extend([f"{lp_category}.{_item['name']}" for _item in eps_data_items])
+
+            eps_loop.add_tag(tags)
+
+            for seq_id, comp_id in zip(ps['seq_id'], ps['comp_id']):
+
+                row = [None] * len(tags)
+
+                row[1], row[4], row[5] = comp_id, entity_id, self._reg.entry_id
+                row[2] = row[3] = seq_id
+
+                if comp_id not in EMPTY_VALUE:
+                    eps_loop.add_data(row)
+
+            if not is_polymer:
+
+                for _ps in poly_seq:
+                    if _ps['chain_id'] in __auth_asym_ids and _ps != ps\
+                       and len(_ps['seq_id']) == 1 and ps['comp_id'][0] == _ps['comp_id'][0]:
+
+                        for seq_id, comp_id in zip(_ps['seq_id'], _ps['comp_id']):
+
+                            row = [None] * len(tags)
+
+                            row[1], row[4], row[5] = comp_id, entity_id, self._reg.entry_id
+                            row[2] = row[3] = seq_id
+
+                            if comp_id not in EMPTY_VALUE:
+                                eps_loop.add_data(row)
+
+            ent_sf.add_loop(eps_loop)
+
+            master_entry.add_saveframe(ent_sf)
+
+        return True

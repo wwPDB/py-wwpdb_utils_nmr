@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,13,49,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
+        4,1,14,49,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
         0,14,8,0,1,0,1,0,5,0,18,8,0,10,0,12,0,21,9,0,1,0,1,0,1,1,1,1,4,1,
         27,8,1,11,1,12,1,28,1,2,4,2,32,8,2,11,2,12,2,33,1,2,1,2,1,3,4,3,
         39,8,3,11,3,12,3,40,1,3,1,3,1,4,1,4,1,5,1,5,1,5,0,0,6,0,2,4,6,8,
@@ -43,7 +43,8 @@ class BareCSParser ( Parser ):
     symbolicNames = [ "<INVALID>", "Integer", "Float", "SHARP_COMMENT", 
                       "EXCLM_COMMENT", "Number_of_name", "Simple_name", 
                       "Double_quote_string", "Double_quote_integer", "Double_quote_float", 
-                      "SPACE", "RETURN", "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "SPACE", "RETURN", "CSTYLE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT" ]
 
     RULE_bare_cs = 0
     RULE_cs_row_format = 1
@@ -67,8 +68,9 @@ class BareCSParser ( Parser ):
     Double_quote_float=9
     SPACE=10
     RETURN=11
-    SECTION_COMMENT=12
-    LINE_COMMENT=13
+    CSTYLE_COMMENT=12
+    SECTION_COMMENT=13
+    LINE_COMMENT=14
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

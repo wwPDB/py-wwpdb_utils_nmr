@@ -20,9 +20,9 @@ public:
     Virtual_sitesn = 25, System = 26, Molecules = 27, Position_restraints = 28, 
     Intermolecular_interactions = 29, Integer = 30, Real = 31, SHARP_COMMENT = 32, 
     EXCLM_COMMENT = 33, SMCLN_COMMENT = 34, Simple_name = 35, SPACE = 36, 
-    ENCLOSE_COMMENT = 37, SECTION_COMMENT = 38, LINE_COMMENT = 39, R_brkt_AA = 40, 
-    SECTION_COMMENT_AA = 41, LINE_COMMENT_AA = 42, Simple_name_AA = 43, 
-    SPACE_AA = 44, RETURN_AA = 45
+    ENCLOSE_COMMENT = 37, CSTYLE_COMMENT = 38, SECTION_COMMENT = 39, LINE_COMMENT = 40, 
+    R_brkt_AA = 41, SECTION_COMMENT_AA = 42, LINE_COMMENT_AA = 43, Simple_name_AA = 44, 
+    SPACE_AA = 45, RETURN_AA = 46
   };
 
   enum {

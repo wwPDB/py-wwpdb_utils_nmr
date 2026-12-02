@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,30,494,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,31,494,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         2,14,7,14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,
         7,20,2,21,7,21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,
@@ -113,60 +113,60 @@ def serializedATN():
         5,12,0,0,230,231,5,12,0,0,231,235,3,50,25,0,232,234,3,52,26,0,233,
         232,1,0,0,0,234,237,1,0,0,0,235,233,1,0,0,0,235,236,1,0,0,0,236,
         238,1,0,0,0,237,235,1,0,0,0,238,239,7,0,0,0,239,25,1,0,0,0,240,241,
-        5,1,0,0,241,244,5,17,0,0,242,244,5,2,0,0,243,240,1,0,0,0,243,242,
-        1,0,0,0,244,245,1,0,0,0,245,248,5,18,0,0,246,247,5,21,0,0,247,249,
-        5,22,0,0,248,246,1,0,0,0,248,249,1,0,0,0,249,251,1,0,0,0,250,252,
-        5,25,0,0,251,250,1,0,0,0,251,252,1,0,0,0,252,254,1,0,0,0,253,255,
-        5,26,0,0,254,253,1,0,0,0,254,255,1,0,0,0,255,257,1,0,0,0,256,258,
-        5,27,0,0,257,256,1,0,0,0,257,258,1,0,0,0,258,260,1,0,0,0,259,261,
-        5,28,0,0,260,259,1,0,0,0,260,261,1,0,0,0,261,262,1,0,0,0,262,264,
-        5,30,0,0,263,265,3,44,22,0,264,263,1,0,0,0,265,266,1,0,0,0,266,264,
+        5,1,0,0,241,244,5,18,0,0,242,244,5,2,0,0,243,240,1,0,0,0,243,242,
+        1,0,0,0,244,245,1,0,0,0,245,248,5,19,0,0,246,247,5,22,0,0,247,249,
+        5,23,0,0,248,246,1,0,0,0,248,249,1,0,0,0,249,251,1,0,0,0,250,252,
+        5,26,0,0,251,250,1,0,0,0,251,252,1,0,0,0,252,254,1,0,0,0,253,255,
+        5,27,0,0,254,253,1,0,0,0,254,255,1,0,0,0,255,257,1,0,0,0,256,258,
+        5,28,0,0,257,256,1,0,0,0,257,258,1,0,0,0,258,260,1,0,0,0,259,261,
+        5,29,0,0,260,259,1,0,0,0,260,261,1,0,0,0,261,262,1,0,0,0,262,264,
+        5,31,0,0,263,265,3,44,22,0,264,263,1,0,0,0,265,266,1,0,0,0,266,264,
         1,0,0,0,266,267,1,0,0,0,267,27,1,0,0,0,268,269,5,1,0,0,269,272,5,
-        17,0,0,270,272,5,2,0,0,271,268,1,0,0,0,271,270,1,0,0,0,272,273,1,
-        0,0,0,273,274,5,18,0,0,274,278,5,19,0,0,275,276,5,21,0,0,276,277,
-        5,22,0,0,277,279,5,23,0,0,278,275,1,0,0,0,278,279,1,0,0,0,279,281,
-        1,0,0,0,280,282,5,25,0,0,281,280,1,0,0,0,281,282,1,0,0,0,282,284,
-        1,0,0,0,283,285,5,26,0,0,284,283,1,0,0,0,284,285,1,0,0,0,285,287,
-        1,0,0,0,286,288,5,27,0,0,287,286,1,0,0,0,287,288,1,0,0,0,288,290,
-        1,0,0,0,289,291,5,28,0,0,290,289,1,0,0,0,290,291,1,0,0,0,291,292,
-        1,0,0,0,292,294,5,30,0,0,293,295,3,46,23,0,294,293,1,0,0,0,295,296,
+        18,0,0,270,272,5,2,0,0,271,268,1,0,0,0,271,270,1,0,0,0,272,273,1,
+        0,0,0,273,274,5,19,0,0,274,278,5,20,0,0,275,276,5,22,0,0,276,277,
+        5,23,0,0,277,279,5,24,0,0,278,275,1,0,0,0,278,279,1,0,0,0,279,281,
+        1,0,0,0,280,282,5,26,0,0,281,280,1,0,0,0,281,282,1,0,0,0,282,284,
+        1,0,0,0,283,285,5,27,0,0,284,283,1,0,0,0,284,285,1,0,0,0,285,287,
+        1,0,0,0,286,288,5,28,0,0,287,286,1,0,0,0,287,288,1,0,0,0,288,290,
+        1,0,0,0,289,291,5,29,0,0,290,289,1,0,0,0,290,291,1,0,0,0,291,292,
+        1,0,0,0,292,294,5,31,0,0,293,295,3,46,23,0,294,293,1,0,0,0,295,296,
         1,0,0,0,296,294,1,0,0,0,296,297,1,0,0,0,297,29,1,0,0,0,298,299,5,
-        1,0,0,299,302,5,17,0,0,300,302,5,2,0,0,301,298,1,0,0,0,301,300,1,
-        0,0,0,302,303,1,0,0,0,303,304,5,18,0,0,304,305,5,19,0,0,305,310,
-        5,20,0,0,306,307,5,21,0,0,307,308,5,22,0,0,308,309,5,23,0,0,309,
-        311,5,24,0,0,310,306,1,0,0,0,310,311,1,0,0,0,311,313,1,0,0,0,312,
-        314,5,25,0,0,313,312,1,0,0,0,313,314,1,0,0,0,314,316,1,0,0,0,315,
-        317,5,26,0,0,316,315,1,0,0,0,316,317,1,0,0,0,317,319,1,0,0,0,318,
-        320,5,27,0,0,319,318,1,0,0,0,319,320,1,0,0,0,320,322,1,0,0,0,321,
-        323,5,28,0,0,322,321,1,0,0,0,322,323,1,0,0,0,323,324,1,0,0,0,324,
-        326,5,30,0,0,325,327,3,48,24,0,326,325,1,0,0,0,327,328,1,0,0,0,328,
+        1,0,0,299,302,5,18,0,0,300,302,5,2,0,0,301,298,1,0,0,0,301,300,1,
+        0,0,0,302,303,1,0,0,0,303,304,5,19,0,0,304,305,5,20,0,0,305,310,
+        5,21,0,0,306,307,5,22,0,0,307,308,5,23,0,0,308,309,5,24,0,0,309,
+        311,5,25,0,0,310,306,1,0,0,0,310,311,1,0,0,0,311,313,1,0,0,0,312,
+        314,5,26,0,0,313,312,1,0,0,0,313,314,1,0,0,0,314,316,1,0,0,0,315,
+        317,5,27,0,0,316,315,1,0,0,0,316,317,1,0,0,0,317,319,1,0,0,0,318,
+        320,5,28,0,0,319,318,1,0,0,0,319,320,1,0,0,0,320,322,1,0,0,0,321,
+        323,5,29,0,0,322,321,1,0,0,0,322,323,1,0,0,0,323,324,1,0,0,0,324,
+        326,5,31,0,0,325,327,3,48,24,0,326,325,1,0,0,0,327,328,1,0,0,0,328,
         326,1,0,0,0,328,329,1,0,0,0,329,31,1,0,0,0,330,331,5,1,0,0,331,334,
-        5,18,0,0,332,334,5,3,0,0,333,330,1,0,0,0,333,332,1,0,0,0,334,335,
-        1,0,0,0,335,338,5,17,0,0,336,337,5,22,0,0,337,339,5,21,0,0,338,336,
-        1,0,0,0,338,339,1,0,0,0,339,341,1,0,0,0,340,342,5,25,0,0,341,340,
-        1,0,0,0,341,342,1,0,0,0,342,344,1,0,0,0,343,345,5,26,0,0,344,343,
-        1,0,0,0,344,345,1,0,0,0,345,347,1,0,0,0,346,348,5,27,0,0,347,346,
-        1,0,0,0,347,348,1,0,0,0,348,350,1,0,0,0,349,351,5,28,0,0,350,349,
-        1,0,0,0,350,351,1,0,0,0,351,352,1,0,0,0,352,354,5,30,0,0,353,355,
+        5,19,0,0,332,334,5,3,0,0,333,330,1,0,0,0,333,332,1,0,0,0,334,335,
+        1,0,0,0,335,338,5,18,0,0,336,337,5,23,0,0,337,339,5,22,0,0,338,336,
+        1,0,0,0,338,339,1,0,0,0,339,341,1,0,0,0,340,342,5,26,0,0,341,340,
+        1,0,0,0,341,342,1,0,0,0,342,344,1,0,0,0,343,345,5,27,0,0,344,343,
+        1,0,0,0,344,345,1,0,0,0,345,347,1,0,0,0,346,348,5,28,0,0,347,346,
+        1,0,0,0,347,348,1,0,0,0,348,350,1,0,0,0,349,351,5,29,0,0,350,349,
+        1,0,0,0,350,351,1,0,0,0,351,352,1,0,0,0,352,354,5,31,0,0,353,355,
         3,44,22,0,354,353,1,0,0,0,355,356,1,0,0,0,356,354,1,0,0,0,356,357,
-        1,0,0,0,357,33,1,0,0,0,358,359,5,1,0,0,359,362,5,19,0,0,360,362,
+        1,0,0,0,357,33,1,0,0,0,358,359,5,1,0,0,359,362,5,20,0,0,360,362,
         5,4,0,0,361,358,1,0,0,0,361,360,1,0,0,0,362,363,1,0,0,0,363,364,
-        5,18,0,0,364,368,5,17,0,0,365,366,5,23,0,0,366,367,5,22,0,0,367,
-        369,5,21,0,0,368,365,1,0,0,0,368,369,1,0,0,0,369,371,1,0,0,0,370,
-        372,5,25,0,0,371,370,1,0,0,0,371,372,1,0,0,0,372,374,1,0,0,0,373,
-        375,5,26,0,0,374,373,1,0,0,0,374,375,1,0,0,0,375,377,1,0,0,0,376,
-        378,5,27,0,0,377,376,1,0,0,0,377,378,1,0,0,0,378,380,1,0,0,0,379,
-        381,5,28,0,0,380,379,1,0,0,0,380,381,1,0,0,0,381,382,1,0,0,0,382,
-        384,5,30,0,0,383,385,3,46,23,0,384,383,1,0,0,0,385,386,1,0,0,0,386,
+        5,19,0,0,364,368,5,18,0,0,365,366,5,24,0,0,366,367,5,23,0,0,367,
+        369,5,22,0,0,368,365,1,0,0,0,368,369,1,0,0,0,369,371,1,0,0,0,370,
+        372,5,26,0,0,371,370,1,0,0,0,371,372,1,0,0,0,372,374,1,0,0,0,373,
+        375,5,27,0,0,374,373,1,0,0,0,374,375,1,0,0,0,375,377,1,0,0,0,376,
+        378,5,28,0,0,377,376,1,0,0,0,377,378,1,0,0,0,378,380,1,0,0,0,379,
+        381,5,29,0,0,380,379,1,0,0,0,380,381,1,0,0,0,381,382,1,0,0,0,382,
+        384,5,31,0,0,383,385,3,46,23,0,384,383,1,0,0,0,385,386,1,0,0,0,386,
         384,1,0,0,0,386,387,1,0,0,0,387,35,1,0,0,0,388,389,5,1,0,0,389,392,
-        5,20,0,0,390,392,5,5,0,0,391,388,1,0,0,0,391,390,1,0,0,0,392,393,
-        1,0,0,0,393,394,5,19,0,0,394,395,5,18,0,0,395,400,5,17,0,0,396,397,
-        5,24,0,0,397,398,5,23,0,0,398,399,5,22,0,0,399,401,5,21,0,0,400,
-        396,1,0,0,0,400,401,1,0,0,0,401,403,1,0,0,0,402,404,5,25,0,0,403,
-        402,1,0,0,0,403,404,1,0,0,0,404,406,1,0,0,0,405,407,5,26,0,0,406,
-        405,1,0,0,0,406,407,1,0,0,0,407,409,1,0,0,0,408,410,5,27,0,0,409,
-        408,1,0,0,0,409,410,1,0,0,0,410,412,1,0,0,0,411,413,5,28,0,0,412,
-        411,1,0,0,0,412,413,1,0,0,0,413,414,1,0,0,0,414,416,5,30,0,0,415,
+        5,21,0,0,390,392,5,5,0,0,391,388,1,0,0,0,391,390,1,0,0,0,392,393,
+        1,0,0,0,393,394,5,20,0,0,394,395,5,19,0,0,395,400,5,18,0,0,396,397,
+        5,25,0,0,397,398,5,24,0,0,398,399,5,23,0,0,399,401,5,22,0,0,400,
+        396,1,0,0,0,400,401,1,0,0,0,401,403,1,0,0,0,402,404,5,26,0,0,403,
+        402,1,0,0,0,403,404,1,0,0,0,404,406,1,0,0,0,405,407,5,27,0,0,406,
+        405,1,0,0,0,406,407,1,0,0,0,407,409,1,0,0,0,408,410,5,28,0,0,409,
+        408,1,0,0,0,409,410,1,0,0,0,410,412,1,0,0,0,411,413,5,29,0,0,412,
+        411,1,0,0,0,412,413,1,0,0,0,413,414,1,0,0,0,414,416,5,31,0,0,415,
         417,3,48,24,0,416,415,1,0,0,0,417,418,1,0,0,0,418,416,1,0,0,0,418,
         419,1,0,0,0,419,37,1,0,0,0,420,422,3,44,22,0,421,420,1,0,0,0,422,
         423,1,0,0,0,423,421,1,0,0,0,423,424,1,0,0,0,424,39,1,0,0,0,425,427,
@@ -212,15 +212,15 @@ class BarePKParser ( Parser ):
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "<INVALID>", "'Volume'" ]
+                     "<INVALID>", "<INVALID>", "<INVALID>", "'Volume'" ]
 
     symbolicNames = [ "<INVALID>", "Peak", "X_PPM", "Y_PPM", "Z_PPM", "A_PPM", 
                       "Integer", "Float", "Real", "Ambig_float", "SHARP_COMMENT", 
                       "EXCLM_COMMENT", "Simple_name", "SPACE", "RETURN", 
-                      "SECTION_COMMENT", "LINE_COMMENT", "X_ppm", "Y_ppm", 
-                      "Z_ppm", "A_ppm", "X_width", "Y_width", "Z_width", 
-                      "A_width", "Amplitude", "Volume", "Label", "Comment", 
-                      "SPACE_FO", "RETURN_FO" ]
+                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
+                      "X_ppm", "Y_ppm", "Z_ppm", "A_ppm", "X_width", "Y_width", 
+                      "Z_width", "A_width", "Amplitude", "Volume", "Label", 
+                      "Comment", "SPACE_FO", "RETURN_FO" ]
 
     RULE_bare_pk = 0
     RULE_peak_list_2d = 1
@@ -274,22 +274,23 @@ class BarePKParser ( Parser ):
     Simple_name=12
     SPACE=13
     RETURN=14
-    SECTION_COMMENT=15
-    LINE_COMMENT=16
-    X_ppm=17
-    Y_ppm=18
-    Z_ppm=19
-    A_ppm=20
-    X_width=21
-    Y_width=22
-    Z_width=23
-    A_width=24
-    Amplitude=25
-    Volume=26
-    Label=27
-    Comment=28
-    SPACE_FO=29
-    RETURN_FO=30
+    CSTYLE_COMMENT=15
+    SECTION_COMMENT=16
+    LINE_COMMENT=17
+    X_ppm=18
+    Y_ppm=19
+    Z_ppm=20
+    A_ppm=21
+    X_width=22
+    Y_width=23
+    Z_width=24
+    A_width=25
+    Amplitude=26
+    Volume=27
+    Label=28
+    Comment=29
+    SPACE_FO=30
+    RETURN_FO=31
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -1659,7 +1660,7 @@ class BarePKParser ( Parser ):
             self.state = 248
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==21:
+            if _la==22:
                 self.state = 246
                 self.match(BarePKParser.X_width)
                 self.state = 247
@@ -1669,7 +1670,7 @@ class BarePKParser ( Parser ):
             self.state = 251
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 250
                 self.match(BarePKParser.Amplitude)
 
@@ -1677,7 +1678,7 @@ class BarePKParser ( Parser ):
             self.state = 254
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 253
                 self.match(BarePKParser.Volume)
 
@@ -1685,7 +1686,7 @@ class BarePKParser ( Parser ):
             self.state = 257
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 256
                 self.match(BarePKParser.Label)
 
@@ -1693,7 +1694,7 @@ class BarePKParser ( Parser ):
             self.state = 260
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 259
                 self.match(BarePKParser.Comment)
 
@@ -1820,7 +1821,7 @@ class BarePKParser ( Parser ):
             self.state = 278
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==21:
+            if _la==22:
                 self.state = 275
                 self.match(BarePKParser.X_width)
                 self.state = 276
@@ -1832,7 +1833,7 @@ class BarePKParser ( Parser ):
             self.state = 281
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 280
                 self.match(BarePKParser.Amplitude)
 
@@ -1840,7 +1841,7 @@ class BarePKParser ( Parser ):
             self.state = 284
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 283
                 self.match(BarePKParser.Volume)
 
@@ -1848,7 +1849,7 @@ class BarePKParser ( Parser ):
             self.state = 287
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 286
                 self.match(BarePKParser.Label)
 
@@ -1856,7 +1857,7 @@ class BarePKParser ( Parser ):
             self.state = 290
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 289
                 self.match(BarePKParser.Comment)
 
@@ -1991,7 +1992,7 @@ class BarePKParser ( Parser ):
             self.state = 310
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==21:
+            if _la==22:
                 self.state = 306
                 self.match(BarePKParser.X_width)
                 self.state = 307
@@ -2005,7 +2006,7 @@ class BarePKParser ( Parser ):
             self.state = 313
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 312
                 self.match(BarePKParser.Amplitude)
 
@@ -2013,7 +2014,7 @@ class BarePKParser ( Parser ):
             self.state = 316
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 315
                 self.match(BarePKParser.Volume)
 
@@ -2021,7 +2022,7 @@ class BarePKParser ( Parser ):
             self.state = 319
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 318
                 self.match(BarePKParser.Label)
 
@@ -2029,7 +2030,7 @@ class BarePKParser ( Parser ):
             self.state = 322
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 321
                 self.match(BarePKParser.Comment)
 
@@ -2148,7 +2149,7 @@ class BarePKParser ( Parser ):
             self.state = 338
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==22:
+            if _la==23:
                 self.state = 336
                 self.match(BarePKParser.Y_width)
                 self.state = 337
@@ -2158,7 +2159,7 @@ class BarePKParser ( Parser ):
             self.state = 341
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 340
                 self.match(BarePKParser.Amplitude)
 
@@ -2166,7 +2167,7 @@ class BarePKParser ( Parser ):
             self.state = 344
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 343
                 self.match(BarePKParser.Volume)
 
@@ -2174,7 +2175,7 @@ class BarePKParser ( Parser ):
             self.state = 347
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 346
                 self.match(BarePKParser.Label)
 
@@ -2182,7 +2183,7 @@ class BarePKParser ( Parser ):
             self.state = 350
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 349
                 self.match(BarePKParser.Comment)
 
@@ -2309,7 +2310,7 @@ class BarePKParser ( Parser ):
             self.state = 368
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==23:
+            if _la==24:
                 self.state = 365
                 self.match(BarePKParser.Z_width)
                 self.state = 366
@@ -2321,7 +2322,7 @@ class BarePKParser ( Parser ):
             self.state = 371
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 370
                 self.match(BarePKParser.Amplitude)
 
@@ -2329,7 +2330,7 @@ class BarePKParser ( Parser ):
             self.state = 374
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 373
                 self.match(BarePKParser.Volume)
 
@@ -2337,7 +2338,7 @@ class BarePKParser ( Parser ):
             self.state = 377
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 376
                 self.match(BarePKParser.Label)
 
@@ -2345,7 +2346,7 @@ class BarePKParser ( Parser ):
             self.state = 380
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 379
                 self.match(BarePKParser.Comment)
 
@@ -2480,7 +2481,7 @@ class BarePKParser ( Parser ):
             self.state = 400
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==24:
+            if _la==25:
                 self.state = 396
                 self.match(BarePKParser.A_width)
                 self.state = 397
@@ -2494,7 +2495,7 @@ class BarePKParser ( Parser ):
             self.state = 403
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 402
                 self.match(BarePKParser.Amplitude)
 
@@ -2502,7 +2503,7 @@ class BarePKParser ( Parser ):
             self.state = 406
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 405
                 self.match(BarePKParser.Volume)
 
@@ -2510,7 +2511,7 @@ class BarePKParser ( Parser ):
             self.state = 409
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 408
                 self.match(BarePKParser.Label)
 
@@ -2518,7 +2519,7 @@ class BarePKParser ( Parser ):
             self.state = 412
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 411
                 self.match(BarePKParser.Comment)
 

@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,45,636,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,46,636,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         2,14,7,14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,
         7,20,2,21,7,21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,
@@ -226,9 +226,9 @@ def serializedATN():
         1,0,0,0,587,585,1,0,0,0,587,588,1,0,0,0,588,590,1,0,0,0,589,591,
         3,98,49,0,590,589,1,0,0,0,590,591,1,0,0,0,591,593,1,0,0,0,592,594,
         5,35,0,0,593,592,1,0,0,0,593,594,1,0,0,0,594,91,1,0,0,0,595,596,
-        5,1,0,0,596,597,5,26,0,0,597,601,5,40,0,0,598,600,5,43,0,0,599,598,
+        5,1,0,0,596,597,5,26,0,0,597,601,5,41,0,0,598,600,5,44,0,0,599,598,
         1,0,0,0,600,603,1,0,0,0,601,599,1,0,0,0,601,602,1,0,0,0,602,604,
-        1,0,0,0,603,601,1,0,0,0,604,605,5,45,0,0,605,93,1,0,0,0,606,607,
+        1,0,0,0,603,601,1,0,0,0,604,605,5,46,0,0,605,93,1,0,0,0,606,607,
         5,1,0,0,607,608,5,27,0,0,608,610,5,2,0,0,609,611,3,96,48,0,610,609,
         1,0,0,0,611,612,1,0,0,0,612,610,1,0,0,0,612,613,1,0,0,0,613,95,1,
         0,0,0,614,615,5,35,0,0,615,616,5,30,0,0,616,97,1,0,0,0,617,618,7,
@@ -272,8 +272,8 @@ class GromacsPTParser ( Parser ):
                       "Virtual_sitesn", "System", "Molecules", "Position_restraints", 
                       "Intermolecular_interactions", "Integer", "Real", 
                       "SHARP_COMMENT", "EXCLM_COMMENT", "SMCLN_COMMENT", 
-                      "Simple_name", "SPACE", "ENCLOSE_COMMENT", "SECTION_COMMENT", 
-                      "LINE_COMMENT", "R_brkt_AA", "SECTION_COMMENT_AA", 
+                      "Simple_name", "SPACE", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT", "R_brkt_AA", "SECTION_COMMENT_AA", 
                       "LINE_COMMENT_AA", "Simple_name_AA", "SPACE_AA", "RETURN_AA" ]
 
     RULE_gromacs_pt = 0
@@ -383,14 +383,15 @@ class GromacsPTParser ( Parser ):
     Simple_name=35
     SPACE=36
     ENCLOSE_COMMENT=37
-    SECTION_COMMENT=38
-    LINE_COMMENT=39
-    R_brkt_AA=40
-    SECTION_COMMENT_AA=41
-    LINE_COMMENT_AA=42
-    Simple_name_AA=43
-    SPACE_AA=44
-    RETURN_AA=45
+    CSTYLE_COMMENT=38
+    SECTION_COMMENT=39
+    LINE_COMMENT=40
+    R_brkt_AA=41
+    SECTION_COMMENT_AA=42
+    LINE_COMMENT_AA=43
+    Simple_name_AA=44
+    SPACE_AA=45
+    RETURN_AA=46
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -4161,7 +4162,7 @@ class GromacsPTParser ( Parser ):
             self.state = 601
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==43:
+            while _la==44:
                 self.state = 598
                 self.match(GromacsPTParser.Simple_name_AA)
                 self.state = 603

@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,15,33,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,1,0,5,0,10,8,0,10,0,12,
+        4,1,16,33,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,1,0,5,0,10,8,0,10,0,12,
         0,13,9,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,4,1,22,8,1,11,1,12,1,23,1,2,
         1,2,1,2,1,2,1,2,1,3,1,3,1,3,0,0,4,0,2,4,6,0,1,1,0,5,7,30,0,11,1,
         0,0,0,2,16,1,0,0,0,4,25,1,0,0,0,6,30,1,0,0,0,8,10,3,2,1,0,9,8,1,
@@ -37,7 +37,7 @@ class SybylMRParser ( Parser ):
     symbolicNames = [ "<INVALID>", "Atom1", "Atom2", "Lower", "Upper", "Integer", 
                       "Float", "Float_DecimalComma", "SHARP_COMMENT", "EXCLM_COMMENT", 
                       "SMCLN_COMMENT", "Atom_selection", "SPACE", "ENCLOSE_COMMENT", 
-                      "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_sybyl_mr = 0
     RULE_distance_restraints = 1
@@ -61,8 +61,9 @@ class SybylMRParser ( Parser ):
     Atom_selection=11
     SPACE=12
     ENCLOSE_COMMENT=13
-    SECTION_COMMENT=14
-    LINE_COMMENT=15
+    CSTYLE_COMMENT=14
+    SECTION_COMMENT=15
+    LINE_COMMENT=16
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

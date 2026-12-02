@@ -16,10 +16,10 @@ public:
     SMCLN_COMMENT = 7, RefSpec = 8, RefPeak = 9, Id = 10, D = 11, U = 12, 
     UViol = 13, PViol = 14, Viol = 15, Reliable = 16, AType = 17, Weight = 18, 
     PlusMinus = 19, Hyphen = 20, P_code = 21, A_code = 22, C_code = 23, 
-    Simple_name = 24, SPACE = 25, ENCLOSE_COMMENT = 26, SECTION_COMMENT = 27, 
-    LINE_COMMENT = 28, SPACE_RS = 29, RefSpecName = 30, RETURN_RS = 31, 
-    SPACE_V = 32, ViolFlag = 33, RETURN_V = 34, SPACE_R = 35, ReliableFlag = 36, 
-    RETURN_R = 37, SPACE_A = 38, ATypeFlag = 39, RETURN_A = 40
+    Simple_name = 24, SPACE = 25, ENCLOSE_COMMENT = 26, CSTYLE_COMMENT = 27, 
+    SECTION_COMMENT = 28, LINE_COMMENT = 29, SPACE_RS = 30, RefSpecName = 31, 
+    RETURN_RS = 32, SPACE_V = 33, ViolFlag = 34, RETURN_V = 35, SPACE_R = 36, 
+    ReliableFlag = 37, RETURN_R = 38, SPACE_A = 39, ATypeFlag = 40, RETURN_A = 41
   };
 
   enum {

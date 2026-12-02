@@ -10,7 +10,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 
 import copy
 import itertools
@@ -430,7 +430,7 @@ class GromacsMRParserListener(ParseTreeListener):
 
         def get_eff_digits(val):
             eff_digits = 0
-            if '.' in val and val[-1] == '0':
+            if '.' in val and 'e' not in val and 'E' not in val:
                 period = val.index('.')
                 last = len(val) - 1
                 while val[last] == '0':

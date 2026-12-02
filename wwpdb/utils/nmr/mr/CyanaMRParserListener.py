@@ -10,7 +10,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "1.1.1"
+__version__ = "1.2.0"
 
 import copy
 import itertools
@@ -45,7 +45,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.CyanaMRParser import CyanaMRParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (translateToStdResName,
                                                        translateToStdAtomName,
                                                        getRdcCode,
@@ -92,7 +93,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.CyanaMRParser import CyanaMRParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (translateToStdResName,
                                            translateToStdAtomName,
                                            getRdcCode,
@@ -266,7 +268,7 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                     if self.hasPolySeq\
                        and (compId1 in ('A', 'C', 'G', 'I', 'T', 'U') or compId2 in ('A', 'C', 'G', 'I', 'T', 'U')):
                         chainAssign1, _ = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                     atomId1.split('|', 1)[0], False)
+                                                                                     convertAtomNameToList(atomId1, 1)[0], False)
                         for cifChainId, cifSeqId, cifCompId, isPolySeq in chainAssign1:
                             if isPolySeq:
                                 seqKey = (cifChainId, cifSeqId, cifCompId)
@@ -274,7 +276,7 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                                     one_letter_na = True
                                     break
                         chainAssign2, _ = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                     atomId2.split('|', 1)[0], False)
+                                                                                     convertAtomNameToList(atomId2, 1)[0], False)
                         for cifChainId, cifSeqId, cifCompId, isPolySeq in chainAssign2:
                             if isPolySeq:
                                 seqKey = (cifChainId, cifSeqId, cifCompId)
@@ -497,9 +499,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 self.retrieveLocalSeqScheme()
 
                 chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId1, 1)[0])
                 chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     return
@@ -606,7 +608,8 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                                 return
 
                             if self.createSfDict:
-                                sf = self.getSf(potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc),
+                                sf = self.getSf(potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                               cyanaFileExt=self.file_ext),
                                                 rdcCode=getRdcCode([self.atomSelectionSet[0][0], self.atomSelectionSet[1][0]]),
                                                 orientationId=self.cur_rdc_orientation)
                                 sf['id'] += 1
@@ -668,13 +671,15 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                     return
 
                 if self.createSfDict:
-                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName)
+                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName,
+                                                           cyanaFileExt=self.file_ext)
                     if upper_limit is None and lower_limit is not None and constraintType == 'metal coordination':  # 2mze
                         dstFunc = self.validateDistanceRange(weight, target_value, None, lower_limit,
                                                              target_value_uncertainty,
                                                              self.omitDistLimitOutlier)
                     sf = self.getSf(constraintType=constraintType,
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -1134,8 +1139,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 self.retrieveLocalSeqScheme()
 
-                chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1, atomId1.split('|', 1)[0])
-                chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2, atomId2.split('|', 1)[0])
+                chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1,
+                                                                                       convertAtomNameToList(atomId1, 1)[0])
+                chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2,
+                                                                                       convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     return
@@ -1242,7 +1249,8 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                                 return
 
                             if self.createSfDict:
-                                sf = self.getSf(potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc),
+                                sf = self.getSf(potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                               cyanaFileExt=self.file_ext),
                                                 rdcCode=getRdcCode([self.atomSelectionSet[0][0], self.atomSelectionSet[1][0]]),
                                                 orientationId=self.cur_rdc_orientation)
                                 sf['id'] += 1
@@ -1304,13 +1312,15 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                     return
 
                 if self.createSfDict:
-                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName)
+                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName,
+                                                           cyanaFileExt=self.file_ext)
                     if upper_limit is None and lower_limit is not None and constraintType == 'metal coordination':  # 2mze
                         dstFunc = self.validateDistanceRange(weight, target_value, None, lower_limit,
                                                              target_value_uncertainty,
                                                              self.omitDistLimitOutlier)
                     sf = self.getSf(constraintType=constraintType,
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -2864,9 +2874,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         self.retrieveLocalSeqScheme()
 
                         chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                         atomId1.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId1, 1)[0])
                         chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                         atomId2.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId2, 1)[0])
 
                         if 0 in (len(chainAssign1), len(chainAssign2)):
                             return
@@ -2939,8 +2949,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 if self.createSfDict:
                     sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
-                                                                         self.csStat, self.originalFileName),
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                                                         self.csStat, self.originalFileName,
+                                                                         cyanaFileExt=self.file_ext),
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -3233,9 +3245,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         self.retrieveLocalSeqScheme()
 
                         chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                         atomId1.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId1, 1)[0])
                         chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                         atomId2.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId2, 1)[0])
 
                         if 0 in (len(chainAssign1), len(chainAssign2)):
                             return
@@ -3310,13 +3322,15 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         return
 
                 if self.createSfDict:
-                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName)
+                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName,
+                                                           cyanaFileExt=self.file_ext)
                     if upper_limit is None and lower_limit is not None and constraintType == 'metal coordination':  # 2mze
                         dstFunc = self.validateDistanceRange(weight, target_value, None, lower_limit,
                                                              target_value_uncertainty,
                                                              omit_dist_limit_outlier)
                     sf = self.getSf(constraintType=constraintType,
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -3516,9 +3530,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         self.retrieveLocalSeqScheme()
 
                         chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                         atomId1.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId1, 1)[0])
                         chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                         atomId2.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId2, 1)[0])
 
                         if 0 in (len(chainAssign1), len(chainAssign2)):
                             return
@@ -3592,8 +3606,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 if self.createSfDict:
                     sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
-                                                                         self.csStat, self.originalFileName),
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                                                         self.csStat, self.originalFileName,
+                                                                         cyanaFileExt=self.file_ext),
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -3809,9 +3825,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         self.retrieveLocalSeqScheme()
 
                         chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                         atomId1.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId1, 1)[0])
                         chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                         atomId2.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId2, 1)[0])
 
                         if 0 in (len(chainAssign1), len(chainAssign2)):
                             return
@@ -3884,8 +3900,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 if self.createSfDict:
                     sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
-                                                                         self.csStat, self.originalFileName),
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                                                         self.csStat, self.originalFileName,
+                                                                         cyanaFileExt=self.file_ext),
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -4178,9 +4196,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         self.retrieveLocalSeqScheme()
 
                         chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                         atomId1.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId1, 1)[0])
                         chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                         atomId2.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId2, 1)[0])
 
                         if 0 in (len(chainAssign1), len(chainAssign2)):
                             return
@@ -4255,13 +4273,15 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         return
 
                 if self.createSfDict:
-                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName)
+                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName,
+                                                           cyanaFileExt=self.file_ext)
                     if upper_limit is None and lower_limit is not None and constraintType == 'metal coordination':  # 2mze
                         dstFunc = self.validateDistanceRange(weight, target_value, None, lower_limit,
                                                              target_value_uncertainty,
                                                              omit_dist_limit_outlier)
                     sf = self.getSf(constraintType=constraintType,
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -4461,9 +4481,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         self.retrieveLocalSeqScheme()
 
                         chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                         atomId1.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId1, 1)[0])
                         chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                         atomId2.split('|', 1)[0])
+                                                                                         convertAtomNameToList(atomId2, 1)[0])
 
                         if 0 in (len(chainAssign1), len(chainAssign2)):
                             return
@@ -4537,8 +4557,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 if self.createSfDict:
                     sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
-                                                                         self.csStat, self.originalFileName),
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                                                         self.csStat, self.originalFileName,
+                                                                         cyanaFileExt=self.file_ext),
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -4731,8 +4753,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             self.retrieveLocalSeqScheme()
 
-            chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1, atomId1.split('|', 1)[0])
-            chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2, atomId2.split('|', 1)[0])
+            chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
+                                                                             convertAtomNameToList(atomId1, 1)[0])
+            chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
+                                                                             convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -4772,8 +4796,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             if self.createSfDict:
                 sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
-                                                                     self.csStat, self.originalFileName),
-                                potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                                                     self.csStat, self.originalFileName,
+                                                                     cyanaFileExt=self.file_ext),
+                                potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                               cyanaFileExt=self.file_ext))
                 sf['id'] += 1
                 memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -4878,8 +4904,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 else:
                     lower_limit = value
 
-            chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1, atomId1.split('|', 1)[0])
-            chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2, atomId2.split('|', 1)[0])
+            chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
+                                                                             convertAtomNameToList(atomId1, 1)[0])
+            chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
+                                                                             convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -4921,8 +4949,10 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             if self.createSfDict:
                 sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
-                                                                     self.csStat, self.originalFileName),
-                                potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                                                     self.csStat, self.originalFileName,
+                                                                     cyanaFileExt=self.file_ext),
+                                potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                               cyanaFileExt=self.file_ext))
                 sf['id'] += 1
                 memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -7264,9 +7294,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 self.retrieveLocalSeqScheme()
 
                 chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId1, 1)[0])
                 chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     return
@@ -7373,7 +7403,8 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                                 return
 
                             if self.createSfDict:
-                                sf = self.getSf(potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc),
+                                sf = self.getSf(potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                               cyanaFileExt=self.file_ext),
                                                 rdcCode=getRdcCode([self.atomSelectionSet[0][0], self.atomSelectionSet[1][0]]),
                                                 orientationId=self.cur_rdc_orientation)
                                 sf['id'] += 1
@@ -7437,9 +7468,9 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 self.retrieveLocalSeqScheme()
 
                 chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId1, 1)[0])
                 chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     return
@@ -7453,13 +7484,15 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                     return
 
                 if self.createSfDict:
-                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName)
+                    constraintType = getDistConstraintType(self.atomSelectionSet, dstFunc, self.csStat, self.originalFileName,
+                                                           cyanaFileExt=self.file_ext)
                     if upper_limit is None and lower_limit is not None and constraintType == 'metal coordination':  # 2mze
                         dstFunc = self.validateDistanceRange(weight, target_value, None, lower_limit,
                                                              target_value_uncertainty,
                                                              self.omitDistLimitOutlier)
                     sf = self.getSf(constraintType=constraintType,
-                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
+                                    potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc,
+                                                                   cyanaFileExt=self.file_ext))
                     sf['id'] += 1
                     memberLogicCode = 'OR' if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 else '.'
 
@@ -9166,6 +9199,8 @@ class CyanaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             else:
                 seq_id_offset = 2
                 atomId2 = _split[1].upper()
+                if translateToStdResName(atomId2, ccU=self.ccU) in STD_MON_DICT:  # 1ttx
+                    atomId2 = None
 
             for p in range(seq_id_offset, len_split):
                 if not _split[p].isdecimal():

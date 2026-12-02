@@ -52,6 +52,7 @@ RETURN:			[\r\n]+;
 fragment COMMENT_START_CHAR:	('#' | '!' | '\\' | '&' | '/' | '*' | '=');
 
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
+CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
 SECTION_COMMENT:	(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?) ' '* RETURN -> channel(HIDDEN);
 LINE_COMMENT:		(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?) ~[\r\n]* RETURN -> channel(HIDDEN);
 

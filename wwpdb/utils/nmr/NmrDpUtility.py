@@ -364,7 +364,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.8"
+__version__ = "5.4.10"
 
 import collections
 import copy
@@ -13625,7 +13625,17 @@ class NmrDpUtility:
             self.__reg.dpR.cleanUpSf()
 
         if not self.__reg.cifChecked:
-            return self.__remediateCsLoop__()
+            stat = self.__remediateCsLoop__()
+
+            if self.__reg.conversion_server and has_key_value(self.__reg.inputParamDict, 'dep_sys_name')\
+               and self.__reg.inputParamDict['dep_sys_name'] == 'bmrbdep'\
+               and not any(sf for sf in self.__reg.star_data[0].frame_list if sf.category == 'assembly')\
+               and not any(sf for sf in self.__reg.star_data[0].frame_list if sf.category == 'entity')\
+               and any(sf for sf in self.__reg.star_data[0].frame_list if sf.category == 'assigned_chemical_shifts'):
+                self.__reg.dpR.generatePolymerSequence()
+                self.__reg.dpR.generateEntitySaveframe()
+
+            return stat
 
         if self.__reg.caC is None:
             self.__retrieveCoordAssemblyChecker__()

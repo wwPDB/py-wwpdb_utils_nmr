@@ -32,6 +32,8 @@
 # 13-Oct-2026  M. Yokochi - hand the data blocks parsed from the NMR-STAR file to CifReader instead of writing them to
 #                           a CIF file and parsing it back, which cost about 100 s on 6cc9; write the CIF file only when
 #                           its path is given (DAOTHER-7829, 9785)
+# 02-Dec-2026  M. Yokochi - Fix restraint collection for violation analysis when Combination_ID, Member_ID are filled.
+#                           The bug caused large violation value for combinational restraints (DAOTHER-11239, v1.3.4)
 ##
 """ Wrapper class for NMR chemical shifts and restraints analysis.
     @author: Masashi Yokochi
@@ -42,7 +44,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi, Kumaran Baskaran"
 __email__ = "yokochi@protein.osaka-u.ac.jp, baskaran@uchc.edu"
 __license__ = "Apache License 2.0"
-__version__ = "v1.3.3"
+__version__ = "v1.3.4"
 
 import collections
 import copy
@@ -2503,7 +2505,7 @@ class NmrVrptUtility:
 
         try:
 
-            has_chem_comp_assembly = False
+            has_chem_comp_assembly = has_entity_assembly = has_entity_comp_index = False
 
             lp_category = 'Chem_comp_assembly'
 
@@ -2582,6 +2584,8 @@ class NmrVrptUtility:
 
                 if len(entity_id_mapping) > 0:
 
+                    has_entity_assembly = True
+
                     lp_category = 'Entity_comp_index'
 
                     for datablock_name in self.__rR.getDataBlockNameList():
@@ -2619,32 +2623,111 @@ class NmrVrptUtility:
                                                     and cca['c_terminal_atom_flag'] == 'N')):
                                             self.__entityInstance[auth_chain_id][seq_key]['atoms'].append(cca['atom_id'])
 
-            lp_category = 'Entity_deleted_atom'
+                    lp_category = 'Entity_deleted_atom'
 
-            for datablock_name in self.__rR.getDataBlockNameList():
+                    for datablock_name in self.__rR.getDataBlockNameList():
 
-                if not self.__rR.hasCategory(lp_category, datablock_name):
-                    continue
+                        if not self.__rR.hasCategory(lp_category, datablock_name):
+                            continue
 
-                for row in self.__rR.getDictList(lp_category, datablock_name):
-                    auth_chain_id = row['Entity_assembly_ID']
-                    seq_id = row['Comp_index_ID']
-                    auth_seq_id = row['Seq_ID']
-                    comp_id = row['Comp_ID']
-                    atom_id = row['Atom_ID']
+                        for row in self.__rR.getDictList(lp_category, datablock_name):
+                            auth_chain_id = row['Entity_assembly_ID']
+                            seq_id = row['Comp_index_ID']
+                            auth_seq_id = row['Seq_ID']
+                            comp_id = row['Comp_ID']
+                            atom_id = row['Atom_ID']
 
-                    if auth_seq_id in EMPTY_VALUE or not auth_seq_id.isdigit():
-                        auth_seq_id = seq_id
+                            if auth_seq_id in EMPTY_VALUE or not auth_seq_id.isdigit():
+                                auth_seq_id = seq_id
 
-                    if auth_chain_id not in self.__entityUninstance:
-                        self.__entityUninstance[auth_chain_id] = {}
+                            if auth_chain_id not in self.__entityUninstance:
+                                self.__entityUninstance[auth_chain_id] = {}
 
-                    seq_key = (auth_seq_id, comp_id)
+                            seq_key = (auth_seq_id, comp_id)
 
-                    if seq_key not in self.__entityUninstance[auth_chain_id]:
-                        self.__entityUninstance[auth_chain_id][seq_key] = {'seq_id': seq_id, 'atoms': []}
+                            if seq_key not in self.__entityUninstance[auth_chain_id]:
+                                self.__entityUninstance[auth_chain_id][seq_key] = {'seq_id': seq_id, 'atoms': []}
 
-                    self.__entityUninstance[auth_chain_id][seq_key]['atoms'].append(atom_id)
+                            self.__entityUninstance[auth_chain_id][seq_key]['atoms'].append(atom_id)
+
+            if not has_entity_assembly:
+
+                lp_category = 'Entity_comp_index'
+
+                for datablock_name in self.__rR.getDataBlockNameList():
+
+                    if not self.__rR.hasCategory(lp_category, datablock_name):
+                        continue
+
+                    has_entity_comp_index = True
+
+                    for row in self.__rR.getDictList(lp_category, datablock_name):
+                        seq_id = row['ID']
+                        auth_seq_id = row['Auth_seq_ID']
+                        comp_id = row['Comp_ID']
+                        entity_id = row['Entity_ID']
+
+                        if auth_seq_id in EMPTY_VALUE or not auth_seq_id.isdigit():
+                            auth_seq_id = seq_id
+
+                        auth_chain_id = entity_id
+
+                        if auth_chain_id not in self.__entityInstance:
+                            self.__entityInstance[auth_chain_id] = {}
+
+                        seq_key = (auth_seq_id, comp_id)
+
+                        if seq_key not in self.__entityInstance[auth_chain_id]:
+                            self.__entityInstance[auth_chain_id][seq_key] = {'seq_id': seq_id, 'atoms': []}
+
+                        if self.__ccU.updateChemCompDict(comp_id):
+                            peptide_like = self.__csStat.peptideLike(comp_id)
+                            for cca in self.__ccU.lastAtomDictList:
+                                if cca['type_symbol'] in NMR_OBS_NUCS\
+                                   and (cca['leaving_atom_flag'] != 'Y'
+                                        or (peptide_like
+                                            and cca['n_terminal_atom_flag'] == 'N'
+                                            and cca['c_terminal_atom_flag'] == 'N')):
+                                    self.__entityInstance[auth_chain_id][seq_key]['atoms'].append(cca['atom_id'])
+
+            if not has_entity_comp_index:
+
+                lp_category = 'Atom_chem_shift'
+
+                for datablock_name in self.__rR.getDataBlockNameList():
+
+                    if not self.__rR.hasCategory(lp_category, datablock_name):
+                        continue
+
+                    for row in self.__rR.getDictList(lp_category, datablock_name):
+                        seq_id = row['Comp_index_ID']
+                        auth_seq_id = row['Auth_seq_ID']
+                        comp_id = row['Comp_ID']
+                        entity_id = row['Entity_ID']
+                        entity_assembly_id = row['Entity_assembly_ID']
+
+                        if auth_seq_id in EMPTY_VALUE or not auth_seq_id.isdigit():
+                            auth_seq_id = seq_id
+
+                        auth_chain_id = entity_assembly_id
+
+                        if auth_chain_id not in self.__entityInstance:
+                            self.__entityInstance[auth_chain_id] = {}
+
+                        seq_key = (auth_seq_id, comp_id)
+
+                        if seq_key not in self.__entityInstance[auth_chain_id]:
+                            self.__entityInstance[auth_chain_id][seq_key] = {'seq_id': seq_id, 'atoms': []}
+
+                        if self.__ccU.updateChemCompDict(comp_id):
+                            peptide_like = self.__csStat.peptideLike(comp_id)
+                            for cca in self.__ccU.lastAtomDictList:
+                                if cca['type_symbol'] in NMR_OBS_NUCS\
+                                   and (cca['leaving_atom_flag'] != 'Y'
+                                        or (peptide_like
+                                            and cca['n_terminal_atom_flag'] == 'N'
+                                            and cca['c_terminal_atom_flag'] == 'N')):
+                                    self.__entityInstance[auth_chain_id][seq_key]['atoms'].append(cca['atom_id'])
 
             return len(self.__entityInstance) > 0
 
@@ -4664,9 +4747,9 @@ class NmrVrptUtility:
                 min_comb_key_per_model = {model_id: {'combination_id': None, 'member_id': None}
                                           for model_id in self.__eff_model_ids}
 
-                if not has_combination_id and not has_member_id:
-                    error_per_model = calc_dist_rest_viol(rest_key, restraints)
+                error_per_model = calc_dist_rest_viol(rest_key, restraints)
 
+                if not has_combination_id and not has_member_id:
                     fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                       None, None, min_comb_key_per_model)
 
@@ -4681,9 +4764,7 @@ class NmrVrptUtility:
                         r_by_mem[member_id].append(r)
 
                     for member_id, _restraints in r_by_mem.items():
-                        _error_per_model = calc_dist_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           None, member_id, min_comb_key_per_model)
 
                         self.__distRestDictWithCombKey[rest_key][(None, member_id)] = _restraints
@@ -4697,9 +4778,7 @@ class NmrVrptUtility:
                         r_by_comb[combination_id].append(r)
 
                     for combination_id, _restraints in r_by_comb.items():
-                        _error_per_model = calc_dist_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           combination_id, None, min_comb_key_per_model)
 
                         self.__distRestDictWithCombKey[rest_key][(combination_id, None)] = _restraints
@@ -4717,9 +4796,7 @@ class NmrVrptUtility:
 
                     for combination_id, _r_by_mem in r_by_comb_and_mem.items():
                         for member_id, _restraints in _r_by_mem.items():
-                            _error_per_model = calc_dist_rest_viol(rest_key, _restraints)
-
-                            fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                            fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                               combination_id, member_id,
                                                               min_comb_key_per_model)
 
@@ -4853,9 +4930,9 @@ class NmrVrptUtility:
                 min_comb_key_per_model = {model_id: {'combination_id': None}
                                           for model_id in self.__eff_model_ids}
 
-                if not has_combination_id:
-                    error_per_model = calc_dihed_rest_viol(rest_key, restraints)
+                error_per_model = calc_dihed_rest_viol(rest_key, restraints)
 
+                if not has_combination_id:
                     fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                       None, min_comb_key_per_model)
 
@@ -4870,9 +4947,7 @@ class NmrVrptUtility:
                         r_by_comb[combination_id].append(r)
 
                     for combination_id, _restraints in r_by_comb.items():
-                        _error_per_model = calc_dihed_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           combination_id, min_comb_key_per_model)
 
                         self.__dihedRestDictWithCombKey[rest_key][(combination_id,)] = _restraints
@@ -5023,9 +5098,9 @@ class NmrVrptUtility:
                 min_comb_key_per_model = {model_id: {'combination_id': None}
                                           for model_id in self.__eff_model_ids}
 
-                if not has_combination_id:
-                    error_per_model = calc_rdc_rest_viol(rest_key, restraints)
+                error_per_model = calc_rdc_rest_viol(rest_key, restraints)
 
+                if not has_combination_id:
                     fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                       None, min_comb_key_per_model)
 
@@ -5040,9 +5115,7 @@ class NmrVrptUtility:
                         r_by_comb[combination_id].append(r)
 
                     for combination_id, _restraints in r_by_comb.items():
-                        _error_per_model = calc_rdc_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           combination_id, min_comb_key_per_model)
 
                         self.__rdcRestDictWithCombKey[rest_key][(combination_id,)] = _restraints

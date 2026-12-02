@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,19,158,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,20,158,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,5,0,38,8,0,10,0,12,0,41,9,0,
         1,0,1,0,1,1,1,1,1,1,1,1,4,1,49,8,1,11,1,12,1,50,1,2,1,2,1,2,1,2,
@@ -83,7 +83,7 @@ class GromacsMRParser ( Parser ):
                       "Angle_restraints_z", "Position_restraints", "Intermolecular_interactions", 
                       "Integer", "Float", "SHARP_COMMENT", "EXCLM_COMMENT", 
                       "SMCLN_COMMENT", "Simple_name", "SPACE", "ENCLOSE_COMMENT", 
-                      "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_gromacs_mr = 0
     RULE_distance_restraints = 1
@@ -124,8 +124,9 @@ class GromacsMRParser ( Parser ):
     Simple_name=15
     SPACE=16
     ENCLOSE_COMMENT=17
-    SECTION_COMMENT=18
-    LINE_COMMENT=19
+    CSTYLE_COMMENT=18
+    SECTION_COMMENT=19
+    LINE_COMMENT=20
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

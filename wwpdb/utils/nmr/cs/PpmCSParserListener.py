@@ -12,6 +12,7 @@ __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
 __version__ = "1.2.0"
 
+import re
 import sys
 from typing import IO, List, Optional
 
@@ -79,7 +80,6 @@ class PpmCSParserListener(ParseTreeListener, BaseCSParserListener):
             L = str(ctx.Atom_selection_2d_ex())
         else:
             L = str(ctx.Atom_selection_3d_ex())
-            chain_id = L.split(':', maxsplit=1)[0]
 
         value = self.__number
 
@@ -92,6 +92,22 @@ class PpmCSParserListener(ParseTreeListener, BaseCSParserListener):
 
         if dstFunc is None:
             return
+
+        L_split = re.split(r'[,;\|\/]', L, maxsplit=3)
+        len_L_split = len(L_split)
+        if len_L_split == 2:
+            residue = L_split[0]
+            if '_' in residue:
+                residue_split = residue.split('_')
+                if residue_split[0][0].isalpha() and residue_split[1].isdigit():
+                    self.updatePolySeqCsAttemp(None, int(residue_split[1]), residue_split[0])
+        elif len_L_split == 3:
+            chain_id = L_split[0]
+            residue = L_split[1]
+            if '_' in residue:
+                residue_split = residue.split('_')
+                if residue_split[0][0].isalpha() and residue_split[1].isdigit():
+                    self.updatePolySeqCsAttemp(chain_id, int(residue_split[1]), residue_split[0])
 
         assignment = self.extractChemShiftAssignment(1, L, self.cur_line_num, chain_id)
 

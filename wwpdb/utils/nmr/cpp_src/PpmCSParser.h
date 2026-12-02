@@ -13,8 +13,8 @@ class  PpmCSParser : public antlr4::Parser {
 public:
   enum {
     Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, Atom_selection_2d_ex = 5, 
-    Atom_selection_3d_ex = 6, Simple_name = 7, SPACE = 8, RETURN = 9, SECTION_COMMENT = 10, 
-    LINE_COMMENT = 11
+    Atom_selection_3d_ex = 6, Simple_name = 7, SPACE = 8, RETURN = 9, CSTYLE_COMMENT = 10, 
+    SECTION_COMMENT = 11, LINE_COMMENT = 12
   };
 
   enum {

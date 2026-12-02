@@ -16,19 +16,19 @@ public:
     SHARP_COMMENT = 7, EXCLM_COMMENT = 8, SMCLN_COMMENT = 9, Assignment_2d_ex = 10, 
     Assignment_3d_ex = 11, Assignment_4d_ex = 12, Note_2d_ex = 13, Note_3d_ex = 14, 
     Note_4d_ex = 15, Note_ex = 16, Simple_name = 17, SPACE = 18, RETURN = 19, 
-    ENCLOSE_COMMENT = 20, SECTION_COMMENT = 21, LINE_COMMENT = 22, W1_Hz_LA = 23, 
-    W2_Hz_LA = 24, W3_Hz_LA = 25, W4_Hz_LA = 26, Lw1_Hz_LA = 27, Lw2_Hz_LA = 28, 
-    Lw3_Hz_LA = 29, Lw4_Hz_LA = 30, W1_LA = 31, W2_LA = 32, W3_LA = 33, 
-    W4_LA = 34, Dev_w1_LA = 35, Dev_w2_LA = 36, Dev_w3_LA = 37, Dev_w4_LA = 38, 
-    Dummy_H_LA = 39, Height_LA = 40, Volume_LA = 41, Dummy_Rms_LA = 42, 
-    S_N_LA = 43, Atom1_LA = 44, Atom2_LA = 45, Atom3_LA = 46, Atom4_LA = 47, 
-    Distance_LA = 48, Note_LA = 49, SPACE_LA = 50, RETURN_LA = 51
+    ENCLOSE_COMMENT = 20, CSTYLE_COMMENT = 21, SECTION_COMMENT = 22, LINE_COMMENT = 23, 
+    W1_Hz_LA = 24, W2_Hz_LA = 25, W3_Hz_LA = 26, W4_Hz_LA = 27, Lw1_Hz_LA = 28, 
+    Lw2_Hz_LA = 29, Lw3_Hz_LA = 30, Lw4_Hz_LA = 31, W1_LA = 32, W2_LA = 33, 
+    W3_LA = 34, W4_LA = 35, Dev_w1_LA = 36, Dev_w2_LA = 37, Dev_w3_LA = 38, 
+    Dev_w4_LA = 39, Dummy_H_LA = 40, Height_LA = 41, Volume_LA = 42, Dummy_Rms_LA = 43, 
+    S_N_LA = 44, Atom1_LA = 45, Atom2_LA = 46, Atom3_LA = 47, Atom4_LA = 48, 
+    Distance_LA = 49, Note_LA = 50, SPACE_LA = 51, RETURN_LA = 52
   };
 
   enum {
     RuleSparky_pk = 0, RuleData_label = 1, RuleData_label_wo_assign = 2, 
     RulePeak_2d = 3, RulePeak_3d = 4, RulePeak_4d = 5, RulePeak_wo_assign = 6, 
-    RuleNumber = 7, RuleNote = 8
+    RulePosition = 7, RuleNumber = 8, RuleNote = 9
   };
 
   explicit SparkyPKParser(antlr4::TokenStream *input);
@@ -55,6 +55,7 @@ public:
   class Peak_3dContext;
   class Peak_4dContext;
   class Peak_wo_assignContext;
+  class PositionContext;
   class NumberContext;
   class NoteContext; 
 
@@ -172,8 +173,8 @@ public:
     Peak_2dContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *Assignment_2d_ex();
-    std::vector<antlr4::tree::TerminalNode *> Float();
-    antlr4::tree::TerminalNode* Float(size_t i);
+    std::vector<PositionContext *> position();
+    PositionContext* position(size_t i);
     antlr4::tree::TerminalNode *RETURN();
     antlr4::tree::TerminalNode *EOF();
     std::vector<NumberContext *> number();
@@ -193,8 +194,8 @@ public:
     Peak_3dContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *Assignment_3d_ex();
-    std::vector<antlr4::tree::TerminalNode *> Float();
-    antlr4::tree::TerminalNode* Float(size_t i);
+    std::vector<PositionContext *> position();
+    PositionContext* position(size_t i);
     antlr4::tree::TerminalNode *RETURN();
     antlr4::tree::TerminalNode *EOF();
     std::vector<NumberContext *> number();
@@ -214,8 +215,8 @@ public:
     Peak_4dContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
     antlr4::tree::TerminalNode *Assignment_4d_ex();
-    std::vector<antlr4::tree::TerminalNode *> Float();
-    antlr4::tree::TerminalNode* Float(size_t i);
+    std::vector<PositionContext *> position();
+    PositionContext* position(size_t i);
     antlr4::tree::TerminalNode *RETURN();
     antlr4::tree::TerminalNode *EOF();
     std::vector<NumberContext *> number();
@@ -246,6 +247,20 @@ public:
   };
 
   Peak_wo_assignContext* peak_wo_assign();
+
+  class  PositionContext : public antlr4::ParserRuleContext {
+  public:
+    PositionContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Float();
+    antlr4::tree::TerminalNode *Integer();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  PositionContext* position();
 
   class  NumberContext : public antlr4::ParserRuleContext {
   public:

@@ -14,13 +14,13 @@ public:
   enum {
     Data = 1, Vars = 2, Format = 3, Integer = 4, Float = 5, Float_DecimalComma = 6, 
     SHARP_COMMENT = 7, EXCLM_COMMENT = 8, SMCLN_COMMENT = 9, Simple_name = 10, 
-    SPACE = 11, ENCLOSE_COMMENT = 12, SECTION_COMMENT = 13, LINE_COMMENT = 14, 
-    First_resid = 15, Sequence = 16, Db_name = 17, Tab_name = 18, Tab_id = 19, 
-    Integer_DA = 20, Simple_name_DA = 21, SPACE_DA = 22, RETURN_DA = 23, 
-    LINE_COMMENT_DA = 24, One_letter_code = 25, SPACE_SQ = 26, RETURN_SQ = 27, 
-    LINE_COMMENT_SQ = 28, Segname = 29, Resid = 30, Resname = 31, Atomname = 32, 
-    Shift = 33, SPACE_VA = 34, RETURN_VA = 35, LINE_COMMENT_VA = 36, Format_code = 37, 
-    SPACE_FO = 38, RETURN_FO = 39, LINE_COMMENT_FO = 40
+    SPACE = 11, ENCLOSE_COMMENT = 12, CSTYLE_COMMENT = 13, SECTION_COMMENT = 14, 
+    LINE_COMMENT = 15, First_resid = 16, Sequence = 17, Db_name = 18, Tab_name = 19, 
+    Tab_id = 20, Integer_DA = 21, Simple_name_DA = 22, SPACE_DA = 23, RETURN_DA = 24, 
+    LINE_COMMENT_DA = 25, One_letter_code = 26, SPACE_SQ = 27, RETURN_SQ = 28, 
+    LINE_COMMENT_SQ = 29, Segname = 30, Resid = 31, Resname = 32, Atomname = 33, 
+    Shift = 34, SPACE_VA = 35, RETURN_VA = 36, LINE_COMMENT_VA = 37, Format_code = 38, 
+    SPACE_FO = 39, RETURN_FO = 40, LINE_COMMENT_FO = 41
   };
 
   enum {

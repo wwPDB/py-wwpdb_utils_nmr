@@ -34,7 +34,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.DynamoMRParser import DynamoMRParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                                        isLongRangeRestraint,
                                                        hasIntraChainRestraint,
@@ -67,7 +68,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.DynamoMRParser import DynamoMRParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                            isLongRangeRestraint,
                                            hasIntraChainRestraint,
@@ -242,9 +244,9 @@ class DynamoMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             self.retrieveLocalSeqScheme()
 
             chainAssign1, asis1 = self.assignCoordPolymerSequenceWithIndex(None, seqId1, compId1,
-                                                                           atomId1.split('|', 1)[0], index, group)
+                                                                           convertAtomNameToList(atomId1, 1)[0], index, group)
             chainAssign2, asis2 = self.assignCoordPolymerSequenceWithIndex(None, seqId2, compId2,
-                                                                           atomId2.split('|', 1)[0], index, group)
+                                                                           convertAtomNameToList(atomId2, 1)[0], index, group)
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -439,9 +441,9 @@ class DynamoMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             self.retrieveLocalSeqScheme()
 
             chainAssign1, asis1 = self.assignCoordPolymerSequenceWithIndex(chainId1, seqId1, compId1,
-                                                                           atomId1.split('|', 1)[0], index, group)
+                                                                           convertAtomNameToList(atomId1, 1)[0], index, group)
             chainAssign2, asis2 = self.assignCoordPolymerSequenceWithIndex(chainId2, seqId2, compId2,
-                                                                           atomId2.split('|', 1)[0], index, group)
+                                                                           convertAtomNameToList(atomId2, 1)[0], index, group)
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -629,9 +631,9 @@ class DynamoMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             self.retrieveLocalSeqScheme()
 
             chainAssign1, asis1 = self.assignCoordPolymerSequenceWithIndex(chainId1, seqId1, compId1,
-                                                                           atomId1.split('|', 1)[0], index, group)
+                                                                           convertAtomNameToList(atomId1, 1)[0], index, group)
             chainAssign2, asis2 = self.assignCoordPolymerSequenceWithIndex(chainId2, seqId2, compId2,
-                                                                           atomId2.split('|', 1)[0], index, group)
+                                                                           convertAtomNameToList(atomId2, 1)[0], index, group)
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return

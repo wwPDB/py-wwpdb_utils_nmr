@@ -23,11 +23,13 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.cs.PippCSParser import PippCSParser
     from wwpdb.utils.nmr.cs.BaseCSParserListener import BaseCSParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import convertAtomNameToList
 except ImportError:
     from nmr.NmrDpConstant import ASSIGNMENT_SEPARATOR_PAT
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.cs.PippCSParser import PippCSParser
     from nmr.cs.BaseCSParserListener import BaseCSParserListener
+    from nmr.mr.BaseLinearMRParserListener import convertAtomNameToList
 
 
 class PippCSParserListener(ParseTreeListener, BaseCSParserListener):
@@ -196,7 +198,7 @@ class PippCSParserListener(ParseTreeListener, BaseCSParserListener):
             if atom_ids.endswith(':-1'):
                 return
 
-            atom_ids = atom_ids.split('|')
+            atom_ids = convertAtomNameToList(atom_ids)
             len_atom_ids = len(atom_ids)
 
             if len_atom_ids == 1:

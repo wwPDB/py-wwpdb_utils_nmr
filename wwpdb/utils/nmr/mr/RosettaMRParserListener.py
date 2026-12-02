@@ -97,6 +97,7 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.RosettaMRParser import RosettaMRParser
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import convertAtomNameToList
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (coordAssemblyChecker,
                                                        copyPolySeq,
                                                        extendCoordChainsForExactNoes,
@@ -203,6 +204,7 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.RosettaMRParser import RosettaMRParser
+    from nmr.mr.BaseLinearMRParserListener import convertAtomNameToList
     from nmr.mr.ParserListenerUtil import (coordAssemblyChecker,
                                            copyPolySeq,
                                            extendCoordChainsForExactNoes,
@@ -1209,8 +1211,10 @@ class RosettaMRParserListener(ParseTreeListener):
 
             self.__retrieveLocalSeqScheme()
 
-            chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1, atomId1.split('|', 1)[0])
-            chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2, atomId2.split('|', 1)[0])
+            chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1,
+                                                                                   convertAtomNameToList(atomId1, 1)[0])
+            chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2,
+                                                                                   convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return
@@ -2268,7 +2272,7 @@ class RosettaMRParserListener(ParseTreeListener):
                                                                   _seqId, cifCompId, atomId, None, coordAtomSite)
 
             _atomIdSet, _atomId = [], []
-            for atomId_ in atomId.split('|'):
+            for atomId_ in convertAtomNameToList(atomId):
                 if len(_atomId) > 0:
                     _atomId = []
 
@@ -5677,8 +5681,10 @@ class RosettaMRParserListener(ParseTreeListener):
 
             self.__retrieveLocalSeqScheme()
 
-            chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1, atomId1.split('|', 1)[0])
-            chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2, atomId2.split('|', 1)[0])
+            chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1,
+                                                                                   convertAtomNameToList(atomId1, 1)[0])
+            chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2,
+                                                                                   convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return

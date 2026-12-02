@@ -28,7 +28,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.SybylMRParser import SybylMRParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                                        hasIntraChainRestraint,
                                                        hasInterChainRestraint,
@@ -47,7 +48,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.SybylMRParser import SybylMRParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                            hasIntraChainRestraint,
                                            hasInterChainRestraint,
@@ -136,8 +138,8 @@ class SybylMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             self.retrieveLocalSeqScheme()
 
-            chainAssign1, asis1 = self.assignCoordPolymerSequence(seqId1, compId1, atomId1.split('|', 1)[0])
-            chainAssign2, asis2 = self.assignCoordPolymerSequence(seqId2, compId2, atomId2.split('|', 1)[0])
+            chainAssign1, asis1 = self.assignCoordPolymerSequence(seqId1, compId1, convertAtomNameToList(atomId1, 1)[0])
+            chainAssign2, asis2 = self.assignCoordPolymerSequence(seqId2, compId2, convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 return

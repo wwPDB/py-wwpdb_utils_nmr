@@ -36,7 +36,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.BareMRParser import BareMRParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (getTypeOfDihedralRestraint,
                                                        fixBackboneAtomsOfDihedralRestraint,
                                                        isIdenticalRestraint,
@@ -68,7 +69,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.BareMRParser import BareMRParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (getTypeOfDihedralRestraint,
                                            fixBackboneAtomsOfDihedralRestraint,
                                            isIdenticalRestraint,
@@ -429,18 +431,26 @@ class BareMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             self.retrieveLocalSeqScheme()
 
             if compId1 is not None:
-                chainAssign1, _ = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1, atomId1.split('|', 1)[0])\
-                    if chainId1 is not None else self.assignCoordPolymerSequence(seqId1, compId1, atomId1.split('|', 1)[0])
+                chainAssign1, _ = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
+                                                                             convertAtomNameToList(atomId1)[0])\
+                    if chainId1 is not None else self.assignCoordPolymerSequence(seqId1, compId1,
+                                                                                 convertAtomNameToList(atomId1)[0])
             else:
-                chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1, atomId1.split('|', 1)[0])\
-                    if chainId1 is not None else self.assignCoordPolymerSequenceWithoutCompId(seqId1, atomId1.split('|', 1)[0])
+                chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1,
+                                                                                       convertAtomNameToList(atomId1)[0])\
+                    if chainId1 is not None else self.assignCoordPolymerSequenceWithoutCompId(seqId1,
+                                                                                              convertAtomNameToList(atomId1)[0])
 
             if compId2 is not None:
-                chainAssign2, _ = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2, atomId2.split('|', 1)[0])\
-                    if chainId2 is not None else self.assignCoordPolymerSequence(seqId2, compId2, atomId2.split('|', 1)[0])
+                chainAssign2, _ = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
+                                                                             convertAtomNameToList(atomId2, 1)[0])\
+                    if chainId2 is not None\
+                    else self.assignCoordPolymerSequence(seqId2, compId2, convertAtomNameToList(atomId2, 1)[0])
             else:
-                chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2, atomId2.split('|', 1)[0])\
-                    if chainId2 is not None else self.assignCoordPolymerSequenceWithoutCompId(seqId2, atomId2.split('|', 1)[0])
+                chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2,
+                                                                                       convertAtomNameToList(atomId2, 1)[0])\
+                    if chainId2 is not None\
+                    else self.assignCoordPolymerSequenceWithoutCompId(seqId2, convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 self.distRestraints -= 1
@@ -1841,18 +1851,26 @@ class BareMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             self.retrieveLocalSeqScheme()
 
             if compId1 is not None:
-                chainAssign1, _ = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1, atomId1.split('|', 1)[0])\
-                    if chainId1 is not None else self.assignCoordPolymerSequence(seqId1, compId1, atomId1.split('|', 1)[0])
+                chainAssign1, _ = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
+                                                                             convertAtomNameToList(atomId1, 1)[0])\
+                    if chainId1 is not None else self.assignCoordPolymerSequence(seqId1, compId1,
+                                                                                 convertAtomNameToList(atomId1, 1)[0])
             else:
-                chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1, atomId1.split('|', 1)[0])\
-                    if chainId1 is not None else self.assignCoordPolymerSequenceWithoutCompId(seqId1, atomId1.split('|', 1)[0])
+                chainAssign1 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId1, seqId1,
+                                                                                       convertAtomNameToList(atomId1, 1)[0])\
+                    if chainId1 is not None\
+                    else self.assignCoordPolymerSequenceWithoutCompId(seqId1, convertAtomNameToList(atomId1, 1)[0])
 
             if compId2 is not None:
-                chainAssign2, _ = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2, atomId2.split('|', 1)[0])\
-                    if chainId2 is not None else self.assignCoordPolymerSequence(seqId2, compId2, atomId2.split('|', 1)[0])
+                chainAssign2, _ = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
+                                                                             convertAtomNameToList(atomId2, 1)[0])\
+                    if chainId2 is not None\
+                    else self.assignCoordPolymerSequence(seqId2, compId2, convertAtomNameToList(atomId2, 1)[0])
             else:
-                chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2, atomId2.split('|', 1)[0])\
-                    if chainId2 is not None else self.assignCoordPolymerSequenceWithoutCompId(seqId2, atomId2.split('|', 1)[0])
+                chainAssign2 = self.assignCoordPolymerSequenceWithChainIdWithoutCompId(chainId2, seqId2,
+                                                                                       convertAtomNameToList(atomId2, 1)[0])\
+                    if chainId2 is not None\
+                    else self.assignCoordPolymerSequenceWithoutCompId(seqId2, convertAtomNameToList(atomId2, 1)[0])
 
             if 0 in (len(chainAssign1), len(chainAssign2)):
                 self.noepkRestraints -= 1

@@ -27,7 +27,8 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.AriaMRParser import AriaMRParser
-    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                               convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                                        hasInterChainRestraint,
                                                        isAmbigAtomSelection,
@@ -45,7 +46,8 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.AriaMRParser import AriaMRParser
-    from nmr.mr.BaseLinearMRParserListener import BaseLinearMRParserListener
+    from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
+                                                   convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (isIdenticalRestraint,
                                            hasInterChainRestraint,
                                            isAmbigAtomSelection,
@@ -166,9 +168,9 @@ class AriaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 atomId1 = atom_pair[0]['atom_id']
 
                 chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])\
+                                                                                 convertAtomNameToList(atomId1, 1)[0])\
                     if chainId1 is not None else self.assignCoordPolymerSequence(seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId1, 1)[0])
 
                 chainId2 = atom_pair[1]['chain_id'] if 'chain_id' in atom_pair[1] else None
                 seqId2 = atom_pair[1]['seq_id']
@@ -176,9 +178,9 @@ class AriaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 atomId2 = atom_pair[1]['atom_id']
 
                 chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])\
+                                                                                 convertAtomNameToList(atomId2, 1)[0])\
                     if chainId2 is not None else self.assignCoordPolymerSequence(seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     continue
@@ -421,9 +423,9 @@ class AriaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 atomId1 = atom_pair[0]['atom_id']
 
                 chainAssign1, asis1 = self.assignCoordPolymerSequenceWithChainId(chainId1, seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])\
+                                                                                 convertAtomNameToList(atomId1, 1)[0])\
                     if chainId1 is not None else self.assignCoordPolymerSequence(seqId1, compId1,
-                                                                                 atomId1.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId1, 1)[0])
 
                 chainId2 = atom_pair[1]['chain_id'] if 'chain_id' in atom_pair[1] else None
                 seqId2 = atom_pair[1]['seq_id']
@@ -431,9 +433,9 @@ class AriaMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 atomId2 = atom_pair[1]['atom_id']
 
                 chainAssign2, asis2 = self.assignCoordPolymerSequenceWithChainId(chainId2, seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])\
+                                                                                 convertAtomNameToList(atomId2, 1)[0])\
                     if chainId2 is not None else self.assignCoordPolymerSequence(seqId2, compId2,
-                                                                                 atomId2.split('|', 1)[0])
+                                                                                 convertAtomNameToList(atomId2, 1)[0])
 
                 if 0 in (len(chainAssign1), len(chainAssign2)):
                     continue

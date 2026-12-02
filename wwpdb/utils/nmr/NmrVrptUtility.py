@@ -32,6 +32,8 @@
 # 13-Oct-2026  M. Yokochi - hand the data blocks parsed from the NMR-STAR file to CifReader instead of writing them to
 #                           a CIF file and parsing it back, which cost about 100 s on 6cc9; write the CIF file only when
 #                           its path is given (DAOTHER-7829, 9785)
+# 02-Dec-2026  M. Yokochi - Fix restraint collection for violation analysis when Combination_ID, Member_ID are filled.
+#                           The bug caused large violation value for combinational restraints (DAOTHER-11239, v1.3.4)
 ##
 """ Wrapper class for NMR chemical shifts and restraints analysis.
     @author: Masashi Yokochi
@@ -42,7 +44,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi, Kumaran Baskaran"
 __email__ = "yokochi@protein.osaka-u.ac.jp, baskaran@uchc.edu"
 __license__ = "Apache License 2.0"
-__version__ = "v1.3.3"
+__version__ = "v1.3.4"
 
 import collections
 import copy
@@ -4745,9 +4747,9 @@ class NmrVrptUtility:
                 min_comb_key_per_model = {model_id: {'combination_id': None, 'member_id': None}
                                           for model_id in self.__eff_model_ids}
 
-                if not has_combination_id and not has_member_id:
-                    error_per_model = calc_dist_rest_viol(rest_key, restraints)
+                error_per_model = calc_dist_rest_viol(rest_key, restraints)
 
+                if not has_combination_id and not has_member_id:
                     fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                       None, None, min_comb_key_per_model)
 
@@ -4762,9 +4764,7 @@ class NmrVrptUtility:
                         r_by_mem[member_id].append(r)
 
                     for member_id, _restraints in r_by_mem.items():
-                        _error_per_model = calc_dist_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           None, member_id, min_comb_key_per_model)
 
                         self.__distRestDictWithCombKey[rest_key][(None, member_id)] = _restraints
@@ -4778,9 +4778,7 @@ class NmrVrptUtility:
                         r_by_comb[combination_id].append(r)
 
                     for combination_id, _restraints in r_by_comb.items():
-                        _error_per_model = calc_dist_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           combination_id, None, min_comb_key_per_model)
 
                         self.__distRestDictWithCombKey[rest_key][(combination_id, None)] = _restraints
@@ -4798,9 +4796,7 @@ class NmrVrptUtility:
 
                     for combination_id, _r_by_mem in r_by_comb_and_mem.items():
                         for member_id, _restraints in _r_by_mem.items():
-                            _error_per_model = calc_dist_rest_viol(rest_key, _restraints)
-
-                            fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                            fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                               combination_id, member_id,
                                                               min_comb_key_per_model)
 
@@ -4934,9 +4930,9 @@ class NmrVrptUtility:
                 min_comb_key_per_model = {model_id: {'combination_id': None}
                                           for model_id in self.__eff_model_ids}
 
-                if not has_combination_id:
-                    error_per_model = calc_dihed_rest_viol(rest_key, restraints)
+                error_per_model = calc_dihed_rest_viol(rest_key, restraints)
 
+                if not has_combination_id:
                     fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                       None, min_comb_key_per_model)
 
@@ -4951,9 +4947,7 @@ class NmrVrptUtility:
                         r_by_comb[combination_id].append(r)
 
                     for combination_id, _restraints in r_by_comb.items():
-                        _error_per_model = calc_dihed_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           combination_id, min_comb_key_per_model)
 
                         self.__dihedRestDictWithCombKey[rest_key][(combination_id,)] = _restraints
@@ -5104,9 +5098,9 @@ class NmrVrptUtility:
                 min_comb_key_per_model = {model_id: {'combination_id': None}
                                           for model_id in self.__eff_model_ids}
 
-                if not has_combination_id:
-                    error_per_model = calc_rdc_rest_viol(rest_key, restraints)
+                error_per_model = calc_rdc_rest_viol(rest_key, restraints)
 
+                if not has_combination_id:
                     fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                       None, min_comb_key_per_model)
 
@@ -5121,9 +5115,7 @@ class NmrVrptUtility:
                         r_by_comb[combination_id].append(r)
 
                     for combination_id, _restraints in r_by_comb.items():
-                        _error_per_model = calc_rdc_rest_viol(rest_key, _restraints)
-
-                        fill_smaller_error_for_each_model(_error_per_model, min_error_per_model,
+                        fill_smaller_error_for_each_model(error_per_model, min_error_per_model,
                                                           combination_id, min_comb_key_per_model)
 
                         self.__rdcRestDictWithCombKey[rest_key][(combination_id,)] = _restraints

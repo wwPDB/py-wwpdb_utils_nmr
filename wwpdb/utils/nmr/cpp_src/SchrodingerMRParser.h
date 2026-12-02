@@ -29,11 +29,11 @@ public:
     Slash_quote_string = 71, SMCLN_COMMENT = 72, COMMENT = 73, Simple_name = 74, 
     Simple_names = 75, Integers = 76, L_paren = 77, R_paren = 78, Lt_op = 79, 
     Gt_op = 80, Leq_op = 81, Geq_op = 82, Equ_op = 83, SPACE = 84, ENCLOSE_COMMENT = 85, 
-    SECTION_COMMENT = 86, LINE_COMMENT = 87, Param_name = 88, Equ_op_SM = 89, 
-    SPACE_SM = 90, RETURN_SM = 91, End_SM = 92, Hydrophilic = 93, Hydrophobic = 94, 
-    Non_polar = 95, Polar = 96, Charged = 97, Positive = 98, Negative = 99, 
-    IGNORE_SPACE_PM = 100, Helix_or_strand = 101, Strand_or_loop = 102, 
-    Helix_or_loop = 103, Helix = 104, Strand = 105, Loop = 106, IGNORE_SPACE_SSM = 107
+    CSTYLE_COMMENT = 86, SECTION_COMMENT = 87, LINE_COMMENT = 88, Param_name = 89, 
+    Equ_op_SM = 90, SPACE_SM = 91, RETURN_SM = 92, End_SM = 93, Hydrophilic = 94, 
+    Hydrophobic = 95, Non_polar = 96, Polar = 97, Charged = 98, Positive = 99, 
+    Negative = 100, IGNORE_SPACE_PM = 101, Helix_or_strand = 102, Strand_or_loop = 103, 
+    Helix_or_loop = 104, Helix = 105, Strand = 106, Loop = 107, IGNORE_SPACE_SSM = 108
   };
 
   enum {

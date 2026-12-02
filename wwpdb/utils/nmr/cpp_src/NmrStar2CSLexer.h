@@ -18,7 +18,8 @@ public:
     Chem_shift_value_error = 14, Chem_shift_ambiguity_code = 15, Integer = 16, 
     Float = 17, SHARP_COMMENT = 18, EXCLM_COMMENT = 19, SMCLN_COMMENT = 20, 
     Simple_name = 21, Double_quote_string = 22, Single_quote_string = 23, 
-    SPACE = 24, RETURN = 25, SECTION_COMMENT = 26, LINE_COMMENT = 27
+    SPACE = 24, RETURN = 25, CSTYLE_COMMENT = 26, SECTION_COMMENT = 27, 
+    LINE_COMMENT = 28
   };
 
   explicit NmrStar2CSLexer(antlr4::CharStream *input);

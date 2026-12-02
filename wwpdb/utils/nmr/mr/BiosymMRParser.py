@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,40,356,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,41,356,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         2,14,7,14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,
         7,20,2,21,7,21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,
@@ -40,8 +40,8 @@ def serializedATN():
         27,1,27,1,27,1,28,1,28,1,28,1,28,1,28,3,28,345,8,28,1,28,1,28,1,
         28,1,29,1,29,1,30,1,30,1,31,1,31,1,31,0,0,32,0,2,4,6,8,10,12,14,
         16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,
-        60,62,0,6,1,0,35,37,1,0,1,3,1,0,26,27,2,0,19,19,30,31,1,0,30,31,
-        2,0,19,20,31,31,369,0,65,1,0,0,0,2,88,1,0,0,0,4,93,1,0,0,0,6,117,
+        60,62,0,6,1,0,36,38,1,0,1,3,1,0,27,28,2,0,20,20,31,32,1,0,31,32,
+        2,0,20,21,32,32,369,0,65,1,0,0,0,2,88,1,0,0,0,4,93,1,0,0,0,6,117,
         1,0,0,0,8,122,1,0,0,0,10,142,1,0,0,0,12,147,1,0,0,0,14,167,1,0,0,
         0,16,172,1,0,0,0,18,203,1,0,0,0,20,208,1,0,0,0,22,224,1,0,0,0,24,
         229,1,0,0,0,26,240,1,0,0,0,28,245,1,0,0,0,30,256,1,0,0,0,32,261,
@@ -114,24 +114,24 @@ def serializedATN():
         0,275,276,5,9,0,0,276,277,5,9,0,0,277,278,5,9,0,0,278,279,5,9,0,
         0,279,280,5,9,0,0,280,281,5,15,0,0,281,37,1,0,0,0,282,284,5,13,0,
         0,283,285,7,0,0,0,284,283,1,0,0,0,285,286,1,0,0,0,286,284,1,0,0,
-        0,286,287,1,0,0,0,287,288,1,0,0,0,288,289,5,40,0,0,289,39,1,0,0,
+        0,286,287,1,0,0,0,287,288,1,0,0,0,288,289,5,41,0,0,289,39,1,0,0,
         0,290,291,7,1,0,0,291,41,1,0,0,0,292,293,3,44,22,0,293,43,1,0,0,
         0,294,295,3,50,25,0,295,296,3,54,27,0,296,297,3,56,28,0,297,45,1,
         0,0,0,298,299,3,48,24,0,299,47,1,0,0,0,300,301,3,52,26,0,301,303,
         3,54,27,0,302,304,3,56,28,0,303,302,1,0,0,0,303,304,1,0,0,0,304,
-        49,1,0,0,0,305,306,5,12,0,0,306,307,5,21,0,0,307,308,3,58,29,0,308,
-        309,5,24,0,0,309,310,3,60,30,0,310,311,3,60,30,0,311,312,5,34,0,
-        0,312,51,1,0,0,0,313,314,5,12,0,0,314,315,5,21,0,0,315,316,3,58,
-        29,0,316,317,5,25,0,0,317,318,3,60,30,0,318,319,3,60,30,0,319,320,
-        3,60,30,0,320,321,3,60,30,0,321,322,5,34,0,0,322,53,1,0,0,0,323,
-        324,5,12,0,0,324,325,5,22,0,0,325,332,3,58,29,0,326,327,7,2,0,0,
-        327,328,3,62,31,0,328,329,3,62,31,0,329,333,1,0,0,0,330,331,5,29,
+        49,1,0,0,0,305,306,5,12,0,0,306,307,5,22,0,0,307,308,3,58,29,0,308,
+        309,5,25,0,0,309,310,3,60,30,0,310,311,3,60,30,0,311,312,5,35,0,
+        0,312,51,1,0,0,0,313,314,5,12,0,0,314,315,5,22,0,0,315,316,3,58,
+        29,0,316,317,5,26,0,0,317,318,3,60,30,0,318,319,3,60,30,0,319,320,
+        3,60,30,0,320,321,3,60,30,0,321,322,5,35,0,0,322,53,1,0,0,0,323,
+        324,5,12,0,0,324,325,5,23,0,0,325,332,3,58,29,0,326,327,7,2,0,0,
+        327,328,3,62,31,0,328,329,3,62,31,0,329,333,1,0,0,0,330,331,5,30,
         0,0,331,333,3,62,31,0,332,326,1,0,0,0,332,330,1,0,0,0,333,335,1,
         0,0,0,334,336,3,62,31,0,335,334,1,0,0,0,335,336,1,0,0,0,336,337,
-        1,0,0,0,337,338,5,34,0,0,338,55,1,0,0,0,339,340,5,12,0,0,340,341,
-        5,23,0,0,341,344,3,58,29,0,342,345,3,62,31,0,343,345,5,28,0,0,344,
+        1,0,0,0,337,338,5,35,0,0,338,55,1,0,0,0,339,340,5,12,0,0,340,341,
+        5,24,0,0,341,344,3,58,29,0,342,345,3,62,31,0,343,345,5,29,0,0,344,
         342,1,0,0,0,344,343,1,0,0,0,345,346,1,0,0,0,346,347,3,62,31,0,347,
-        348,5,34,0,0,348,57,1,0,0,0,349,350,7,3,0,0,350,59,1,0,0,0,351,352,
+        348,5,35,0,0,348,57,1,0,0,0,349,350,7,3,0,0,350,59,1,0,0,0,351,352,
         7,4,0,0,352,61,1,0,0,0,353,354,7,5,0,0,354,63,1,0,0,0,35,65,80,82,
         90,93,104,113,119,122,138,144,147,154,163,169,172,188,193,198,205,
         208,219,226,229,242,245,258,261,270,273,286,303,332,335,344
@@ -152,22 +152,22 @@ class BiosymMRParser ( Parser ):
                      "<INVALID>", "<INVALID>", "<INVALID>", "'+'", "'restraint'", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "'create'", "'function'", "'target'", "'distance'", 
-                     "'torsion'", "'quadratic'", "'flatBottomed'", "'relative'", 
-                     "'trans'", "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                     "<INVALID>", "'create'", "'function'", "'target'", 
+                     "'distance'", "'torsion'", "'quadratic'", "'flatBottomed'", 
+                     "'relative'", "'trans'", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "'and'" ]
+                     "<INVALID>", "<INVALID>", "'and'" ]
 
     symbolicNames = [ "<INVALID>", "Integer", "Float", "Float_DecimalComma", 
                       "Real", "SHARP_COMMENT", "EXCLM_COMMENT", "SMCLN_COMMENT", 
                       "Chiral_code", "Atom_selection", "Ordinal", "Or", 
                       "Restraint", "Mixing_times", "SPACE", "RETURN", "ENCLOSE_COMMENT", 
-                      "SECTION_COMMENT", "LINE_COMMENT", "Integer_II", "Float_II", 
-                      "Create", "Function", "Target", "Distance", "Torsion", 
-                      "Quadratic", "Flat_bottomed", "Relative", "Trans", 
-                      "Simple_name_II", "Double_quote_string_II", "CONTINUE", 
-                      "SPACE_II", "RETURN_II", "Real_MT", "Float_MT", "Integer_MT", 
-                      "And_MR", "SPACE_MT", "RETURN_MT" ]
+                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
+                      "Integer_II", "Float_II", "Create", "Function", "Target", 
+                      "Distance", "Torsion", "Quadratic", "Flat_bottomed", 
+                      "Relative", "Trans", "Simple_name_II", "Double_quote_string_II", 
+                      "CONTINUE", "SPACE_II", "RETURN_II", "Real_MT", "Float_MT", 
+                      "Integer_MT", "And_MR", "SPACE_MT", "RETURN_MT" ]
 
     RULE_biosym_mr = 0
     RULE_distance_restraints = 1
@@ -232,30 +232,31 @@ class BiosymMRParser ( Parser ):
     SPACE=14
     RETURN=15
     ENCLOSE_COMMENT=16
-    SECTION_COMMENT=17
-    LINE_COMMENT=18
-    Integer_II=19
-    Float_II=20
-    Create=21
-    Function=22
-    Target=23
-    Distance=24
-    Torsion=25
-    Quadratic=26
-    Flat_bottomed=27
-    Relative=28
-    Trans=29
-    Simple_name_II=30
-    Double_quote_string_II=31
-    CONTINUE=32
-    SPACE_II=33
-    RETURN_II=34
-    Real_MT=35
-    Float_MT=36
-    Integer_MT=37
-    And_MR=38
-    SPACE_MT=39
-    RETURN_MT=40
+    CSTYLE_COMMENT=17
+    SECTION_COMMENT=18
+    LINE_COMMENT=19
+    Integer_II=20
+    Float_II=21
+    Create=22
+    Function=23
+    Target=24
+    Distance=25
+    Torsion=26
+    Quadratic=27
+    Flat_bottomed=28
+    Relative=29
+    Trans=30
+    Simple_name_II=31
+    Double_quote_string_II=32
+    CONTINUE=33
+    SPACE_II=34
+    RETURN_II=35
+    Real_MT=36
+    Float_MT=37
+    Integer_MT=38
+    And_MR=39
+    SPACE_MT=40
+    RETURN_MT=41
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -1879,7 +1880,7 @@ class BiosymMRParser ( Parser ):
             while True:
                 self.state = 283
                 _la = self._input.LA(1)
-                if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 240518168576) != 0)):
+                if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 481036337152) != 0)):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -1887,7 +1888,7 @@ class BiosymMRParser ( Parser ):
                 self.state = 286 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 240518168576) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 481036337152) != 0)):
                     break
 
             self.state = 288
@@ -2368,10 +2369,10 @@ class BiosymMRParser ( Parser ):
             self.state = 332
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [26, 27]:
+            if token in [27, 28]:
                 self.state = 326
                 _la = self._input.LA(1)
-                if not(_la==26 or _la==27):
+                if not(_la==27 or _la==28):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -2381,7 +2382,7 @@ class BiosymMRParser ( Parser ):
                 self.state = 328
                 self.ins_num_sel()
                 pass
-            elif token in [29]:
+            elif token in [30]:
                 self.state = 330
                 self.match(BiosymMRParser.Trans)
                 self.state = 331
@@ -2393,7 +2394,7 @@ class BiosymMRParser ( Parser ):
             self.state = 335
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2149056512) != 0):
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 4298113024) != 0):
                 self.state = 334
                 self.ins_num_sel()
 
@@ -2468,11 +2469,11 @@ class BiosymMRParser ( Parser ):
             self.state = 344
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [19, 20, 31]:
+            if token in [20, 21, 32]:
                 self.state = 342
                 self.ins_num_sel()
                 pass
-            elif token in [28]:
+            elif token in [29]:
                 self.state = 343
                 self.match(BiosymMRParser.Relative)
                 pass
@@ -2531,7 +2532,7 @@ class BiosymMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 349
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 3221749760) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 6443499520) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -2581,7 +2582,7 @@ class BiosymMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 351
             _la = self._input.LA(1)
-            if not(_la==30 or _la==31):
+            if not(_la==31 or _la==32):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -2634,7 +2635,7 @@ class BiosymMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 353
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 2149056512) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 4298113024) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

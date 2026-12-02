@@ -23,11 +23,13 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.cs.PippCSParser import PippCSParser
     from wwpdb.utils.nmr.cs.BaseCSParserListener import BaseCSParserListener
+    from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import convertAtomNameToList
 except ImportError:
     from nmr.NmrDpConstant import ASSIGNMENT_SEPARATOR_PAT
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.cs.PippCSParser import PippCSParser
     from nmr.cs.BaseCSParserListener import BaseCSParserListener
+    from nmr.mr.BaseLinearMRParserListener import convertAtomNameToList
 
 
 class PippCSParserListener(ParseTreeListener, BaseCSParserListener):
@@ -196,13 +198,15 @@ class PippCSParserListener(ParseTreeListener, BaseCSParserListener):
             if atom_ids.endswith(':-1'):
                 return
 
-            atom_ids = atom_ids.split('|')
+            atom_ids = convertAtomNameToList(atom_ids)
             len_atom_ids = len(atom_ids)
 
             if len_atom_ids == 1:
 
                 L = f'{seq_id}:{self.__comp_id}:{atom_ids[0]}' if self.__chain_id is None\
                     else f'{self.__chain_id}:{seq_id}:{self.__comp_id}:{atom_ids[0]}'
+
+                self.updatePolySeqCsAttemp(self.__chain_id, seq_id, self.__comp_id)
 
                 assignment = self.extractChemShiftAssignment(1, L, self.cur_line_num, with_segid=self.__chain_id,
                                                              with_compid=self.__comp_id, with_atomid=atom_ids[0])
@@ -251,6 +255,8 @@ class PippCSParserListener(ParseTreeListener, BaseCSParserListener):
 
                     L = f'{seq_id}:{self.__comp_id}:{atom_id}' if self.__chain_id is None\
                         else f'{self.__chain_id}:{seq_id}:{self.__comp_id}:{atom_id}'
+
+                    self.updatePolySeqCsAttemp(self.__chain_id, seq_id, self.__comp_id)
 
                     assignment = self.extractChemShiftAssignment(1, L, self.cur_line_num,
                                                                  with_segid=self.__chain_id,

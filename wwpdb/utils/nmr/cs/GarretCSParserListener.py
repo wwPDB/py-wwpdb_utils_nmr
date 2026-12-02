@@ -147,6 +147,8 @@ class GarretCSParserListener(ParseTreeListener, BaseCSParserListener):
         L = f'{self.__seq_id}:{self.__comp_id}:{atom_id}' if self.__chain_id is None\
             else f'{self.__chain_id}:{self.__seq_id}:{self.__comp_id}:{atom_id}'
 
+        self.updatePolySeqCsAttemp(self.__chain_id, self.__seq_id, self.__comp_id)
+
         assignment = self.extractChemShiftAssignment(1, L, self.cur_line_num,
                                                      with_segid=self.__chain_id,
                                                      with_compid=self.__comp_id,

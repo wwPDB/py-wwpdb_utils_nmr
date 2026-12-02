@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,51,228,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,52,228,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,1,0,3,0,24,8,0,1,0,1,0,4,0,28,
         8,0,11,0,12,0,29,1,0,4,0,33,8,0,11,0,12,0,34,1,0,4,0,38,8,0,11,0,
         12,0,39,1,0,4,0,43,8,0,11,0,12,0,44,1,0,4,0,48,8,0,11,0,12,0,49,
@@ -44,34 +44,34 @@ def serializedATN():
         58,5,19,0,0,57,25,1,0,0,0,57,27,1,0,0,0,57,32,1,0,0,0,57,37,1,0,
         0,0,57,42,1,0,0,0,57,47,1,0,0,0,57,52,1,0,0,0,57,56,1,0,0,0,58,61,
         1,0,0,0,59,57,1,0,0,0,59,60,1,0,0,0,60,62,1,0,0,0,61,59,1,0,0,0,
-        62,63,5,0,0,1,63,1,1,0,0,0,64,65,7,0,0,0,65,66,5,31,0,0,66,68,5,
-        32,0,0,67,69,5,33,0,0,68,67,1,0,0,0,68,69,1,0,0,0,69,71,1,0,0,0,
-        70,72,5,34,0,0,71,70,1,0,0,0,71,72,1,0,0,0,72,74,1,0,0,0,73,75,5,
-        23,0,0,74,73,1,0,0,0,74,75,1,0,0,0,75,77,1,0,0,0,76,78,5,24,0,0,
-        77,76,1,0,0,0,77,78,1,0,0,0,78,80,1,0,0,0,79,81,5,25,0,0,80,79,1,
-        0,0,0,80,81,1,0,0,0,81,83,1,0,0,0,82,84,5,26,0,0,83,82,1,0,0,0,83,
-        84,1,0,0,0,84,86,1,0,0,0,85,87,5,35,0,0,86,85,1,0,0,0,86,87,1,0,
-        0,0,87,89,1,0,0,0,88,90,5,36,0,0,89,88,1,0,0,0,89,90,1,0,0,0,90,
-        92,1,0,0,0,91,93,5,37,0,0,92,91,1,0,0,0,92,93,1,0,0,0,93,95,1,0,
-        0,0,94,96,5,38,0,0,95,94,1,0,0,0,95,96,1,0,0,0,96,102,1,0,0,0,97,
-        99,5,39,0,0,98,97,1,0,0,0,98,99,1,0,0,0,99,100,1,0,0,0,100,103,5,
-        40,0,0,101,103,5,41,0,0,102,98,1,0,0,0,102,101,1,0,0,0,102,103,1,
-        0,0,0,103,109,1,0,0,0,104,106,5,39,0,0,105,104,1,0,0,0,105,106,1,
-        0,0,0,106,107,1,0,0,0,107,110,5,40,0,0,108,110,5,41,0,0,109,105,
+        62,63,5,0,0,1,63,1,1,0,0,0,64,65,7,0,0,0,65,66,5,32,0,0,66,68,5,
+        33,0,0,67,69,5,34,0,0,68,67,1,0,0,0,68,69,1,0,0,0,69,71,1,0,0,0,
+        70,72,5,35,0,0,71,70,1,0,0,0,71,72,1,0,0,0,72,74,1,0,0,0,73,75,5,
+        24,0,0,74,73,1,0,0,0,74,75,1,0,0,0,75,77,1,0,0,0,76,78,5,25,0,0,
+        77,76,1,0,0,0,77,78,1,0,0,0,78,80,1,0,0,0,79,81,5,26,0,0,80,79,1,
+        0,0,0,80,81,1,0,0,0,81,83,1,0,0,0,82,84,5,27,0,0,83,82,1,0,0,0,83,
+        84,1,0,0,0,84,86,1,0,0,0,85,87,5,36,0,0,86,85,1,0,0,0,86,87,1,0,
+        0,0,87,89,1,0,0,0,88,90,5,37,0,0,89,88,1,0,0,0,89,90,1,0,0,0,90,
+        92,1,0,0,0,91,93,5,38,0,0,92,91,1,0,0,0,92,93,1,0,0,0,93,95,1,0,
+        0,0,94,96,5,39,0,0,95,94,1,0,0,0,95,96,1,0,0,0,96,102,1,0,0,0,97,
+        99,5,40,0,0,98,97,1,0,0,0,98,99,1,0,0,0,99,100,1,0,0,0,100,103,5,
+        41,0,0,101,103,5,42,0,0,102,98,1,0,0,0,102,101,1,0,0,0,102,103,1,
+        0,0,0,103,109,1,0,0,0,104,106,5,40,0,0,105,104,1,0,0,0,105,106,1,
+        0,0,0,106,107,1,0,0,0,107,110,5,41,0,0,108,110,5,42,0,0,109,105,
         1,0,0,0,109,108,1,0,0,0,109,110,1,0,0,0,110,112,1,0,0,0,111,113,
-        5,42,0,0,112,111,1,0,0,0,112,113,1,0,0,0,113,115,1,0,0,0,114,116,
-        5,43,0,0,115,114,1,0,0,0,115,116,1,0,0,0,116,118,1,0,0,0,117,119,
-        5,27,0,0,118,117,1,0,0,0,118,119,1,0,0,0,119,121,1,0,0,0,120,122,
-        5,28,0,0,121,120,1,0,0,0,121,122,1,0,0,0,122,124,1,0,0,0,123,125,
-        5,29,0,0,124,123,1,0,0,0,124,125,1,0,0,0,125,127,1,0,0,0,126,128,
-        5,30,0,0,127,126,1,0,0,0,127,128,1,0,0,0,128,130,1,0,0,0,129,131,
-        5,44,0,0,130,129,1,0,0,0,130,131,1,0,0,0,131,133,1,0,0,0,132,134,
-        5,45,0,0,133,132,1,0,0,0,133,134,1,0,0,0,134,136,1,0,0,0,135,137,
-        5,46,0,0,136,135,1,0,0,0,136,137,1,0,0,0,137,139,1,0,0,0,138,140,
-        5,47,0,0,139,138,1,0,0,0,139,140,1,0,0,0,140,142,1,0,0,0,141,143,
-        5,48,0,0,142,141,1,0,0,0,142,143,1,0,0,0,143,145,1,0,0,0,144,146,
-        5,49,0,0,145,144,1,0,0,0,145,146,1,0,0,0,146,147,1,0,0,0,147,149,
-        5,51,0,0,148,150,5,19,0,0,149,148,1,0,0,0,149,150,1,0,0,0,150,3,
+        5,43,0,0,112,111,1,0,0,0,112,113,1,0,0,0,113,115,1,0,0,0,114,116,
+        5,44,0,0,115,114,1,0,0,0,115,116,1,0,0,0,116,118,1,0,0,0,117,119,
+        5,28,0,0,118,117,1,0,0,0,118,119,1,0,0,0,119,121,1,0,0,0,120,122,
+        5,29,0,0,121,120,1,0,0,0,121,122,1,0,0,0,122,124,1,0,0,0,123,125,
+        5,30,0,0,124,123,1,0,0,0,124,125,1,0,0,0,125,127,1,0,0,0,126,128,
+        5,31,0,0,127,126,1,0,0,0,127,128,1,0,0,0,128,130,1,0,0,0,129,131,
+        5,45,0,0,130,129,1,0,0,0,130,131,1,0,0,0,131,133,1,0,0,0,132,134,
+        5,46,0,0,133,132,1,0,0,0,133,134,1,0,0,0,134,136,1,0,0,0,135,137,
+        5,47,0,0,136,135,1,0,0,0,136,137,1,0,0,0,137,139,1,0,0,0,138,140,
+        5,48,0,0,139,138,1,0,0,0,139,140,1,0,0,0,140,142,1,0,0,0,141,143,
+        5,49,0,0,142,141,1,0,0,0,142,143,1,0,0,0,143,145,1,0,0,0,144,146,
+        5,50,0,0,145,144,1,0,0,0,145,146,1,0,0,0,146,147,1,0,0,0,147,149,
+        5,52,0,0,148,150,5,19,0,0,149,148,1,0,0,0,149,150,1,0,0,0,150,3,
         1,0,0,0,151,152,5,10,0,0,152,153,3,16,8,0,153,157,3,16,8,0,154,156,
         3,18,9,0,155,154,1,0,0,0,156,159,1,0,0,0,157,155,1,0,0,0,157,158,
         1,0,0,0,158,163,1,0,0,0,159,157,1,0,0,0,160,162,3,20,10,0,161,160,
@@ -115,22 +115,23 @@ class SparkyNPKParser ( Parser ):
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "'w2'", "'w3'", "'w4'", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "<INVALID>", "<INVALID>", "'Volume'", 
-                     "'Fit RMS %'" ]
+                     "<INVALID>", "'w2'", "'w3'", "'w4'", "<INVALID>", "<INVALID>", 
+                     "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                     "'Volume'", "'Fit RMS %'" ]
 
     symbolicNames = [ "<INVALID>", "Assignment", "W1", "Integer", "Float", 
                       "Real", "Real_vol", "SHARP_COMMENT", "EXCLM_COMMENT", 
                       "SMCLN_COMMENT", "Assignment_2d_ex", "Assignment_3d_ex", 
                       "Assignment_4d_ex", "Note_2d_ex", "Note_3d_ex", "Note_4d_ex", 
                       "Note_ex", "Simple_name", "SPACE", "RETURN", "ENCLOSE_COMMENT", 
-                      "SECTION_COMMENT", "LINE_COMMENT", "W1_Hz_LA", "W2_Hz_LA", 
-                      "W3_Hz_LA", "W4_Hz_LA", "Lw1_Hz_LA", "Lw2_Hz_LA", 
-                      "Lw3_Hz_LA", "Lw4_Hz_LA", "W1_LA", "W2_LA", "W3_LA", 
-                      "W4_LA", "Dev_w1_LA", "Dev_w2_LA", "Dev_w3_LA", "Dev_w4_LA", 
-                      "Dummy_H_LA", "Height_LA", "Volume_LA", "Dummy_Rms_LA", 
-                      "S_N_LA", "Atom1_LA", "Atom2_LA", "Atom3_LA", "Atom4_LA", 
-                      "Distance_LA", "Note_LA", "SPACE_LA", "RETURN_LA" ]
+                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
+                      "W1_Hz_LA", "W2_Hz_LA", "W3_Hz_LA", "W4_Hz_LA", "Lw1_Hz_LA", 
+                      "Lw2_Hz_LA", "Lw3_Hz_LA", "Lw4_Hz_LA", "W1_LA", "W2_LA", 
+                      "W3_LA", "W4_LA", "Dev_w1_LA", "Dev_w2_LA", "Dev_w3_LA", 
+                      "Dev_w4_LA", "Dummy_H_LA", "Height_LA", "Volume_LA", 
+                      "Dummy_Rms_LA", "S_N_LA", "Atom1_LA", "Atom2_LA", 
+                      "Atom3_LA", "Atom4_LA", "Distance_LA", "Note_LA", 
+                      "SPACE_LA", "RETURN_LA" ]
 
     RULE_sparky_npk = 0
     RULE_data_label = 1
@@ -169,37 +170,38 @@ class SparkyNPKParser ( Parser ):
     SPACE=18
     RETURN=19
     ENCLOSE_COMMENT=20
-    SECTION_COMMENT=21
-    LINE_COMMENT=22
-    W1_Hz_LA=23
-    W2_Hz_LA=24
-    W3_Hz_LA=25
-    W4_Hz_LA=26
-    Lw1_Hz_LA=27
-    Lw2_Hz_LA=28
-    Lw3_Hz_LA=29
-    Lw4_Hz_LA=30
-    W1_LA=31
-    W2_LA=32
-    W3_LA=33
-    W4_LA=34
-    Dev_w1_LA=35
-    Dev_w2_LA=36
-    Dev_w3_LA=37
-    Dev_w4_LA=38
-    Dummy_H_LA=39
-    Height_LA=40
-    Volume_LA=41
-    Dummy_Rms_LA=42
-    S_N_LA=43
-    Atom1_LA=44
-    Atom2_LA=45
-    Atom3_LA=46
-    Atom4_LA=47
-    Distance_LA=48
-    Note_LA=49
-    SPACE_LA=50
-    RETURN_LA=51
+    CSTYLE_COMMENT=21
+    SECTION_COMMENT=22
+    LINE_COMMENT=23
+    W1_Hz_LA=24
+    W2_Hz_LA=25
+    W3_Hz_LA=26
+    W4_Hz_LA=27
+    Lw1_Hz_LA=28
+    Lw2_Hz_LA=29
+    Lw3_Hz_LA=30
+    Lw4_Hz_LA=31
+    W1_LA=32
+    W2_LA=33
+    W3_LA=34
+    W4_LA=35
+    Dev_w1_LA=36
+    Dev_w2_LA=37
+    Dev_w3_LA=38
+    Dev_w4_LA=39
+    Dummy_H_LA=40
+    Height_LA=41
+    Volume_LA=42
+    Dummy_Rms_LA=43
+    S_N_LA=44
+    Atom1_LA=45
+    Atom2_LA=46
+    Atom3_LA=47
+    Atom4_LA=48
+    Distance_LA=49
+    Note_LA=50
+    SPACE_LA=51
+    RETURN_LA=52
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -589,7 +591,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 68
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==33:
+            if _la==34:
                 self.state = 67
                 self.match(SparkyNPKParser.W3_LA)
 
@@ -597,7 +599,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 71
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==34:
+            if _la==35:
                 self.state = 70
                 self.match(SparkyNPKParser.W4_LA)
 
@@ -605,7 +607,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 74
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==23:
+            if _la==24:
                 self.state = 73
                 self.match(SparkyNPKParser.W1_Hz_LA)
 
@@ -613,7 +615,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 77
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==24:
+            if _la==25:
                 self.state = 76
                 self.match(SparkyNPKParser.W2_Hz_LA)
 
@@ -621,7 +623,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 80
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==25:
+            if _la==26:
                 self.state = 79
                 self.match(SparkyNPKParser.W3_Hz_LA)
 
@@ -629,7 +631,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 83
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==26:
+            if _la==27:
                 self.state = 82
                 self.match(SparkyNPKParser.W4_Hz_LA)
 
@@ -637,7 +639,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 86
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==35:
+            if _la==36:
                 self.state = 85
                 self.match(SparkyNPKParser.Dev_w1_LA)
 
@@ -645,7 +647,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 89
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==36:
+            if _la==37:
                 self.state = 88
                 self.match(SparkyNPKParser.Dev_w2_LA)
 
@@ -653,7 +655,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 92
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==37:
+            if _la==38:
                 self.state = 91
                 self.match(SparkyNPKParser.Dev_w3_LA)
 
@@ -661,7 +663,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 95
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==38:
+            if _la==39:
                 self.state = 94
                 self.match(SparkyNPKParser.Dev_w4_LA)
 
@@ -673,7 +675,7 @@ class SparkyNPKParser ( Parser ):
                 self.state = 98
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==39:
+                if _la==40:
                     self.state = 97
                     self.match(SparkyNPKParser.Dummy_H_LA)
 
@@ -689,11 +691,11 @@ class SparkyNPKParser ( Parser ):
             self.state = 109
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [39, 40]:
+            if token in [40, 41]:
                 self.state = 105
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==39:
+                if _la==40:
                     self.state = 104
                     self.match(SparkyNPKParser.Dummy_H_LA)
 
@@ -701,18 +703,18 @@ class SparkyNPKParser ( Parser ):
                 self.state = 107
                 self.match(SparkyNPKParser.Height_LA)
                 pass
-            elif token in [41]:
+            elif token in [42]:
                 self.state = 108
                 self.match(SparkyNPKParser.Volume_LA)
                 pass
-            elif token in [27, 28, 29, 30, 42, 43, 44, 45, 46, 47, 48, 49, 51]:
+            elif token in [28, 29, 30, 31, 43, 44, 45, 46, 47, 48, 49, 50, 52]:
                 pass
             else:
                 pass
             self.state = 112
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==42:
+            if _la==43:
                 self.state = 111
                 self.match(SparkyNPKParser.Dummy_Rms_LA)
 
@@ -720,7 +722,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 115
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==43:
+            if _la==44:
                 self.state = 114
                 self.match(SparkyNPKParser.S_N_LA)
 
@@ -728,7 +730,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 118
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==27:
+            if _la==28:
                 self.state = 117
                 self.match(SparkyNPKParser.Lw1_Hz_LA)
 
@@ -736,7 +738,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 121
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==28:
+            if _la==29:
                 self.state = 120
                 self.match(SparkyNPKParser.Lw2_Hz_LA)
 
@@ -744,7 +746,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 124
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==29:
+            if _la==30:
                 self.state = 123
                 self.match(SparkyNPKParser.Lw3_Hz_LA)
 
@@ -752,7 +754,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 127
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==30:
+            if _la==31:
                 self.state = 126
                 self.match(SparkyNPKParser.Lw4_Hz_LA)
 
@@ -760,7 +762,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 130
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==44:
+            if _la==45:
                 self.state = 129
                 self.match(SparkyNPKParser.Atom1_LA)
 
@@ -768,7 +770,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 133
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==45:
+            if _la==46:
                 self.state = 132
                 self.match(SparkyNPKParser.Atom2_LA)
 
@@ -776,7 +778,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 136
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==46:
+            if _la==47:
                 self.state = 135
                 self.match(SparkyNPKParser.Atom3_LA)
 
@@ -784,7 +786,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 139
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==47:
+            if _la==48:
                 self.state = 138
                 self.match(SparkyNPKParser.Atom4_LA)
 
@@ -792,7 +794,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 142
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==48:
+            if _la==49:
                 self.state = 141
                 self.match(SparkyNPKParser.Distance_LA)
 
@@ -800,7 +802,7 @@ class SparkyNPKParser ( Parser ):
             self.state = 145
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==49:
+            if _la==50:
                 self.state = 144
                 self.match(SparkyNPKParser.Note_LA)
 

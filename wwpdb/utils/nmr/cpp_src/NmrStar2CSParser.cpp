@@ -67,12 +67,12 @@ void nmrstar2csparserParserInitialize() {
       "Residue_author_seq_code", "Atom_name", "Atom_type", "Chem_shift_value", 
       "Chem_shift_value_error", "Chem_shift_ambiguity_code", "Integer", 
       "Float", "SHARP_COMMENT", "EXCLM_COMMENT", "SMCLN_COMMENT", "Simple_name", 
-      "Double_quote_string", "Single_quote_string", "SPACE", "RETURN", "SECTION_COMMENT", 
-      "LINE_COMMENT"
+      "Double_quote_string", "Single_quote_string", "SPACE", "RETURN", "CSTYLE_COMMENT", 
+      "SECTION_COMMENT", "LINE_COMMENT"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,27,127,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
+  	4,1,28,127,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
   	7,7,7,1,0,3,0,18,8,0,1,0,1,0,1,0,3,0,23,8,0,1,0,1,0,1,0,5,0,28,8,0,10,
   	0,12,0,31,9,0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,3,1,40,8,1,1,1,3,1,43,8,1,1,
   	1,1,1,3,1,47,8,1,1,1,4,1,50,8,1,11,1,12,1,51,1,1,3,1,55,8,1,1,1,4,1,58,

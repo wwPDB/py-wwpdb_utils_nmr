@@ -13,8 +13,8 @@ class  XeasyPROTParser : public antlr4::Parser {
 public:
   enum {
     Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, SMCLN_COMMENT = 5, 
-    Simple_name = 6, SPACE = 7, RETURN = 8, ENCLOSE_COMMENT = 9, SECTION_COMMENT = 10, 
-    LINE_COMMENT = 11
+    Simple_name = 6, SPACE = 7, RETURN = 8, ENCLOSE_COMMENT = 9, CSTYLE_COMMENT = 10, 
+    SECTION_COMMENT = 11, LINE_COMMENT = 12
   };
 
   enum {

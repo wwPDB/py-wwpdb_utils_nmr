@@ -16,7 +16,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.9"
+__version__ = "5.4.10"
 
 import codecs
 import copy
@@ -1600,6 +1600,14 @@ def get_prompt_file_format(line: str
     return None
 
 
+def is_pdb_mr_footer(line: str) -> bool:
+    """ Return whether a given string indicates public PDB-MR footer begins.
+    """
+
+    return 'Submitted Coord H atom name' in line or 'Entry H atom name' in line\
+        or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line
+
+
 class NmrDpMrSplitter:
     """ File splitter for public PDB-MR formatted restraint file.
     """
@@ -2477,7 +2485,7 @@ class NmrDpMrSplitter:
                             s = '. ' if _err.startswith('Do you') else ':\n'
                             err = err[:len_err] +\
                                 ("However, the error may be due to missing statement "
-                                 "(e.g. 'noe', 'restraint dihedral', 'sanisotropy') "
+                                 "(e.g. 'noe', 'restraint dihedral', 'sanisotropy', 'coupling') "
                                  f"at the beginning of {_err.strip().split(' ')[0]!r} "
                                  "and note that the statement should be ended with 'end' tag "
                                  if _err.lower().strip().startswith('class')
@@ -2587,12 +2595,14 @@ class NmrDpMrSplitter:
 
             if flags.has_rdc_origins:
 
-                hint = 'assign ( resid # and name OO ) ( resid # and name X ) ( resid # and name Y ) ( resid # and name Z ) "\
-                    "( segid $ and resid # and name $ ) ( segid $ and resid # and name $ ) #.# #.#'
+                hint = "assign ( resid # and name OO ) ( resid # and name Z ) ( resid # and name X ) ( resid # and name Y ) "\
+                    "( segid $ and resid # and name $ ) ( segid $ and resid # and name $ ) #.# #.#"
 
                 self.__report('content_mismatch', file_name,
                               f"The restraint file {file_name!r} may be a malformed XPLOR-NIH RDC restraint file. "
                               f"Tips for XPLOR-NIH RDC restraints: {hint!r} pattern must be present in the file. "
+                              "These restraints should be explicitly placed within a SANIsotoropy block; "
+                              "'sani {class <name>}? {coef <real>*3}? {assi <sel>*6 <real>*2}*n end'. "
                               "Did you accidentally select wrong format? Please re-upload the restraint file.")
 
                 flags.has_chem_shift = False
@@ -2692,7 +2702,7 @@ class NmrDpMrSplitter:
             fileListId += 1
 
             if file_type is None or file_type in ('nmr-star', 'nm-res-mr', 'nm-res-bar', 'nm-res-oth', 'nm-res-sax')\
-               or file_type.startswith('nm-pea'):
+               or file_type.startswith('nm-shi') or file_type.startswith('nm-pea'):
                 continue
 
             if (content_subtype is not None and 'dist_restraint' in content_subtype)\
@@ -3366,9 +3376,7 @@ class NmrDpMrSplitter:
                 if file_type in LINEAR_MR_FILE_TYPES:
                     with open(src_file, 'r', encoding='utf-8', errors='ignore') as ifh:
                         for line in ifh:
-                            if 'Submitted Coord H atom name' in line\
-                               or 'Entry H atom name' in line\
-                               or 'Start of MODEL' in line:
+                            if is_pdb_mr_footer(line):
                                 input_source.setItemValue('file_type', 'nm-res-mr')
                                 return self.extractPublicMrFileIntoLegacyMr()
 
@@ -3524,7 +3532,7 @@ class NmrDpMrSplitter:
                 mr_part_paths.append({'header': header_file})
                 mr_part_paths.append({'footer': footer_file})
 
-            has_mr_header = has_pdb_format = has_cif_format = has_str_format = has_cs_str = False
+            has_mr_header = has_sel_header = has_pdb_format = has_cif_format = has_str_format = has_cs_str = False
 
             try:
 
@@ -3561,11 +3569,13 @@ class NmrDpMrSplitter:
                                 in_header = False
                                 continue
 
-                        if PDB_MR_FILE_HEADER_PAT.match(line)\
-                           or SEL_MR_FILE_HEADER_PAT.match(line)\
+                        if PDB_MR_FILE_HEADER_PAT.match(line):
+                            has_mr_header = True
+
+                        if SEL_MR_FILE_HEADER_PAT.match(line)\
                            or SEL_PK_FILE_HEADER_PAT.match(line)\
                            or SEL_CS_FILE_HEADER_PAT.match(line):
-                            has_mr_header = True
+                            has_sel_header = True
 
                         # skip legacy PDB
                         if startsWithPdbRecord(line):
@@ -3599,9 +3609,7 @@ class NmrDpMrSplitter:
                                 has_cif_format = True
 
                         # skip MR footer
-                        if 'Submitted Coord H atom name' in line\
-                           or 'Entry H atom name' in line\
-                           or 'Start of MODEL' in line:
+                        if is_pdb_mr_footer(line):
                             fofh.write(line)
                             footer = True
                             continue
@@ -3689,7 +3697,6 @@ class NmrDpMrSplitter:
 
                 # split STAR and others
                 if has_str_format and not has_mr_header:
-
                     remediated = True
 
                     mrPath = self.testPathWithSuffix(os.path.splitext(src_file)[0], '-ignored.str', True)
@@ -3734,9 +3741,7 @@ class NmrDpMrSplitter:
                                     continue
 
                                 # skip MR footer
-                                if 'Submitted Coord H atom name' in line\
-                                   or 'Entry H atom name' in line\
-                                   or 'Start of MODEL' in line:
+                                if is_pdb_mr_footer(line):
                                     break
 
                                 ofh.write(line)
@@ -3901,7 +3906,6 @@ class NmrDpMrSplitter:
                         self.__reg.nefT.release()
 
                 elif has_cif_format and not has_mr_header:
-
                     remediated = True
 
                     mrPath = self.testPathWithSuffix(os.path.splitext(src_file)[0], '-ignored.cif', True)
@@ -3951,9 +3955,7 @@ class NmrDpMrSplitter:
                                             continue
 
                                 # skip MR footer
-                                if 'Submitted Coord H atom name' in line\
-                                   or 'Entry H atom name' in line\
-                                   or 'Start of MODEL' in line:
+                                if is_pdb_mr_footer(line):
                                     break
 
                                 ofh.write(line)
@@ -4329,7 +4331,7 @@ class NmrDpMrSplitter:
             mr_core_path = dst_file
 
             # has no MR header
-            if not has_mr_header:
+            if not has_mr_header and not has_sel_header:
 
                 dst_name_prefix = os.path.splitext(os.path.basename(dst_file))[0]
                 dst_file_list = [os.path.join(dir_path, div_name) for div_name in div_file_names

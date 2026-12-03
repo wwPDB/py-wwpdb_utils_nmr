@@ -539,6 +539,18 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitFor_condition(XplorMRParser::For_conditionContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitWhile_condition(XplorMRParser::While_conditionContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitAttribute_cw(XplorMRParser::Attribute_cwContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
 
 };
 

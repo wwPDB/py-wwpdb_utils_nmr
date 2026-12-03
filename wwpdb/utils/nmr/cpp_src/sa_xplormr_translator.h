@@ -143,6 +143,9 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     PyObject *Hbond_assign_loopContext_cls = NULL;
     PyObject *Hbond_db_assign_loopContext_cls = NULL;
     PyObject *Planar_group_loopContext_cls = NULL;
+    PyObject *For_conditionContext_cls = NULL;
+    PyObject *While_conditionContext_cls = NULL;
+    PyObject *Attribute_cwContext_cls = NULL;
 
     public:
     SA_XplorMRTranslator(speedy_antlr::Translator *translator);
@@ -408,5 +411,11 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     antlrcpp::Any visitHbond_db_assign_loop(XplorMRParser::Hbond_db_assign_loopContext *ctx);
 
     antlrcpp::Any visitPlanar_group_loop(XplorMRParser::Planar_group_loopContext *ctx);
+
+    antlrcpp::Any visitFor_condition(XplorMRParser::For_conditionContext *ctx);
+
+    antlrcpp::Any visitWhile_condition(XplorMRParser::While_conditionContext *ctx);
+
+    antlrcpp::Any visitAttribute_cw(XplorMRParser::Attribute_cwContext *ctx);
 
 };

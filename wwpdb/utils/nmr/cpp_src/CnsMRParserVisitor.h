@@ -181,6 +181,12 @@ public:
 
     virtual std::any visitPlane_group_loop(CnsMRParser::Plane_group_loopContext *context) = 0;
 
+    virtual std::any visitFor_condition(CnsMRParser::For_conditionContext *context) = 0;
+
+    virtual std::any visitWhile_condition(CnsMRParser::While_conditionContext *context) = 0;
+
+    virtual std::any visitAttribute_cw(CnsMRParser::Attribute_cwContext *context) = 0;
+
 
 };
 

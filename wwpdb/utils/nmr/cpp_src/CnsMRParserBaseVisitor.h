@@ -339,6 +339,18 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitFor_condition(CnsMRParser::For_conditionContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitWhile_condition(CnsMRParser::While_conditionContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitAttribute_cw(CnsMRParser::Attribute_cwContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
 
 };
 

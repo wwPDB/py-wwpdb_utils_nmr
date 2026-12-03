@@ -714,6 +714,9 @@ class BaseStackedMRParserListener():
 
     # control
     evaluateFor = {}
+    evaluateWhileEnd = {}
+    loopSymbolName = None
+    attributeWhileEnd = []
 
     # Hydrogen bond database restraint
     donor_columnSel = -1

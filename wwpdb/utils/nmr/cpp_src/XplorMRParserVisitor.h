@@ -281,6 +281,12 @@ public:
 
     virtual std::any visitPlanar_group_loop(XplorMRParser::Planar_group_loopContext *context) = 0;
 
+    virtual std::any visitFor_condition(XplorMRParser::For_conditionContext *context) = 0;
+
+    virtual std::any visitWhile_condition(XplorMRParser::While_conditionContext *context) = 0;
+
+    virtual std::any visitAttribute_cw(XplorMRParser::Attribute_cwContext *context) = 0;
+
 
 };
 

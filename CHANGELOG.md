@@ -1,3 +1,35 @@
+# Changes from 5.4.10 to 5.4.11
+
+## DAOTHER-7829 / 9785: performance and memory
+- **Atom-name mapping from the internal upload files** (`AlignUtil.retrieveAtomNameMappingFromInternal()`):
+  - The coordinate search was a linear scan per atom. It is now a lookup indexed by (x, y, z), which keeps the first match, as the scan did. `retrieveAtomNameMappingFromRevisions()` uses the same index.
+  - A `None` result is now cached. `write_as_pickle()` drops `None`, so before this fix the search and the parse of the internal files were redone in every workflow operation (about 16 s per operation for 6ccx).
+- **Atom-selection dedup** in the XPLOR-NIH, CNS, CHARMM, SCHRODINGER and peak-list listeners:
+  - The new `uniqueAtomDicts()` and `AtomIndex` (`mr/ParserListenerUtil.py`) bucket atoms by (`chain_id`, `seq_id`, `atom_id`, `auth_atom_id`). Before, they built a frozenset of every atom dictionary.
+  - Results are identical. When the bucket keys collide, `uniqueAtomDicts()` falls back to the original expression.
+  - `appendUniqueAtoms()` uses `AtomIndex` too.
+- **`NmrVrptUtility`: cache hits no longer parse their inputs.**
+  - The coordinate and NMR-STAR files are parsed only when no cached results match their digests. This covers both the path input and the pynmrstar-object input.
+  - For 6ccx, a cache hit takes 0.2 s instead of 5.8 s, and peak RSS drops from 292 MB to 187 MB.
+  - Fixed: on a cache hit of 'nmr-mr-validation', the result pickle file was not written. The operation stopped at `__validateDistanceRestraints()` because no coordinates were loaded.
+- Overall CPU time is down 32% for 6ccx (192 s to 130 s) and 18% for 6pts. All outputs are byte-identical.
+
+## DAOTHER-7829 / 8905: restraint remediation
+- **XPLOR-NIH / CNS:**
+  - The `WHILE` control statement can now be parsed, using a new 'loop_symbol_abs_step' reparsing request (2k5z). The `WHILE` conditional expression allows only integer variables, which fits the common use of defining a series of dihedral-angle restraints for nucleic acids.
+  - A symbol name may be used for the exponent value in dihedral-angle restraints (1snj).
+- **CHARMM:** fixed a `TypeError` raised while processing dihedral-angle restraints (1bp8).
+- **XPLOR-NIH / CNS / CHARMM / SCHRODINGER lexers:** the rules for `Simple_names` (strings that contain a wildcard) and for comments are now consistent across the four lexers (5xi1, 2ms6, 1bp8).
+- **Comments:**
+  - BARE MR and BARE CS ignore comments that start with a semicolon (1bmf).
+  - CYANA restraints ignore comments that start with '>#' or '<#' (1fb9).
+- **TALOS:** the parser grammar was relaxed (2l0x).
+- **Public PDB-MR splitting:** a footer that starts with 'There are no H atom coordinates' is now recognized (1cfg, 1tcp).
+
+## Other
+- README: updated the description of `nm-res-bar`.
+- Python and C++ lexers and parsers were regenerated for the grammar changes above.
+
 # Changes from 5.4.9 to 5.4.10
 
 ## DAOTHER-9785: standalone conversion service / bmrbdep

@@ -808,7 +808,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
     def enterDihedral_statement(self, ctx: CharmmMRParser.Dihedral_statementContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CharmmMRParser#dihedral_statement.
         """
-        
+
         if ctx.Force():
             self.force = self.getNumber_s(ctx.number_s())
 

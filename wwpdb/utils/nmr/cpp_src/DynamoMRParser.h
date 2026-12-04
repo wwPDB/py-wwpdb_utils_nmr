@@ -962,13 +962,13 @@ public:
     antlr4::tree::TerminalNode *Dist();
     antlr4::tree::TerminalNode *S2();
     antlr4::tree::TerminalNode *Count();
-    antlr4::tree::TerminalNode *Cs_count();
     antlr4::tree::TerminalNode *Class();
     antlr4::tree::TerminalNode *RETURN_VA();
     antlr4::tree::TerminalNode *Format();
     std::vector<antlr4::tree::TerminalNode *> Format_code();
     antlr4::tree::TerminalNode* Format_code(size_t i);
     antlr4::tree::TerminalNode *RETURN_FO();
+    antlr4::tree::TerminalNode *Cs_count();
     std::vector<Talos_restraintContext *> talos_restraint();
     Talos_restraintContext* talos_restraint(size_t i);
 

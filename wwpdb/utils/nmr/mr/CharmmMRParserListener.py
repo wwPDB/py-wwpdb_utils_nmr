@@ -332,6 +332,9 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if self.createSfDict and sf is not None and isinstance(memberId, int) and memberId == 1:
                 sf['loop'].data[-1] = resetMemberId(self.cur_subtype, sf['loop'].data[-1])
 
+        except IndexError:
+            self.distRestraints -= 1
+
         finally:
             self.numberSelection.clear()
 
@@ -475,6 +478,9 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
             if self.createSfDict and sf is not None and isinstance(combinationId, int) and combinationId == 1:
                 sf['loop'].data[-1] = resetCombinationId(self.cur_subtype, sf['loop'].data[-1])
+
+        except IndexError:
+            self.dihedRestraints -= 1
 
         finally:
             self.numberSelection.clear()

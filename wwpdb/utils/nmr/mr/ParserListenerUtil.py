@@ -5204,10 +5204,15 @@ def hasIntraChainRestraint(atomSelectionSet: List[List[dict]]
         @return: whether intra-chain distance restraints, representative set of chain_id
     """
 
-    for atom1, atom2 in itertools.product(atomSelectionSet[0],
-                                          atomSelectionSet[1]):
-        if atom1['chain_id'] == atom2['chain_id']:
-            return True, getRepIntraChainIds(atomSelectionSet)
+    try:
+
+        for atom1, atom2 in itertools.product(atomSelectionSet[0],
+                                              atomSelectionSet[1]):
+            if atom1['chain_id'] == atom2['chain_id']:
+                return True, getRepIntraChainIds(atomSelectionSet)
+
+    except IndexError:
+        pass
 
     return False, None
 
@@ -5216,10 +5221,15 @@ def hasInterChainRestraint(atomSelectionSet: List[List[dict]]) -> bool:
     """ Return whether there are inter-chain distance restraints in the atom selection.
     """
 
-    for atom1, atom2 in itertools.product(atomSelectionSet[0],
-                                          atomSelectionSet[1]):
-        if atom1['chain_id'] != atom2['chain_id']:
-            return True
+    try:
+
+        for atom1, atom2 in itertools.product(atomSelectionSet[0],
+                                              atomSelectionSet[1]):
+            if atom1['chain_id'] != atom2['chain_id']:
+                return True
+
+    except IndexError:
+        pass
 
     return False
 
@@ -5229,15 +5239,21 @@ def getRepIntraChainIds(atomSelectionSet: List[List[dict]]) -> Set[str]:
     """
 
     intraChainIds = set()
-    for atom1, atom2 in itertools.product(atomSelectionSet[0],
-                                          atomSelectionSet[1]):
-        if atom1['chain_id'] == atom2['chain_id']:
-            intraChainIds.add(atom1['chain_id'])
 
-    if len(intraChainIds) > MAX_MAG_IDENT_ASYM_ID:
-        for chainId in LARGE_ASYM_ID:
-            if chainId in intraChainIds:
-                return {chainId}
+    try:
+
+        for atom1, atom2 in itertools.product(atomSelectionSet[0],
+                                              atomSelectionSet[1]):
+            if atom1['chain_id'] == atom2['chain_id']:
+                intraChainIds.add(atom1['chain_id'])
+
+        if len(intraChainIds) > MAX_MAG_IDENT_ASYM_ID:
+            for chainId in LARGE_ASYM_ID:
+                if chainId in intraChainIds:
+                    return {chainId}
+
+    except IndexError:
+        pass
 
     return intraChainIds
 

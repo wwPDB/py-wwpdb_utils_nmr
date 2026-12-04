@@ -217,7 +217,7 @@ dihedral_statement:
 	Print_any;
 
 dihedral_assign:
-	Assign selection selection selection selection number number number Integer;
+	Assign selection selection selection selection number number number integer;
 
 /* XPLOR-NIH: Residual Dipolar Couplings - Syntax (SANI - Susceptibility anisotropy)
  See also https://nmr.cit.nih.gov/xplor-nih/xplorMan/node418.html
@@ -796,6 +796,9 @@ vector_3d:
 
 /* number expression in assign */
 number:	Real | Integer | Symbol_name;
+
+/* integer expression in assign */
+integer: Integer | Symbol_name;
 
 /* number expression in factor */
 number_f:

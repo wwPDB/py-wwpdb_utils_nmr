@@ -133,6 +133,8 @@ public:
 
     virtual std::any visitNumber(CnsMRParser::NumberContext *context) = 0;
 
+    virtual std::any visitInteger(CnsMRParser::IntegerContext *context) = 0;
+
     virtual std::any visitNumber_f(CnsMRParser::Number_fContext *context) = 0;
 
     virtual std::any visitNumber_s(CnsMRParser::Number_sContext *context) = 0;

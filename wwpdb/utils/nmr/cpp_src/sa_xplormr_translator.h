@@ -112,6 +112,7 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     PyObject *TermContext_cls = NULL;
     PyObject *FactorContext_cls = NULL;
     PyObject *NumberContext_cls = NULL;
+    PyObject *IntegerContext_cls = NULL;
     PyObject *Number_fContext_cls = NULL;
     PyObject *Number_sContext_cls = NULL;
     PyObject *Number_aContext_cls = NULL;
@@ -349,6 +350,8 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     antlrcpp::Any visitFactor(XplorMRParser::FactorContext *ctx);
 
     antlrcpp::Any visitNumber(XplorMRParser::NumberContext *ctx);
+
+    antlrcpp::Any visitInteger(XplorMRParser::IntegerContext *ctx);
 
     antlrcpp::Any visitNumber_f(XplorMRParser::Number_fContext *ctx);
 

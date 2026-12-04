@@ -415,6 +415,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitInteger(XplorMRParser::IntegerContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitNumber_f(XplorMRParser::Number_fContext *ctx) override {
     return visitChildren(ctx);
   }

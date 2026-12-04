@@ -115,17 +115,18 @@ public:
     RuleHbond_db_statement = 90, RuleHbond_db_assign = 91, RuleNcs_restraint = 92, 
     RuleNcs_statement = 93, RuleNcs_group_statement = 94, RuleSelection = 95, 
     RuleSelection_expression = 96, RuleTerm = 97, RuleFactor = 98, RuleNumber = 99, 
-    RuleNumber_f = 100, RuleNumber_s = 101, RuleNumber_a = 102, RuleClassification = 103, 
-    RuleClass_name = 104, RuleFlag_statement = 105, RuleVector_statement = 106, 
-    RuleVector_mode = 107, RuleVector_expression = 108, RuleVector_operation = 109, 
-    RuleVflc = 110, RuleVector_func_call = 111, RuleVector_show_property = 112, 
-    RuleEvaluate_statement = 113, RuleEvaluate_operation = 114, RulePatch_statement = 115, 
-    RuleParameter_setting = 116, RuleParameter_statement = 117, RuleNoe_assign_loop = 118, 
-    RuleDihedral_assign_loop = 119, RuleSani_assign_loop = 120, RuleXadc_assign_loop = 121, 
-    RuleCoup_assign_loop = 122, RuleCarbon_shift_assign_loop = 123, RuleColl_assign_loop = 124, 
-    RuleCsa_assign_loop = 125, RulePre_assign_loop = 126, RulePcs_assign_loop = 127, 
-    RuleHbond_assign_loop = 128, RuleHbond_db_assign_loop = 129, RulePlanar_group_loop = 130, 
-    RuleFor_condition = 131, RuleWhile_condition = 132, RuleAttribute_cw = 133
+    RuleInteger = 100, RuleNumber_f = 101, RuleNumber_s = 102, RuleNumber_a = 103, 
+    RuleClassification = 104, RuleClass_name = 105, RuleFlag_statement = 106, 
+    RuleVector_statement = 107, RuleVector_mode = 108, RuleVector_expression = 109, 
+    RuleVector_operation = 110, RuleVflc = 111, RuleVector_func_call = 112, 
+    RuleVector_show_property = 113, RuleEvaluate_statement = 114, RuleEvaluate_operation = 115, 
+    RulePatch_statement = 116, RuleParameter_setting = 117, RuleParameter_statement = 118, 
+    RuleNoe_assign_loop = 119, RuleDihedral_assign_loop = 120, RuleSani_assign_loop = 121, 
+    RuleXadc_assign_loop = 122, RuleCoup_assign_loop = 123, RuleCarbon_shift_assign_loop = 124, 
+    RuleColl_assign_loop = 125, RuleCsa_assign_loop = 126, RulePre_assign_loop = 127, 
+    RulePcs_assign_loop = 128, RuleHbond_assign_loop = 129, RuleHbond_db_assign_loop = 130, 
+    RulePlanar_group_loop = 131, RuleFor_condition = 132, RuleWhile_condition = 133, 
+    RuleAttribute_cw = 134
   };
 
   explicit XplorMRParser(antlr4::TokenStream *input);
@@ -245,6 +246,7 @@ public:
   class TermContext;
   class FactorContext;
   class NumberContext;
+  class IntegerContext;
   class Number_fContext;
   class Number_sContext;
   class Number_aContext;
@@ -951,7 +953,7 @@ public:
     SelectionContext* selection(size_t i);
     std::vector<NumberContext *> number();
     NumberContext* number(size_t i);
-    antlr4::tree::TerminalNode *Integer();
+    IntegerContext *integer();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -2474,6 +2476,20 @@ public:
   };
 
   NumberContext* number();
+
+  class  IntegerContext : public antlr4::ParserRuleContext {
+  public:
+    IntegerContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Integer();
+    antlr4::tree::TerminalNode *Symbol_name();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  IntegerContext* integer();
 
   class  Number_fContext : public antlr4::ParserRuleContext {
   public:

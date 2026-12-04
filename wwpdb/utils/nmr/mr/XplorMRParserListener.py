@@ -1476,20 +1476,21 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
         self.in_noe = False
 
-    def exitDihedral_assign(self, ctx: XplorMRParser.Dihedral_assignContext):
+    def exitDihedral_assign(self, ctx: XplorMRParser.Dihedral_assignContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by XplorMRParser#dihedral_assign.
         """
 
         try:
 
-            if len(self.numberSelection) == 0 or None in self.numberSelection:
+            if len(self.numberSelection) == 0 or len(self.integerSelection) == 0\
+               or None in self.numberSelection or None in self.integerSelection:
                 self.dihedRestraints -= 1
                 return
 
             energyConst = self.numberSelection[0]
             target = self.numberSelection[1]
             delta = abs(self.numberSelection[2])
-            exponent = int(str(ctx.Integer()))
+            exponent = self.integerSelection[0]
 
             if energyConst <= 0.0:
                 self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
@@ -1632,6 +1633,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.integerSelection.clear()
 
     def enterSani_statement(self, ctx: XplorMRParser.Sani_statementContext):
         """ Enter a parse tree produced by XplorMRParser#sani_statement.
@@ -8875,6 +8877,29 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
         else:
             self.numberSelection.append(None)
+
+    def enterInteger(self, ctx: XplorMRParser.IntegerContext):  # pylint: disable=unused-argument
+        """ Enter a parse tree produced by XplorMRParser#integer.
+        """
+
+    def exitInteger(self, ctx: XplorMRParser.IntegerContext):
+        """ Exit a parse tree produced by XplorMRParser#integer.
+        """
+
+        if ctx.Integer():
+            self.integerSelection.append(int(str(ctx.Integer())))
+
+        elif ctx.Symbol_name():
+            symbol_name = str(ctx.Symbol_name())
+            if symbol_name in self.evaluate:
+                self.integerSelection.append(int(self.evaluate[symbol_name]))
+            else:
+                self.f.append(f"[Unsupported data] {self.getCurrentRestraint()}"
+                              f"The symbol {symbol_name!r} is not defined.")
+                self.integerSelection.append(None)
+
+        else:
+            self.integerSelection.append(None)
 
     def enterNumber_f(self, ctx: XplorMRParser.Number_fContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by XplorMRParser#number_f.

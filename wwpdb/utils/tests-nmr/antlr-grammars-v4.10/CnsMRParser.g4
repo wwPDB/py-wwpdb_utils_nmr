@@ -164,7 +164,7 @@ dihedral_statement:
 	Print_any;
 
 dihedral_assign:
-	Assign selection selection selection selection number number number Integer;
+	Assign selection selection selection selection number number number integer;
 
 /* CNS: Plane restraints - Syntax - restraints/plane
  See also https://www.mrc-lmb.cam.ac.uk/public/xtal/doc/cns/cns_1.3/syntax_manual/frame.html
@@ -444,6 +444,9 @@ vector_3d:
 
 /* number expression in assign */
 number:	Real | Integer | Symbol_name;
+
+/* integer expression in assign */
+integer: Integer | Symbol_name;
 
 /* number expression in factor */
 number_f:

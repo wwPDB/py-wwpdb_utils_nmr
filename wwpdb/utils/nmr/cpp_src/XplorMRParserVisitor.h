@@ -219,6 +219,8 @@ public:
 
     virtual std::any visitNumber(XplorMRParser::NumberContext *context) = 0;
 
+    virtual std::any visitInteger(XplorMRParser::IntegerContext *context) = 0;
+
     virtual std::any visitNumber_f(XplorMRParser::Number_fContext *context) = 0;
 
     virtual std::any visitNumber_s(XplorMRParser::Number_sContext *context) = 0;

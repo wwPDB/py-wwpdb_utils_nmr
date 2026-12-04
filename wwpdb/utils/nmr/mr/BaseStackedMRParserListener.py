@@ -700,6 +700,9 @@ class BaseStackedMRParserListener():
     # collection of number selection
     numberSelection = []
 
+    # collection of integer selection
+    integerSelection = []
+
     # collection of number selection in factor
     numberFSelection = []
 

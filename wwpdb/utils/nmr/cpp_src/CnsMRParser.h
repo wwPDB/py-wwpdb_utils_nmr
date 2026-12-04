@@ -91,15 +91,15 @@ public:
     RuleAngle_db_statement = 47, RuleAngle_db_assign = 48, RuleNcs_restraint = 49, 
     RuleNcs_statement = 50, RuleNcs_group_statement = 51, RuleSelection = 52, 
     RuleSelection_expression = 53, RuleTerm = 54, RuleFactor = 55, RuleNumber = 56, 
-    RuleNumber_f = 57, RuleNumber_s = 58, RuleNumber_a = 59, RuleClassification = 60, 
-    RuleClass_name = 61, RuleFlag_statement = 62, RuleVector_statement = 63, 
-    RuleVector_mode = 64, RuleVector_expression = 65, RuleVector_operation = 66, 
-    RuleVflc = 67, RuleVector_func_call = 68, RuleVector_show_property = 69, 
-    RuleEvaluate_statement = 70, RuleEvaluate_operation = 71, RulePatch_statement = 72, 
-    RuleParameter_setting = 73, RuleParameter_statement = 74, RuleNoe_assign_loop = 75, 
-    RuleDihedral_assign_loop = 76, RuleSani_assign_loop = 77, RuleCoup_assign_loop = 78, 
-    RuleCarbon_shift_assign_loop = 79, RulePlane_group_loop = 80, RuleFor_condition = 81, 
-    RuleWhile_condition = 82, RuleAttribute_cw = 83
+    RuleInteger = 57, RuleNumber_f = 58, RuleNumber_s = 59, RuleNumber_a = 60, 
+    RuleClassification = 61, RuleClass_name = 62, RuleFlag_statement = 63, 
+    RuleVector_statement = 64, RuleVector_mode = 65, RuleVector_expression = 66, 
+    RuleVector_operation = 67, RuleVflc = 68, RuleVector_func_call = 69, 
+    RuleVector_show_property = 70, RuleEvaluate_statement = 71, RuleEvaluate_operation = 72, 
+    RulePatch_statement = 73, RuleParameter_setting = 74, RuleParameter_statement = 75, 
+    RuleNoe_assign_loop = 76, RuleDihedral_assign_loop = 77, RuleSani_assign_loop = 78, 
+    RuleCoup_assign_loop = 79, RuleCarbon_shift_assign_loop = 80, RulePlane_group_loop = 81, 
+    RuleFor_condition = 82, RuleWhile_condition = 83, RuleAttribute_cw = 84
   };
 
   explicit CnsMRParser(antlr4::TokenStream *input);
@@ -176,6 +176,7 @@ public:
   class TermContext;
   class FactorContext;
   class NumberContext;
+  class IntegerContext;
   class Number_fContext;
   class Number_sContext;
   class Number_aContext;
@@ -640,7 +641,7 @@ public:
     SelectionContext* selection(size_t i);
     std::vector<NumberContext *> number();
     NumberContext* number(size_t i);
-    antlr4::tree::TerminalNode *Integer();
+    IntegerContext *integer();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -1453,6 +1454,20 @@ public:
   };
 
   NumberContext* number();
+
+  class  IntegerContext : public antlr4::ParserRuleContext {
+  public:
+    IntegerContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Integer();
+    antlr4::tree::TerminalNode *Symbol_name();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  IntegerContext* integer();
 
   class  Number_fContext : public antlr4::ParserRuleContext {
   public:

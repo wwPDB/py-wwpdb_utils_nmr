@@ -243,6 +243,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitInteger(CnsMRParser::IntegerContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitNumber_f(CnsMRParser::Number_fContext *ctx) override {
     return visitChildren(ctx);
   }

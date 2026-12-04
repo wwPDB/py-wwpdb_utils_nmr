@@ -68,6 +68,7 @@ SA_CnsMRTranslator::~SA_CnsMRTranslator() {
     Py_XDECREF(TermContext_cls);
     Py_XDECREF(FactorContext_cls);
     Py_XDECREF(NumberContext_cls);
+    Py_XDECREF(IntegerContext_cls);
     Py_XDECREF(Number_fContext_cls);
     Py_XDECREF(Number_sContext_cls);
     Py_XDECREF(Number_aContext_cls);
@@ -437,6 +438,12 @@ antlrcpp::Any SA_CnsMRTranslator::visitFactor(CnsMRParser::FactorContext *ctx){
 antlrcpp::Any SA_CnsMRTranslator::visitNumber(CnsMRParser::NumberContext *ctx){
     if(!NumberContext_cls) NumberContext_cls = PyObject_GetAttrString(translator->parser_cls, "NumberContext");
     PyObject *py_ctx = translator->convert_ctx(this, ctx, NumberContext_cls);
+    return py_ctx;
+}
+
+antlrcpp::Any SA_CnsMRTranslator::visitInteger(CnsMRParser::IntegerContext *ctx){
+    if(!IntegerContext_cls) IntegerContext_cls = PyObject_GetAttrString(translator->parser_cls, "IntegerContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, IntegerContext_cls);
     return py_ctx;
 }
 

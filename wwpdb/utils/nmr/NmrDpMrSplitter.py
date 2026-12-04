@@ -1606,7 +1606,7 @@ def is_pdb_mr_footer(line: str) -> bool:
 
     return 'Submitted Coord H atom name' in line or 'Entry H atom name' in line\
         or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line\
-        or line.startswith('There are no H atom coordinates in the entry')
+        or line.startswith('There are no H atom coordinates')
 
 
 class NmrDpMrSplitter:

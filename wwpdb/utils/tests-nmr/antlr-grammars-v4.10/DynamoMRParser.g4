@@ -364,16 +364,16 @@ coupling_restraint_ew_segid:
 talos_restraints:
 	Vars Resid Resname
 		Phi Psi Dphi Dpsi Dist S2
-		Count Cs_count Class RETURN_VA
+		Count Cs_count? Class RETURN_VA
 	Format Format_code Format_code
 		Format_code Format_code Format_code Format_code Format_code Format_code
-		Format_code Format_code Format_code RETURN_FO
+		Format_code Format_code Format_code? RETURN_FO
 	talos_restraint+;
 
 talos_restraint:
 	Integer Simple_name
 		number number number number number number
-		Integer Integer Simple_name;
+		Integer Integer? Simple_name;
 
 talos_restraints_wo_s2:
 	Vars Resid Resname

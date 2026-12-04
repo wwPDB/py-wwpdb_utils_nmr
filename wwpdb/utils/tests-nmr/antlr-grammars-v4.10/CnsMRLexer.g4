@@ -374,6 +374,7 @@ Verbose:		'VERB' 'O'? 'S'? 'E'?;
  See also https://www.mrc-lmb.cam.ac.uk/public/xtal/doc/cns/cns_1.3/syntax_manual/frame.html
 */
 For:			'FOR' -> pushMode(CTL_FOR_MODE);	// Symbol_name In ( Words ) Loop Loop_label { statements } End Loop Loop_label
+While:			'WHIL' 'E'? -> pushMode(CTL_WHILE_MODE);
 Loop:			'LOOP' -> pushMode(LOOP_LABEL_MODE);
 
 /* Three-dimentional vectors - Syntax
@@ -402,7 +403,7 @@ fragment DECIMAL:	DEC_DIGIT+;
 fragment H_NAME:	[ABCDEGHMNOPQRZ*%#+'"0-9];
 fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n];
 
-SHARP_COMMENT:		'#'+ (~'H' | 'H' ) ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
+SHARP_COMMENT:		'#'+ (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'HBOND')) ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
 SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 
@@ -441,7 +442,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
 SECTION_COMMENT:	('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'HBOND')) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME)) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ~[\r\n]* -> channel(HIDDEN);
+LINE_COMMENT:		('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'HBOND')) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ~[\r\n]* -> channel(HIDDEN);
 SET_VARIABLE:		Set ([\r\n]*)? ~[\r\n]* ([\r\n]*)? End -> channel(HIDDEN);
 
 mode ATTR_MODE; // Inside of Attribute tag
@@ -580,6 +581,19 @@ Double_quote_string_CF:	'"' SIMPLE_NAME '"';
 
 SPACE_CF:		[ \t\r\n]+ -> skip;
 COMMENT_CF:		'{' (COMMENT_CF | .)*? '}' -> channel(HIDDEN);
+
+mode CTL_WHILE_MODE; // control statement while
+
+L_paren_CW:		'(';
+R_paren_CW:		')' -> popMode;
+Comparison_ops_CW:	(Lt_op | Gt_op | Leq_op | Geq_op | Neq_op);
+Arithmetic_ops_CW:	'+' | '-';
+
+Integer_CW:		('+' | '-')? DECIMAL;
+Symbol_name_CW:		SYMBOL_NAME;
+
+SPACE_CW:		[ \t\r\n]+ -> skip;
+COMMENT_CW:		'{' (COMMENT_CW | .)*? '}' -> channel(HIDDEN);
 
 mode LOOP_LABEL_MODE; // loop label
 

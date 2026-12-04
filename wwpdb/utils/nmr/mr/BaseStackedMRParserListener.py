@@ -700,6 +700,9 @@ class BaseStackedMRParserListener():
     # collection of number selection
     numberSelection = []
 
+    # collection of integer selection
+    integerSelection = []
+
     # collection of number selection in factor
     numberFSelection = []
 
@@ -714,6 +717,9 @@ class BaseStackedMRParserListener():
 
     # control
     evaluateFor = {}
+    evaluateWhileEnd = {}
+    loopSymbolName = None
+    attributeWhileEnd = []
 
     # Hydrogen bond database restraint
     donor_columnSel = -1

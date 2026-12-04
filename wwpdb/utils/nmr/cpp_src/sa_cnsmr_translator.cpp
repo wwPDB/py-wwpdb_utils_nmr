@@ -68,6 +68,7 @@ SA_CnsMRTranslator::~SA_CnsMRTranslator() {
     Py_XDECREF(TermContext_cls);
     Py_XDECREF(FactorContext_cls);
     Py_XDECREF(NumberContext_cls);
+    Py_XDECREF(IntegerContext_cls);
     Py_XDECREF(Number_fContext_cls);
     Py_XDECREF(Number_sContext_cls);
     Py_XDECREF(Number_aContext_cls);
@@ -92,6 +93,9 @@ SA_CnsMRTranslator::~SA_CnsMRTranslator() {
     Py_XDECREF(Coup_assign_loopContext_cls);
     Py_XDECREF(Carbon_shift_assign_loopContext_cls);
     Py_XDECREF(Plane_group_loopContext_cls);
+    Py_XDECREF(For_conditionContext_cls);
+    Py_XDECREF(While_conditionContext_cls);
+    Py_XDECREF(Attribute_cwContext_cls);
 }
 
 
@@ -437,6 +441,12 @@ antlrcpp::Any SA_CnsMRTranslator::visitNumber(CnsMRParser::NumberContext *ctx){
     return py_ctx;
 }
 
+antlrcpp::Any SA_CnsMRTranslator::visitInteger(CnsMRParser::IntegerContext *ctx){
+    if(!IntegerContext_cls) IntegerContext_cls = PyObject_GetAttrString(translator->parser_cls, "IntegerContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, IntegerContext_cls);
+    return py_ctx;
+}
+
 antlrcpp::Any SA_CnsMRTranslator::visitNumber_f(CnsMRParser::Number_fContext *ctx){
     if(!Number_fContext_cls) Number_fContext_cls = PyObject_GetAttrString(translator->parser_cls, "Number_fContext");
     PyObject *py_ctx = translator->convert_ctx(this, ctx, Number_fContext_cls);
@@ -578,5 +588,23 @@ antlrcpp::Any SA_CnsMRTranslator::visitCarbon_shift_assign_loop(CnsMRParser::Car
 antlrcpp::Any SA_CnsMRTranslator::visitPlane_group_loop(CnsMRParser::Plane_group_loopContext *ctx){
     if(!Plane_group_loopContext_cls) Plane_group_loopContext_cls = PyObject_GetAttrString(translator->parser_cls, "Plane_group_loopContext");
     PyObject *py_ctx = translator->convert_ctx(this, ctx, Plane_group_loopContext_cls);
+    return py_ctx;
+}
+
+antlrcpp::Any SA_CnsMRTranslator::visitFor_condition(CnsMRParser::For_conditionContext *ctx){
+    if(!For_conditionContext_cls) For_conditionContext_cls = PyObject_GetAttrString(translator->parser_cls, "For_conditionContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, For_conditionContext_cls);
+    return py_ctx;
+}
+
+antlrcpp::Any SA_CnsMRTranslator::visitWhile_condition(CnsMRParser::While_conditionContext *ctx){
+    if(!While_conditionContext_cls) While_conditionContext_cls = PyObject_GetAttrString(translator->parser_cls, "While_conditionContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, While_conditionContext_cls);
+    return py_ctx;
+}
+
+antlrcpp::Any SA_CnsMRTranslator::visitAttribute_cw(CnsMRParser::Attribute_cwContext *ctx){
+    if(!Attribute_cwContext_cls) Attribute_cwContext_cls = PyObject_GetAttrString(translator->parser_cls, "Attribute_cwContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, Attribute_cwContext_cls);
     return py_ctx;
 }

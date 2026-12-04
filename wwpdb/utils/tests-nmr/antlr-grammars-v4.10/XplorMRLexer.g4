@@ -639,6 +639,7 @@ Verbose:		'VERB' 'O'? 'S'? 'E'?;
  See also https://nmr.cit.nih.gov/xplor-nih/doc/current/xplor/node24.html
 */
 For:			'FOR' -> pushMode(CTL_FOR_MODE);	// Symbol_name In ( Words ) Loop Loop_label { statements } End Loop Loop_label
+While:			'WHIL' 'E'? -> pushMode(CTL_WHILE_MODE);
 Loop:			'LOOP' -> pushMode(LOOP_LABEL_MODE);
 
 /* Three-dimentional vectors - Syntax
@@ -705,8 +706,8 @@ Symbol_name:		SYMBOL_NAME;
 SPACE:			[ \t\r\n]+ -> skip;
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME)) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME)) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'HBOND')) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		('#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'HBOND')) | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ~[\r\n]* -> channel(HIDDEN);
 SET_VARIABLE:		Set ([\r\n]*)? ~[\r\n]* ([\r\n]*)? End -> channel(HIDDEN);
 
 mode ATTR_MODE; // Inside of Attribute tag
@@ -858,6 +859,19 @@ Double_quote_string_CF:	'"' SIMPLE_NAME '"';
 
 SPACE_CF:		[ \t\r\n]+ -> skip;
 COMMENT_CF:		'{' (COMMENT_CF | .)*? '}' -> channel(HIDDEN);
+
+mode CTL_WHILE_MODE; // control statement while
+
+L_paren_CW:		'(';
+R_paren_CW:		')' -> popMode;
+Comparison_ops_CW:	(Lt_op | Gt_op | Leq_op | Geq_op | Neq_op);
+Arithmetic_ops_CW:	'+' | '-';
+
+Integer_CW:		('+' | '-')? DECIMAL;
+Symbol_name_CW:		SYMBOL_NAME;
+
+SPACE_CW:		[ \t\r\n]+ -> skip;
+COMMENT_CW:		'{' (COMMENT_CW | .)*? '}' -> channel(HIDDEN);
 
 mode LOOP_LABEL_MODE; // loop label
 

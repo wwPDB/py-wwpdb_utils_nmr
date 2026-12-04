@@ -217,7 +217,7 @@ dihedral_statement:
 	Print_any;
 
 dihedral_assign:
-	Assign selection selection selection selection number number number Integer;
+	Assign selection selection selection selection number number number integer;
 
 /* XPLOR-NIH: Residual Dipolar Couplings - Syntax (SANI - Susceptibility anisotropy)
  See also https://nmr.cit.nih.gov/xplor-nih/xplorMan/node418.html
@@ -797,6 +797,9 @@ vector_3d:
 /* number expression in assign */
 number:	Real | Integer | Symbol_name;
 
+/* integer expression in assign */
+integer: Integer | Symbol_name;
+
 /* number expression in factor */
 number_f:
 	Real | Integer;
@@ -903,79 +906,91 @@ parameter_statement:
  See also https://nmr.cit.nih.gov/xplor-nih/doc/current/xplor/node24.html
 */
 noe_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	((For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF) |
+	 (While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW))
+	Loop Simple_name_LL
 	(evaluate_statement | noe_assign | noe_assign_loop | distance_restraint)*
 	End Loop Simple_name_LL;
 
 dihedral_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	((For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF) |
+	 (While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW))
+	Loop Simple_name_LL
 	(evaluate_statement | dihedral_assign | dihedral_assign_loop | dihedral_angle_restraint)*
 	End Loop Simple_name_LL;
 
 sani_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	((For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF) |
+	 (While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW))
+	Loop Simple_name_LL
 	(evaluate_statement | sani_assign | sani_assign_loop | rdc_restraint)*
 	End Loop Simple_name_LL;
 
 xadc_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | xadc_assign | xadc_assign_loop | antidistance_restraint)*
 	End Loop Simple_name_LL;
 
 coup_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | coup_assign | coup_assign_loop | coupling_restraint)*
 	End Loop Simple_name_LL;
 
 carbon_shift_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | carbon_shift_assign | carbon_shift_assign_loop | carbon_shift_restraint)*
 	End Loop Simple_name_LL;
 
 coll_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | coll_assign | coll_assign_loop | radius_of_gyration_restraint)*
 	End Loop Simple_name_LL;
 
 csa_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | csa_assign | csa_assign_loop | csa_restraint)*
 	End Loop Simple_name_LL;
 
 pre_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | pre_assign | pre_assign_loop | pre_restraint)*
 	End Loop Simple_name_LL;
 
 pcs_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | pcs_assign | pcs_restraint | pcs_assign_loop)*
 	End Loop Simple_name_LL;
 
 hbond_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | hbond_assign | hbond_assign_loop | hbond_restraint)*
 	End Loop Simple_name_LL;
 
 hbond_db_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | hbond_db_assign | hbond_db_assign_loop | hbond_db_restraint)*
 	End Loop Simple_name_LL;
 
 planar_group_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | planar_group | planar_group_loop | planar_restraint)*
 	End Loop Simple_name_LL;
+
+for_condition:
+	For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF;
+
+while_condition:
+	While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW;
+
+attribute_cw:
+	Symbol_name_CW | Integer_CW;

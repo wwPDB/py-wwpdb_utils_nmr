@@ -164,7 +164,7 @@ dihedral_statement:
 	Print_any;
 
 dihedral_assign:
-	Assign selection selection selection selection number number number Integer;
+	Assign selection selection selection selection number number number integer;
 
 /* CNS: Plane restraints - Syntax - restraints/plane
  See also https://www.mrc-lmb.cam.ac.uk/public/xtal/doc/cns/cns_1.3/syntax_manual/frame.html
@@ -445,6 +445,9 @@ vector_3d:
 /* number expression in assign */
 number:	Real | Integer | Symbol_name;
 
+/* integer expression in assign */
+integer: Integer | Symbol_name;
+
 /* number expression in factor */
 number_f:
 	Real | Integer;
@@ -551,37 +554,46 @@ parameter_statement:
  See also https://www.mrc-lmb.cam.ac.uk/public/xtal/doc/cns/cns_1.3/syntax_manual/frame.html
 */
 noe_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | noe_assign | noe_assign_loop | distance_restraint)*
 	End Loop Simple_name_LL;
 
 dihedral_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | dihedral_assign | dihedral_assign_loop | dihedral_angle_restraint)*
 	End Loop Simple_name_LL;
 
 sani_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | sani_assign | sani_assign_loop | rdc_restraint)*
 	End Loop Simple_name_LL;
 
 coup_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | coup_assign | coup_assign_loop | coupling_restraint)*
 	End Loop Simple_name_LL;
 
 carbon_shift_assign_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | carbon_shift_assign | carbon_shift_assign_loop | carbon_shift_restraint)*
 	End Loop Simple_name_LL;
 
 plane_group_loop:
-	For Symbol_name_CF
-	In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF Loop Simple_name_LL
+	(for_condition | while_condition)
+	Loop Simple_name_LL
 	(evaluate_statement | plane_group | plane_group_loop | plane_restraint)*
 	End Loop Simple_name_LL;
+
+for_condition:
+	For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF;
+
+while_condition:
+	While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW;
+
+attribute_cw:
+	Symbol_name_CW | Integer_CW;

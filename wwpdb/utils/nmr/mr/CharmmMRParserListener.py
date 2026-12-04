@@ -810,16 +810,16 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """
 
         if ctx.Force():
-            self.force = float(str(ctx.Force()))
+            self.force = self.getNumber_s(ctx.number_s())
 
         elif ctx.Min():
-            self.min = float(str(ctx.Min()))
+            self.min = self.getNumber_s(ctx.number_s())
 
         elif ctx.Width():
-            self.width = float(str(ctx.Width()))
+            self.width = self.getNumber_s(ctx.number_s())
 
         elif ctx.Period():
-            self.period = int(str(ctx.Period()))
+            self.period = int(str(ctx.Integer()))
 
     def exitDihedral_statement(self, ctx: CharmmMRParser.Dihedral_statementContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#dihedral_statement.

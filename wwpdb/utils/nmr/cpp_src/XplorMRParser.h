@@ -46,35 +46,38 @@ public:
     Store9 = 168, Tag = 169, Vector = 170, Do_Lp = 171, Identity_Lp = 172, 
     Show = 173, Evaluate_Lp = 174, Patch = 175, Reference = 176, Nil = 177, 
     Parameter = 178, UB = 179, Mult = 180, HBonded = 181, Improper = 182, 
-    NBFix = 183, NonB = 184, VDWOff = 185, Verbose = 186, For = 187, Loop = 188, 
-    Tail = 189, Head = 190, Or_op = 191, And_op = 192, Not_op = 193, Comma = 194, 
-    Complex = 195, Integer = 196, Logical = 197, Real = 198, Double_quote_string = 199, 
-    SHARP_COMMENT = 200, EXCLM_COMMENT = 201, SMCLN_COMMENT = 202, Simple_name = 203, 
-    Simple_names = 204, Integers = 205, L_paren = 206, R_paren = 207, Colon = 208, 
-    Equ_op = 209, Lt_op = 210, Gt_op = 211, Leq_op = 212, Geq_op = 213, 
-    Neq_op = 214, Symbol_name = 215, SPACE = 216, ENCLOSE_COMMENT = 217, 
-    CSTYLE_COMMENT = 218, SECTION_COMMENT = 219, LINE_COMMENT = 220, SET_VARIABLE = 221, 
-    Abs = 222, Attr_properties = 223, Comparison_ops = 224, SPACE_AP = 225, 
-    Equ_op_CL = 226, Class_name = 227, SPACE_CL = 228, Averaging_methods = 229, 
-    Class_name_AM = 230, SPACE_AM = 231, Equ_op_PT = 232, Potential_types = 233, 
-    Class_name_PT = 234, SPACE_PT = 235, Rdc_dist_fix_types = 236, Rdc_or_Diff_anis_types = 237, 
-    Csa_types = 238, SPACE_TY = 239, Gauss_or_Quart = 240, SPACE_SH = 241, 
-    Exclude = 242, Include = 243, End_FL = 244, Class_name_FL = 245, Any_class = 246, 
-    SPACE_FL = 247, R_paren_VE = 248, Equ_op_VE = 249, Add_op_VE = 250, 
-    Sub_op_VE = 251, Mul_op_VE = 252, Div_op_VE = 253, Exp_op_VE = 254, 
-    Comma_VE = 255, Integer_VE = 256, Real_VE = 257, Atom_properties_VE = 258, 
-    Abs_VE = 259, Acos_VE = 260, Asin_VE = 261, Cos_VE = 262, Decode_VE = 263, 
-    Encode_VE = 264, Exp_VE = 265, Gauss_VE = 266, Heavy_VE = 267, Int_VE = 268, 
-    Log10_VE = 269, Log_VE = 270, Max_VE = 271, Maxw_VE = 272, Min_VE = 273, 
-    Mod_VE = 274, Norm_VE = 275, Random_VE = 276, Sign_VE = 277, Sin_VE = 278, 
-    Sqrt_VE = 279, Tan_VE = 280, Symbol_name_VE = 281, Simple_name_VE = 282, 
-    Double_quote_string_VE = 283, SPACE_VE = 284, L_paren_VF = 285, SPACE_VF = 286, 
-    L_paren_VS = 287, R_paren_VS = 288, Average_VS = 289, Element_VS = 290, 
-    Max_VS = 291, Min_VS = 292, Norm_VS = 293, Rms_VS = 294, Sum_VS = 295, 
-    Atom_properties_VS = 296, SPACE_VS = 297, L_paren_CF = 298, R_paren_CF = 299, 
-    In_CF = 300, Integer_CF = 301, Real_CF = 302, Symbol_name_CF = 303, 
-    Simple_name_CF = 304, Double_quote_string_CF = 305, SPACE_CF = 306, 
-    COMMENT_CF = 307, Simple_name_LL = 308, SPACE_LL = 309
+    NBFix = 183, NonB = 184, VDWOff = 185, Verbose = 186, For = 187, While = 188, 
+    Loop = 189, Tail = 190, Head = 191, Or_op = 192, And_op = 193, Not_op = 194, 
+    Comma = 195, Complex = 196, Integer = 197, Logical = 198, Real = 199, 
+    Double_quote_string = 200, SHARP_COMMENT = 201, EXCLM_COMMENT = 202, 
+    SMCLN_COMMENT = 203, Simple_name = 204, Simple_names = 205, Integers = 206, 
+    L_paren = 207, R_paren = 208, Colon = 209, Equ_op = 210, Lt_op = 211, 
+    Gt_op = 212, Leq_op = 213, Geq_op = 214, Neq_op = 215, Symbol_name = 216, 
+    SPACE = 217, ENCLOSE_COMMENT = 218, CSTYLE_COMMENT = 219, SECTION_COMMENT = 220, 
+    LINE_COMMENT = 221, SET_VARIABLE = 222, Abs = 223, Attr_properties = 224, 
+    Comparison_ops = 225, SPACE_AP = 226, Equ_op_CL = 227, Class_name = 228, 
+    SPACE_CL = 229, Averaging_methods = 230, Class_name_AM = 231, SPACE_AM = 232, 
+    Equ_op_PT = 233, Potential_types = 234, Class_name_PT = 235, SPACE_PT = 236, 
+    Rdc_dist_fix_types = 237, Rdc_or_Diff_anis_types = 238, Csa_types = 239, 
+    SPACE_TY = 240, Gauss_or_Quart = 241, SPACE_SH = 242, Exclude = 243, 
+    Include = 244, End_FL = 245, Class_name_FL = 246, Any_class = 247, SPACE_FL = 248, 
+    R_paren_VE = 249, Equ_op_VE = 250, Add_op_VE = 251, Sub_op_VE = 252, 
+    Mul_op_VE = 253, Div_op_VE = 254, Exp_op_VE = 255, Comma_VE = 256, Integer_VE = 257, 
+    Real_VE = 258, Atom_properties_VE = 259, Abs_VE = 260, Acos_VE = 261, 
+    Asin_VE = 262, Cos_VE = 263, Decode_VE = 264, Encode_VE = 265, Exp_VE = 266, 
+    Gauss_VE = 267, Heavy_VE = 268, Int_VE = 269, Log10_VE = 270, Log_VE = 271, 
+    Max_VE = 272, Maxw_VE = 273, Min_VE = 274, Mod_VE = 275, Norm_VE = 276, 
+    Random_VE = 277, Sign_VE = 278, Sin_VE = 279, Sqrt_VE = 280, Tan_VE = 281, 
+    Symbol_name_VE = 282, Simple_name_VE = 283, Double_quote_string_VE = 284, 
+    SPACE_VE = 285, L_paren_VF = 286, SPACE_VF = 287, L_paren_VS = 288, 
+    R_paren_VS = 289, Average_VS = 290, Element_VS = 291, Max_VS = 292, 
+    Min_VS = 293, Norm_VS = 294, Rms_VS = 295, Sum_VS = 296, Atom_properties_VS = 297, 
+    SPACE_VS = 298, L_paren_CF = 299, R_paren_CF = 300, In_CF = 301, Integer_CF = 302, 
+    Real_CF = 303, Symbol_name_CF = 304, Simple_name_CF = 305, Double_quote_string_CF = 306, 
+    SPACE_CF = 307, COMMENT_CF = 308, L_paren_CW = 309, R_paren_CW = 310, 
+    Comparison_ops_CW = 311, Arithmetic_ops_CW = 312, Integer_CW = 313, 
+    Symbol_name_CW = 314, SPACE_CW = 315, COMMENT_CW = 316, Simple_name_LL = 317, 
+    SPACE_LL = 318
   };
 
   enum {
@@ -112,16 +115,18 @@ public:
     RuleHbond_db_statement = 90, RuleHbond_db_assign = 91, RuleNcs_restraint = 92, 
     RuleNcs_statement = 93, RuleNcs_group_statement = 94, RuleSelection = 95, 
     RuleSelection_expression = 96, RuleTerm = 97, RuleFactor = 98, RuleNumber = 99, 
-    RuleNumber_f = 100, RuleNumber_s = 101, RuleNumber_a = 102, RuleClassification = 103, 
-    RuleClass_name = 104, RuleFlag_statement = 105, RuleVector_statement = 106, 
-    RuleVector_mode = 107, RuleVector_expression = 108, RuleVector_operation = 109, 
-    RuleVflc = 110, RuleVector_func_call = 111, RuleVector_show_property = 112, 
-    RuleEvaluate_statement = 113, RuleEvaluate_operation = 114, RulePatch_statement = 115, 
-    RuleParameter_setting = 116, RuleParameter_statement = 117, RuleNoe_assign_loop = 118, 
-    RuleDihedral_assign_loop = 119, RuleSani_assign_loop = 120, RuleXadc_assign_loop = 121, 
-    RuleCoup_assign_loop = 122, RuleCarbon_shift_assign_loop = 123, RuleColl_assign_loop = 124, 
-    RuleCsa_assign_loop = 125, RulePre_assign_loop = 126, RulePcs_assign_loop = 127, 
-    RuleHbond_assign_loop = 128, RuleHbond_db_assign_loop = 129, RulePlanar_group_loop = 130
+    RuleInteger = 100, RuleNumber_f = 101, RuleNumber_s = 102, RuleNumber_a = 103, 
+    RuleClassification = 104, RuleClass_name = 105, RuleFlag_statement = 106, 
+    RuleVector_statement = 107, RuleVector_mode = 108, RuleVector_expression = 109, 
+    RuleVector_operation = 110, RuleVflc = 111, RuleVector_func_call = 112, 
+    RuleVector_show_property = 113, RuleEvaluate_statement = 114, RuleEvaluate_operation = 115, 
+    RulePatch_statement = 116, RuleParameter_setting = 117, RuleParameter_statement = 118, 
+    RuleNoe_assign_loop = 119, RuleDihedral_assign_loop = 120, RuleSani_assign_loop = 121, 
+    RuleXadc_assign_loop = 122, RuleCoup_assign_loop = 123, RuleCarbon_shift_assign_loop = 124, 
+    RuleColl_assign_loop = 125, RuleCsa_assign_loop = 126, RulePre_assign_loop = 127, 
+    RulePcs_assign_loop = 128, RuleHbond_assign_loop = 129, RuleHbond_db_assign_loop = 130, 
+    RulePlanar_group_loop = 131, RuleFor_condition = 132, RuleWhile_condition = 133, 
+    RuleAttribute_cw = 134
   };
 
   explicit XplorMRParser(antlr4::TokenStream *input);
@@ -241,6 +246,7 @@ public:
   class TermContext;
   class FactorContext;
   class NumberContext;
+  class IntegerContext;
   class Number_fContext;
   class Number_sContext;
   class Number_aContext;
@@ -271,7 +277,10 @@ public:
   class Pcs_assign_loopContext;
   class Hbond_assign_loopContext;
   class Hbond_db_assign_loopContext;
-  class Planar_group_loopContext; 
+  class Planar_group_loopContext;
+  class For_conditionContext;
+  class While_conditionContext;
+  class Attribute_cwContext; 
 
   class  Xplor_nih_mrContext : public antlr4::ParserRuleContext {
   public:
@@ -944,7 +953,7 @@ public:
     SelectionContext* selection(size_t i);
     std::vector<NumberContext *> number();
     NumberContext* number(size_t i);
-    antlr4::tree::TerminalNode *Integer();
+    IntegerContext *integer();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -2468,6 +2477,20 @@ public:
 
   NumberContext* number();
 
+  class  IntegerContext : public antlr4::ParserRuleContext {
+  public:
+    IntegerContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Integer();
+    antlr4::tree::TerminalNode *Symbol_name();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  IntegerContext* integer();
+
   class  Number_fContext : public antlr4::ParserRuleContext {
   public:
     Number_fContext(antlr4::ParserRuleContext *parent, size_t invokingState);
@@ -2825,11 +2848,6 @@ public:
   public:
     Noe_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
@@ -2843,6 +2861,20 @@ public:
     Noe_assign_loopContext* noe_assign_loop(size_t i);
     std::vector<Distance_restraintContext *> distance_restraint();
     Distance_restraintContext* distance_restraint(size_t i);
+    antlr4::tree::TerminalNode *For();
+    antlr4::tree::TerminalNode *Symbol_name_CF();
+    antlr4::tree::TerminalNode *In_CF();
+    antlr4::tree::TerminalNode *L_paren_CF();
+    antlr4::tree::TerminalNode *R_paren_CF();
+    antlr4::tree::TerminalNode *While();
+    antlr4::tree::TerminalNode *L_paren_CW();
+    antlr4::tree::TerminalNode *Symbol_name_CW();
+    antlr4::tree::TerminalNode *Comparison_ops_CW();
+    std::vector<Attribute_cwContext *> attribute_cw();
+    Attribute_cwContext* attribute_cw(size_t i);
+    antlr4::tree::TerminalNode *R_paren_CW();
+    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
+    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Integer_CF();
     antlr4::tree::TerminalNode* Integer_CF(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Real_CF();
@@ -2863,11 +2895,6 @@ public:
   public:
     Dihedral_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
@@ -2881,6 +2908,20 @@ public:
     Dihedral_assign_loopContext* dihedral_assign_loop(size_t i);
     std::vector<Dihedral_angle_restraintContext *> dihedral_angle_restraint();
     Dihedral_angle_restraintContext* dihedral_angle_restraint(size_t i);
+    antlr4::tree::TerminalNode *For();
+    antlr4::tree::TerminalNode *Symbol_name_CF();
+    antlr4::tree::TerminalNode *In_CF();
+    antlr4::tree::TerminalNode *L_paren_CF();
+    antlr4::tree::TerminalNode *R_paren_CF();
+    antlr4::tree::TerminalNode *While();
+    antlr4::tree::TerminalNode *L_paren_CW();
+    antlr4::tree::TerminalNode *Symbol_name_CW();
+    antlr4::tree::TerminalNode *Comparison_ops_CW();
+    std::vector<Attribute_cwContext *> attribute_cw();
+    Attribute_cwContext* attribute_cw(size_t i);
+    antlr4::tree::TerminalNode *R_paren_CW();
+    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
+    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Integer_CF();
     antlr4::tree::TerminalNode* Integer_CF(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Real_CF();
@@ -2901,11 +2942,6 @@ public:
   public:
     Sani_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
@@ -2919,6 +2955,20 @@ public:
     Sani_assign_loopContext* sani_assign_loop(size_t i);
     std::vector<Rdc_restraintContext *> rdc_restraint();
     Rdc_restraintContext* rdc_restraint(size_t i);
+    antlr4::tree::TerminalNode *For();
+    antlr4::tree::TerminalNode *Symbol_name_CF();
+    antlr4::tree::TerminalNode *In_CF();
+    antlr4::tree::TerminalNode *L_paren_CF();
+    antlr4::tree::TerminalNode *R_paren_CF();
+    antlr4::tree::TerminalNode *While();
+    antlr4::tree::TerminalNode *L_paren_CW();
+    antlr4::tree::TerminalNode *Symbol_name_CW();
+    antlr4::tree::TerminalNode *Comparison_ops_CW();
+    std::vector<Attribute_cwContext *> attribute_cw();
+    Attribute_cwContext* attribute_cw(size_t i);
+    antlr4::tree::TerminalNode *R_paren_CW();
+    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
+    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Integer_CF();
     antlr4::tree::TerminalNode* Integer_CF(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Real_CF();
@@ -2939,16 +2989,13 @@ public:
   public:
     Xadc_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Xadc_assignContext *> xadc_assign();
@@ -2957,14 +3004,6 @@ public:
     Xadc_assign_loopContext* xadc_assign_loop(size_t i);
     std::vector<Antidistance_restraintContext *> antidistance_restraint();
     Antidistance_restraintContext* antidistance_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -2977,16 +3016,13 @@ public:
   public:
     Coup_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Coup_assignContext *> coup_assign();
@@ -2995,14 +3031,6 @@ public:
     Coup_assign_loopContext* coup_assign_loop(size_t i);
     std::vector<Coupling_restraintContext *> coupling_restraint();
     Coupling_restraintContext* coupling_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3015,16 +3043,13 @@ public:
   public:
     Carbon_shift_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Carbon_shift_assignContext *> carbon_shift_assign();
@@ -3033,14 +3058,6 @@ public:
     Carbon_shift_assign_loopContext* carbon_shift_assign_loop(size_t i);
     std::vector<Carbon_shift_restraintContext *> carbon_shift_restraint();
     Carbon_shift_restraintContext* carbon_shift_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3053,16 +3070,13 @@ public:
   public:
     Coll_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Coll_assignContext *> coll_assign();
@@ -3071,14 +3085,6 @@ public:
     Coll_assign_loopContext* coll_assign_loop(size_t i);
     std::vector<Radius_of_gyration_restraintContext *> radius_of_gyration_restraint();
     Radius_of_gyration_restraintContext* radius_of_gyration_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3091,16 +3097,13 @@ public:
   public:
     Csa_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Csa_assignContext *> csa_assign();
@@ -3109,14 +3112,6 @@ public:
     Csa_assign_loopContext* csa_assign_loop(size_t i);
     std::vector<Csa_restraintContext *> csa_restraint();
     Csa_restraintContext* csa_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3129,16 +3124,13 @@ public:
   public:
     Pre_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Pre_assignContext *> pre_assign();
@@ -3147,14 +3139,6 @@ public:
     Pre_assign_loopContext* pre_assign_loop(size_t i);
     std::vector<Pre_restraintContext *> pre_restraint();
     Pre_restraintContext* pre_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3167,16 +3151,13 @@ public:
   public:
     Pcs_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Pcs_assignContext *> pcs_assign();
@@ -3185,14 +3166,6 @@ public:
     Pcs_restraintContext* pcs_restraint(size_t i);
     std::vector<Pcs_assign_loopContext *> pcs_assign_loop();
     Pcs_assign_loopContext* pcs_assign_loop(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3205,16 +3178,13 @@ public:
   public:
     Hbond_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Hbond_assignContext *> hbond_assign();
@@ -3223,14 +3193,6 @@ public:
     Hbond_assign_loopContext* hbond_assign_loop(size_t i);
     std::vector<Hbond_restraintContext *> hbond_restraint();
     Hbond_restraintContext* hbond_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3243,16 +3205,13 @@ public:
   public:
     Hbond_db_assign_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Hbond_db_assignContext *> hbond_db_assign();
@@ -3261,14 +3220,6 @@ public:
     Hbond_db_assign_loopContext* hbond_db_assign_loop(size_t i);
     std::vector<Hbond_db_restraintContext *> hbond_db_restraint();
     Hbond_db_restraintContext* hbond_db_restraint(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -3281,16 +3232,13 @@ public:
   public:
     Planar_group_loopContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Loop();
     antlr4::tree::TerminalNode* Loop(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Planar_groupContext *> planar_group();
@@ -3299,6 +3247,23 @@ public:
     Planar_group_loopContext* planar_group_loop(size_t i);
     std::vector<Planar_restraintContext *> planar_restraint();
     Planar_restraintContext* planar_restraint(size_t i);
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Planar_group_loopContext* planar_group_loop();
+
+  class  For_conditionContext : public antlr4::ParserRuleContext {
+  public:
+    For_conditionContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *For();
+    antlr4::tree::TerminalNode *Symbol_name_CF();
+    antlr4::tree::TerminalNode *In_CF();
+    antlr4::tree::TerminalNode *L_paren_CF();
+    antlr4::tree::TerminalNode *R_paren_CF();
     std::vector<antlr4::tree::TerminalNode *> Integer_CF();
     antlr4::tree::TerminalNode* Integer_CF(size_t i);
     std::vector<antlr4::tree::TerminalNode *> Real_CF();
@@ -3313,7 +3278,42 @@ public:
    
   };
 
-  Planar_group_loopContext* planar_group_loop();
+  For_conditionContext* for_condition();
+
+  class  While_conditionContext : public antlr4::ParserRuleContext {
+  public:
+    While_conditionContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *While();
+    antlr4::tree::TerminalNode *L_paren_CW();
+    antlr4::tree::TerminalNode *Symbol_name_CW();
+    antlr4::tree::TerminalNode *Comparison_ops_CW();
+    std::vector<Attribute_cwContext *> attribute_cw();
+    Attribute_cwContext* attribute_cw(size_t i);
+    antlr4::tree::TerminalNode *R_paren_CW();
+    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
+    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  While_conditionContext* while_condition();
+
+  class  Attribute_cwContext : public antlr4::ParserRuleContext {
+  public:
+    Attribute_cwContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Symbol_name_CW();
+    antlr4::tree::TerminalNode *Integer_CW();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Attribute_cwContext* attribute_cw();
 
 
   bool sempred(antlr4::RuleContext *_localctx, size_t ruleIndex, size_t predicateIndex) override;

@@ -34,6 +34,11 @@
 #                           its path is given (DAOTHER-7829, 9785)
 # 02-Dec-2026  M. Yokochi - Fix restraint collection for violation analysis when Combination_ID, Member_ID are filled.
 #                           The bug caused large violation value for combinational restraints (DAOTHER-11239, v1.3.4)
+# 04-Dec-2026  M. Yokochi - defer parsing the coordinate and NMR-STAR files until the cached results of the identical
+#                           data sources turn out missing; they are looked up by the digests of the files (6ccx cache hit:
+#                           5.8 s -> 0.2 s, peak RSS 292 MB -> 187 MB); write the result pickle file on a cache hit of
+#                           'nmr-mr-validation', which stopped at __validateDistanceRestraints() for lack of coordinates
+#                           (DAOTHER-7829, 9785)
 ##
 """ Wrapper class for NMR chemical shifts and restraints analysis.
     @author: Masashi Yokochi
@@ -1295,7 +1300,10 @@ class NmrVrptUtility:
                  '__dirPath',
                  '__cacheDirPath',
                  '__cifHashCode',
+                 '__coordDeferred',
                  '__nmrDataHashCode',
+                 '__nmrDataDeferred',
+                 '__resultsKind',
                  '__resultsCacheName',
                  '__inputReport',
                  '__cR',
@@ -1383,8 +1391,19 @@ class NmrVrptUtility:
         # hash code of the coordinate file
         self.__cifHashCode = None
 
+        # whether the parse of the coordinate file at self.__cifPath is deferred, as that of the NMR-STAR file is,
+        # until __checkPrevious*Analysis() finds no cached results for the identical data sources
+        self.__coordDeferred = False
+
         # hash code of the NMR data file
         self.__nmrDataHashCode = None
+
+        # source of the NMR-STAR file at self.__nmrDataPath ('path' or 'entry') whose parse is deferred, because the previous
+        # results were found by the digest of the file; __checkPrevious*Analysis() parses it if they cannot be loaded after all
+        self.__nmrDataDeferred = None
+
+        # kind of the results of the current workflow operation ('cs' or 'mr'), which names their cache file
+        self.__resultsKind = None
 
         # cache file name for results
         self.__resultsCacheName = None
@@ -1691,6 +1710,8 @@ class NmrVrptUtility:
 
         if op in self.__procTasksDict:
 
+            self.__resultsKind = 'cs' if NmrVrptUtility.__checkPreviousCsAnalysis in self.__procTasksDict[op] else 'mr'
+
             for task in self.__procTasksDict[op]:
 
                 if self.__verbose:
@@ -1716,12 +1737,15 @@ class NmrVrptUtility:
         self.__coordinates = None
         self.__entityInstance = None
 
-        self.__rR.release()
+        if self.__rR is not None:
+            self.__rR.release()
         self.__nmrDataPath = None
+        self.__nmrDataDeferred = None
 
         # check self.__cR is not borrowed from NmrDpUtility before releasing memory for the cooridnates
-        if not self.__use_cache:
+        if not self.__use_cache and self.__cR is not None:
             self.__cR.release()
+        self.__coordDeferred = False
 
         self.__cifPath = None
 
@@ -1875,7 +1899,8 @@ class NmrVrptUtility:
 
             return False
 
-        extract_ensemble()
+        if not self.__coordDeferred:
+            extract_ensemble()
 
         return True
 
@@ -1921,6 +1946,13 @@ class NmrVrptUtility:
 
                     if not os.path.isdir(self.__cacheDirPath):
                         os.makedirs(self.__cacheDirPath)
+
+                    # the cache names need only the digest of the file, which CifReader.parse() computes alike
+                    if not self.__debug and os.path.exists(fPath):
+                        self.__cifPath = fPath
+                        self.__cifHashCode = text_md5(fPath)
+                        self.__coordDeferred = True
+                        return True
 
                 self.__cR = CifReader(self.__verbose, self.__log,
                                       use_cache=self.__use_cache)
@@ -2090,6 +2122,14 @@ class NmrVrptUtility:
             else:
                 _fPath = self.getNextPath(fPath, '.str2cif')
 
+            if not has_safe_cif_path and os.path.exists(fPath):
+                hashCode = text_md5(fPath) if self.__use_cache else None
+                if self.__hasPreviousResults(hashCode):
+                    self.__nmrDataPath = fPath
+                    self.__nmrDataHashCode = hashCode
+                    self.__nmrDataDeferred = 'path'
+                    return True
+
             try:
 
                 if self.__parseNmrStarAsCif(fPath, _fPath if has_safe_cif_path else None):
@@ -2133,6 +2173,14 @@ class NmrVrptUtility:
 
                 master_entry.write_to_file(_fPath, show_comments=False, skip_empty_loops=True, skip_empty_tags=False)
 
+                if not has_safe_cif_path:
+                    hashCode = text_md5(_fPath) if self.__use_cache else None
+                    if self.__hasPreviousResults(hashCode):
+                        self.__nmrDataPath = _fPath
+                        self.__nmrDataHashCode = hashCode
+                        self.__nmrDataDeferred = 'entry'
+                        return True
+
                 if self.__parseNmrStarAsCif(_fPath, __fPath if has_safe_cif_path else None):
                     self.__nmrDataPath = _fPath
 
@@ -2154,6 +2202,92 @@ class NmrVrptUtility:
                             os.remove(__fPath)
                 except OSError:
                     pass
+
+        return False
+
+    def __hasPreviousResults(self, nmrDataHashCode: Optional[str]) -> bool:
+        """ Return whether the results of the current workflow operation for the NMR data of a given digest are cached.
+            Their cache name needs only the digest of the NMR-STAR file, which costs 0.08 s for the 94 MB file of 6ccx,
+            whose parse costs 5.4 s and +71 MB, so the parse is deferred when they are (DAOTHER-7829, 9785).
+        """
+
+        if not self.__use_cache or self.__debug\
+           or None in (self.__cifHashCode, self.__cacheDirPath, nmrDataHashCode, self.__resultsKind):
+            return False
+
+        return os.path.exists(os.path.join(self.__cacheDirPath,
+                                           f"{self.__cifHashCode}_{nmrDataHashCode}_vrpt_{self.__resultsKind}_analysis.pkl"))
+
+    def __parseDeferredCoordinate(self) -> bool:
+        """ Parse the coordinate file whose parse __checkCoordInputSource() deferred, if any, and extract the ensemble
+            information as __parseCoordinate() does. Neither the coordinates nor the CifReader cache of the parsed file
+            are loaded when the results of the identical data sources are cached, which saves the memory they take for
+            a large molecular assembly (DAOTHER-7829, 9785).
+            @return: True for success or False otherwise
+        """
+
+        if not self.__coordDeferred:
+            return True
+
+        self.__coordDeferred = False
+
+        try:
+
+            cR = CifReader(self.__verbose, self.__log,
+                           use_cache=self.__use_cache)
+
+            if cR.parse(self.__cifPath):
+                self.__cR = cR
+                return self.__parseCoordinate()  # __cR is set: extract the ensemble information
+
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            self.__log.write(f"+{self.__class_name__}.__parseDeferredCoordinate() ++ Error  - {str(e)}\n")
+
+        if self.__verbose:
+            self.__log.write(f"+{self.__class_name__}.__parseDeferredCoordinate() ++ Error  - "
+                             f"{os.path.basename(self.__cifPath)!r} is invalid PDBx/mmCIF file.\n")
+
+        self.__cifPath = None
+
+        return False
+
+    def __parseDeferredNmrData(self) -> bool:
+        """ Parse the NMR-STAR file whose parse __checkNmrDataInputSource() deferred, if any.
+            @return: True for success or False otherwise
+        """
+
+        deferred = self.__nmrDataDeferred
+
+        if deferred is None:
+            return True
+
+        self.__nmrDataDeferred = None
+
+        fPath = self.__nmrDataPath
+        written = False
+
+        try:
+
+            # a temporary file written from the pynmrstar object has been removed already
+            if deferred == 'entry' and not os.path.exists(fPath):
+                master_entry = self.__inputParamDict[PYNMRSTAR_OBJ_KEY]
+                master_entry.write_to_file(fPath, show_comments=False, skip_empty_loops=True, skip_empty_tags=False)
+                written = True
+
+            if self.__parseNmrStarAsCif(fPath):
+                return True
+
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            self.__log.write(f"+{self.__class_name__}.__parseDeferredNmrData() ++ Error  - {str(e)}\n")
+
+        finally:
+            try:
+                if written and os.path.exists(fPath):
+                    os.remove(fPath)
+            except OSError:
+                pass
+
+        self.__nmrDataPath = None
 
         return False
 
@@ -2197,7 +2331,7 @@ class NmrVrptUtility:
             self.__results = load_from_pickle(cache_path)
             self.__has_prev_results = self.__results is not None
 
-        return True
+        return self.__has_prev_results or (self.__parseDeferredCoordinate() and self.__parseDeferredNmrData())
 
     def __checkPreviousMrAnalysis(self) -> bool:
         """ Retrieve the previous restraint analysis using the identical data sources, if available.
@@ -2214,7 +2348,7 @@ class NmrVrptUtility:
             self.__results = load_from_pickle(cache_path)
             self.__has_prev_results = self.__results is not None
 
-        return True
+        return self.__has_prev_results or (self.__parseDeferredCoordinate() and self.__parseDeferredNmrData())
 
     def __retrieveCoordAssemblyChecker(self) -> bool:
         """ Wrapper function for ParserListenerUtil.coordAssemblyChecker.
@@ -4539,6 +4673,10 @@ class NmrVrptUtility:
                      support combinational restraints (_Gen_dist_constraint.Combination_ID, Member_ID)
         """
 
+        # the cached results need no coordinates; returning False would skip writing them out to the result pickle file
+        if self.__has_prev_results:
+            return True
+
         if self.__coordinates is None:
             return False
 
@@ -4826,6 +4964,10 @@ class NmrVrptUtility:
             @change: class method,
                      support combinational restraints (_Torsion_angle_constraint.Combination_ID)
         """
+
+        # the cached results need no coordinates; returning False would skip writing them out to the result pickle file
+        if self.__has_prev_results:
+            return True
 
         if self.__coordinates is None:
             return False

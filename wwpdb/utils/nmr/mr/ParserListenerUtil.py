@@ -237,6 +237,71 @@ if USE_C_IMPLEMENTATION:
 factorCacheKey = factorKey if USE_C_IMPLEMENTATION else str
 
 
+def atomBucketKey(atom: Any) -> Any:
+    """ Return a cheap hashable key that is equal for any two atoms that compare equal (but not only for them):
+        (chain_id, seq_id, atom_id, auth_atom_id) of an atom dictionary, or the element itself otherwise (e.g. the '*'
+        wildcard). auth_atom_id is part of the key because several author atoms often map onto one atom_id.
+        Raise TypeError for an unhashable value.
+    """
+
+    if isinstance(atom, dict):
+        return (atom.get('chain_id'), atom.get('seq_id'), atom.get('atom_id'), atom.get('auth_atom_id'))
+    return atom
+
+
+class AtomIndex():
+    """ Set-like membership index of atoms that compares by equality, as a list scan does, at O(1) per lookup
+        when the atoms carry distinct atomBucketKey()s. Atoms are bucketed by atomBucketKey() and
+        compared by == within a bucket, which avoids building a frozenset of the items of every atom dictionary:
+        about 4 times faster than a set of frozensets over the atom selections of 6ccx (DAOTHER-7829, 9785).
+        Raise TypeError for an unhashable bucket key.
+    """
+
+    __slots__ = ('__buckets',)
+
+    def __init__(self, atoms: Optional[list] = None):
+        self.__buckets = {}
+        if atoms is not None:
+            for atom in atoms:
+                self.add(atom)
+
+    def add(self, atom: Any, key: Any = None) -> bool:
+        """ Add an atom unless an equal one is already in, and return whether it was added.
+            'key', if given, must be atomBucketKey(atom).
+        """
+
+        if key is None:
+            key = atomBucketKey(atom)
+        bucket = self.__buckets.get(key)
+        if bucket is None:
+            self.__buckets[key] = [atom]
+            return True
+        if atom in bucket:
+            return False
+        bucket.append(atom)
+        return True
+
+    def __contains__(self, atom: Any) -> bool:
+        bucket = self.__buckets.get(atomBucketKey(atom))
+        return bucket is not None and atom in bucket
+
+
+def uniqueAtomDicts(atoms: list) -> List[dict]:
+    """ Return copies of the atom dictionaries in a given list, dropping non-dictionary elements and keeping only
+        the first of equal atoms, i.e. [dict(s) for s in dict.fromkeys(frozenset(a.items()) for a in atoms
+        if isinstance(a, dict))]. Atom selections rarely hold duplicates, so when the atomBucketKey()s are all
+        distinct, which proves that no two atoms are equal, the frozenset keys are skipped: 3 times faster over
+        the atom selections of 6ccx (DAOTHER-7829, 9785). Unlike the frozenset round trip, the copies keep the
+        key order of the originals.
+    """
+
+    _atoms = atoms if all(isinstance(a, dict) for a in atoms) else [a for a in atoms if isinstance(a, dict)]
+    get = dict.get
+    if len({(get(a, 'chain_id'), get(a, 'seq_id'), get(a, 'atom_id'), get(a, 'auth_atom_id')) for a in _atoms}) == len(_atoms):
+        return list(map(dict.copy, _atoms))
+    return [dict(s) for s in dict.fromkeys(frozenset(a.items()) for a in _atoms)]
+
+
 def toRegEx(string: str) -> str:
     """ Return regular expression for a given string including XPLOR-NIH wildcard format.
     """

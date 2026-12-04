@@ -66,6 +66,7 @@ try:
     from wwpdb.utils.nmr.mr.XplorMRParser import XplorMRParser
     from wwpdb.utils.nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (toRegEx,
+                                                       uniqueAtomDicts,
                                                        copyFactor,
                                                        atomKey,
                                                        translateToStdAtomName,
@@ -131,6 +132,7 @@ except ImportError:
     from nmr.mr.XplorMRParser import XplorMRParser
     from nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from nmr.mr.ParserListenerUtil import (toRegEx,
+                                           uniqueAtomDicts,
                                            copyFactor,
                                            atomKey,
                                            translateToStdAtomName,
@@ -6897,9 +6899,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if _term is not None:
                 _atomSelection.extend(_term)
 
-        atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                        for atom in _atomSelection
-                                                        if isinstance(atom, dict))] if len(_atomSelection) > 1 else _atomSelection
+        atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
         if len(atomSelection) > 0:
             if self.depth == 0 and not self.top_union_expr:
@@ -6960,10 +6960,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 if _term is not None and not isinstance(_term, str):
                     _atomSelection.extend(_term)
 
-            atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                            for atom in _atomSelection
-                                                            if isinstance(atom, dict))]\
-                if len(_atomSelection) > 1 else _atomSelection
+            atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
             if len(atomSelection) > 0:
                 self.stackSelections.append(atomSelection)
@@ -7261,9 +7258,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                             self.log.write(f"+{self.__class_name__}.exitFactor() ++ Error  - {str(e)}")
 
                     if len(self.factor['atom_selection']) > 0:
-                        self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                        for atom in _atomSelection
-                                                                                        if isinstance(atom, dict))]
+                        self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                         if len(self.factor['atom_selection']) == 0:
                             self.factor['atom_id'] = [None]
@@ -7844,9 +7839,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                         if len(_atom) == 1:
                             _atomSelection.append(_atom[0])
 
-                    self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                    for atom in _atomSelection
-                                                                                    if isinstance(atom, dict))]
+                    self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                     if len(self.factor['atom_selection']) == 0:
                         self.factor['atom_id'] = [None]
@@ -7952,9 +7945,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                     _atomSelection.append({'chain_id': chainId, 'seq_id': seqId,
                                                                            'comp_id': compId, 'atom_id': _atomId})
 
-                    atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                    for atom in _atomSelection
-                                                                    if isinstance(atom, dict))]
+                    atomSelection = uniqueAtomDicts(_atomSelection)
 
                     if len(atomSelection) <= len(self.factor['atom_selection']):
                         self.factor['atom_id'] = [None]
@@ -8018,9 +8009,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                             _atomSelection.append({'chain_id': chainId, 'seq_id': seqId,
                                                                    'comp_id': compId, 'atom_id': atomId})
 
-                    self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                    for atom in _atomSelection
-                                                                                    if isinstance(atom, dict))]
+                    self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                     if len(self.factor['atom_selection']) == 0:
                         self.factor['atom_id'] = [None]

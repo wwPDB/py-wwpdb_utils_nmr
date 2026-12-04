@@ -136,6 +136,9 @@ try:
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (toRegEx,
+                                                       AtomIndex,
+                                                       atomBucketKey,
+                                                       uniqueAtomDicts,
                                                        copyFactor,
                                                        copyPolySeq,
                                                        factorCacheKey,
@@ -271,6 +274,9 @@ except ImportError:
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.ParserListenerUtil import (toRegEx,
+                                           AtomIndex,
+                                           atomBucketKey,
+                                           uniqueAtomDicts,
                                            copyFactor,
                                            copyPolySeq,
                                            factorCacheKey,
@@ -385,14 +391,13 @@ def appendUniqueAtoms(dst: list, src: list) -> None:
 
     if lenD * lenS > INTERSECTION_INDEX_FACTOR * (lenD + lenS):
         try:
-            seen = {atomIndexKey(a) for a in dst}
-            keys = [atomIndexKey(a) for a in src]
+            seen = AtomIndex(dst)
+            keys = [atomBucketKey(a) for a in src]  # raise TypeError before 'dst' is modified
         except TypeError:  # an unhashable value: keep the plain list scan below
             pass
         else:
             for a, k in zip(src, keys):
-                if k not in seen:
-                    seen.add(k)
+                if seen.add(a, k):
                     dst.append(a)
             return
 
@@ -3739,7 +3744,7 @@ class BaseStackedMRParserListener():
             lenA = len(atomSelection)
             if lenR * lenA > INTERSECTION_INDEX_FACTOR * (lenR + lenA):
                 try:
-                    index = {atomIndexKey(a) for a in atomSelection}
+                    index = AtomIndex(atomSelection)
                 except TypeError:
                     index = None
 
@@ -3751,7 +3756,7 @@ class BaseStackedMRParserListener():
             hit = None
             if index is not None:
                 try:
-                    hit = atomIndexKey(_atom) in index
+                    hit = _atom in index
                 except TypeError:
                     hit = None
             if hit is None:
@@ -4879,9 +4884,7 @@ class BaseStackedMRParserListener():
         if 'seq_not_specified' in _factor:
             del _factor['seq_not_specified']
 
-        atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                        for atom in _atomSelection
-                                                        if isinstance(atom, dict))]
+        atomSelection = uniqueAtomDicts(_atomSelection)
 
         valid = len(self.f) == len_warn_msg
 

@@ -45,6 +45,7 @@ try:
     from wwpdb.utils.nmr.mr.SchrodingerMRParser import SchrodingerMRParser
     from wwpdb.utils.nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (toRegEx,
+                                                       uniqueAtomDicts,
                                                        copyFactor,
                                                        atomKey,
                                                        hasInterChainRestraint,
@@ -83,6 +84,7 @@ except ImportError:
     from nmr.mr.SchrodingerMRParser import SchrodingerMRParser
     from nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from nmr.mr.ParserListenerUtil import (toRegEx,
+                                           uniqueAtomDicts,
                                            copyFactor,
                                            atomKey,
                                            hasInterChainRestraint,
@@ -1643,9 +1645,7 @@ class SchrodingerMRParserListener(ParseTreeListener, BaseStackedMRParserListener
             if _term is not None:
                 _atomSelection.extend(_term)
 
-        atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                        for atom in _atomSelection
-                                                        if isinstance(atom, dict))] if len(_atomSelection) > 1 else _atomSelection
+        atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
         if len(atomSelection) > 0:
             if self.depth == 0 and not self.top_union_expr:
@@ -1706,10 +1706,7 @@ class SchrodingerMRParserListener(ParseTreeListener, BaseStackedMRParserListener
                 if _term is not None and not isinstance(_term, str):
                     _atomSelection.extend(_term)
 
-            atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                            for atom in _atomSelection
-                                                            if isinstance(atom, dict))]\
-                if len(_atomSelection) > 1 else _atomSelection
+            atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
             if len(atomSelection) > 0:
                 self.stackSelections.append(atomSelection)

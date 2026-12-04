@@ -1,0 +1,206 @@
+# Changes from 5.4.10 to 5.4.11
+
+## DAOTHER-7829 / 9785: performance and memory
+- **Atom-name mapping from the internal upload files** (`AlignUtil.retrieveAtomNameMappingFromInternal()`):
+  - The coordinate search was a linear scan per atom. It is now a lookup indexed by (x, y, z), which keeps the first match, as the scan did. `retrieveAtomNameMappingFromRevisions()` uses the same index.
+  - A `None` result is now cached. `write_as_pickle()` drops `None`, so before this fix the search and the parse of the internal files were redone in every workflow operation (about 16 s per operation for 6ccx).
+- **Atom-selection dedup** in the XPLOR-NIH, CNS, CHARMM, SCHRODINGER and peak-list listeners:
+  - The new `uniqueAtomDicts()` and `AtomIndex` (`mr/ParserListenerUtil.py`) bucket atoms by (`chain_id`, `seq_id`, `atom_id`, `auth_atom_id`). Before, they built a frozenset of every atom dictionary.
+  - Results are identical. When the bucket keys collide, `uniqueAtomDicts()` falls back to the original expression.
+  - `appendUniqueAtoms()` uses `AtomIndex` too.
+- **`NmrVrptUtility`: cache hits no longer parse their inputs.**
+  - The coordinate and NMR-STAR files are parsed only when no cached results match their digests. This covers both the path input and the pynmrstar-object input.
+  - For 6ccx, a cache hit takes 0.2 s instead of 5.8 s, and peak RSS drops from 292 MB to 187 MB.
+  - Fixed: on a cache hit of 'nmr-mr-validation', the result pickle file was not written. The operation stopped at `__validateDistanceRestraints()` because no coordinates were loaded.
+- Overall CPU time is down 32% for 6ccx (192 s to 130 s) and 18% for 6pts. All outputs are byte-identical.
+
+## DAOTHER-7829 / 8905: restraint remediation
+- **XPLOR-NIH / CNS:**
+  - The `WHILE` control statement can now be parsed, using a new 'loop_symbol_abs_step' reparsing request (2k5z). The `WHILE` conditional expression allows only integer variables, which fits the common use of defining a series of dihedral-angle restraints for nucleic acids.
+  - A symbol name may be used for the exponent value in dihedral-angle restraints (1snj).
+- **CHARMM:** fixed a `TypeError` raised while processing dihedral-angle restraints (1bp8).
+- **XPLOR-NIH / CNS / CHARMM / SCHRODINGER lexers:** the rules for `Simple_names` (strings that contain a wildcard) and for comments are now consistent across the four lexers (5xi1, 2ms6, 1bp8).
+- **Comments:**
+  - BARE MR and BARE CS ignore comments that start with a semicolon (1bmf).
+  - CYANA restraints ignore comments that start with '>#' or '<#' (1fb9).
+- **TALOS:** the parser grammar was relaxed (2l0x).
+- **Public PDB-MR splitting:** a footer that starts with 'There are no H atom coordinates' is now recognized (1cfg, 1tcp).
+
+## Other
+- README: updated the description of `nm-res-bar`.
+- Python and C++ lexers and parsers were regenerated for the grammar changes above.
+
+# Changes from 5.4.9 to 5.4.10
+
+## DAOTHER-9785: standalone conversion service / bmrbdep
+- **Extended sequences in software-specific chemical-shift formats** (BARE, PIPP, GARRET, NMRPipe, PPM, DIANA, Olivia, NMR-STAR 2):
+  - When a CS file assigns residues beyond the coordinate model's polymer sequence, the listener re-parses with an `extended_poly_seq_model` reason (`BaseCSParserListener.updatePolySeqCsAttemp()`) and the sequence is extended. Gaps are filled with `UNK`, `DN` or `N` according to the polymer type (1waz, 2stt).
+  - `_Assembly.Molecular_mass` and `_Entity.Formula_weight` are recomputed for the extended sequence.
+- In bmrbdep mode, assembly and entity saveframes are generated from the given chemical shifts when the input has neither (`NmrDpRemediationPolySeq.generatePolymerSequence()`, `generateEntitySaveframe()`).
+- Fixed a bug in `BareCSParserListener` that blocked parsing (2jo8).
+- The Docker service deployment is pinned to the `main` image tag.
+
+## DAOTHER-11239: violation analysis
+- `NmrVrptUtility` (v1.3.4) collects restraints correctly when `Combination_ID` or `Member_ID` is filled. Combinatorial restraints used to get very large violation values (D_1300082841).
+
+## DAOTHER-7829 / 8905: restraint remediation
+- **Public PDB-MR splitting:**
+  - STAR-like content is always split out of a public PDB-MR file. Only a real PDB-MR header blocks the split, not a selection header (2jn9, 6osw, 5oeo).
+  - The line 'THE ENTRY HAS NO H ATOM COORDINATES' is recognized as the start of the footer (new `is_pdb_mr_footer()`).
+  - Chemical-shift file types are skipped in the restraint-type check.
+- **BARE MR:** torsion-angle restraints that use an angle name are supported (1it1).
+- **Atom-name lists:** '/' is accepted as a separator alongside '|' and ','. The linear-format listeners (ARIA, BIOSYM, CYANA, DYNAMO, ISD, ROSETTA, SYBYL, ...) now share `BaseLinearMRParserListener.convertAtomNameToList()` (2ktt).
+- **CYANA:** the residue name in an atom stereo macro is ignored (1ttx).
+- **XPLOR-NIH / CNS RDC:** the tip now gives the correct OO/Z/X/Y axis order and explains how to write a SANIsotropy block. 'coupling' was added to the suggested missing statements (1d3z).
+- **C-style comments** (`/* ... */`) are ignored by 21 MR/CS/PK lexers (1lmv).
+- **Numeric precision:** values in scientific notation no longer get an effective-precision search, which had truncated them (GROMACS, 2k1l).
+
+## Other
+- BMRB chemical-shift statistics were updated (`bmrb_cs_stat/*.csv`).
+- Python and C++ lexers and parsers were regenerated for the C-style comment rule and the BARE MR torsion-angle grammar.
+
+The largest hand-written changes are:
+- `mr/BareMRParserListener.py` (~850 lines)
+- `NmrDpRemediationPolySeq.py` (~670 lines)
+- `cs/BaseCSParserListener.py`
+- `NmrDpRemediationLegacyCs.py`
+- `NmrDpMrSplitter.py`
+- `NmrVrptUtility.py`
+
+# Changes from 5.4.8 to 5.4.9
+
+## DAOTHER-9785: standalone conversion service / bmrbdep
+- **Fixes for bmrb-extract issues:**
+  - CYANA `.lol` files: the file extension is now detected. All distance restraints in these files go to a saveframe with `Constraint_type` 'NOE (lower bound)' and a lower-bound-parabolic potential. They used to be converted as upper bounds (https://github.com/yokochi47/bmrb-extract/issues/121).
+  - Shift-only conversion keeps all six `Entity_ID` values (https://github.com/yokochi47/bmrb-extract/issues/126) and no longer writes references to absent saveframes (https://github.com/yokochi47/bmrb-extract/issues/127).
+  - GROMACS restraint bounds are no longer rounded to whole Å (https://github.com/yokochi47/bmrb-extract/issues/125).
+  - Legacy assigned-shift files: `Sf_framecode` and `Sf_category` are remediated on the fly from the principal loop category. Before, a missing-loop diagnostic was reported (https://github.com/yokochi47/bmrb-extract/issues/123).
+  - Specific conversion warnings are appended to the matching `unparsed_data` error description (8sg2, https://github.com/yokochi47/bmrb-extract/issues/124).
+- In bmrbdep mode, the molecular assembly is rebuilt from the `_Atom_chem_shift` loop when possible (`NmrVrptUtility`).
+- In `onedep` and `replcs` modes, a unified NMR data file without restraints now raises `missing_mandatory_content`.
+- The absolute path of the input source no longer leaks through the `_Upload_file` loop.
+
+## DAOTHER-7829 / 8905: restraint and peak-list remediation
+- **BIOSYM:**
+  - InsightII torsion-angle restraints are supported (2l5i).
+  - The grammar for dihedral-angle restraints (1oo7) and for the mixing-time expression (1drr) was relaxed.
+  - Delegation from a dihedral-angle restraint to a J-coupling restraint was fixed (2mug).
+- **PIPP CS:**
+  - `RES_ID` may carry a chain ID (2stt), and the grammar for the `PREV_TYPE` value was relaxed (1wjd).
+  - Shifts are ignored when `RES_TYPE` is unbounded (2stt).
+- **GARRET CS:** extra chain-ID information is supported, as in PIPP CS.
+- **Sparky PK / RPK / NPK:** a peak position may mix floats and integers (2jro).
+- **Assignment and sequence alignment:**
+  - `BaseCSParserListener.extractChemShiftAssignment()` checks that the tentative atom type matches the given atom ID (2stt).
+  - Selected atom IDs are checked against the polymer type before `label_seq_scheme` is updated (2stt).
+  - Terminal-cap residue numbers (ACE, NH2) are no longer used to build the tentative sequence that guesses the global sequence offset (1jun).
+  - `BmrbChemShiftStat.getSimilarCompIdFromAtomIds()` has a new `ignore_unmap` option.
+
+## Other
+- The Docker image tag is now `main` instead of the branch name.
+- Python and C++ lexers and parsers were regenerated for BIOSYM MR, PIPP CS, GARRET CS and Sparky PK/RPK/NPK.
+
+The largest hand-written changes are:
+- `mr/BiosymMRParserListener.py` (~330 lines)
+- `NmrVrptUtility.py`
+- `cs/PippCSParserListener.py`
+- the Sparky PK listeners
+- `.lol` handling in `mr/CyanaMRParserListener.py` and `NmrDpMrSplitter.py`
+- `cs/GarretCSParserListener.py`
+
+# Changes from 5.4.7 to 5.4.8
+
+## DAOTHER-7829 / 8905: restraint remediation
+- **CYANA / DIANA:**
+  - QCONVR grammar reimplemented; a bug in handling QCONVR restraints was fixed, and the `HBUPLO` and `SSUPLO` macros are supported.
+  - Relaxed lexer for `Ambig_code` and for floating stereo assignments. Unresolved ambiguous restraints are ignored.
+  - Ambiguous atom-nomenclature mappings produced by AMBER `makeDIST_RST` (including a bare mapping list and the unnamed `0 AMB` residue) are accepted and stored, and `0 AMBIG` codes are rewritten when needed. This also improves CYANA vs. ROSETTA format identification.
+  - Fixed-residue distance restraints may carry a weight; a misidentified torsion-angle restraint is re-parsed as an RDC restraint when needed.
+  - Parameter-less PCS restraints are parsed. Negatively weighted PCS and RDC restraints are dismissed as unsupported data rather than reported as errors.
+  - DIANA J-coupling restraints with three sets on one `JCOUPL` line now parse.
+- **XPLOR-NIH / CNS / CHARMM:**
+  - Ambiguous RDC restraints combined with `or` now parse.
+  - Double-quoted strings and nested loops are allowed in For-In evaluation loops.
+  - The `HPM1` NOE annotation is ignored. A KeyError in atom-clause handling was fixed.
+  - `#HBOND` is treated as a comment line, not as a pseudo atom name.
+- **BIOSYM:**
+  - RDC restraints are supported.
+  - The distance-restraint grammar was relaxed, and mixing times are ignored.
+  - BIOSYM-specific residue names (ASX, GLX, LYX) are resolved from the coordinates.
+- **AMBER:** quoted string arrays in `atnam` are supported, and blank restraints with `iat=0` (usually at the end of the file) are ignored.
+- **ARIA:** the parser grammar was relaxed, and a TypeError on ARIA-like restraints was fixed.
+- **Bare MR:** NOE peak volumes are parsed.
+- **Nomenclature:**
+  - Prochiral names such as LEU:MD[SR] and VAL:MG[SR] are converted.
+  - 3DR:H'/H'' are converted to H'1/H'2.
+- **Format detection (`NmrDpMrSplitter`):**
+  - The reader that parses the most lines without error is used to recognise the format and to build the error message.
+  - `internal_error` no longer reports valid STAR files in `restraint_file_path_list` as errors (8u1t).
+- **Crash fixes:**
+  - AttributeError in `BaseStackedMRParserListener`, in `BasePKParserListener` (`exptlMethod`) and in `__extractPolymerSequenceInLoop()`
+  - IndexError in `BaseStackedMRParserListener` and in the other base listeners
+  - KeyError in `BaseCSParserListener`
+  - the regex-compilation error in `NefTranslator`
+
+## DAOTHER-9785: standalone conversion service / bmrbdep
+- **Malformed peak lists and CS files:**
+  - In the PK listeners (NmrPipe, NmrView/NPK, Sparky/NPK/RPK/SPK, XEASY, XwinNMR, VNMR, CCPN, Olivia, Ponderosa, TopSpin, ARIA, Bare), the `try`/`except (IndexError, ValueError)` now covers each whole peak handler, so a bad row skips that peak instead of raising.
+  - The same change was made in the CS listeners (ARIA, DIANA, Garret, NmrPipe, Olivia).
+  - Unit test: 2jvb.
+- **PIPP CS grammar:**
+  - Revised for 6gat.
+  - `CUR_TYPE` is supported, and empty shift lists are allowed (1eza).
+  - Exp Par Fl values may start with `/`, and `\` line continuation is ignored.
+
+## Other
+- `NmrDpConstant`: a heteronuclear NOE now has its own value range, `HETERO_NOE_RANGE` (−5…5), and error range, `HETERO_NOE_ERR_RANGE` (0…0.5). Both used to reuse `PRE_RESTRAINT_RANGE`.
+- `CifReader`: `sorted(..., reversed=True)` became `reverse=True`. The old keyword raised a TypeError.
+- BMRB chemical-shift statistics (`bmrb_cs_stat/*.csv/.pkl`) were refreshed.
+- The unused `NmrViewCSLexer.g4` and `NmrViewCSParser.g4` were removed.
+- Python and C++ lexers and parsers were regenerated for XPLOR, CNS, CHARMM, CYANA, AMBER, Schrodinger, BIOSYM, ARIA, Bare MR and PIPP CS.
+
+The largest hand-written changes are:
+- `mr/CyanaMRParserListener.py` (+700/−)
+- the PK listener refactor (`pk/NmrPipe`, `NmrView`, `Sparky*`, `Olivia`, `Xwin`, `Xeasy`, `Vnmr`)
+- `mr/BareMRParserListener.py`
+- `mr/XplorMRParserListener.py`
+- `NmrDpMrSplitter.py`
+- `mr/BiosymMRParserListener.py`
+
+# Changes from 5.4.6 to 5.4.7
+
+## DAOTHER-9785: standalone conversion service / bmrbdep
+- **Works without coordinates.** Program-specific CS files and topology files (XEASY `.prot` with a PDB file as topology) now parse when no model is available. Chemical-shift mapping errors are reported as zero in that case. Chemical-shift-perturbation files parse when topology comes from a master NMR-STAR, coordinate or topology file.
+- **Crash fixes (all from system tests):**
+  - UnboundLocalError and IndexError
+  - a missing-file problem
+  - errors on malformed CIF
+  - missing `auth_asym_id` in mmCIF from DYANAMO-generated PDB
+  - missing shifts for pseudoatoms in program-specific CS files
+- **Grammars relaxed:**
+  - PIPP CS (extended)
+  - Gromacs PT
+  - Bare MR: datablock lines are ignored, and sequence number and residue name can be read from the atom column
+- **Behaviour changes:**
+  - `_Entry.Signed_by` and `_Entry.Signature` are always updated.
+  - The `nm-aux-pdb` file type is ignored when bmrbdep checks for required files.
+  - Content-mismatch errors are relaxed.
+- `BaseCSParserListener` can now take an atom ID hint when parsing assignments.
+
+## DAOTHER-7829 / 8905: restraint and peak-list remediation
+- **XPLOR-NIH / CNS / CHARMM:**
+  - In-line evaluation statements now parse.
+  - Double-quoted residue numbers and resnames are accepted.
+  - Atom names starting with `#` (e.g. `#H14`) are no longer treated as comments.
+  - `exitEvaluate_statement` fixes: guard against an empty stack, and correct handling of the `+` operator.
+- **Nitroxide-name fix:** `O2` was added to `XPLOR_NITROXIDE_NAMES` and then removed (`26dd6b3c`). There is now an assertion that `O1`/`O2` are never added. With `O2` in the list, real atoms such as O2P, O2′ and pyrimidine O2 were selected as spin labels: on 6pts this gave 4× the restraint rows and 3612 s CPU instead of 72 s. The corrected 2v93 file uses `ON` instead.
+- **BIOSYM:** syntax relaxed, ambiguous distance restraints written with `+` are supported, and DT:H5M is converted to DT:H7.
+- **CYANA / DIANA:** atom names may start with `*`, and empty STEREO macros are allowed.
+- **Public PDB-MR files:** REMARKS lines are ignored, and NMR-STAR content inside the file is remediated (in `NmrDpMrSplitter`).
+- **Phase 3 remediation:** an exception was fixed, and the polymer sequence is rebuilt from the coordinates.
+
+## Data and other changes
+- BMRB chemical-shift statistics (`bmrb_cs_stat/*.csv/.pkl`) were refreshed.
+- The `NefTranslator` stub in `BasePKCSParserListenerTests.py` was rebuilt.
+
+The largest hand-written changes are in `mr/BaseLinearMRParserListener.py` (+1.5k lines), `NmrDpRemediationLegacyCs.py`, `NmrDpRemediationMerge.py`, `NmrDpUtility.py`, and `cs/PippCS*`.

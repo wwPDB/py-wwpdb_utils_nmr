@@ -136,7 +136,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 SECTION_COMMENT:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
 			 R E M A R K S? | C O O R D S | Q C O N V R | C O U N T | J N R L | S H I F T S | M A S T E R | E N D) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		(';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
+LINE_COMMENT:		('<#' | '>#' | ';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
 			 R E M A R K S? | C O O R D S | Q C O N V R | C O U N T | J N R L | S H I F T S | M A S T E R | E N D) ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;

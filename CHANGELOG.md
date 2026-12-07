@@ -21,8 +21,18 @@
   - Fixed: inside `noe_assign_loop`, `dihedral_assign_loop` and `sani_assign_loop`, the loop symbol was no longer bound after the `WHILE` change, because these three rules still wrote their FOR/WHILE condition inline. A selection such as `resid $namin` then matched every residue. These rules now use `for_condition`/`while_condition`, as the other loop rules do (2miy).
   - Restraints inside a FOR/WHILE loop are now combined per loop iteration (`zipLoopSelections()`). Before, the selections were paired by position, and when one iteration lacked an atom (e.g. a guanine without H21 in the coordinates) the code fell back to a cross product of all iterations.
   - For 2miy, the dihedral-angle rows drop from 5,752 to 480, the CPU time from 942 s to 85 s (both pure Python; 19 s with the C++ accelerators), and the peak RSS from 788 MB to 414 MB. The distance and RDC restraints are unchanged.
-- **CHARMM:** fixed a `TypeError` raised while processing dihedral-angle restraints (1bp8).
+- **CHARMM:**
+  - Fixed a `TypeError` raised while processing dihedral-angle restraints (1bp8).
+  - An `IndexError` raised while processing distance or dihedral-angle restraints is now caught, and the restraint is not counted. `hasIntraChainRestraint()`, `hasInterChainRestraint()` and `getRepIntraChainIds()` (`mr/ParserListenerUtil.py`) no longer raise on an empty atom selection.
+  - NOE and PNOE statements may contain comments.
 - **XPLOR-NIH / CNS / CHARMM / SCHRODINGER lexers:** the rules for `Simple_names` (strings that contain a wildcard) and for comments are now consistent across the four lexers (5xi1, 2ms6, 1bp8).
+  - In the CHARMM and SCHRODINGER lexers, a line that holds only '#' (or, in CHARMM, '!') is a new `EMPTY_COMMENT` token. `SECTION_COMMENT` and `LINE_COMMENT` no longer match comments that start with '#' or '!'; the `COMMENT` rule handles them.
+- **Atom selection:**
+  - The quick mapping from the author to the label sequence scheme is no longer used for a non-polymer once the selection already holds atoms (2miy).
+  - `intersectionAtom_selections()` samples up to 100 atoms instead of 40 when it looks for a `segment_id` constraint.
+- **Linear-format distance restraints** (CYANA etc., `BaseLinearMRParserListener`): the distance range check now applies whatever the file extension. Before, out-of-range values in `.upl` and `.lol` files were kept ([bmrb-extract#124](https://github.com/yokochi47/bmrb-extract/issues/124)).
+- **Deduplicating distance restraints** (`NmrDpValidationMr.updateGenDistConstIdInMrStr()`): each restraint that is dropped or merged is now reported as a `redundant_mr_data` warning. The warning names the restraint, gives its original index and values, and says why: it is an exact copy, it carries information equivalent to a preceding restraint, or it comes from degenerate resonances with the same chemical shifts ([bmrb-extract#122](https://github.com/yokochi47/bmrb-extract/issues/122)).
+- **Report:** fixed the operator grouping in `NmrDpReport.getInheritableDictByFileName()`. The '`(... file_name)`' suffix match was evaluated outside the `inheritable` and `file_name` checks, so a warning that was not inheritable could be inherited ([bmrb-extract#124](https://github.com/yokochi47/bmrb-extract/issues/124)).
 - **Comments:**
   - BARE MR and BARE CS ignore comments that start with a semicolon (1bmf).
   - CYANA restraints ignore comments that start with '>#' or '<#' (1fb9).

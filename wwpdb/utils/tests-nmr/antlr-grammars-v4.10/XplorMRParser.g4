@@ -906,22 +906,19 @@ parameter_statement:
  See also https://nmr.cit.nih.gov/xplor-nih/doc/current/xplor/node24.html
 */
 noe_assign_loop:
-	((For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF) |
-	 (While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW))
+	(for_condition | while_condition)
 	Loop Simple_name_LL
 	(evaluate_statement | noe_assign | noe_assign_loop | distance_restraint)*
 	End Loop Simple_name_LL;
 
 dihedral_assign_loop:
-	((For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF) |
-	 (While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW))
+	(for_condition | while_condition)
 	Loop Simple_name_LL
 	(evaluate_statement | dihedral_assign | dihedral_assign_loop | dihedral_angle_restraint)*
 	End Loop Simple_name_LL;
 
 sani_assign_loop:
-	((For Symbol_name_CF In_CF L_paren_CF (Integer_CF* | Real_CF* | Simple_name_CF* | Double_quote_string_CF*) R_paren_CF) |
-	 (While L_paren_CW Symbol_name_CW Comparison_ops_CW attribute_cw (Arithmetic_ops_CW attribute_cw)* R_paren_CW))
+	(for_condition | while_condition)
 	Loop Simple_name_LL
 	(evaluate_statement | sani_assign | sani_assign_loop | rdc_restraint)*
 	End Loop Simple_name_LL;

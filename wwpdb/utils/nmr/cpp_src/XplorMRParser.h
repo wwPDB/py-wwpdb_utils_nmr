@@ -2853,6 +2853,8 @@ public:
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Noe_assignContext *> noe_assign();
@@ -2861,28 +2863,6 @@ public:
     Noe_assign_loopContext* noe_assign_loop(size_t i);
     std::vector<Distance_restraintContext *> distance_restraint();
     Distance_restraintContext* distance_restraint(size_t i);
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
-    antlr4::tree::TerminalNode *While();
-    antlr4::tree::TerminalNode *L_paren_CW();
-    antlr4::tree::TerminalNode *Symbol_name_CW();
-    antlr4::tree::TerminalNode *Comparison_ops_CW();
-    std::vector<Attribute_cwContext *> attribute_cw();
-    Attribute_cwContext* attribute_cw(size_t i);
-    antlr4::tree::TerminalNode *R_paren_CW();
-    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
-    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -2900,6 +2880,8 @@ public:
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Dihedral_assignContext *> dihedral_assign();
@@ -2908,28 +2890,6 @@ public:
     Dihedral_assign_loopContext* dihedral_assign_loop(size_t i);
     std::vector<Dihedral_angle_restraintContext *> dihedral_angle_restraint();
     Dihedral_angle_restraintContext* dihedral_angle_restraint(size_t i);
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
-    antlr4::tree::TerminalNode *While();
-    antlr4::tree::TerminalNode *L_paren_CW();
-    antlr4::tree::TerminalNode *Symbol_name_CW();
-    antlr4::tree::TerminalNode *Comparison_ops_CW();
-    std::vector<Attribute_cwContext *> attribute_cw();
-    Attribute_cwContext* attribute_cw(size_t i);
-    antlr4::tree::TerminalNode *R_paren_CW();
-    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
-    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
@@ -2947,6 +2907,8 @@ public:
     std::vector<antlr4::tree::TerminalNode *> Simple_name_LL();
     antlr4::tree::TerminalNode* Simple_name_LL(size_t i);
     antlr4::tree::TerminalNode *End();
+    For_conditionContext *for_condition();
+    While_conditionContext *while_condition();
     std::vector<Evaluate_statementContext *> evaluate_statement();
     Evaluate_statementContext* evaluate_statement(size_t i);
     std::vector<Sani_assignContext *> sani_assign();
@@ -2955,28 +2917,6 @@ public:
     Sani_assign_loopContext* sani_assign_loop(size_t i);
     std::vector<Rdc_restraintContext *> rdc_restraint();
     Rdc_restraintContext* rdc_restraint(size_t i);
-    antlr4::tree::TerminalNode *For();
-    antlr4::tree::TerminalNode *Symbol_name_CF();
-    antlr4::tree::TerminalNode *In_CF();
-    antlr4::tree::TerminalNode *L_paren_CF();
-    antlr4::tree::TerminalNode *R_paren_CF();
-    antlr4::tree::TerminalNode *While();
-    antlr4::tree::TerminalNode *L_paren_CW();
-    antlr4::tree::TerminalNode *Symbol_name_CW();
-    antlr4::tree::TerminalNode *Comparison_ops_CW();
-    std::vector<Attribute_cwContext *> attribute_cw();
-    Attribute_cwContext* attribute_cw(size_t i);
-    antlr4::tree::TerminalNode *R_paren_CW();
-    std::vector<antlr4::tree::TerminalNode *> Arithmetic_ops_CW();
-    antlr4::tree::TerminalNode* Arithmetic_ops_CW(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Integer_CF();
-    antlr4::tree::TerminalNode* Integer_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Real_CF();
-    antlr4::tree::TerminalNode* Real_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name_CF();
-    antlr4::tree::TerminalNode* Simple_name_CF(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string_CF();
-    antlr4::tree::TerminalNode* Double_quote_string_CF(size_t i);
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;

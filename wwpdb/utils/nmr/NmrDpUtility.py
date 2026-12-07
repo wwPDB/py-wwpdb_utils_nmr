@@ -361,6 +361,9 @@
 #                           NmrVrptUtility parses the coordinate and NMR-STAR files only when no cached results match
 #                           their digests
 #                           (DAOTHER-7829, 9785)
+# 07-Dec-2026  M. Yokochi - bind the loop symbol of XPLOR-NIH noe/dihedral/sani assign loops again, and combine the atom
+#                           selections of a restraint inside a FOR/WHILE loop per iteration (2miy: dihedral rows 5752 -> 480)
+#                           (DAOTHER-7829)
 ##
 """ Main class for NMR data processing.
     @author: Masashi Yokochi

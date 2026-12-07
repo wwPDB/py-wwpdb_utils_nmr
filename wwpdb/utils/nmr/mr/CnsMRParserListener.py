@@ -3,6 +3,8 @@
 # Date: 09-Feb-2022
 #
 # Updates:
+# 07-Dec-2026  M. Yokochi - combine the atom selections of a restraint inside a FOR/WHILE loop per iteration
+#                           (zipLoopSelections()), not by position (DAOTHER-7829)
 """ ParserLister class for CNS MR files.
     @author: Masashi Yokochi
 """
@@ -915,8 +917,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 for atom1, atom2 in (itertools.product(self.atomSelectionSet[i],
                                                        self.atomSelectionSet[i + 1])
                                      if not self.in_loop else
-                                     zip(self.atomSelectionSet[i],
-                                         self.atomSelectionSet[i + 1])):
+                                     self.zipLoopSelections(self.atomSelectionSet[i],
+                                                            self.atomSelectionSet[i + 1])):
                     atoms = [atom1, atom2]
                     if isDefinedSegmentRestraint(atoms):
                         continue
@@ -1112,7 +1114,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             atomSelTotal = sum(len(s) for s in self.atomSelectionSet)
 
             in_loop = self.in_loop and atomSelTotal > 4\
-                and atomSelTotal % 4 == 0 and all(len(s) == atomSelTotal / 4 for s in self.atomSelectionSet)
+                and ((atomSelTotal % 4 == 0 and all(len(s) == atomSelTotal / 4 for s in self.atomSelectionSet))
+                     or self.getLoopAtomTuples(*self.atomSelectionSet[:4]) is not None)
 
             if isinstance(combinationId, int):
                 fixedAngleName = '.'
@@ -1121,10 +1124,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[2],
                                                                      self.atomSelectionSet[3])
                                                    if not in_loop else
-                                                   zip(self.atomSelectionSet[0],
-                                                       self.atomSelectionSet[1],
-                                                       self.atomSelectionSet[2],
-                                                       self.atomSelectionSet[3])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                          self.atomSelectionSet[1],
+                                                                          self.atomSelectionSet[2],
+                                                                          self.atomSelectionSet[3])):
                     atoms = [atom1, atom2, atom3, atom4]
                     angleName = getTypeOfDihedralRestraint(peptide, nucleotide, carbohydrate,
                                                            atoms,
@@ -1155,10 +1158,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                  self.atomSelectionSet[2],
                                                                  self.atomSelectionSet[3])
                                                if not in_loop else
-                                               zip(self.atomSelectionSet[0],
-                                                   self.atomSelectionSet[1],
-                                                   self.atomSelectionSet[2],
-                                                   self.atomSelectionSet[3])):
+                                               self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                      self.atomSelectionSet[1],
+                                                                      self.atomSelectionSet[2],
+                                                                      self.atomSelectionSet[3])):
                 atoms = [atom1, atom2, atom3, atom4]
                 angleName = getTypeOfDihedralRestraint(peptide, nucleotide, carbohydrate,
                                                        atoms,
@@ -1608,8 +1611,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             for atom1, atom2 in (itertools.product(self.atomSelectionSet[4],
                                                    self.atomSelectionSet[5])
                                  if not self.in_loop else
-                                 zip(self.atomSelectionSet[4],
-                                     self.atomSelectionSet[5])):
+                                 self.zipLoopSelections(self.atomSelectionSet[4],
+                                                        self.atomSelectionSet[5])):
                 atoms = [atom1, atom2]
                 if isDefinedSegmentRestraint(atoms):
                     continue
@@ -1647,8 +1650,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     for atom1, atom2 in (itertools.product(self.atomSelectionSet[i],
                                                            self.atomSelectionSet[i + 1])
                                          if not self.in_loop else
-                                         zip(self.atomSelectionSet[i],
-                                             self.atomSelectionSet[i + 1])):
+                                         self.zipLoopSelections(self.atomSelectionSet[i],
+                                                                self.atomSelectionSet[i + 1])):
                         atoms = [atom1, atom2]
                         if isDefinedSegmentRestraint(atoms):
                             continue
@@ -1869,10 +1872,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[2],
                                                                      self.atomSelectionSet[3])
                                                    if not self.in_loop else
-                                                   zip(self.atomSelectionSet[0],
-                                                       self.atomSelectionSet[1],
-                                                       self.atomSelectionSet[2],
-                                                       self.atomSelectionSet[3])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                          self.atomSelectionSet[1],
+                                                                          self.atomSelectionSet[2],
+                                                                          self.atomSelectionSet[3])):
                     if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                         if {atom1['atom_id'], atom4['atom_id']} != {'H', 'N'}:
                             continue
@@ -1894,10 +1897,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[2],
                                                                      self.atomSelectionSet[3])
                                                    if not self.in_loop else
-                                                   zip(self.atomSelectionSet[0],
-                                                       self.atomSelectionSet[1],
-                                                       self.atomSelectionSet[2],
-                                                       self.atomSelectionSet[3])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                          self.atomSelectionSet[1],
+                                                                          self.atomSelectionSet[2],
+                                                                          self.atomSelectionSet[3])):
                     if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                         if {atom1['atom_id'], atom4['atom_id']} != {'H', 'N'}:
                             continue
@@ -1918,10 +1921,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[6],
                                                                      self.atomSelectionSet[7])
                                                    if not self.in_loop else
-                                                   zip(self.atomSelectionSet[4],
-                                                       self.atomSelectionSet[5],
-                                                       self.atomSelectionSet[6],
-                                                       self.atomSelectionSet[7])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[4],
+                                                                          self.atomSelectionSet[5],
+                                                                          self.atomSelectionSet[6],
+                                                                          self.atomSelectionSet[7])):
                     if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                         if {atom1['atom_id'], atom4['atom_id']} != {'H', 'N'}:
                             continue
@@ -2108,11 +2111,11 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                         self.atomSelectionSet[3],
                                                                         self.atomSelectionSet[4])
                                                       if not self.in_loop else
-                                                      zip(self.atomSelectionSet[0],
-                                                          self.atomSelectionSet[1],
-                                                          self.atomSelectionSet[2],
-                                                          self.atomSelectionSet[3],
-                                                          self.atomSelectionSet[4])):
+                                                      self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                             self.atomSelectionSet[1],
+                                                                             self.atomSelectionSet[2],
+                                                                             self.atomSelectionSet[3],
+                                                                             self.atomSelectionSet[4])):
                 if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                     continue
                 if isLongRangeRestraint([atom2, atom3, atom4, atom5], self.polySeq if self.gapInAuthSeq else None):
@@ -3136,6 +3139,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """ Enter a parse tree produced by CnsMRParser#selection.
         """
 
+        self.resetLoopSeqOffset()
+
         if self.verbose_debug:
             print("  " * self.depth + "enter_selection")
 
@@ -3242,6 +3247,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if self.verbose_debug:
                 print("  " * self.depth + f"atom selection: {atomSelection}")
 
+            self.storeLoopSeqOffset()
             self.atomSelectionSet.append(atomSelection)
 
             return
@@ -3314,6 +3320,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                   "Ambiguous atoms have been selected to create a 3d-vector in the 'head' clause.")
 
         else:
+            self.storeLoopSeqOffset()
             self.atomSelectionSet.append(atomSelection)
 
     def enterSelection_expression(self, ctx: CnsMRParser.Selection_expressionContext):
@@ -5024,6 +5031,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     else:
                         self.f.append(f"[Unsupported data] {self.getCurrentRestraint()}"
                                       f"The symbol {symbol_name!r} is not defined.")
+                    if 'seq_id' in self.factor:
+                        self.noteLoopSeqIds(self.factor['seq_id'])
 
                 elif ctx.Double_quote_string(0):
                     val = str(ctx.Double_quote_string(0)).strip('"').strip()

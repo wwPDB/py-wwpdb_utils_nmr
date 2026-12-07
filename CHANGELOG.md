@@ -18,6 +18,9 @@
 - **XPLOR-NIH / CNS:**
   - The `WHILE` control statement can now be parsed, using a new 'loop_symbol_abs_step' reparsing request (2k5z). The `WHILE` conditional expression allows only integer variables, which fits the common use of defining a series of dihedral-angle restraints for nucleic acids.
   - A symbol name may be used for the exponent value in dihedral-angle restraints (1snj).
+  - Fixed: inside `noe_assign_loop`, `dihedral_assign_loop` and `sani_assign_loop`, the loop symbol was no longer bound after the `WHILE` change, because these three rules still wrote their FOR/WHILE condition inline. A selection such as `resid $namin` then matched every residue. These rules now use `for_condition`/`while_condition`, as the other loop rules do (2miy).
+  - Restraints inside a FOR/WHILE loop are now combined per loop iteration (`zipLoopSelections()`). Before, the selections were paired by position, and when one iteration lacked an atom (e.g. a guanine without H21 in the coordinates) the code fell back to a cross product of all iterations.
+  - For 2miy, the dihedral-angle rows drop from 5,752 to 480, the CPU time from 942 s to 85 s (both pure Python; 19 s with the C++ accelerators), and the peak RSS from 788 MB to 414 MB. The distance and RDC restraints are unchanged.
 - **CHARMM:** fixed a `TypeError` raised while processing dihedral-angle restraints (1bp8).
 - **XPLOR-NIH / CNS / CHARMM / SCHRODINGER lexers:** the rules for `Simple_names` (strings that contain a wildcard) and for comments are now consistent across the four lexers (5xi1, 2ms6, 1bp8).
 - **Comments:**

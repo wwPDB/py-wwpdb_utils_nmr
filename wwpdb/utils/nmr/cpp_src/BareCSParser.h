@@ -12,10 +12,10 @@
 class  BareCSParser : public antlr4::Parser {
 public:
   enum {
-    Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, Number_of_name = 5, 
-    Simple_name = 6, Double_quote_string = 7, Double_quote_integer = 8, 
-    Double_quote_float = 9, SPACE = 10, RETURN = 11, CSTYLE_COMMENT = 12, 
-    SECTION_COMMENT = 13, LINE_COMMENT = 14
+    Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, SMCLN_COMMENT = 5, 
+    Number_of_name = 6, Simple_name = 7, Double_quote_string = 8, Double_quote_integer = 9, 
+    Double_quote_float = 10, SPACE = 11, RETURN = 12, CSTYLE_COMMENT = 13, 
+    SECTION_COMMENT = 14, LINE_COMMENT = 15
   };
 
   enum {

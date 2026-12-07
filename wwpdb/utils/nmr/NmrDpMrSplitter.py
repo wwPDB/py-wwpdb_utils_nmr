@@ -16,7 +16,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.4.11"
 
 import codecs
 import copy
@@ -1605,7 +1605,8 @@ def is_pdb_mr_footer(line: str) -> bool:
     """
 
     return 'Submitted Coord H atom name' in line or 'Entry H atom name' in line\
-        or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line
+        or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line\
+        or line.startswith('There are no H atom coordinates')
 
 
 class NmrDpMrSplitter:

@@ -292,6 +292,11 @@ class CharmmMRReader:
 if __name__ == "__main__":
     reader = CharmmMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/1bp8/1bp8-corrected.mr',
+                 '../../tests-nmr/mock-data-remediation/1bp8/1bp8.cif')
+
+    reader = CharmmMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/2ms6/2ms6-corrected.mr',
                  '../../tests-nmr/mock-data-remediation/2ms6/2ms6.cif')
 

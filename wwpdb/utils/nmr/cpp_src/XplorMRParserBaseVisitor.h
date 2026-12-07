@@ -415,6 +415,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitInteger(XplorMRParser::IntegerContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitNumber_f(XplorMRParser::Number_fContext *ctx) override {
     return visitChildren(ctx);
   }
@@ -536,6 +540,18 @@ public:
   }
 
   virtual std::any visitPlanar_group_loop(XplorMRParser::Planar_group_loopContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitFor_condition(XplorMRParser::For_conditionContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitWhile_condition(XplorMRParser::While_conditionContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitAttribute_cw(XplorMRParser::Attribute_cwContext *ctx) override {
     return visitChildren(ctx);
   }
 

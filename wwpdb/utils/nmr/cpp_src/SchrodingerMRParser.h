@@ -26,14 +26,15 @@ public:
     Atom_displayed = 56, Atom_selected = 57, Or_op = 58, And_op = 59, Not_op = 60, 
     Fillres_op = 61, Fillmol_op = 62, Within_op = 63, Beyond_op = 64, Withinbonds_op = 65, 
     Beyondbonds_op = 66, Integer = 67, IntRange = 68, Float = 69, FloatRange = 70, 
-    Slash_quote_string = 71, SMCLN_COMMENT = 72, COMMENT = 73, Simple_name = 74, 
-    Simple_names = 75, Integers = 76, L_paren = 77, R_paren = 78, Lt_op = 79, 
-    Gt_op = 80, Leq_op = 81, Geq_op = 82, Equ_op = 83, SPACE = 84, ENCLOSE_COMMENT = 85, 
-    CSTYLE_COMMENT = 86, SECTION_COMMENT = 87, LINE_COMMENT = 88, Param_name = 89, 
-    Equ_op_SM = 90, SPACE_SM = 91, RETURN_SM = 92, End_SM = 93, Hydrophilic = 94, 
-    Hydrophobic = 95, Non_polar = 96, Polar = 97, Charged = 98, Positive = 99, 
-    Negative = 100, IGNORE_SPACE_PM = 101, Helix_or_strand = 102, Strand_or_loop = 103, 
-    Helix_or_loop = 104, Helix = 105, Strand = 106, Loop = 107, IGNORE_SPACE_SSM = 108
+    Slash_quote_string = 71, SMCLN_COMMENT = 72, EMPTY_COMMENT = 73, COMMENT = 74, 
+    Simple_name = 75, Simple_names = 76, Integers = 77, L_paren = 78, R_paren = 79, 
+    Lt_op = 80, Gt_op = 81, Leq_op = 82, Geq_op = 83, Equ_op = 84, SPACE = 85, 
+    ENCLOSE_COMMENT = 86, CSTYLE_COMMENT = 87, SECTION_COMMENT = 88, LINE_COMMENT = 89, 
+    Param_name = 90, Equ_op_SM = 91, SPACE_SM = 92, RETURN_SM = 93, End_SM = 94, 
+    Hydrophilic = 95, Hydrophobic = 96, Non_polar = 97, Polar = 98, Charged = 99, 
+    Positive = 100, Negative = 101, IGNORE_SPACE_PM = 102, Helix_or_strand = 103, 
+    Strand_or_loop = 104, Helix_or_loop = 105, Helix = 106, Strand = 107, 
+    Loop = 108, IGNORE_SPACE_SSM = 109
   };
 
   enum {

@@ -13,9 +13,9 @@ class  BareMRParser : public antlr4::Parser {
 public:
   enum {
     Data_block = 1, Integer = 2, Float = 3, Real = 4, SHARP_COMMENT = 5, 
-    EXCLM_COMMENT = 6, Number_of_name = 7, Simple_name = 8, Double_quote_string = 9, 
-    Double_quote_integer = 10, Double_quote_float = 11, SPACE = 12, RETURN = 13, 
-    SECTION_COMMENT = 14, LINE_COMMENT = 15
+    EXCLM_COMMENT = 6, SMCLN_COMMENT = 7, Number_of_name = 8, Simple_name = 9, 
+    Double_quote_string = 10, Double_quote_integer = 11, Double_quote_float = 12, 
+    SPACE = 13, RETURN = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16
   };
 
   enum {

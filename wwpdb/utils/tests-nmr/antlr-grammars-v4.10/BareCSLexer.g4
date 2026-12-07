@@ -25,7 +25,7 @@ fragment DECIMAL:	DEC_DIGIT+;
 
 SHARP_COMMENT:		'#'+ ~[_] ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
+SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 
 Number_of_name:		'#_' SIMPLE_NAME;
 
@@ -37,7 +37,7 @@ Simple_name:		SIMPLE_NAME;
 fragment ALPHA:		[A-Za-z];
 fragment ALPHA_NUM:	ALPHA | DEC_DIGIT;
 fragment START_CHAR:	ALPHA_NUM | '_' | '-' | '+' | '.' | '*' | '?' | '(' | '{' | '[';
-fragment NAME_CHAR:	START_CHAR | '\'' | '"' | ';' | '#' | '%' | '|' | '/' | ')' | '}' | ']';
+fragment NAME_CHAR:	START_CHAR | '\'' | '"' | '#' | '%' | '|' | '/' | ')' | '}' | ']';
 //fragment ATM_NAME_CHAR:	ALPHA_NUM | '\'';
 fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 
@@ -48,7 +48,7 @@ Double_quote_float:	'"' Float '"';
 SPACE:			[, \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' ~[_] | '!' | '\\' | '&' | '/' | '=');
+fragment COMMENT_START_CHAR:	('#' ~[_] | '!' | ';' | '\\' | '&' | '/' | '=');
 
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);

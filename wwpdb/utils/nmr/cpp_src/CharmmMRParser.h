@@ -37,15 +37,15 @@ public:
     Resname = 129, IGroup = 130, Type = 131, Chemical = 132, Atom = 133, 
     Property = 134, Point = 135, Initial = 136, Lone = 137, Hydrogen = 138, 
     User = 139, Previous = 140, Recall = 141, All = 142, NONE = 143, Integer = 144, 
-    Real = 145, Double_quote_string = 146, SMCLN_COMMENT = 147, COMMENT = 148, 
-    Simple_name = 149, Simple_names = 150, Integers = 151, L_paren = 152, 
-    R_paren = 153, Colon = 154, Equ_op = 155, Lt_op = 156, Gt_op = 157, 
-    Leq_op = 158, Geq_op = 159, Neq_op = 160, Aeq_op = 161, Symbol_name = 162, 
-    SPACE = 163, CONTINUE = 164, ENCLOSE_COMMENT = 165, SECTION_COMMENT = 166, 
-    LINE_COMMENT = 167, Equ_op_VE = 168, Integer_VE = 169, Real_VE = 170, 
-    Simple_name_VE = 171, SPACE_VE = 172, RETURN_VE = 173, Any_name = 174, 
-    SPACE_CM = 175, RETURN_CM = 176, Abs = 177, Attr_properties = 178, Comparison_ops = 179, 
-    SPACE_AP = 180
+    Real = 145, Double_quote_string = 146, SMCLN_COMMENT = 147, EMPTY_COMMENT = 148, 
+    COMMENT = 149, Simple_name = 150, Simple_names = 151, Integers = 152, 
+    L_paren = 153, R_paren = 154, Colon = 155, Equ_op = 156, Lt_op = 157, 
+    Gt_op = 158, Leq_op = 159, Geq_op = 160, Neq_op = 161, Aeq_op = 162, 
+    Symbol_name = 163, SPACE = 164, CONTINUE = 165, ENCLOSE_COMMENT = 166, 
+    SECTION_COMMENT = 167, LINE_COMMENT = 168, Equ_op_VE = 169, Integer_VE = 170, 
+    Real_VE = 171, Simple_name_VE = 172, SPACE_VE = 173, RETURN_VE = 174, 
+    Any_name = 175, SPACE_CM = 176, RETURN_CM = 177, Abs = 178, Attr_properties = 179, 
+    Comparison_ops = 180, SPACE_AP = 181
   };
 
   enum {
@@ -425,6 +425,7 @@ public:
   public:
     Noe_statementContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    CommentContext *comment();
     Noe_assignContext *noe_assign();
     antlr4::tree::TerminalNode *Reset();
     antlr4::tree::TerminalNode *KMin();
@@ -482,6 +483,7 @@ public:
   public:
     Pnoe_statementContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    CommentContext *comment();
     Pnoe_assignContext *pnoe_assign();
     antlr4::tree::TerminalNode *Reset();
     antlr4::tree::TerminalNode *KMin();

@@ -79,7 +79,7 @@ jobs:
 
       # Sign the resulting Docker image digest except on PRs.
       - name: Sign the published Docker image
-        if: ${{ github.event_name != 'pull_request' }}
+        if: github.event_name != 'pull_request'
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
           DIGEST: ${{ steps.build-and-push.outputs.digest }}
@@ -88,6 +88,7 @@ jobs:
         run: echo "${TAGS}" | xargs -I {} cosign sign --yes {}@${DIGEST}
 
   deploy:
+    if: github.ref_name == 'main'
     needs: build
     runs-on: self-hosted
     permissions:
@@ -100,7 +101,7 @@ jobs:
           max_attempts=10
           attempt=1
           while [ $attempt -le $max_attempts ]; do
-            if docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main; then
+            if docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:{{ github.ref_name }}; then
               echo "Image pull successful"
               break
             fi
@@ -116,8 +117,8 @@ jobs:
 
           docker system info | grep Swarm | grep active > /dev/null || docker swarm init
           docker service ps ${{ github.event.repository.name }} > /dev/null \
-            && ((docker service update --force -q --restart-condition on-failure --restart-max-attempts 3 --update-failure-action continue --image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main ${{ github.event.repository.name }} \
+            && ((docker service update --force -q --restart-condition on-failure --restart-max-attempts 3 --update-failure-action continue --image ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:{{ github.ref_name }} ${{ github.event.repository.name }} \
                 || true) &) \
-            || (docker service create -q --replicas 3 --name ${{ github.event.repository.name }} --update-delay 20s --restart-condition on-failure --restart-max-attempts 3 --update-failure-action continue ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main &)
+            || (docker service create -q --replicas 3 --name ${{ github.event.repository.name }} --update-delay 20s --restart-condition on-failure --restart-max-attempts 3 --update-failure-action continue ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:{{ github.ref_name }} &)
           sleep 60 && [[ `docker images -q -f "dangling=true" ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} | wc -l` -gt 0 ]] \
             && docker rmi -f $(docker images -q -f "dangling=true" ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }})

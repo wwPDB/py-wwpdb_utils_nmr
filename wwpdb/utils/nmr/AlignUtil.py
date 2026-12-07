@@ -19,6 +19,7 @@ import copy
 import io
 import json
 import os
+import pickle
 import re
 import sys
 from itertools import zip_longest
@@ -3872,6 +3873,17 @@ def splitPolySeqRstForBranched(pA, polySeqModel: List[dict], branchedModel: List
     return _polySeqRst, _branchedMapping
 
 
+def indexAtomsByXyz(atoms: List[dict]) -> dict:
+    """ Return a dictionary of atoms keyed by their (x, y, z) coordinates, keeping the first atom for each,
+        i.e. a lookup equivalent to next((a for a in atoms if a['x'] == x and a['y'] == y and a['z'] == z), None).
+    """
+
+    index = {}
+    for atom in atoms:
+        index.setdefault((atom['x'], atom['y'], atom['z']), atom)
+    return index
+
+
 def retrieveAtomNameMappingFromRevisions(cR, dir_path: str, extended_pdb_id: str, history: dict,
                                          rep_model_id: int, rep_alt_id: str, csStat
                                          ) -> Optional[List[dict]]:
@@ -3997,9 +4009,10 @@ def retrieveAtomNameMappingFromRevisions(cR, dir_path: str, extended_pdb_id: str
                                                     {'name': 'label_alt_id', 'type': 'enum', 'enum': (rep_alt_id,)}
                                                     ])
 
+        prev_by_xyz = indexAtomsByXyz(coord_prev)
+
         for c in coord:
-            c_prev = next((c_prev for c_prev in coord_prev
-                           if c_prev['x'] == c['x'] and c_prev['y'] == c['y'] and c_prev['z'] == c['z']), None)
+            c_prev = prev_by_xyz.get((c['x'], c['y'], c['z']))
 
             if c_prev is None:
                 continue
@@ -4032,12 +4045,10 @@ def retrieveAtomNameMappingFromInternal(cR, dir_path: str, history: dict, cif_pa
 
     try:
         from wwpdb.utils.nmr.io.CifReader import CifReader  # pylint: disable=import-outside-toplevel
-        from wwpdb.utils.nmr.NmrVrptUtility import (load_from_pickle,  # pylint: disable=import-outside-toplevel
-                                                    write_as_pickle)
+        from wwpdb.utils.nmr.NmrVrptUtility import load_from_pickle  # pylint: disable=import-outside-toplevel
     except ImportError:
         from nmr.io.CifReader import CifReader  # pylint: disable=import-outside-toplevel
-        from nmr.NmrVrptUtility import (load_from_pickle,  # pylint: disable=import-outside-toplevel
-                                        write_as_pickle)
+        from nmr.NmrVrptUtility import load_from_pickle  # pylint: disable=import-outside-toplevel
 
     if not os.path.exists(cif_path):
         return None
@@ -4120,9 +4131,10 @@ def retrieveAtomNameMappingFromInternal(cR, dir_path: str, history: dict, cif_pa
                                                 {'name': 'label_alt_id', 'type': 'enum', 'enum': (rep_alt_id,)}
                                                 ])
 
+    prev_by_xyz = indexAtomsByXyz(coord_prev)
+
     for c in coord:
-        c_prev = next((c_prev for c_prev in coord_prev
-                       if c_prev['x'] == c['x'] and c_prev['y'] == c['y'] and c_prev['z'] == c['z']), None)
+        c_prev = prev_by_xyz.get((c['x'], c['y'], c['z']))
 
         if c_prev is None:
             continue
@@ -4153,9 +4165,10 @@ def retrieveAtomNameMappingFromInternal(cR, dir_path: str, history: dict, cif_pa
                                                     {'name': 'label_alt_id', 'type': 'enum', 'enum': (rep_alt_id,)}
                                                     ])
 
+        prev_by_xyz = indexAtomsByXyz(coord_prev)
+
         for c in coord:
-            c_prev = next((c_prev for c_prev in coord_prev
-                           if c_prev['x'] == c['x'] and c_prev['y'] == c['y'] and c_prev['z'] == c['z']), None)
+            c_prev = prev_by_xyz.get((c['x'], c['y'], c['z']))
 
             if c_prev is None:
                 continue
@@ -4185,12 +4198,22 @@ def retrieveAtomNameMappingFromInternal(cR, dir_path: str, history: dict, cif_pa
                                                     {'name': 'label_alt_id', 'type': 'enum', 'enum': (rep_alt_id,)}
                                                     ])
 
-        for c in coord:
-            c_prev = next((c_prev for c_prev in coord_prev
-                           if c['comp_id'] == c_prev['comp_id'] and c['atom_id'] == c_prev['atom_id']
-                           and c['atom_id'] != c_prev['alt_atom_id'] and 'done' not in c_prev), None)
+        # candidates per (comp_id, atom_id), in order; a candidate is consumed ('done') once used with a non-None alt_atom_id,
+        # so the head of each group is what the former first-match scan over coord_prev returned
+        prev_by_name = {}
+        for c_prev in coord_prev:
+            if c_prev['atom_id'] != c_prev['alt_atom_id']:
+                prev_by_name.setdefault((c_prev['comp_id'], c_prev['atom_id']), []).append(c_prev)
+        head = dict.fromkeys(prev_by_name, 0)
 
-            if c_prev is None or c_prev['alt_atom_id'] is None:
+        for c in coord:
+            key = (c['comp_id'], c['atom_id'])
+            if key not in prev_by_name or head[key] >= len(prev_by_name[key]):
+                continue
+
+            c_prev = prev_by_name[key][head[key]]
+
+            if c_prev['alt_atom_id'] is None:
                 continue
 
             atom_map = {'auth_atom_id': c['atom_id'],
@@ -4203,12 +4226,14 @@ def retrieveAtomNameMappingFromInternal(cR, dir_path: str, history: dict, cif_pa
             if check_apostrophe(c['comp_id'], c['atom_id'], c_prev['atom_id']) and atom_map not in atom_name_mapping:
                 atom_name_mapping.append(atom_map)
 
-            c_prev['done'] = True
+            head[key] += 1
 
     if len(atom_name_mapping) == 0:
         atom_name_mapping = None
 
-    write_as_pickle(atom_name_mapping, pkl_path)
+    # cache a None result as well, otherwise every subsequent workflow operation re-parses the internal file and redoes the search
+    with open(pkl_path, 'wb') as ofh:
+        pickle.dump(atom_name_mapping, ofh)
 
     return atom_name_mapping
 

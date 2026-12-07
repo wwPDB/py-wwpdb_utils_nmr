@@ -152,7 +152,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.4.11"
 
 import copy
 import functools
@@ -2997,8 +2997,10 @@ class NmrDpReportWarning:
             if k == 'total' or v is None:
                 continue
 
-            dlist = [c for c in v if 'inheritable' in c and c['inheritable']
-                     and 'file_name' in c and c['file_name'] == file_name]
+            dlist = [c for c in v if 'inheritable' in c and c['inheritable'] and 'file_name' in c
+                     and (c['file_name'] == file_name
+                          or c['file_name'].startswith(f'{file_name} (')
+                          or c['file_name'].endswith(f' ({file_name})'))]
 
             if len(dlist) == 0:
                 continue

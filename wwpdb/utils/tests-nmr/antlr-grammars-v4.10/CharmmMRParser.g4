@@ -88,6 +88,7 @@ distance_matrix_restraint:
  See also https://charmm-gui.org/charmmdoc/cons.html
 */
 noe_statement:
+	comment |
 	noe_assign |
 	Reset |
 	KMin number_s |
@@ -113,6 +114,7 @@ noe_assign:
 	Assign selection selection;
 
 pnoe_statement:
+	comment |
 	pnoe_assign |
 	Reset |
 	KMin number_s |

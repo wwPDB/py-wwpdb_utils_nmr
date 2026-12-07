@@ -5128,6 +5128,8 @@ class BaseStackedMRParserListener():
                         seqKey, coordAtomSite = self.getCoordAtomSiteOf(chainId, seqId, _compId_, cifCheck=cifCheck)
 
                     if compId is None and seqKey in self.authToLabelSeq:
+                        if not isPolySeq and len(_atomSelection) > 0:  # 2miy
+                            continue
                         _, seqId = self.authToLabelSeq[seqKey]
                         if ps is not None and seqId in ps['auth_seq_id']:
                             compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]

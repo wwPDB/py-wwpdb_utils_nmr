@@ -3909,7 +3909,7 @@ class BaseStackedMRParserListener():
         if isinstance(_selection2[0], str) and _selection2[0] == '*':
             return _selection1
 
-        max_sample = 40
+        max_sample = 100
         len_selection1 = len(_selection1)
         len_selection2 = len(_selection2)
 

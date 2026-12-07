@@ -1241,13 +1241,10 @@ class BaseLinearMRParserListener():
                 dstFunc['target_value'] = f"{target_value:.3f}" if target_value > 0.0 else "0.0"
             else:
                 if target_value <= DIST_ERROR_MIN and omit_dist_limit_outlier:
-                    if 'upl' in (self.file_ext, self.cur_dist_type) or 'lol' in (self.file_ext, self.cur_dist_type):
-                        dstFunc['target_value'] = f"{target_value:.3f}"
-                    else:
-                        self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
-                                      f"The target value='{target_value:.3f}' is omitted "
-                                      f"because it is not within range {DIST_RESTRAINT_ERROR}.")
-                        target_value = None
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The target value='{target_value:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    target_value = None
                 else:
                     validRange = False
                     self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
@@ -1259,13 +1256,10 @@ class BaseLinearMRParserListener():
                 dstFunc['lower_limit'] = f"{lower_limit:.3f}" if lower_limit > 0.0 else "0.0"
             else:
                 if lower_limit <= DIST_ERROR_MIN and omit_dist_limit_outlier:
-                    if 'lol' in (self.file_ext, self.cur_dist_type):
-                        dstFunc['lower_limit'] = f"{lower_limit:.3f}"
-                    else:
-                        self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
-                                      f"The lower limit value='{lower_limit:.3f}' is omitted "
-                                      f"because it is not within range {DIST_RESTRAINT_ERROR}.")
-                        lower_limit = None
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The lower limit value='{lower_limit:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    lower_limit = None
                 else:
                     validRange = False
                     self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
@@ -1278,13 +1272,10 @@ class BaseLinearMRParserListener():
                 dstFunc['upper_limit'] = f"{upper_limit:.3f}" if upper_limit > 0.0 else "0.0"
             else:
                 if (upper_limit <= DIST_ERROR_MIN or upper_limit > DIST_ERROR_MAX) and omit_dist_limit_outlier:
-                    if 'upl' in (self.file_ext, self.cur_dist_type):
-                        dstFunc['upper_limit'] = f"{upper_limit:.3f}"
-                    else:
-                        self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
-                                      f"The upper limit value='{upper_limit:.3f}' is omitted "
-                                      f"because it is not within range {DIST_RESTRAINT_ERROR}.")
-                        upper_limit = None
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The upper limit value='{upper_limit:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    upper_limit = None
                 else:
                     validRange = False
                     self.f.append(f"[Range value error] {self.getCurrentRestraint()}"

@@ -7,6 +7,8 @@
 #                           which was unreachable, so that it matches the global_auth_sequence_offset one (DAOTHER-7829)
 # 08-Oct-2026  M. Yokochi - prevent KeyError in exit() after global_auth_sequence_offset gets empty, and drop duplicated
 #                           seq_id_remap (DAOTHER-7829)
+# 07-Dec-2026  M. Yokochi - add getLoopSeqOffset(), zipLoopAtomSelections() and zipLoopSelections() to combine the atom
+#                           selections of a restraint inside a FOR/WHILE loop per iteration (DAOTHER-7829)
 """ ParserLister base class for generic stacked MR files.
     @author: Masashi Yokochi
 """
@@ -406,6 +408,65 @@ def appendUniqueAtoms(dst: list, src: list) -> None:
             dst.append(a)
 
 
+# The residue numbers of an atom selection depend on the loop symbol in more than one way (e.g. 'resid $n or resid $m'
+# with 'evaluate ($m = $n + 1)').
+AMBIGUOUS_LOOP_SEQ_OFFSET = 'ambiguous'
+
+
+def getLoopSeqOffset(loopValues: Any, seqIds: List[int]) -> Optional[Any]:
+    """ Return the constant offset of residue numbers 'seqIds', evaluated from a symbol inside a FOR/WHILE loop, from
+        the values of the loop symbol 'loopValues', e.g. 0 for 'resid $n' and 1 for 'resid $m' with 'evaluate ($m = $n + 1)'.
+        Return None if 'seqIds' are not evaluated per loop iteration, or AMBIGUOUS_LOOP_SEQ_OFFSET if the offset varies.
+    """
+
+    if not isinstance(loopValues, list) or len(loopValues) == 0 or len(loopValues) != len(seqIds)\
+       or not all(isinstance(v, int) and not isinstance(v, bool) for v in loopValues):
+        return None
+
+    offsets = {s - v for s, v in zip(seqIds, loopValues)}
+
+    return offsets.pop() if len(offsets) == 1 else AMBIGUOUS_LOOP_SEQ_OFFSET
+
+
+def zipLoopAtomSelections(selections: List[list], offsets: List[Optional[Any]]) -> Optional[List[tuple]]:
+    """ Return atom tuples of a restraint inside a FOR/WHILE loop, combined per loop iteration as XPLOR-NIH/CNS does:
+        an atom of a selection that depends on the loop symbol belongs to the iteration 'seq_id - offset', a selection
+        that does not depend on it (offset None) belongs to every iteration, and an iteration where any selection is
+        empty yields nothing, e.g. a guanine whose H21 is not instantiated in the coordinates.
+        Return None if the iterations cannot be told apart, so that the caller keeps pairing the selections by position.
+    """
+
+    if len(selections) != len(offsets) or AMBIGUOUS_LOOP_SEQ_OFFSET in offsets or all(o is None for o in offsets):
+        return None
+
+    groups = []
+    iterations = {}
+
+    for atoms, offset in zip(selections, offsets):
+        if offset is None:
+            groups.append(None)
+            continue
+        group = {}
+        for atom in atoms:
+            if not isinstance(atom, dict) or not isinstance(atom.get('seq_id'), int):
+                return None
+            key = atom['seq_id'] - offset
+            if key not in group:
+                group[key] = []
+                iterations[key] = None
+            group[key].append(atom)
+        groups.append(group)
+
+    tuples = []
+
+    for key in iterations:
+        members = [atoms if group is None else group.get(key, []) for atoms, group in zip(selections, groups)]
+        if all(len(m) > 0 for m in members):
+            tuples.extend(itertools.product(*members))
+
+    return tuples
+
+
 class BaseStackedMRParserListener():
     """ ParserLister base class for generic stacked MR files.
     """
@@ -732,6 +793,10 @@ class BaseStackedMRParserListener():
 
     # loop control statement
     in_loop = False
+
+    # offset of the residue numbers of each atom selection from the loop symbol (see getLoopSeqOffset())
+    loopSelOffsets = {}
+    loopSeqOffsetPending = None
 
     h = None
     warningMessage = None
@@ -1151,6 +1216,66 @@ class BaseStackedMRParserListener():
     @createSfDict.setter
     def createSfDict(self, createSfDict: bool) -> None:
         self.__createSfDict = createSfDict
+
+    def resetLoopSeqOffset(self) -> None:
+        """ Forget the loop offset noted for the previous atom selection.
+        """
+
+        self.loopSeqOffsetPending = None
+
+    def noteLoopSeqIds(self, seqIds: List[int]) -> None:
+        """ Note the residue numbers that a factor of the current atom selection has evaluated from a symbol,
+            to pair the atom selections of a restraint per iteration inside a FOR/WHILE loop.
+        """
+
+        if not self.in_loop or self.loopSymbolName is None:
+            return
+
+        offset = getLoopSeqOffset(self.evaluateFor.get(self.loopSymbolName), seqIds)
+
+        if offset is None:
+            return
+
+        if self.loopSeqOffsetPending is None or self.loopSeqOffsetPending == offset:
+            self.loopSeqOffsetPending = offset
+        else:
+            self.loopSeqOffsetPending = AMBIGUOUS_LOOP_SEQ_OFFSET
+
+    def storeLoopSeqOffset(self) -> None:
+        """ Store the loop offset of the atom selection that is about to be appended to atomSelectionSet.
+        """
+
+        idx = len(self.atomSelectionSet)
+
+        if idx == 0:
+            self.loopSelOffsets = {}
+
+        self.loopSelOffsets[idx] = self.loopSeqOffsetPending
+        self.loopSeqOffsetPending = None
+
+    def getLoopAtomTuples(self, *selections: list) -> Optional[List[tuple]]:
+        """ Return atom tuples of atom selections inside a FOR/WHILE loop combined per loop iteration,
+            or None if the iterations cannot be told apart (see zipLoopAtomSelections()).
+        """
+
+        offsets = []
+
+        for atoms in selections:
+            idx = next((i for i, s in enumerate(self.atomSelectionSet) if s is atoms), None)
+            if idx is None:
+                return None
+            offsets.append(self.loopSelOffsets.get(idx))
+
+        return zipLoopAtomSelections(list(selections), offsets)
+
+    def zipLoopSelections(self, *selections: list) -> Any:
+        """ Return atom tuples of atom selections inside a FOR/WHILE loop: combined per loop iteration if the
+            iterations can be told apart, otherwise paired by position as before.
+        """
+
+        tuples = self.getLoopAtomTuples(*selections)
+
+        return zip(*selections) if tuples is None else tuples
 
     @property
     def originalFileName(self) -> str:

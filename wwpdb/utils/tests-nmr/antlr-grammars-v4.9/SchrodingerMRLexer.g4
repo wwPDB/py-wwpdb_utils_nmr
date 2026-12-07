@@ -152,6 +152,7 @@ fragment H_NAME:	[AaBbCcDdEeGgHhMmNnOoPpQqRrZz*%#+'"0-9];
 fragment NON_H_NAME:	~[AaBbCcDdEeGgHhMmNnOoPpQqRrZz*%#+'"0-9 \t\r\n];
 
 SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
+EMPTY_COMMENT:		'#'+ ' '* [\r\n]+ -> channel(HIDDEN);
 
 COMMENT:		'#' (~[Hh] | H (NON_H_NAME | H_NAME NON_H_NAME | H B O N D)) '#'* -> channel(HIDDEN);
 
@@ -190,8 +191,8 @@ Equ_op:			'=';
 SPACE:			[ \t\r\n]+ -> skip;
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' (~[Hh] | H (NON_H_NAME | H_NAME NON_H_NAME | H B O N D)) | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		('#' (~[Hh] | H (NON_H_NAME | H_NAME NON_H_NAME | H B O N D)) | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	(';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		(';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
 
 mode STRUCT_MODE;
 

@@ -10299,13 +10299,13 @@ class AmberMRParserListener(ParseTreeListener):
                         if self.__ccU.updateChemCompDict(comp_id_1) and seq_id_1 == seq_id_2:  # matches with comp_id in CCD
 
                             if not self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_2):
-                                
+
                                 if self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_3)\
                                    and self.__ccU.hasBond(comp_id_1, atom_id_2, atom_id_3):
                                     atom_sel_order = [1, 2, 0]
 
                                 elif self.__nefT.validate_comp_atom(comp_id_1, atom_id_1)\
-                                   and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
+                                        and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
                                     self.__f.append(f"[Invalid data] {self.__getCurrentRestraint(self.datasetc, n)}"
                                                     "Found an CSA vector over multiple covalent bonds; "
                                                     f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
@@ -10316,13 +10316,13 @@ class AmberMRParserListener(ParseTreeListener):
                         if self.__ccU.updateChemCompDict(comp_id_3) and seq_id_3 == seq_id_2:  # matches with comp_id in CCD
 
                             if not self.__ccU.hasBond(comp_id_1, atom_id_2, atom_id_3):
-                                
+
                                 if self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_2)\
                                    and self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_3):
                                     atom_sel_order = [2, 0, 1]
 
                                 elif self.__nefT.validate_comp_atom(comp_id_3, atom_id_3)\
-                                   and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
+                                        and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
                                     self.__f.append(f"[Invalid data] {self.__getCurrentRestraint(self.datasetc, n)}"
                                                     "Found an CSA vector over multiple covalent bonds; "
                                                     f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "

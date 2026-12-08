@@ -5091,7 +5091,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                             atom_sel_order = [5, 6, 4]
 
                         elif self.nefT.validate_comp_atom(comp_id_1, atom_id_1)\
-                           and self.nefT.validate_comp_atom(comp_id_2, atom_id_2):
+                                and self.nefT.validate_comp_atom(comp_id_2, atom_id_2):
                             self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                           "Found an CSA vector over multiple covalent bonds; "
                                           f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
@@ -5108,7 +5108,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                             atom_sel_order = [6, 4, 5]
 
                         elif self.nefT.validate_comp_atom(comp_id_1, atom_id_1)\
-                           and self.nefT.validate_comp_atom(comp_id_3, atom_id_3):
+                                and self.nefT.validate_comp_atom(comp_id_3, atom_id_3):
                             self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                           "Found an CSA vector over multiple covalent bonds; "
                                           f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "

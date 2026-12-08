@@ -4977,6 +4977,8 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             comp_id_3 = self.atomSelectionSet[6][0]['comp_id']
             atom_id_3 = self.atomSelectionSet[6][0]['atom_id']
 
+            atom_sel_order = [4, 5, 6]
+
             if self.csaType is not None and atom_id_1[0] != self.csaType[0].upper():
                 self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                               f"Central atom {atom_id_1!r} and 'type={self.csaType}' are not consistent; "
@@ -5084,7 +5086,11 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
                     if not self.ccU.hasBond(comp_id_1, atom_id_1, atom_id_2):
 
-                        if self.nefT.validate_comp_atom(comp_id_1, atom_id_1)\
+                        if self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_3)\
+                           and self.__ccU.hasBond(comp_id_1, atom_id_2, atom_id_3):
+                            atom_sel_order = [5, 6, 4]
+
+                        elif self.nefT.validate_comp_atom(comp_id_1, atom_id_1)\
                            and self.nefT.validate_comp_atom(comp_id_2, atom_id_2):
                             self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                           "Found an CSA vector over multiple covalent bonds; "
@@ -5097,7 +5103,11 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
                     if not self.ccU.hasBond(comp_id_1, atom_id_3, atom_id_1):
 
-                        if self.nefT.validate_comp_atom(comp_id_1, atom_id_1)\
+                        if self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_2)\
+                           and self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_3):
+                            atom_sel_order = [6, 4, 5]
+
+                        elif self.nefT.validate_comp_atom(comp_id_1, atom_id_1)\
                            and self.nefT.validate_comp_atom(comp_id_3, atom_id_3):
                             self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                           "Found an CSA vector over multiple covalent bonds; "
@@ -5110,13 +5120,13 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 sf = self.getSf(self.classification)
                 sf['id'] += 1
 
-            for atom1, atom2, atom3 in (itertools.product(self.atomSelectionSet[4],
-                                                          self.atomSelectionSet[5],
-                                                          self.atomSelectionSet[6])
+            for atom1, atom2, atom3 in (itertools.product(self.atomSelectionSet[atom_sel_order[0]],
+                                                          self.atomSelectionSet[atom_sel_order[1]],
+                                                          self.atomSelectionSet[atom_sel_order[2]])
                                         if not self.in_loop else
-                                        self.zipLoopSelections(self.atomSelectionSet[4],
-                                                               self.atomSelectionSet[5],
-                                                               self.atomSelectionSet[6])):
+                                        self.zipLoopSelections(self.atomSelectionSet[atom_sel_order[0]],
+                                                               self.atomSelectionSet[atom_sel_order[1]],
+                                                               self.atomSelectionSet[atom_sel_order[2]])):
                 if isLongRangeRestraint([atom1, atom2, atom3], self.polySeq if self.gapInAuthSeq else None):
                     continue
                 if self.debug:

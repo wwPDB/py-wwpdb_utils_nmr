@@ -282,6 +282,11 @@ class XplorMRReader:
 if __name__ == "__main__":
     reader = XplorMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2ktl/2ktl-corrected-trimmed.mr',
+                 '../../tests-nmr/mock-data-remediation/2ktl/2ktl.cif')
+
+    reader = XplorMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/1snj/1snj-corrected.mr',
                  '../../tests-nmr/mock-data-remediation/1snj/1snj.cif')
 

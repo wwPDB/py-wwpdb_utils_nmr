@@ -245,6 +245,11 @@ class BareMRReader:
 if __name__ == "__main__":
     reader = BareMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/1r8p/inter.tab',
+                 '../../tests-nmr/mock-data-remediation/1r8p/1r8p.cif')
+
+    reader = BareMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/2hmx/noe.tbl',
                  '../../tests-nmr/mock-data-remediation/2hmx/2hmx.cif')
 

@@ -394,6 +394,9 @@ class BaseLinearMRParserListener():
     # collection of number selection in QCONVR mode (CYANA specific)
     numberSelection_qc = []
 
+    # collection of type of number selection (BIOSYM specific)
+    typeOfNumberSelection = []
+
     # collection of auxiliary atom selection (CYANA/DYNAMO specific)
     auxAtomSelectionSet = ''
 

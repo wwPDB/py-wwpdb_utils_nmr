@@ -60,6 +60,7 @@
 # 13-Oct-2026 - my  - add setDataBlockList(), and look up the first row of each residue, the residues of each chain and
 #                     the entity type of each chain once in getPolymerSequence() instead of scanning per residue/row
 #                     (6x63: 60% of the run) (DAOTHER-7829, 9785)
+# 08-Dec-2026 - my  - add safe guard on rmsd calculation against malformed coordinates (DAOTHER-7829, 2kcc)
 ##
 """ A collection of classes for parsing CIF files, extracting polymer sequence, and RMSD calculation.
 """
@@ -342,6 +343,16 @@ def calculate_rmsd(p: list, q: list) -> float:
 
     p_size = len(p_atoms)
     q_size = len(q_atoms)
+
+    if p_size != q_size and p_size > 0 and q_size > 0:  # 2kcc
+        for a, b in zip(p, q):
+            if a['chain_id'] == b['chain_id'] and a['seq_id'] == b['seq_id'] and a['element'] == b['element']:
+                continue
+            if p_size > q_size:
+                p.remove(a)
+            else:
+                q.remove(b)
+            return calculate_rmsd(p, q)
 
     assert p_size > 0 and q_size > 0
     assert p_size == q_size

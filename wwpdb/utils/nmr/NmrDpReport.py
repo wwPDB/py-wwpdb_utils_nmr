@@ -144,6 +144,8 @@
 # 28-Oct-2026  M. Yokochi - add getUnmappedSeqKeyOfModelChainId() (DAOTHER-9785, 10987)
 # 06-Nov-2026  M. Yokochi - add 'nm-shi-dia' file type for DIANA chemical shift file (DAOTHER-8905, 9785)
 # 26-Nov-2026  M. Yokochi - add getInheritableDictByFileName() (DAOTHER-9785, https://github.com/yokochi47/bmrb-extract/issues/124)
+# 08-Dec-2026  M. Yokochi - add 'merged_mr_data_after_parsing' warning type
+#                           (DAOTHER-9785, https://github.com/yokochi47/bmrb-extract/issues/122)
 ##
 """ Wrapper class for NMR data processing report.
     @author: Masashi Yokochi
@@ -2772,7 +2774,7 @@ class NmrDpReportWarning:
                       'anomalous_data', 'unusual_data', 'unusual/rare_data', 'insufficient_data',
                       'conflicted_data', 'inconsistent_data', 'redundant_data',
                       'insufficient_mr_data', 'conflicted_mr_data', 'inconsistent_mr_data',
-                      'redundant_mr_data', 'unsupported_mr_data',
+                      'redundant_mr_data', 'unsupported_mr_data', 'merged_mr_data_after_parsing',
                       'conflicted_peak_list', 'inconsistent_peak_list', 'unsupported_peak_list',
                       'concatenated_sequence', 'coordinate_issue', 'not_superimposed_model', 'exactly_overlaid_model',
                       'assigned_peak_atom_not_found', 'hydrogen_not_instantiated')
@@ -2786,14 +2788,14 @@ class NmrDpReportWarning:
                             'unusual/rare_data', 'insufficient_data',
                             'conflicted_data', 'inconsistent_data', 'redundant_data',
                             'insufficient_mr_data', 'conflicted_mr_data', 'inconsistent_mr_data',
-                            'redundant_mr_data', 'unsupported_mr_data',
+                            'redundant_mr_data', 'unsupported_mr_data', 'merged_mr_data_after_parsing',
                             'conflicted_peak_list', 'inconsistent_peak_list', 'unsupported_peak_list',
                             'hydrogen_not_instantiated')
 
         self.mr_err_items = ('hydrogen_not_instantiated', 'coordinate_issue',
                              'ambiguous_dihedral_angle', 'anomalous_rdc_vector', 'anomalous_data',
                              'insufficient_mr_data', 'conflicted_mr_data', 'inconsistent_mr_data',
-                             'redundant_mr_data', 'unsupported_mr_data',
+                             'redundant_mr_data', 'unsupported_mr_data', 'merged_mr_data_after_parsing',
                              'conflicted_peak_list', 'inconsistent_peak_list', 'unsupported_peak_list')
 
         self.__contents = {item: None for item in self.items}
@@ -2994,7 +2996,7 @@ class NmrDpReportWarning:
 
         for k, v in self.__contents.items():
 
-            if k == 'total' or v is None:
+            if k in ('total', 'merged_mr_data_after_parsing') or v is None:
                 continue
 
             dlist = [c for c in v if 'inheritable' in c and c['inheritable'] and 'file_name' in c

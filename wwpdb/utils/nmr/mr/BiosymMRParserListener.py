@@ -30,7 +30,9 @@ try:
                                                ANGLE_ERROR_MAX,
                                                JCOUP_BB_PAIR_CODE,
                                                ISOTOPE_NUMBERS_OF_NMR_OBS_NUCS,
-                                               RDC_BB_PAIR_CODE)
+                                               RDC_BB_PAIR_CODE,
+                                               PLANE_LIKE_UPPER_LIMIT,
+                                               PLANE_LIKE_LOWER_LIMIT)
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.io.CifReader import CifReader
     from wwpdb.utils.nmr.mr.BiosymMRParser import BiosymMRParser
@@ -64,7 +66,9 @@ except ImportError:
                                    ANGLE_ERROR_MAX,
                                    JCOUP_BB_PAIR_CODE,
                                    ISOTOPE_NUMBERS_OF_NMR_OBS_NUCS,
-                                   RDC_BB_PAIR_CODE)
+                                   RDC_BB_PAIR_CODE,
+                                   PLANE_LIKE_UPPER_LIMIT,
+                                   PLANE_LIKE_LOWER_LIMIT)
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.io.CifReader import CifReader
     from nmr.mr.BiosymMRParser import BiosymMRParser
@@ -351,6 +355,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.typeOfNumberSelection.clear()
 
     def enterDistance_constraints(self, ctx: BiosymMRParser.Distance_constraintsContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by BiosymMRParser#distance_constraints.
@@ -585,6 +590,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.typeOfNumberSelection.clear()
 
     def enterDistance_wo_w_constraints(self, ctx: BiosymMRParser.Distance_wo_w_constraintsContext
                                        ):  # pylint: disable=unused-argument
@@ -929,6 +935,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.typeOfNumberSelection.clear()
 
     def enterDihedral_angle_constraints(self, ctx: BiosymMRParser.Dihedral_angle_constraintsContext
                                         ):  # pylint: disable=unused-argument
@@ -977,6 +984,14 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
             target_value = None
             lower_limit = self.numberSelection[0]
             upper_limit = self.numberSelection[1]
+
+            if self.typeOfNumberSelection[0] == 'float' and self.typeOfNumberSelection[1] == 'int'\
+               and 0 <= upper_limit <= PLANE_LIKE_UPPER_LIMIT:
+                target_value = lower_limit
+                lower_limit = target_value + PLANE_LIKE_LOWER_LIMIT
+                upper_limit = target_value + PLANE_LIKE_UPPER_LIMIT
+                target_value = None
+
             if len(self.numberSelection) > 2:
                 weight = self.numberSelection[2]
             else:
@@ -1110,6 +1125,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.typeOfNumberSelection.clear()
 
     def enterDihedral_angle_wo_w_constraints(self, ctx: BiosymMRParser.Dihedral_angle_wo_w_constraintsContext
                                              ):  # pylint: disable=unused-argument
@@ -1255,8 +1271,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 elif abs(seq_id_1 - seq_id_2) > 1:
                     if abs(seq_id_1 - seq_id_2) > 2 or {atom_id_1, atom_id_2} != {'H', 'N'}:
-                        warn_title = 'Anomalous data' if self.preferAuthSeq and 'PRO' in (comp_id_1, comp_id_2) else 'Invalid data'
-                        self.f.append(f"[{warn_title}] {self.getCurrentRestraint()}"
+                        self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                       "Found inter-residue J-coupling vector; "
                                       f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
                                       f"{chain_id_2}:{seq_id_2}:{comp_id_2}:{atom_id_2}).")
@@ -1277,8 +1292,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         pass
 
                     else:
-                        warn_title = 'Anomalous data' if self.preferAuthSeq and 'PRO' in (comp_id_1, comp_id_2) else 'Invalid data'
-                        self.f.append(f"[{warn_title}] {self.getCurrentRestraint()}"
+                        self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                       "Found inter-residue J-coupling vector; "
                                       f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
                                       f"{chain_id_2}:{seq_id_2}:{comp_id_2}:{atom_id_2}).")
@@ -1317,6 +1331,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.typeOfNumberSelection.clear()
 
     def enterRdc_restraints(self, ctx: BiosymMRParser.Rdc_restraintsContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by BiosymMRParser#rdc_restraints.
@@ -1500,6 +1515,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.typeOfNumberSelection.clear()
 
     def enterChirality_constraints(self, ctx: BiosymMRParser.Chirality_constraintsContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by BiosymMRParser#chirality_constraints.
@@ -1664,15 +1680,19 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         if ctx.Float():
             self.numberSelection.append(float(str(ctx.Float())))
+            self.typeOfNumberSelection.append('float')
 
         elif ctx.Float_DecimalComma():
             self.numberSelection.append(float(str(ctx.Float_DecimalComma()).replace(',', '.', 1)))
+            self.typeOfNumberSelection.append('float')
 
         elif ctx.Integer():
             self.numberSelection.append(float(str(ctx.Integer())))
+            self.typeOfNumberSelection.append('int')
 
         else:
             self.numberSelection.append(None)
+            self.typeOfNumberSelection.append(None)
 
     def enterIns_distance_restraints(self, ctx: BiosymMRParser.Ins_distance_restraintsContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by BiosymMRParser#ins_distance_restraints.
@@ -1692,7 +1712,6 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         self.atomSelectionSet.clear()
         self.insAtomSelection.clear()
-        self.numberSelection.clear()
 
     def exitIns_distance_restraint(self, ctx: BiosymMRParser.Ins_distance_restraintContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by BiosymMRParser#ins_distance_restraint.
@@ -1866,7 +1885,6 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
         self.atomSelectionSet.clear()
         self.insAtomSelection.clear()
-        self.numberSelection.clear()
 
     def exitIns_dihedral_angle_restraint(self, ctx: BiosymMRParser.Ins_dihedral_angle_restraintContext
                                          ):  # pylint: disable=unused-argument
@@ -2054,6 +2072,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 self.cur_upper_limit = 180.0 + self.numberSelection[0]
 
         self.numberSelection.clear()
+        self.typeOfNumberSelection.clear()
 
     def enterDecl_target(self, ctx: BiosymMRParser.Decl_targetContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by BiosymMRParser#decl_target.

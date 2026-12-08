@@ -10124,6 +10124,8 @@ class AmberMRParserListener(ParseTreeListener):
                     if cwt <= 0.0:
                         cwt = 1.0
 
+                atom_sel_order = [0, 1, 2]
+
                 # convert AMBER atom numbers to corresponding coordinate atoms based on AMBER parameter/topology file
                 if len(self.__atomNumberDict) > 0:
 
@@ -10298,8 +10300,12 @@ class AmberMRParserListener(ParseTreeListener):
 
                             if not self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_2):
 
-                                if self.__nefT.validate_comp_atom(comp_id_1, atom_id_1)\
-                                   and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
+                                if self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_3)\
+                                   and self.__ccU.hasBond(comp_id_1, atom_id_2, atom_id_3):
+                                    atom_sel_order = [1, 2, 0]
+
+                                elif self.__nefT.validate_comp_atom(comp_id_1, atom_id_1)\
+                                        and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
                                     self.__f.append(f"[Invalid data] {self.__getCurrentRestraint(self.datasetc, n)}"
                                                     "Found an CSA vector over multiple covalent bonds; "
                                                     f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
@@ -10311,8 +10317,12 @@ class AmberMRParserListener(ParseTreeListener):
 
                             if not self.__ccU.hasBond(comp_id_1, atom_id_2, atom_id_3):
 
-                                if self.__nefT.validate_comp_atom(comp_id_3, atom_id_3)\
-                                   and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
+                                if self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_2)\
+                                   and self.__ccU.hasBond(comp_id_1, atom_id_1, atom_id_3):
+                                    atom_sel_order = [2, 0, 1]
+
+                                elif self.__nefT.validate_comp_atom(comp_id_3, atom_id_3)\
+                                        and self.__nefT.validate_comp_atom(comp_id_2, atom_id_2):
                                     self.__f.append(f"[Invalid data] {self.__getCurrentRestraint(self.datasetc, n)}"
                                                     "Found an CSA vector over multiple covalent bonds; "
                                                     f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
@@ -10335,9 +10345,9 @@ class AmberMRParserListener(ParseTreeListener):
                     if any(True for atomSelection in self.atomSelectionSet if len(atomSelection) == 0):
                         continue
 
-                    for atom1, atom2, atom3 in itertools.product(self.atomSelectionSet[0],
-                                                                 self.atomSelectionSet[1],
-                                                                 self.atomSelectionSet[2]):
+                    for atom1, atom2, atom3 in itertools.product(self.atomSelectionSet[atom_sel_order[0]],
+                                                                 self.atomSelectionSet[atom_sel_order[1]],
+                                                                 self.atomSelectionSet[atom_sel_order[2]]):
                         if isLongRangeRestraint([atom1, atom2, atom3], self.__polySeq if self.__gapInAuthSeq else None):
                             continue
                         if self.__debug:

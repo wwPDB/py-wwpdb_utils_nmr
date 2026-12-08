@@ -126,7 +126,7 @@ fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n];
 SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 EMPTY_COMMENT:		'#'+ ' '* [\r\n]+ -> channel(HIDDEN);
 
-COMMENT:		'#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'HBOND')) '#'* -> channel(HIDDEN);
+COMMENT:		'#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'BOND')) '#'* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
 Simple_names:		(WILDCARD SIMPLE_NAME? | WILDCARD* SIMPLE_NAME WILDCARD+ (SIMPLE_NAME | WILDCARD)*) POST_WC_CHAR*;

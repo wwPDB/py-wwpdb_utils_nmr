@@ -2141,7 +2141,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
                                                 self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
                                                                     f"++ Warning  - {warn}\n")
 
-                                        else:
+                                        elif None not in (cs_val1, cs_val2):
 
                                             warn = f'[Potentially redundant data] '\
                                                 f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\

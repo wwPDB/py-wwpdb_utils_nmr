@@ -1255,8 +1255,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 elif abs(seq_id_1 - seq_id_2) > 1:
                     if abs(seq_id_1 - seq_id_2) > 2 or {atom_id_1, atom_id_2} != {'H', 'N'}:
-                        warn_title = 'Anomalous data' if self.preferAuthSeq and 'PRO' in (comp_id_1, comp_id_2) else 'Invalid data'
-                        self.f.append(f"[{warn_title}] {self.getCurrentRestraint()}"
+                        self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                       "Found inter-residue J-coupling vector; "
                                       f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
                                       f"{chain_id_2}:{seq_id_2}:{comp_id_2}:{atom_id_2}).")
@@ -1277,8 +1276,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         pass
 
                     else:
-                        warn_title = 'Anomalous data' if self.preferAuthSeq and 'PRO' in (comp_id_1, comp_id_2) else 'Invalid data'
-                        self.f.append(f"[{warn_title}] {self.getCurrentRestraint()}"
+                        self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
                                       "Found inter-residue J-coupling vector; "
                                       f"({chain_id_1}:{seq_id_1}:{comp_id_1}:{atom_id_1}, "
                                       f"{chain_id_2}:{seq_id_2}:{comp_id_2}:{atom_id_2}).")

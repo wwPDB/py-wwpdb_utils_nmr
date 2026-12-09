@@ -99,6 +99,7 @@ try:
     from wwpdb.utils.nmr.mr.GromacsMRReader import GromacsMRReader
     from wwpdb.utils.nmr.mr.GromacsPTReader import GromacsPTReader
     from wwpdb.utils.nmr.mr.IsdMRReader import IsdMRReader
+    from wwpdb.utils.nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from wwpdb.utils.nmr.mr.RosettaMRReader import RosettaMRReader
     from wwpdb.utils.nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from wwpdb.utils.nmr.mr.SybylMRReader import SybylMRReader
@@ -185,6 +186,7 @@ except ImportError:
     from nmr.mr.GromacsMRReader import GromacsMRReader
     from nmr.mr.GromacsPTReader import GromacsPTReader
     from nmr.mr.IsdMRReader import IsdMRReader
+    from nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from nmr.mr.RosettaMRReader import RosettaMRReader
     from nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from nmr.mr.SybylMRReader import SybylMRReader
@@ -6049,6 +6051,11 @@ class NmrDpMrSplitter:
                                          self.__reg.ccU, self.__reg.csStat, self.__reg.nefT,
                                          reasons)
             reader.setSllPredMode(sll_pred)
+            return reader
+        if file_type == 'nm-res-st2':
+            reader = NmrStar2MRReader(verbose, self.__reg.log, None, None, None, None, None,
+                                      self.__reg.ccU, self.__reg.csStat, self.__reg.nefT,
+                                      reasons)
             return reader
         if file_type == 'nm-res-syb':
             return SybylMRReader(verbose, self.__reg.log, None, None, None, None, None,

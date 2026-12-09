@@ -146,6 +146,7 @@
 # 26-Nov-2026  M. Yokochi - add getInheritableDictByFileName() (DAOTHER-9785, https://github.com/yokochi47/bmrb-extract/issues/124)
 # 08-Dec-2026  M. Yokochi - add 'merged_mr_data_after_parsing' warning type
 #                           (DAOTHER-9785, https://github.com/yokochi47/bmrb-extract/issues/122)
+# 09-Dec-2026  M. Yokochi - add 'nm-res-st2' file type for NMR-STAR V2.1 restraint file (DAOTHER-7829, 9785)
 ##
 """ Wrapper class for NMR data processing report.
     @author: Masashi Yokochi
@@ -2074,7 +2075,7 @@ class NmrDpReportInputSource:
                            'nm-res-amb', 'nm-res-ari', 'nm-res-arx', 'nm-res-bar', 'nm-res-bio',
                            'nm-res-cha', 'nm-res-cns', 'nm-res-cya', 'nm-res-dyn', 'nm-res-gro',
                            'nm-res-isd', 'nm-res-mr', 'nm-res-noa', 'nm-res-oth', 'nm-res-ros',
-                           'nm-res-sax', 'nm-res-sch', 'nm-res-syb', 'nm-res-xpl',
+                           'nm-res-sax', 'nm-res-sch', 'nm-res-st2', 'nm-res-syb', 'nm-res-xpl',
                            'nm-pea-any', 'nm-pea-ari', 'nm-pea-bar', 'nm-pea-ccp', 'nm-pea-oli',
                            'nm-pea-pip', 'nm-pea-pon', 'nm-pea-spa', 'nm-pea-sps', 'nm-pea-top',
                            'nm-pea-vie', 'nm-pea-vnm', 'nm-pea-xea', 'nm-pea-xwi',

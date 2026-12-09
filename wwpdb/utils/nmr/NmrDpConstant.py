@@ -675,7 +675,8 @@ PARSABLE_MR_FILE_TYPES = ('nm-aux-amb', 'nm-aux-cha', 'nm-aux-gro', 'nm-aux-pdb'
                           'nm-res-amb', 'nm-res-ari', 'nm-res-arx', 'nm-res-bar',
                           'nm-res-bio', 'nm-res-cha', 'nm-res-cns', 'nm-res-cya',
                           'nm-res-dyn', 'nm-res-gro', 'nm-res-isd', 'nm-res-noa',
-                          'nm-res-sch', 'nm-res-syb', 'nm-res-ros', 'nm-res-xpl')
+                          'nm-res-sch', 'nm-res-st2', 'nm-res-syb', 'nm-res-ros',
+                          'nm-res-xpl')
 
 ARCHIVAL_MR_FILE_TYPES = ('nmr-star',
                           'nm-aux-amb', 'nm-aux-cha', 'nm-aux-gro', 'nm-aux-pdb',

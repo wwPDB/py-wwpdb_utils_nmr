@@ -5242,6 +5242,18 @@ class AmberMRParserListener(ParseTreeListener):
                                 f"The upper limit value 'r3={self.upperLimit}' "
                                 f"must be less than the upper linear limit value 'r4={self.upperLinearLimit}'.")
 
+        if None not in (self.lowerLimit, self.upperLimit) and self.lowerLimit == self.upperLimit:
+            self.__f.append(f"[Range value warning] {self.__getCurrentRestraint()}"
+                            f"The lower limit value 'r2={self.lowerLimit}' "
+                            f"must not equal to the upper limit value 'r3={self.upperLimit}'.")
+
+        if None not in (self.lowerLimit, self.upperLimit)\
+           and self.lowerLimit <= DIST_AMBIG_LOW and self.upperLimit <= DIST_AMBIG_LOW:
+            self.__f.append(f"[Range value warning] {self.__getCurrentRestraint()}"
+                            f"The upper limit value 'r3={self.upperLimit}' "
+                            f"must be greater than {DIST_AMBIG_LOW}. Ignored the upper limit value.")
+            self.lowerLimit, self.upperLimit = self.upperLimit, None
+
         if not validRange:
             self.lastComment = None
             return None
@@ -5485,6 +5497,12 @@ class AmberMRParserListener(ParseTreeListener):
                                 f"The upper limit value 'dobsu({n})={dobsu}' "
                                 f"must be within range {RDC_RESTRAINT_ERROR}.")
 
+        if None not in (dobsl, dobsu) and dobsl == dobsu:
+            self.__f.append(f"[Range value error] {self.__getCurrentRestraint(self.dataset, n)}"
+                            f"The lower limit value 'dobsl({n})={dobsl}' "
+                            f"must not equal to the upper limit value 'dobsu({n})={dobsu}'.")
+            validRange = False
+
         if not validRange:
             self.lastComment = None
             return None
@@ -5542,6 +5560,12 @@ class AmberMRParserListener(ParseTreeListener):
                 self.__f.append(f"[Range value error] {self.__getCurrentRestraint(self.datasetc, n)}"
                                 f"The upper limit value 'cobsu({n})={cobsu}' "
                                 f"must be within range {CSA_RESTRAINT_ERROR}.")
+
+        if None not in (cobsl, cobsu) and cobsl == cobsu:
+            self.__f.append(f"[Range value error] {self.__getCurrentRestraint(self.datasetc, n)}"
+                            f"The lower limit value 'cobsl({n})={cobsl}' "
+                            f"must not equal to the upper limit value 'cobsu({n})={cobsu}'.")
+            validRange = False
 
         if not validRange:
             self.lastComment = None

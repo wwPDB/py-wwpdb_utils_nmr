@@ -466,6 +466,26 @@
       ]
     },
     {
+      "module": "sa_nmrstar2ge_cpp_parser",
+      "subpackage": "mr",
+      "shim": "sa_nmrstar2ge",
+      "grammar": "NmrStar2GE",
+      "lexer": "NmrStar2GELexer",
+      "parser": "NmrStar2GEParser",
+      "entry_rule": "nmrstar2_ge",
+      "readers": [
+        "NmrStar2MRReader"
+      ],
+      "sources": [
+        "NmrStar2GELexer.cpp",
+        "NmrStar2GEParser.cpp",
+        "NmrStar2GEParserBaseVisitor.cpp",
+        "NmrStar2GEParserVisitor.cpp",
+        "sa_nmrstar2ge_translator.cpp",
+        "sa_nmrstar2ge_cpp_parser.cpp"
+      ]
+    },
+    {
       "module": "sa_nmrviewnpk_cpp_parser",
       "subpackage": "pk",
       "shim": "sa_nmrviewnpk",

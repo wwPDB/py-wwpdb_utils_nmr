@@ -364,6 +364,7 @@
 # 07-Dec-2026  M. Yokochi - bind the loop symbol of XPLOR-NIH noe/dihedral/sani assign loops again, and combine the atom
 #                           selections of a restraint inside a FOR/WHILE loop per iteration (2miy: dihedral rows 5752 -> 480)
 #                           (DAOTHER-7829)
+# 09-Dec-2026  M. Yokochi - add 'nm-res-st2' file type for NMR-STAR V2.1 restraint file (DAOTHER-7829, 9785)
 ##
 """ Main class for NMR data processing.
     @author: Masashi Yokochi

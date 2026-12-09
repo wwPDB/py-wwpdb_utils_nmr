@@ -289,12 +289,6 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
         """ Enter a parse tree produced by NmrStar2GEParser#loop_data.
         """
 
-        if self.__sf_category != 'distance_constraints':
-            return
-
-        if len(self.__col_name) == 0:
-            return
-
     def exitLoop_data(self, ctx: NmrStar2GEParser.Loop_dataContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by NmrStar2GEParser#loop_data.
         """
@@ -451,7 +445,8 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
         except (ValueError, IndexError):
             pass
 
-        self.anySelection.clear()
+        finally:
+            self.anySelection.clear()
 
     def enterAny_tag_value(self, ctx: NmrStar2GEParser.Any_tag_valueContext):
         """ Enter a parse tree produced by NmrStar2GEParser#any_tag_value.

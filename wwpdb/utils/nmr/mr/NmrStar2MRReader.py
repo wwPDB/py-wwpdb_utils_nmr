@@ -245,5 +245,10 @@ class NmrStar2MRReader:
 if __name__ == "__main__":
     reader = NmrStar2MRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2v1n/2v1n-trimmed.str',
+                 '../../tests-nmr/mock-data-remediation/2v1n/2v1n.cif')
+
+    reader = NmrStar2MRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/1w4u/1w4u-trimmed.str',
                  '../../tests-nmr/mock-data-remediation/1w4u/1w4u.cif')

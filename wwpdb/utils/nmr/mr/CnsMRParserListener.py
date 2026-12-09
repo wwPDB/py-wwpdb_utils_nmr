@@ -5947,48 +5947,36 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         if ctx.Integer_CF(0):
             int_list = []
             idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
+            while ctx.Integer_CF(idx):
+                int_list.append(int(str(ctx.Integer_CF(idx))))
+                idx += 1
             if symbol_name is not None:
                 self.evaluateFor[symbol_name] = int_list
 
         if ctx.Real_CF(0):
             real_list = []
             idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
+            while ctx.Real_CF(idx):
+                real_list.append(float(str(ctx.Real_CF(idx))))
+                idx += 1
             if symbol_name[0] is not None:
                 self.evaluateFor[symbol_name] = real_list
 
         if ctx.Simple_name_CF(0):
             str_list = []
             idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
+            while ctx.Simple_name_CF(idx):
+                str_list.append(str(ctx.Simple_name_CF(idx)))
+                idx += 1
             if symbol_name is not None:
                 self.evaluateFor[symbol_name] = str_list
 
         if ctx.Double_quote_string_CF(0):
             str_list = []
             idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
+            while ctx.Double_quote_string_CF(idx):
+                str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
+                idx += 1
             if symbol_name is not None:
                 self.evaluateFor[symbol_name] = str_list
 
@@ -6032,20 +6020,16 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         evaluate_while_end = self.attributeWhileEnd[0]
 
         idx = 0
-        while True:
-            if ctx.Arithmetic_ops_CW(idx):
-                code = str(ctx.Arithmetic_ops_CW(idx))
-                v = self.attributeWhileEnd[idx + 1]
+        while ctx.Arithmetic_ops_CW(idx):
+            code = str(ctx.Arithmetic_ops_CW(idx))
+            v = self.attributeWhileEnd[idx + 1]
 
-                if code == '+':
-                    evaluate_while_end += v
-                else:
-                    evaluate_while_end -= v
-
-                idx += 1
-
+            if code == '+':
+                evaluate_while_end += v
             else:
-                break
+                evaluate_while_end -= v
+
+            idx += 1
 
         if ctx.Comparison_ops_CW():
             opCode = str(ctx.Comparison_ops_CW())

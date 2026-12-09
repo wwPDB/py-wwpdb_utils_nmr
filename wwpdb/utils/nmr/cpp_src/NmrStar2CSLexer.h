@@ -16,10 +16,14 @@ public:
     Loop = 5, Stop = 6, Residue_seq_code = 7, Residue_label = 8, Atom_shift_assign_ID = 9, 
     Residue_author_seq_code = 10, Atom_name = 11, Atom_type = 12, Chem_shift_value = 13, 
     Chem_shift_value_error = 14, Chem_shift_ambiguity_code = 15, Integer = 16, 
-    Float = 17, SHARP_COMMENT = 18, EXCLM_COMMENT = 19, SMCLN_COMMENT = 20, 
+    Float = 17, SHARP_COMMENT = 18, EXCLM_COMMENT = 19, SMCLN_COMMENT_START = 20, 
     Simple_name = 21, Double_quote_string = 22, Single_quote_string = 23, 
     SPACE = 24, RETURN = 25, CSTYLE_COMMENT = 26, SECTION_COMMENT = 27, 
-    LINE_COMMENT = 28
+    LINE_COMMENT = 28, Any_line = 29, SMCLN_COMMENT_END = 30
+  };
+
+  enum {
+    COMMENT_MODE = 1
   };
 
   explicit NmrStar2CSLexer(antlr4::CharStream *input);

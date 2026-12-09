@@ -305,8 +305,16 @@ class NmrStar2CSParserListener(ParseTreeListener, BaseCSParserListener):
             elif ctx.Double_quote_string():
                 self.anySelection.append(str(ctx.Double_quote_string()).strip('"'))
 
-            else:
+            elif ctx.Single_quote_string():
                 self.anySelection.append(str(ctx.Single_quote_string()).strip("'"))
+
+            else:
+                comment = ''
+                idx = 0
+                while ctx.Any_line(idx):
+                    comment += str(ctx.Any_line(idx))
+                    idx += 1
+                self.anySelection.append(comment)
 
         except ValueError:
             self.anySelection.append(None)

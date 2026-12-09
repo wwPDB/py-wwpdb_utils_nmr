@@ -46,7 +46,7 @@ fragment SEPARATOR:	[,:|/];
 
 SHARP_COMMENT:		'#'+ ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
+SMCLN_COMMENT_START:	';' ' '* [\r\n] -> mode(COMMENT_MODE);
 
 Simple_name:		SIMPLE_NAME;
 //Residue_number:	Integer;
@@ -72,3 +72,8 @@ fragment COMMENT_START_CHAR:	('#' | '!' | '\\' | '&' | '/' | '=');
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
 SECTION_COMMENT:	(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ' '* RETURN -> channel(HIDDEN);
 LINE_COMMENT:		(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ~[\r\n]* RETURN -> channel(HIDDEN);
+
+mode COMMENT_MODE;
+
+Any_line:		~[\r\n]* [\r\n];
+SMCLN_COMMENT_END:	';' ' '* [\r\n] -> mode(DEFAULT_MODE);

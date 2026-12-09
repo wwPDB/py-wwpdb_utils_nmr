@@ -8,8 +8,8 @@ from antlr4 import InputStream, CommonTokenStream, Token
 from antlr4.tree.Tree import ParseTree
 from antlr4.error.ErrorListener import ErrorListener
 
-from .NmrStar2CSParser import NmrStar2CSParser
-from .NmrStar2CSLexer import NmrStar2CSLexer
+from .NmrStar2GEParser import NmrStar2GEParser
+from .NmrStar2GELexer import NmrStar2GELexer
 
 #-------------------------------------------------------------------------------
 # User API
@@ -89,14 +89,14 @@ def parse(stream:InputStream, entry_rule_name:str, sa_err_listener:SA_ErrorListe
 #-------------------------------------------------------------------------------
 
 try:
-    from . import sa_nmrstar2cs_cpp_parser
+    from . import sa_nmrstar2ge_cpp_parser
 except ImportError:
-    sa_nmrstar2cs_cpp_parser = None
+    sa_nmrstar2ge_cpp_parser = None
 
 # wwPDB: use the C++ parser only when it was compiled from the same grammar as the
 # Python parser, and record which path this grammar takes (see AccelUtil.py).
 from ..AccelUtil import acceptAccelerator
-USE_CPP_IMPLEMENTATION = acceptAccelerator(__name__, sa_nmrstar2cs_cpp_parser, NmrStar2CSLexer, NmrStar2CSParser)
+USE_CPP_IMPLEMENTATION = acceptAccelerator(__name__, sa_nmrstar2ge_cpp_parser, NmrStar2GELexer, NmrStar2GEParser)
 
 def _cpp_parse(stream:InputStream, entry_rule_name:str, sa_err_listener:SA_ErrorListener=None,
                prediction_mode_sll:bool=False) -> ParseTree:
@@ -108,7 +108,7 @@ def _cpp_parse(stream:InputStream, entry_rule_name:str, sa_err_listener:SA_Error
     if sa_err_listener is not None and not isinstance(sa_err_listener, SA_ErrorListener):
         raise TypeError("'sa_err_listener' shall be an instance of SA_ErrorListener or None")
 
-    return sa_nmrstar2cs_cpp_parser.do_parse(NmrStar2CSParser, stream, entry_rule_name, sa_err_listener, prediction_mode_sll)
+    return sa_nmrstar2ge_cpp_parser.do_parse(NmrStar2GEParser, stream, entry_rule_name, sa_err_listener, prediction_mode_sll)
 
 
 #-------------------------------------------------------------------------------
@@ -144,14 +144,14 @@ def _py_parse(stream:InputStream, entry_rule_name:str, sa_err_listener:SA_ErrorL
         err_listener = _FallbackErrorTranslator(sa_err_listener, stream)
 
     # Lex
-    lexer = NmrStar2CSLexer(stream)
+    lexer = NmrStar2GELexer(stream)
     if sa_err_listener is not None:
         lexer.removeErrorListeners()
         lexer.addErrorListener(err_listener)
     token_stream = CommonTokenStream(lexer)
 
     # Parse
-    parser = NmrStar2CSParser(token_stream)
+    parser = NmrStar2GEParser(token_stream)
     if prediction_mode_sll:
         from antlr4 import PredictionMode
         parser._interp.predictionMode = PredictionMode.SLL

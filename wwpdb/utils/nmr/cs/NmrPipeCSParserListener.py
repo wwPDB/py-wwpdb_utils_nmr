@@ -112,7 +112,9 @@ class NmrPipeCSParserListener(ParseTreeListener, BaseCSParserListener):
             seq_ids = list(range(self.__first_seq_id, self.__first_seq_id + len(comp_ids) + 1))
 
             self.polySeq = [{'chain_id': '1', 'seq_id': seq_ids, 'comp_id': comp_ids}]
-            self.entityAssembly = {'1': {'entity_id': 1, 'auth_asym_id': '.'}}
+            self.entityAssembly = {'1': {'entity_id': 1, 'auth_asym_id': 'A'}}
+
+            super().__init__(False, sys.stdout, self.polySeq, self.entityAssembly, self.nefT, self.reasons)
 
             self.labelToAuthSeq = {}
             for ps in self.polySeq:

@@ -54,6 +54,7 @@ try:
     from wwpdb.utils.nmr.mr.GromacsMRReader import GromacsMRReader
     from wwpdb.utils.nmr.mr.GromacsPTReader import GromacsPTReader
     from wwpdb.utils.nmr.mr.IsdMRReader import IsdMRReader
+    from wwpdb.utils.nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from wwpdb.utils.nmr.mr.RosettaMRReader import RosettaMRReader
     from wwpdb.utils.nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from wwpdb.utils.nmr.mr.SybylMRReader import SybylMRReader
@@ -94,6 +95,7 @@ except ImportError:
     from nmr.mr.GromacsMRReader import GromacsMRReader
     from nmr.mr.GromacsPTReader import GromacsPTReader
     from nmr.mr.IsdMRReader import IsdMRReader
+    from nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from nmr.mr.RosettaMRReader import RosettaMRReader
     from nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from nmr.mr.SybylMRReader import SybylMRReader
@@ -110,6 +112,7 @@ LEGACY_MR_READERS = {
     'nm-res-bio': (BiosymMRReader, 'BIOSYM'),
     'nm-res-dyn': (DynamoMRReader, 'DYNAMO/PALES/TALOS'),
     'nm-res-isd': (IsdMRReader, 'ISD'),
+    'nm-res-st2': (NmrStar2MRReader, 'NMR-STAR V2'),
     'nm-res-syb': (SybylMRReader, 'SYBYL'),
 }
 

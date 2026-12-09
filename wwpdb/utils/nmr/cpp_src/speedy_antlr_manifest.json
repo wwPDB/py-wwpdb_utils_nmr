@@ -446,23 +446,24 @@
       ]
     },
     {
-      "module": "sa_nmrstar2cs_cpp_parser",
-      "subpackage": "cs",
-      "shim": "sa_nmrstar2cs",
-      "grammar": "NmrStar2CS",
-      "lexer": "NmrStar2CSLexer",
-      "parser": "NmrStar2CSParser",
-      "entry_rule": "nmrstar2_cs",
+      "module": "sa_nmrstar2ge_cpp_parser",
+      "subpackage": "mr",
+      "shim": "sa_nmrstar2ge",
+      "grammar": "NmrStar2GE",
+      "lexer": "NmrStar2GELexer",
+      "parser": "NmrStar2GEParser",
+      "entry_rule": "nmrstar2_ge",
       "readers": [
+        "NmrStar2MRReader",
         "NmrStar2CSReader"
       ],
       "sources": [
-        "NmrStar2CSLexer.cpp",
-        "NmrStar2CSParser.cpp",
-        "NmrStar2CSParserBaseVisitor.cpp",
-        "NmrStar2CSParserVisitor.cpp",
-        "sa_nmrstar2cs_translator.cpp",
-        "sa_nmrstar2cs_cpp_parser.cpp"
+        "NmrStar2GELexer.cpp",
+        "NmrStar2GEParser.cpp",
+        "NmrStar2GEParserBaseVisitor.cpp",
+        "NmrStar2GEParserVisitor.cpp",
+        "sa_nmrstar2ge_translator.cpp",
+        "sa_nmrstar2ge_cpp_parser.cpp"
       ]
     },
     {

@@ -23,11 +23,11 @@ try:
     from wwpdb.utils.nmr.BmrbChemShiftStat import BmrbChemShiftStat
     from wwpdb.utils.nmr.nef.NefTranslator import NefTranslator
     from wwpdb.utils.nmr.AntlrParseUtil import parseAntlr
-    from wwpdb.utils.nmr.cs import sa_nmrstar2cs
+    from wwpdb.utils.nmr.mr import sa_nmrstar2ge
     from wwpdb.utils.nmr.mr.LexerErrorListener import LexerErrorListener
     from wwpdb.utils.nmr.mr.ParserErrorListener import ParserErrorListener
-    from wwpdb.utils.nmr.cs.NmrStar2CSLexer import NmrStar2CSLexer
-    from wwpdb.utils.nmr.cs.NmrStar2CSParser import NmrStar2CSParser
+    from wwpdb.utils.nmr.mr.NmrStar2GELexer import NmrStar2GELexer
+    from wwpdb.utils.nmr.mr.NmrStar2GEParser import NmrStar2GEParser
     from wwpdb.utils.nmr.cs.NmrStar2CSParserListener import NmrStar2CSParserListener
 except ImportError:
     from nmr.NmrDpConstant import MAX_ERROR_REPORT
@@ -35,11 +35,11 @@ except ImportError:
     from nmr.BmrbChemShiftStat import BmrbChemShiftStat
     from nmr.nef.NefTranslator import NefTranslator
     from nmr.AntlrParseUtil import parseAntlr
-    from nmr.cs import sa_nmrstar2cs
+    from nmr.mr import sa_nmrstar2ge
     from nmr.mr.LexerErrorListener import LexerErrorListener
     from nmr.mr.ParserErrorListener import ParserErrorListener
-    from nmr.cs.NmrStar2CSLexer import NmrStar2CSLexer
-    from nmr.cs.NmrStar2CSParser import NmrStar2CSParser
+    from nmr.mr.NmrStar2GELexer import NmrStar2GELexer
+    from nmr.mr.NmrStar2GEParser import NmrStar2GEParser
     from nmr.cs.NmrStar2CSParserListener import NmrStar2CSParserListener
 
 
@@ -163,8 +163,8 @@ class NmrStar2CSReader:
                 csText = csString
 
             tree, parser_error_listener, lexer_error_listener =\
-                parseAntlr(NmrStar2CSLexer, NmrStar2CSParser, 'nmrstar2_cs', csText,
-                           filePath=csFilePath, saModule=sa_nmrstar2cs,
+                parseAntlr(NmrStar2GELexer, NmrStar2GEParser, 'nmrstar2_ge', csText,
+                           filePath=csFilePath, saModule=sa_nmrstar2ge,
                            maxLexerErrorReport=self.__maxLexerErrorReport,
                            maxParserErrorReport=self.__maxParserErrorReport,
                            ignoreCodicError=True)
@@ -227,6 +227,10 @@ class NmrStar2CSReader:
 
 
 if __name__ == "__main__":
+    reader = NmrStar2CSReader(True)
+    reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2v1n/2v1n-trimmed.str')
+
     reader = NmrStar2CSReader(True)
     reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-C_8000228/1_legacy-demo.bmrb')

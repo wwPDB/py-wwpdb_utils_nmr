@@ -573,7 +573,7 @@ def getRestraintFormatName(fileType: str, ambig: bool = False) -> str:
     """ Return restraint format name.
     """
 
-    if fileType == 'nmr-star':
+    if fileType in 'nmr-star':
         return 'NMR-STAR data'
 
     if fileType == 'nm-aux-amb':
@@ -643,6 +643,9 @@ def getRestraintFormatName(fileType: str, ambig: bool = False) -> str:
         return 'XWINNMR spectral peak list'
     if fileType == 'nm-pea-any':
         return 'other spectral peak list'
+
+    if fileType in ('nm-res-st2', 'nm-shi-st2'):
+        return 'NMR-STAR V2 data'
 
     return 'other restraint'
 

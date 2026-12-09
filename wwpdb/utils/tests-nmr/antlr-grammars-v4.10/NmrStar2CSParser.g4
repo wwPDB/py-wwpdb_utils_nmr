@@ -72,4 +72,5 @@ cs_data:
 	any+ RETURN;
 
 /* any data expression in chemical shift list */
-any:	Float | Integer | Simple_name | Double_quote_string | Single_quote_string;
+any:	Float | Integer | Simple_name | Double_quote_string | Single_quote_string
+	| SMCLN_COMMENT_START Any_line* SMCLN_COMMENT_END;

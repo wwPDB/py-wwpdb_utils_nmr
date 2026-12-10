@@ -286,6 +286,8 @@ class BareMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             self.distRestraints += 1
 
+            self.atomSelectionSet.clear()
+
             if not self.hasPolySeq:
                 return
 
@@ -637,6 +639,8 @@ class BareMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             self.dihedRestraints += 1
 
+            self.atomSelectionSet.clear()
+
             if not self.hasPolySeq:
                 return
 
@@ -939,6 +943,8 @@ class BareMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                     return
 
             self.dihedRestraints += 1
+
+            self.atomSelectionSet.clear()
 
             if not self.hasPolySeq:
                 return
@@ -1711,6 +1717,8 @@ class BareMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 return
 
             self.noepkRestraints += 1
+
+            self.atomSelectionSet.clear()
 
             if not self.hasPolySeq:
                 return

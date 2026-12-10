@@ -3,6 +3,10 @@
 # Date: 21-Sep-2022
 #
 # Updates:
+# 10-Dec-2026  M. Yokochi - clear atom selections when entering a NOE or dihedral angle restraint block, so that a block without
+#                           ASSIGN does not reuse the selection of a previous block or file (DAOTHER-7829)
+# 10-Dec-2026  M. Yokochi - process every ASSIGN statement in a NOE block, not only the last one (DAOTHER-7829, 1bp8)
+##
 """ ParserLister class for CHARMM MR files.
     @author: Masashi Yokochi
 """
@@ -116,6 +120,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
     fMax = None
     # tCon = 0.0
     rExp = -1.0 / 6.0
+    # whether an ASSIGN statement of the current NOE block awaits processing
+    noeAssignPending = False
 
     # dihedral angle
     force = None
@@ -201,9 +207,26 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         if self.createSfDict:
             self.addSf()
 
+        self.atomSelectionSet.clear()
+        self.noeAssignPending = False
+
     def exitDistance_restraint(self, ctx: CharmmMRParser.Distance_restraintContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#distance_restraint.
         """
+
+        if self.noeAssignPending:
+            self.processNoeAssign()
+
+        if self.createSfDict:
+            self.trimSfWoLp()
+
+    def processNoeAssign(self):
+        """ Process the pending ASSIGN statement of a NOE block.
+            The KMIN, RMIN, KMAX, RMAX, FMAX ... options follow the atom selections of the ASSIGN statement,
+            so the restraint is processed when the next ASSIGN statement starts or when the NOE block ends.
+        """
+
+        self.noeAssignPending = False
 
         try:
 
@@ -218,6 +241,9 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 upper_linear_limit = self.rMax + self.rSwitch
 
             if not self.hasPolySeq and not self.hasNonPolySeq:
+                return
+
+            if len(self.atomSelectionSet) < 2:
                 return
 
             self.allowZeroUpperLimit = False
@@ -338,9 +364,6 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         finally:
             self.numberSelection.clear()
 
-            if self.createSfDict:
-                self.trimSfWoLp()
-
     def enterPoint_distance_restraint(self, ctx: CharmmMRParser.Point_distance_restraintContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CharmmMRParser#point_distance_restraint.
         """
@@ -359,6 +382,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
         if self.createSfDict:
             self.addSf()
+
+        self.atomSelectionSet.clear()
 
     def exitDihedral_angle_restraint(self, ctx: CharmmMRParser.Dihedral_angle_restraintContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#dihedral_angle_restraint.
@@ -783,10 +808,15 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """ Enter a parse tree produced by CharmmMRParser#noe_assign.
         """
 
+        if self.noeAssignPending:
+            self.processNoeAssign()
+
         self.distRestraints += 1
 
         self.atomSelectionSet.clear()
         self.g.clear()
+
+        self.noeAssignPending = True
 
     def exitNoe_assign(self, ctx: CharmmMRParser.Noe_assignContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#noe_assign.

@@ -1493,6 +1493,250 @@ class BaseLinearMRParserListener():
 
         return dstFunc
 
+    def validateDistanceRangeFull(self, weight: float, target_value: Optional[float],
+                                  lower_limit: Optional[float], upper_limit: Optional[float],
+                                  target_value_uncertainty: Optional[float],
+                                  lower_linear_limit: Optional[float], upper_linear_limit: Optional[float],
+                                  omit_dist_limit_outlier: bool
+                                  ) -> Optional[dict]:
+        """ Validate distance value range (full specifications).
+        """
+
+        validRange = True
+        dstFunc = {'weight': weight}
+
+        if target_value_uncertainty is not None:
+            dstFunc['target_value_uncertainty'] = f"{target_value_uncertainty}"
+
+        if None not in (target_value, upper_limit, lower_limit)\
+           and abs(target_value - lower_limit) <= DIST_AMBIG_UNCERT\
+           and abs(target_value - upper_limit) <= DIST_AMBIG_UNCERT:
+            if target_value >= DIST_AMBIG_MED:
+                lower_limit = lower_linear_limit = None
+            elif target_value <= DIST_AMBIG_LOW:
+                upper_limit = upper_linear_limit = None
+
+        if target_value is not None:
+            if DIST_ERROR_MIN < target_value < DIST_ERROR_MAX\
+               or (target_value == 0.0 and target_value_uncertainty is not None and self.allowZeroUpperLimit):
+                dstFunc['target_value'] = f"{target_value:.3f}" if target_value > 0.0 else "0.0"
+            else:
+                if target_value <= DIST_ERROR_MIN and omit_dist_limit_outlier:
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The target value='{target_value}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    target_value = None
+                else:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The target value='{target_value}' must be within range {DIST_RESTRAINT_ERROR}.")
+
+        if lower_limit is not None:
+            if DIST_ERROR_MIN <= lower_limit < DIST_ERROR_MAX:
+                dstFunc['lower_limit'] = f"{lower_limit:.3f}" if lower_limit > 0.0 else "0.0"
+            else:
+                if lower_limit <= DIST_ERROR_MIN and omit_dist_limit_outlier:
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The lower limit value='{lower_limit:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    lower_limit = None
+                else:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower limit value='{lower_limit:.3f}' "
+                                  f"must be within range {DIST_RESTRAINT_ERROR}.")
+
+        if upper_limit is not None:
+            if DIST_ERROR_MIN < upper_limit <= DIST_ERROR_MAX\
+               or (upper_limit == 0.0 and target_value_uncertainty is not None and self.allowZeroUpperLimit):
+                dstFunc['upper_limit'] = f"{upper_limit:.3f}" if upper_limit > 0.0 else "0.0"
+            else:
+                if (upper_limit <= DIST_ERROR_MIN or upper_limit > DIST_ERROR_MAX) and self.omitDistLimitOutlier:
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The upper limit value='{upper_limit:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    upper_limit = None
+                else:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The upper limit value='{upper_limit:.3f}' "
+                                  f"must be within range {DIST_RESTRAINT_ERROR}.")
+
+        if lower_linear_limit is not None:
+            if DIST_ERROR_MIN <= lower_linear_limit < DIST_ERROR_MAX:
+                dstFunc['lower_linear_limit'] = f"{lower_linear_limit:.3f}" if lower_linear_limit > 0.0 else "0.0"
+            else:
+                if lower_linear_limit <= DIST_ERROR_MIN and omit_dist_limit_outlier:
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The lower linear limit value='{lower_linear_limit:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    lower_linear_limit = None
+                else:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower linear limit value='{lower_linear_limit:.3f}' "
+                                  f"must be within range {DIST_RESTRAINT_ERROR}.")
+
+        if upper_linear_limit is not None:
+            if DIST_ERROR_MIN < upper_linear_limit <= DIST_ERROR_MAX or (upper_linear_limit == 0.0 and self.allowZeroUpperLimit):
+                dstFunc['upper_linear_limit'] = f"{upper_linear_limit:.3f}" if upper_linear_limit > 0.0 else "0.0"
+            else:
+                if (upper_linear_limit <= DIST_ERROR_MIN or upper_linear_limit > DIST_ERROR_MAX) and omit_dist_limit_outlier:
+                    self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                                  f"The upper linear limit value='{upper_linear_limit:.3f}' is omitted "
+                                  f"because it is not within range {DIST_RESTRAINT_ERROR}.")
+                    upper_linear_limit = None
+                else:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The upper linear limit value='{upper_linear_limit:.3f}' "
+                                  f"must be within range {DIST_RESTRAINT_ERROR}.")
+
+        if target_value is not None:
+
+            if lower_limit is not None:
+                if lower_limit > target_value:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower limit value='{lower_limit:.3f}' "
+                                  f"must be less than the target value '{target_value}'. "
+                                  "It indicates that a negative value was unexpectedly set: "
+                                  f"d={target_value}, dminus={self.numberSelection[1]}, dplus={self.numberSelection[2]}.")
+
+            if lower_linear_limit is not None:
+                if lower_linear_limit > target_value:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower linear limit value='{lower_linear_limit:.3f}' "
+                                  f"must be less than the target value '{target_value}'. "
+                                  "It indicates that a negative value was unexpectedly set: "
+                                  f"d={target_value}, dminus={self.numberSelection[1]}, dplus={self.numberSelection[2]}.")
+
+            if upper_limit is not None:
+                if upper_limit < target_value:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The upper limit value='{upper_limit:.3f}' "
+                                  f"must be greater than the target value '{target_value}'. "
+                                  "It indicates that a negative value was unexpectedly set: "
+                                  f"d={target_value}, dminus={self.numberSelection[1]}, dplus={self.numberSelection[2]}.")
+
+            if upper_linear_limit is not None:
+                if upper_linear_limit < target_value:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The upper linear limit value='{upper_linear_limit:.3f}' "
+                                  f"must be greater than the target value '{target_value}'. "
+                                  "It indicates that a negative value was unexpectedly set: "
+                                  f"d={target_value}, dminus={self.numberSelection[1]}, dplus={self.numberSelection[2]}.")
+
+        else:
+
+            if None not in (lower_limit, upper_limit):
+                if lower_limit > upper_limit:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower limit value='{lower_limit:.3f}' "
+                                  f"must be less than the upper limit value '{upper_limit:.3f}'.")
+
+            if None not in (lower_linear_limit, upper_limit):
+                if lower_linear_limit > upper_limit:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower linear limit value='{lower_linear_limit:.3f}' "
+                                  f"must be less than the upper limit value '{upper_limit:.3f}'.")
+
+            if None not in (lower_limit, upper_linear_limit):
+                if lower_limit > upper_linear_limit:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower limit value='{lower_limit:.3f}' "
+                                  f"must be less than the upper limit value '{upper_linear_limit:.3f}'.")
+
+            if None not in (lower_linear_limit, upper_linear_limit):
+                if lower_linear_limit > upper_linear_limit:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower linear limit value='{lower_linear_limit:.3f}' "
+                                  f"must be less than the upper limit value '{upper_linear_limit:.3f}'.")
+
+            if None not in (lower_limit, lower_linear_limit):
+                if lower_linear_limit > lower_limit:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The lower linear limit value='{lower_linear_limit:.3f}' "
+                                  f"must be less than the lower limit value '{lower_limit:.3f}'.")
+
+            if None not in (upper_limit, upper_linear_limit):
+                if upper_limit > upper_linear_limit:
+                    validRange = False
+                    self.f.append(f"[Range value error] {self.getCurrentRestraint()}"
+                                  f"The upper limit value='{upper_limit:.3f}' "
+                                  f"must be less than the upper linear limit value '{upper_linear_limit:.3f}'.")
+
+        if lower_limit is not None and upper_limit is not None and lower_limit == upper_limit:
+            self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                          f"The lower limit value='{lower_limit:.3f}' "
+                          f"must not equal to the upper limit value='{upper_limit:.3f}'.")
+
+        if lower_limit is not None and upper_limit is not None\
+           and lower_limit <= DIST_AMBIG_LOW and upper_limit <= DIST_AMBIG_LOW:
+            self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                          f"The upper limit value='{upper_limit:.3f}' "
+                          f"must be greater than {DIST_AMBIG_LOW}. Ignored the upper limit value.")
+            if target_value is None:
+                dstFunc['lower_limit'] = dstFunc['upper_limit']
+            dstFunc['upper_limit'] = None
+
+        if not validRange:
+            return None
+
+        if target_value is not None:
+            if DIST_RANGE_MIN <= target_value <= DIST_RANGE_MAX:
+                pass
+            else:
+                self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                              f"The target value='{target_value}' "
+                              f"should be within range {DIST_RESTRAINT_RANGE}.")
+
+        if lower_limit is not None:
+            if DIST_RANGE_MIN <= lower_limit <= DIST_RANGE_MAX:
+                pass
+            else:
+                self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                              f"The lower limit value='{lower_limit:.3f}' "
+                              f"should be within range {DIST_RESTRAINT_RANGE}.")
+
+        if upper_limit is not None:
+            if DIST_RANGE_MIN <= upper_limit <= DIST_RANGE_MAX:
+                pass
+            else:
+                self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                              f"The upper limit value='{upper_limit:.3f}' "
+                              f"should be within range {DIST_RESTRAINT_RANGE}.")
+
+        if lower_linear_limit is not None:
+            if DIST_RANGE_MIN <= lower_linear_limit <= DIST_RANGE_MAX:
+                pass
+            else:
+                self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                              f"The lower linear limit value='{lower_linear_limit:.3f}' "
+                              f"should be within range {DIST_RESTRAINT_RANGE}.")
+
+        if upper_linear_limit is not None:
+            if DIST_RANGE_MIN <= upper_linear_limit <= DIST_RANGE_MAX:
+                pass
+            else:
+                self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
+                              f"The upper linear limit value='{upper_linear_limit:.3f}' "
+                              f"should be within range {DIST_RESTRAINT_RANGE}.")
+
+        if target_value is None and lower_limit is None and upper_limit is None\
+           and lower_linear_limit is None and upper_linear_limit is None:
+            return None
+
+        return dstFunc
+
     def validatePeakVolumeRange(self, weight: float, target_value: Optional[float],
                                 lower_limit: Optional[float], upper_limit: Optional[float],
                                 target_value_uncertainty: Optional[float] = None

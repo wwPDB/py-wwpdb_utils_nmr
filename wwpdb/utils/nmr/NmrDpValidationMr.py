@@ -2076,7 +2076,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
 
                 elif rest_id != _rest_id and len(atom1) > 0 and len(atom2) > 0:
 
-                    if (member_id in EMPTY_VALUE or member_logic_code == 'OR'):
+                    if member_id in EMPTY_VALUE or member_logic_code == 'OR':
 
                         if atom1['atom_id'][0] in PROTON_BEGIN_CODE and atom2['atom_id'][0] in PROTON_BEGIN_CODE:
 

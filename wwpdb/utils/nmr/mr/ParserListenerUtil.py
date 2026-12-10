@@ -10170,7 +10170,7 @@ def getDistConstraintType(atomSelectionSet: List[List[dict]], dstFunc: dict, csS
         return 'NOE build-up'
 
     if 'not' in _hint and 'seen' in _hint:
-        if (upperLimit <= DIST_AMBIG_LOW or upperLimit >= DIST_AMBIG_MED):
+        if upperLimit <= DIST_AMBIG_LOW or upperLimit >= DIST_AMBIG_MED:
             return 'NOE not seen'
 
     if upperLimit >= DIST_AMBIG_UP or lowerLimit >= DIST_AMBIG_UP:

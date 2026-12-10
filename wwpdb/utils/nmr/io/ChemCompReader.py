@@ -294,7 +294,7 @@ class ChemCompReader:
             if blockId is not None:
 
                 for block in myBlockList:
-                    if (block.getType() == 'data' and block.getName() == blockId):
+                    if block.getType() == 'data' and block.getName() == blockId:
                         if self.__verbose and self.__debug:
                             block.printIt(self.__log)
                         return block

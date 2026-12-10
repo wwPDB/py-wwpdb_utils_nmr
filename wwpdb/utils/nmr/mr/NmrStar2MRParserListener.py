@@ -35,6 +35,7 @@ try:
                                                        getAltProtonIdInBondConstraint,
                                                        getRow,
                                                        getStarAtom,
+                                                       resetCombinationId,
                                                        resetMemberId,
                                                        getDistConstraintType,
                                                        getPotentialType)
@@ -54,6 +55,7 @@ except ImportError:
                                            getAltProtonIdInBondConstraint,
                                            getRow,
                                            getStarAtom,
+                                           resetCombinationId,
                                            resetMemberId,
                                            getDistConstraintType,
                                            getPotentialType)
@@ -140,17 +142,24 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 memberId = 0 if hasOr else '.'
                 _atom1 = _atom2 = None
 
-                for node_id, node in self.__constraint_node[constraint_id].items():
+                for idx, (node_id, node) in enumerate(self.__constraint_node[constraint_id].items()):
 
                     d = self.__constraint_boudary[constraint_id][node_id]
+                    weight = d.get('weight', 1.0)
+                    target_value = d.get('target_value')
+                    target_value_uncertainty = d.get('target_value_uncertainty')
                     lower_limit = d.get('lower_limit')
                     upper_limit = d.get('upper_limit')
+                    lower_linear_limit = d.get('lower_linear_limit')
+                    upper_linear_limit = d.get('upper_linear_limit')
 
                     if lower_limit is not None and upper_limit is not None:
                         if lower_limit > upper_limit:
                             lower_limit, upper_limit = upper_limit, lower_limit
 
-                    dstFunc = self.validateDistanceRange(1.0, None, lower_limit, upper_limit, None, self.omitDistLimitOutlier)
+                    dstFunc = self.validateDistanceRangeFull(weight, target_value, lower_limit, upper_limit,
+                                                             target_value_uncertainty, lower_linear_limit, upper_linear_limit,
+                                                             self.omitDistLimitOutlier)
 
                     if dstFunc is None:
                         self.distRestraints -= 1
@@ -191,7 +200,8 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                         sf = self.getSf(constraintType=getDistConstraintType(self.atomSelectionSet, dstFunc,
                                                                              self.csStat, self.originalFileName),
                                         potentialType=getPotentialType(self.file_type, self.cur_subtype, dstFunc))
-                        sf['id'] += 1
+                        if idx == 0:
+                            sf['id'] += 1
                         memberLogicCode = 'OR'\
                             if len(self.atomSelectionSet[0]) * len(self.atomSelectionSet[1]) > 1 or hasOr else '.'
 
@@ -229,7 +239,7 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                                     _atom1, _atom2 = atom1, atom2
                             sf['index_id'] += 1
                             row = getRow(self.cur_subtype, sf['id'], sf['index_id'],
-                                         None, memberId, memberLogicCode,
+                                         1 if hasOr else '.', memberId, memberLogicCode,
                                          sf['list_id'], self.entryId, dstFunc,
                                          self.authToStarSeq, self.authToOrigSeq, self.authToInsCode, self.offsetHolder,
                                          atom1, atom2, asis1=asis1, asis2=asis2)
@@ -253,6 +263,7 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 if self.createSfDict and sf is not None and isinstance(memberId, int) and memberId == 1:
                     for _idx in range(1, len(self.__constraint_node[constraint_id]) + 1):
+                        sf['loop'].data[-_idx] = resetCombinationId(self.cur_subtype, sf['loop'].data[-_idx])
                         sf['loop'].data[-_idx] = resetMemberId(self.cur_subtype, sf['loop'].data[-_idx])
 
         self.anyTagValue.clear()
@@ -432,6 +443,81 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 if upper_limit is not None:
                     self.__constraint_boudary[constraint_id][node_id]['upper_limit'] = upper_limit
+
+                target_value = self.anySelection[self.__col_name.index('_Target_val')]
+
+                if isinstance(target_value, (float, int)):
+                    pass
+                elif isinstance(target_value, str):
+                    if target_value in EMPTY_VALUE:
+                        target_value = None
+                    try:
+                        target_value = float(target_value)
+                    except ValueError:
+                        target_value = None
+
+                if target_value is not None:
+                    self.__constraint_boudary[constraint_id][node_id]['target_value'] = target_value
+
+                target_value_uncetrainty = self.anySelection[self.__col_name.index('_Target_val_uncertainty')]
+
+                if isinstance(target_value_uncetrainty, (float, int)):
+                    pass
+                elif isinstance(target_value_uncetrainty, str):
+                    if target_value_uncetrainty in EMPTY_VALUE:
+                        target_value_uncetrainty = None
+                    try:
+                        target_value_uncetrainty = float(target_value_uncetrainty)
+                    except ValueError:
+                        target_value_uncetrainty = None
+
+                if target_value_uncetrainty is not None:
+                    self.__constraint_boudary[constraint_id][node_id]['target_value_uncetrainty'] = target_value_uncetrainty
+
+                lower_linear_limit = self.anySelection[self.__col_name.index('_Lower_linear_limit')]
+
+                if isinstance(lower_linear_limit, (float, int)):
+                    pass
+                elif isinstance(lower_linear_limit, str):
+                    if lower_linear_limit in EMPTY_VALUE:
+                        lower_linear_limit = None
+                    try:
+                        lower_linear_limit = float(lower_linear_limit)
+                    except ValueError:
+                        lower_linear_limit = None
+
+                if lower_linear_limit is not None:
+                    self.__constraint_boudary[constraint_id][node_id]['lower_linear_limit'] = lower_linear_limit
+
+                upper_linear_limit = self.anySelection[self.__col_name.index('_Upper_linear_limit')]
+
+                if isinstance(upper_linear_limit, (float, int)):
+                    pass
+                elif isinstance(upper_linear_limit, str):
+                    if upper_linear_limit in EMPTY_VALUE:
+                        upper_linear_limit = None
+                    try:
+                        upper_linear_limit = float(upper_linear_limit)
+                    except ValueError:
+                        upper_linear_limit = None
+
+                if upper_linear_limit is not None:
+                    self.__constraint_boudary[constraint_id][node_id]['upper_linear_limit'] = upper_linear_limit
+
+                weight = self.anySelection[self.__col_name.index('_Weight')]
+
+                if isinstance(weight, (float, int)):
+                    pass
+                elif isinstance(weight, str):
+                    if weight in EMPTY_VALUE:
+                        weight = None
+                    try:
+                        weight = float(weight)
+                    except ValueError:
+                        weight = None
+
+                if weight is not None:
+                    self.__constraint_boudary[constraint_id][node_id]['weight'] = weight
 
                 if len(self.__constraint_boudary[constraint_id][node_id]) == 0:
                     del self.__constraint_boudary[constraint_id][node_id]

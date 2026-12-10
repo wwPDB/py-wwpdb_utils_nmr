@@ -27,6 +27,8 @@
 - **RMSD:** a guard against malformed coordinates; when the two atom lists differ in size, mismatched atoms are dropped before the RMSD is computed (`CifReader`, 2kcc).
 - **BARE MR:** fixed a regression of this release cycle. The atom selection was no longer cleared per restraint, and because `atomSelectionSet` is shared by all linear-format listeners in a process, every row took the first selection of the process: 2mne alone wrote one atom pair on all 743 rows, and after 2mmc it took 2mmc's last selection and failed in 'nmr-str2str-deposit'.
 
+- **`AlignUtil.getRestraintFormatName()`:** fixed a regression of this release cycle. The 'nmr-star' check had become a substring test, so values such as '', 'nmr' or 'star' were named 'NMR-STAR data'. Results for the real file types are unchanged.
+
 ## Other
 - BMRB chemical-shift statistics updated.
 - `docker-publish.yml`: fixed the image tag reference.

@@ -16189,6 +16189,7 @@ class NmrDpUtility:
             if len(dist_rows) == 0\
                or any(True for row in dist_rows
                       if row[constraint_subtype_col] not in subtypes_not_derived_from_noes
+                      and '(lower bound)' not in row[constraint_subtype_col]
                       and row[constraint_subsubtype_col] == 'simple'):
                 return True
 
@@ -16216,7 +16217,8 @@ class NmrDpUtility:
                 return False
 
             block_ids = {row[block_id_col]: row[file_name_col] for row in dist_rows
-                         if row[constraint_subtype_col] not in subtypes_not_derived_from_noes}
+                         if row[constraint_subtype_col] not in subtypes_not_derived_from_noes
+                         and '(lower bound)' not in row[constraint_subtype_col]}
 
             for block_id in block_ids:
                 for sf in master_entry.get_saveframes_by_category(sf_category):
@@ -16291,6 +16293,9 @@ class NmrDpUtility:
 
                         if self.__reg.verbose:
                             self.__reg.log.write(f"+{self.__class_name__}.__detectSimpleDistanceRestraint() ++ Warning  - {warn}\n")
+
+            block_ids = {row[block_id_col]: row[file_name_col] for row in dist_rows
+                         if row[constraint_subtype_col] not in subtypes_not_derived_from_noes}
 
             has_upper_bound = False
             lower_bound_sf_names = []

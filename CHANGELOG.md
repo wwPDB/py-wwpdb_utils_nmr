@@ -1,4 +1,4 @@
-# Changes from 5.4.11 to 5.4.12
+# Changes from 5.4.11 to 5.5.0
 
 ## DAOTHER-7829 / 9785: NMR-STAR V2 support
 - **New file type 'nm-res-st2'** for NMR-STAR V2.1 restraint files (distance_constraints saveframes; internal use). It is read by the new `NmrStar2MRReader` / `NmrStar2MRParserListener`, built on a general NMR-STAR V2 lexer/parser (`NmrStar2GE`, with a speedy-antlr C++ accelerator) (1w4u).
@@ -27,12 +27,15 @@
 - **RMSD:** a guard against malformed coordinates; when the two atom lists differ in size, mismatched atoms are dropped before the RMSD is computed (`CifReader`, 2kcc).
 - **BARE MR:** fixed a regression of this release cycle. The atom selection was no longer cleared per restraint, and because `atomSelectionSet` is shared by all linear-format listeners in a process, every row took the first selection of the process: 2mne alone wrote one atom pair on all 743 rows, and after 2mmc it took 2mmc's last selection and failed in 'nmr-str2str-deposit'.
 
+- **CHARMM:**
+  - Every `ASSIGN` statement of a `NOE` block is now processed. Before, the block was processed once, at `END`, with the atom selections of its last `ASSIGN` only, so all other distance restraints of the block were lost. Each `ASSIGN` is now processed when the next one starts or the block ends, after its `KMIN`/`RMIN`/`KMAX`/`RMAX`/`FMAX` options are read (`processNoeAssign()`). For 1bp8 (955 `ASSIGN`s in one block), the distance restraints go from 0 to 123; the rest fail on atom nomenclature.
+  - A `NOE` or `CONS DIHE` block without `ASSIGN` (e.g. `NOE RESET END`, `CONS CLDH`) no longer reuses the atom selection left by a previous block or by a previous file processed in the same process.
 - **`AlignUtil.getRestraintFormatName()`:** fixed a regression of this release cycle. The 'nmr-star' check had become a substring test, so values such as '', 'nmr' or 'star' were named 'NMR-STAR data'. Results for the real file types are unchanged.
 
 ## Other
 - BMRB chemical-shift statistics updated.
 - `docker-publish.yml`: fixed the image tag reference.
-- `__version__` bumped to 5.4.12.
+- `__version__` bumped to 5.5.0: a minor release, because the new 'nm-res-st2' file type and the 'merged_mr_data_after_parsing' warning type change the report JSON schema.
 
 # Changes from 5.4.10 to 5.4.11
 

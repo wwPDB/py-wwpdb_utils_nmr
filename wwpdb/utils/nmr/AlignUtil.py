@@ -5,6 +5,7 @@
 # Updates:
 # 29-Sep-2026  M. Yokochi - add writePrettyJson(), which streams the output of getPrettyJson() to a file (DAOTHER-7829, 9785)
 # 13-Oct-2026  M. Yokochi - use cache in alignPolymerSequence() and assignPolymerSequence() (6x63 unit test, DAOTHER-7829, 9785)
+# 10-Dec-2026  M. Yokochi - fix substring test of 'nmr-star' file type in getRestraintFormatName() (DAOTHER-7829, 9785)
 ##
 """ Utilities for pairwise alignment.
     @author: Masashi Yokochi
@@ -573,7 +574,7 @@ def getRestraintFormatName(fileType: str, ambig: bool = False) -> str:
     """ Return restraint format name.
     """
 
-    if fileType in 'nmr-star':
+    if fileType == 'nmr-star':
         return 'NMR-STAR data'
 
     if fileType == 'nm-aux-amb':

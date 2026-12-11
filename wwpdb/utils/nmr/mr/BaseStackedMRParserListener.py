@@ -4003,7 +4003,9 @@ class BaseStackedMRParserListener():
             """ Return whether a residue matches _factor['comp_id'], which is translated to standard residue names if so.
             """
 
-            _compIdList = [translateToStdResName(_compId, realCompId, self.ccU) for _compId in _factor['comp_id']]
+            _compIdList = [translateToStdResName(_compId, realCompId, self.ccU)
+                           if 'validated_comp_id' not in _factor else _compId
+                           for _compId in _factor['comp_id']]
             if realCompId not in _compIdList and origCompId not in _compIdList:
                 return False
             if set(_factor['comp_id']) != set(_compIdList):
@@ -4213,6 +4215,7 @@ class BaseStackedMRParserListener():
                                 if compIds0 <= realCompId <= compIds1 or compIds0 <= origCompId <= compIds1:
                                     _compIdSelect.add(realCompId)
                 _factor['comp_id'] = list(_compIdSelect)
+                _factor['validated_comp_id'] = True
                 del _factor['comp_ids']
 
         if 'seq_ids' in _factor and len(_factor['seq_ids']) > 0\
@@ -4644,8 +4647,10 @@ class BaseStackedMRParserListener():
                                                         _atomIdSelect.add(realAtomId)
                                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                 if self.hasNonPolySeq:
-                                    np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
-                                    if np is not None:
+                                    _seqIds = []
+                                    for np in self.nonPolySeq:
+                                        if np['auth_chain_id'] != chainId:
+                                            continue
                                         for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
                                             if realSeqId is None or realCompId != compId:
                                                 continue
@@ -4667,8 +4672,11 @@ class BaseStackedMRParserListener():
                                                             _atomIdSelect.add(realAtomId)
                                                             _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                                             if ptnr is not None or carbo:
-                                                                _factor['seq_id'] = [realSeqId]
+                                                                _seqIds.append(realSeqId)
                                                                 _factor['comp_id'] = [realCompId]
+                                                                _factor['validated_comp_id'] = True
+                                    if len(_seqIds) > 0:
+                                        _factor['seq_id'] = sorted(list(set(_seqIds)))
 
             _factor['atom_id'] = list(_atomIdSelect)
             if len(_atomIdSelect) > 0:
@@ -4700,8 +4708,10 @@ class BaseStackedMRParserListener():
                                     _atomIdSelect |= set(atomIds)
                                     _factor['alt_atom_id'] = _factor['atom_ids'][0]
                     if self.hasNonPolySeq:
-                        np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
-                        if np is not None:
+                        _seqIds = []
+                        for np in self.nonPolySeq:
+                            if np['auth_chain_id'] != chainId:
+                                continue
                             for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
                                 if realSeqId is None:
                                     continue
@@ -4721,8 +4731,11 @@ class BaseStackedMRParserListener():
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                         if ptnr is not None or carbo:
-                                            _factor['seq_id'] = [realSeqId]
+                                            _seqIds.append(realSeqId)
                                             _factor['comp_id'] = [realCompId]
+                                            _factor['validated_comp_id'] = True
+                        if len(_seqIds) > 0:
+                            _factor['seq_id'] = sorted(list(set(_seqIds)))
 
                 _factor['atom_id'] = list(_atomIdSelect)
                 if len(_atomIdSelect) > 0:
@@ -4755,8 +4768,10 @@ class BaseStackedMRParserListener():
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
                         if self.hasNonPolySeq:
-                            np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
-                            if np is not None:
+                            _seqIds = []
+                            for np in self.nonPolySeq:
+                                if np['auth_chain_id'] != chainId:
+                                    continue
                                 for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
                                     if realSeqId is None:
                                         continue
@@ -4777,8 +4792,11 @@ class BaseStackedMRParserListener():
                                             _atomIdSelect |= set(atomIds)
                                             _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                             if ptnr is not None or carbo:
-                                                _factor['seq_id'] = [realSeqId]
+                                                _seqIds.append(realSeqId)
                                                 _factor['comp_id'] = [realCompId]
+                                                _factor['validated_comp_id'] = True
+                            if len(_seqIds) > 0:
+                                _factor['seeq_id'] = sorted(list(set(_seqIds)))
 
                     if len(_atomIdSelect) == 1:
                         _factor['atom_id'] = list(_atomIdSelect)
@@ -4851,7 +4869,6 @@ class BaseStackedMRParserListener():
                     if not self.__internal or all(compId in STD_MON_DICT for compId in _compIdSelect):
                         _factor['atom_id'] = [None]
                     _factor['alt_atom_id'] = _factor['atom_ids'][0]
-            # del _factor['atom_ids']
 
         if 'atom_id' not in _factor or len(_factor['atom_id']) == 0:
             _compIdSelect = set()
@@ -5097,8 +5114,10 @@ class BaseStackedMRParserListener():
                                     _atomIdSelect |= set(atomIds)
                                     _factor['alt_atom_id'] = _factor['atom_id'][0]
                     if self.hasNonPolySeq:
-                        np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
-                        if np is not None:
+                        _seqIds = []
+                        for np in self.nonPolySeq:
+                            if np['auth_chain_id'] != chainId:
+                                continue
                             for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
                                 if realSeqId is None:
                                     continue
@@ -5119,8 +5138,11 @@ class BaseStackedMRParserListener():
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_id'][0]
                                         if ptnr is not None or carbo:
-                                            _factor['seq_id'] = [realSeqId]
+                                            _seqIds.append(realSeqId)
                                             _factor['comp_id'] = [realCompId]
+                                            _factor['validated_comp_id'] = True
+                        if len(_seqIds) > 0:
+                            _factor['seq_id'] = sorted(list(set(_seqIds)))
 
                 if len(_atomIdSelect) == 1:
                     _factor['atom_id'] = list(_atomIdSelect)
@@ -5266,6 +5288,9 @@ class BaseStackedMRParserListener():
                         self.reasonsForReParsing['atom_id_resolved_by_mr_map'][alt_chain_id][alt_atom_id] = atom_id_mapping
 
             del _factor['resolved_by_mr_map']
+
+        if 'validated_comp_id' in _factor:  # 2ju4
+            del _factor['validated_comp_id']
 
         if 'chain_id' in _factor:
             del _factor['chain_id']
@@ -5721,17 +5746,11 @@ class BaseStackedMRParserListener():
                                 continue
                         if self.with_para:
                             if (atomId == compId and _atomId in PARAMAGNETIC_ELEMENTS) or _atomId in FERROMAGNETIC_ELEMENTS:
-                                # or _atomId in LANTHANOID_ELEMENTS:
                                 continue
                         if self.with_axis or self.with_para:
                             updatePolySeqRst(self.__polySeqRst, chainId, seqId, compId)
                         origAtomId = _factor['atom_id'] if 'alt_atom_id' not in _factor else _factor['alt_atom_id']
-                        # """
-                        # if isinstance(origAtomId, str) and origAtomId.startswith('HT')\
-                        #    and coordAtomSite is not None and origAtomId not in atomSiteAtomId:
-                        #     if seqId == 1 or (chainId, seqId - 1) in self.__coordUnobsRes or seqId == min(auth_seq_id_list):
-                        #         continue
-                        # """
+
                         if not isPolySeq and compId in PARAMAGNETIC_ELEMENTS:
                             if compId not in atomId:
                                 continue
@@ -5955,10 +5974,6 @@ class BaseStackedMRParserListener():
                                                     else:
                                                         update_label_seq_scheme(compId, True)
                                                 elif _atomId in _coordAtomSite['atom_id']:
-                                                    # _atom = {}
-                                                    # _atom['comp_id'] = _compId
-                                                    # _atom['type_symbol'] =\
-                                                    #     _coordAtomSite['type_symbol'][_coordAtomSite['atom_id'].index(_atomId)]
                                                     if self.ccU.updateChemCompDict(compId):
                                                         cca = next((cca for cca in self.ccU.lastAtomDictList
                                                                     if cca['atom_id'] == _atomId), None)
@@ -6076,10 +6091,6 @@ class BaseStackedMRParserListener():
                                             else:
                                                 continue
                                             if _atomId in _coordAtomSite['atom_id']:
-                                                # _atom = {}
-                                                # _atom['comp_id'] = _compId
-                                                # _atom['type_symbol'] =\
-                                                #     _coordAtomSite['type_symbol'][_coordAtomSite['atom_id'].index(_atomId)]
                                                 if self.ccU.updateChemCompDict(compId):
                                                     cca = next((cca for cca in self.ccU.lastAtomDictList
                                                                 if cca['atom_id'] == _atomId), None)
@@ -6153,7 +6164,9 @@ class BaseStackedMRParserListener():
 
                                 if _atom is not None:
                                     _compIdList = None if 'comp_id' not in _factor\
-                                        else [translateToStdResName(_compId, ccU=self.ccU) for _compId in _factor['comp_id']]
+                                        else [translateToStdResName(_compId, ccU=self.ccU)
+                                              if 'validated_comp_id' not in _factor else _compId  # 2ju4
+                                              for _compId in _factor['comp_id']]
                                     if ('comp_id' not in _factor or _atom['comp_id'] in _compIdList)\
                                        and ('type_symbol' not in _factor or _atom['type_symbol'] in _factor['type_symbol']):
                                         selection = {'chain_id': chainId, 'seq_id': seqId, 'comp_id': _atom['comp_id'],
@@ -6693,14 +6706,15 @@ class BaseStackedMRParserListener():
                     and len(_atomId) >= 2 and _atomId[:2] in PARAMAGNETIC_ELEMENTS):
             if cifCheck:
                 if self.cur_union_expr or (self.top_union_expr and ambig_atom_sel):  # 2mws, 2krf
-                    self.g.append(f"[Insufficient atom selection] {self.getCurrentRestraint()}"
-                                  f"The {clauseName} has no effect for a factor {self.getReadableFactor(__factor)}.")
-                    if len(_factor['atom_id']) == 1 and _atomId in self.__uniqAtomIdToSeqKey:
-                        update_np_atom_id_remap()
+                    if _factor['atom_id'][0] is not None:  # 6cc9
+                        seqKey = (_factor['chain_id'][0], _factor['seq_id'][0])
+                        if seqKey not in self.__coordUnobsRes:  # 6cc9
+                            self.g.append(f"[Insufficient atom selection] {self.getCurrentRestraint()}"
+                                          f"The {clauseName} has no effect for a factor {self.getReadableFactor(__factor)}.")
+                            if len(_factor['atom_id']) == 1 and _atomId in self.__uniqAtomIdToSeqKey:
+                                update_np_atom_id_remap()
 
                 else:
-                    # self.f.append(f"[Insufficient atom selection] {self.getCurrentRestraint()}"
-                    #               f"The {clauseName} has no effect for a factor {self.getReadableFactor(__factor)}.")
                     if 'alt_chain_id' in _factor:  # 2mnz
                         for chainId in _factor['chain_id']:
                             self.__updateSegmentIdDict(_factor, chainId, None, False)
@@ -6886,7 +6900,6 @@ class BaseStackedMRParserListener():
                                 if not self.cur_subtype_altered or not self.in_noe:  # 2ljc
                                     if self.reasons is None:
                                         self.preferAuthSeq = not self.preferAuthSeq
-                                        # self.authSeqId = 'auth_seq_id' if self.preferAuthSeq else 'label_seq_id'
                                         self.setLocalSeqScheme()
                                         # ad hoc sequence scheme switching is possible for the first restraint,
                                         # otherwise the entire restraints should be re-parsed
@@ -7038,9 +7051,10 @@ class BaseStackedMRParserListener():
                                     else:
                                         hint += "Alternatively, try to upload the genuine coordinate file "\
                                             "generated by structure determination software without editing."
-                                self.f.append(f"[Insufficient atom selection] {self.getCurrentRestraint()}"
-                                              f"The {clauseName} has no effect for a factor "
-                                              f"{self.getReadableFactor(__factor)}.{hint}")
+                                if _factor['atom_id'][0] is not None:  # 6pts
+                                    self.f.append(f"[Insufficient atom selection] {self.getCurrentRestraint()}"
+                                                  f"The {clauseName} has no effect for a factor "
+                                                  f"{self.getReadableFactor(__factor)}.{hint}")
             else:
                 self.g.append(f"[Insufficient atom selection] {self.getCurrentRestraint()}"
                               f"The {clauseName} has no effect for a factor {self.getReadableFactor(__factor)}. "

@@ -4796,7 +4796,7 @@ class BaseStackedMRParserListener():
                                                 _factor['comp_id'] = [realCompId]
                                                 _factor['validated_comp_id'] = True
                             if len(_seqIds) > 0:
-                                _factor['seeq_id'] = sorted(list(set(_seqIds)))
+                                _factor['seq_id'] = sorted(list(set(_seqIds)))
 
                     if len(_atomIdSelect) == 1:
                         _factor['atom_id'] = list(_atomIdSelect)

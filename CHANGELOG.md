@@ -14,6 +14,7 @@
   - Restraints merged into a preceding one because they come from degenerate resonances are reported under a new warning type, `merged_mr_data_after_parsing` ('[Potentially redundant data]'), added to the report JSON schema. The message names the chemical shift of the first atom selection, the second, both, or says that no plausible shifts have been assigned yet.
   - Each message gives the restraint ID and index ID, and the restraint ID of the preceding restraint.
   - `NmrDpReport.getInheritableDictByFileName()` does not inherit `merged_mr_data_after_parsing` warnings.
+- Re-implemented the check for an entry whose distance restraints are all repulsive (lower-bound potentials only): the structure cannot be determined from them, so the entry is blocked. The message now tells CYANA users that upper-limit distance restraints need the '.upl' file extension.
 
 ## DAOTHER-7829 / 8905: restraint remediation
 - **Distance range check** (linear and stacked listeners, AMBER, ROSETTA):
@@ -32,9 +33,20 @@
   - A `NOE` or `CONS DIHE` block without `ASSIGN` (e.g. `NOE RESET END`, `CONS CLDH`) no longer reuses the atom selection left by a previous block or by a previous file processed in the same process.
 - **`AlignUtil.getRestraintFormatName()`:** fixed a regression of this release cycle. The 'nmr-star' check had become a substring test, so values such as '', 'nmr' or 'star' were named 'NMR-STAR data'. Results for the real file types are unchanged.
 
+- **XPLOR-NIH / CNS / CHARMM `ATOM` factor** (1bp8):
+  - The grammars now separate the segment ID and the atom name at the parser level (`simple_name_f`) instead of splitting them heuristically; the parsers and C++ accelerators were regenerated.
+  - The atom name is checked against the coordinates, so the original atom names of the restraint file are handled. XPLOR-NIH-style names (e.g. 2H13 → H132) are pre-converted while parsing and in the MR atom-name mapping; the latter takes effect once the cached `atom_name_mapping_*.pkl` is removed.
+  - The MR atom-name mapping can be searched by pattern (e.g. H%M4 hits HAM4).
+  - An atom resolved through the mapping is marked (`resolved_by_mr_map`), so another mapping entry does not move it again. New reparsing requests, `segment_id_resolved_by_mr_map` and `atom_id_resolved_by_mr_map`, take precedence over `segment_id_mismatch` and `non_poly_remap`.
+- **Carbohydrates:** `isDefinedSegmentRestraint()` is relaxed for carbohydrate residues. PDB carbohydrate remediation gives them an `auth_asym_id` of their own, apart from the attached protein's, so restraints on them always failed.
+- **Residue names** (XPLOR-NIH / CNS / CHARMM): a residue name already validated against the coordinates is no longer translated to a standard residue name, so 'RCY' in 2ju4 is no longer turned into 'C' (guessed as CYANA RNA cytosine).
+- **'[Insufficient atom selection]'** is no longer reported for residues that are not instantiated in the coordinates (`pdbx_unobs_or_zero_occ_residues`) or for HADDOCK AIR restraints (6cc9, 6ccx, 6pts).
+- **`BaseStackedMRParserListener`:** fixed a typo of this release cycle: one of the blocks that narrow `seq_id` to the matched non-polymer residues wrote `seeq_id`, so the narrowing had no effect.
+
 ## Other
 - BMRB chemical-shift statistics updated.
 - `docker-publish.yml`: fixed the image tag reference.
+- `NefTranslator`: uses its precompiled regular expressions instead of recompiling them (minor performance).
 - `__version__` bumped to 5.5.0: a minor release, because the new 'nm-res-st2' file type and the 'merged_mr_data_after_parsing' warning type change the report JSON schema.
 
 # Changes from 5.4.10 to 5.4.11

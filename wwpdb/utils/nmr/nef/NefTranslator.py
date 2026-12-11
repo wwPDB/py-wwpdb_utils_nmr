@@ -7878,7 +7878,7 @@ class NefTranslator:
                 pattern = re.compile(fr'{atom_type}\S\d+')
 
                 alist2 = [a for a in atoms
-                          if re.match(pattern, a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
+                          if pattern.match(a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
 
                 xid = sorted(set(int(a[len_atom_type]) for a in alist2))
 
@@ -7957,7 +7957,7 @@ class NefTranslator:
                         self.__log.write(f"+{self.__class_name__}.get_star_atom_for_ligand_remap() ++ Error  - "
                                          f"Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-                atom_list = [a for a in atoms if re.match(pattern, a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
+                atom_list = [a for a in atoms if pattern.match(a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
 
                 if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                    and any(a in AMINO_PROTON_CODE for a in atom_list)\
@@ -7988,7 +7988,7 @@ class NefTranslator:
 
                 pattern = re.compile(fr'{atom_type}[^\']+')
 
-                atom_list = [a for a in atoms if re.match(pattern, a)]
+                atom_list = [a for a in atoms if pattern.match(a)]
 
                 atom_list_len = len(atom_list)
 
@@ -8022,7 +8022,7 @@ class NefTranslator:
                     self.__log.write(f"+{self.__class_name__}.get_star_atom_for_ligand_remap() ++ Error  - "
                                      f"Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-                atom_list = [a for a in atoms if re.match(pattern, a)]
+                atom_list = [a for a in atoms if pattern.match(a)]
 
                 if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                    and any(a in AMINO_PROTON_CODE for a in atom_list)\
@@ -8784,7 +8784,7 @@ class NefTranslator:
                     pattern = re.compile(fr'{atom_type}\S\d+')
 
                     alist2 = [a for a in atoms
-                              if re.match(pattern, a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
+                              if pattern.match(a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
 
                     xid = sorted(set(int(a[len_atom_type]) for a in alist2))
 
@@ -8866,7 +8866,7 @@ class NefTranslator:
                             self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                              f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-                    atom_list = [a for a in atoms if re.match(pattern, a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
+                    atom_list = [a for a in atoms if pattern.match(a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
 
                     if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                        and any(a in AMINO_PROTON_CODE for a in atom_list)\
@@ -8897,7 +8897,7 @@ class NefTranslator:
 
                     pattern = re.compile(fr'{atom_type}[^\']+')
 
-                    atom_list = [a for a in atoms if re.match(pattern, a)]
+                    atom_list = [a for a in atoms if pattern.match(a)]
 
                     atom_list_len = len(atom_list)
 
@@ -8939,7 +8939,7 @@ class NefTranslator:
 
                     if pattern is not None:
 
-                        atom_list = [a for a in atoms if re.match(pattern, a)]
+                        atom_list = [a for a in atoms if pattern.match(a)]
 
                         if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                            and any(a in AMINO_PROTON_CODE for a in atom_list)\

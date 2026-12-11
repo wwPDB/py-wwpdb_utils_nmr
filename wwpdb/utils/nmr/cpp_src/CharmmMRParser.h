@@ -65,7 +65,7 @@ public:
     RuleRmsd_force_const_spec = 38, RuleRmsd_coordinate_spec = 39, RuleGyration_statement = 40, 
     RuleDistance_matrix_statement = 41, RuleSelection = 42, RuleSelection_expression = 43, 
     RuleTerm = 44, RuleFactor = 45, RuleNumber = 46, RuleNumber_f = 47, 
-    RuleNumber_s = 48, RuleSet_statement = 49
+    RuleNumber_s = 48, RuleSimple_name_f = 49, RuleSet_statement = 50
   };
 
   explicit CharmmMRParser(antlr4::TokenStream *input);
@@ -134,6 +134,7 @@ public:
   class NumberContext;
   class Number_fContext;
   class Number_sContext;
+  class Simple_name_fContext;
   class Set_statementContext; 
 
   class  Charmm_mrContext : public antlr4::ParserRuleContext {
@@ -1016,10 +1017,8 @@ public:
     antlr4::tree::TerminalNode *R_paren();
     antlr4::tree::TerminalNode *All();
     antlr4::tree::TerminalNode *Atom();
-    std::vector<antlr4::tree::TerminalNode *> Simple_names();
-    antlr4::tree::TerminalNode* Simple_names(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name();
-    antlr4::tree::TerminalNode* Simple_name(size_t i);
+    std::vector<Simple_name_fContext *> simple_name_f();
+    Simple_name_fContext* simple_name_f(size_t i);
     antlr4::tree::TerminalNode *Integers();
     std::vector<antlr4::tree::TerminalNode *> Integer();
     antlr4::tree::TerminalNode* Integer(size_t i);
@@ -1034,6 +1033,9 @@ public:
     antlr4::tree::TerminalNode *ByGroup();
     antlr4::tree::TerminalNode *ByRes();
     antlr4::tree::TerminalNode *Type();
+    antlr4::tree::TerminalNode *Simple_names();
+    std::vector<antlr4::tree::TerminalNode *> Simple_name();
+    antlr4::tree::TerminalNode* Simple_name(size_t i);
     antlr4::tree::TerminalNode *Symbol_name();
     antlr4::tree::TerminalNode *Colon();
     antlr4::tree::TerminalNode *Chemical();
@@ -1110,6 +1112,20 @@ public:
   };
 
   Number_sContext* number_s();
+
+  class  Simple_name_fContext : public antlr4::ParserRuleContext {
+  public:
+    Simple_name_fContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Simple_name();
+    antlr4::tree::TerminalNode *Simple_names();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Simple_name_fContext* simple_name_f();
 
   class  Set_statementContext : public antlr4::ParserRuleContext {
   public:

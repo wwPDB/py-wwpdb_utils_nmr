@@ -116,17 +116,17 @@ public:
     RuleNcs_statement = 93, RuleNcs_group_statement = 94, RuleSelection = 95, 
     RuleSelection_expression = 96, RuleTerm = 97, RuleFactor = 98, RuleNumber = 99, 
     RuleInteger = 100, RuleNumber_f = 101, RuleNumber_s = 102, RuleNumber_a = 103, 
-    RuleClassification = 104, RuleClass_name = 105, RuleFlag_statement = 106, 
-    RuleVector_statement = 107, RuleVector_mode = 108, RuleVector_expression = 109, 
-    RuleVector_operation = 110, RuleVflc = 111, RuleVector_func_call = 112, 
-    RuleVector_show_property = 113, RuleEvaluate_statement = 114, RuleEvaluate_operation = 115, 
-    RulePatch_statement = 116, RuleParameter_setting = 117, RuleParameter_statement = 118, 
-    RuleNoe_assign_loop = 119, RuleDihedral_assign_loop = 120, RuleSani_assign_loop = 121, 
-    RuleXadc_assign_loop = 122, RuleCoup_assign_loop = 123, RuleCarbon_shift_assign_loop = 124, 
-    RuleColl_assign_loop = 125, RuleCsa_assign_loop = 126, RulePre_assign_loop = 127, 
-    RulePcs_assign_loop = 128, RuleHbond_assign_loop = 129, RuleHbond_db_assign_loop = 130, 
-    RulePlanar_group_loop = 131, RuleFor_condition = 132, RuleWhile_condition = 133, 
-    RuleAttribute_cw = 134
+    RuleSimple_name_f = 104, RuleClassification = 105, RuleClass_name = 106, 
+    RuleFlag_statement = 107, RuleVector_statement = 108, RuleVector_mode = 109, 
+    RuleVector_expression = 110, RuleVector_operation = 111, RuleVflc = 112, 
+    RuleVector_func_call = 113, RuleVector_show_property = 114, RuleEvaluate_statement = 115, 
+    RuleEvaluate_operation = 116, RulePatch_statement = 117, RuleParameter_setting = 118, 
+    RuleParameter_statement = 119, RuleNoe_assign_loop = 120, RuleDihedral_assign_loop = 121, 
+    RuleSani_assign_loop = 122, RuleXadc_assign_loop = 123, RuleCoup_assign_loop = 124, 
+    RuleCarbon_shift_assign_loop = 125, RuleColl_assign_loop = 126, RuleCsa_assign_loop = 127, 
+    RulePre_assign_loop = 128, RulePcs_assign_loop = 129, RuleHbond_assign_loop = 130, 
+    RuleHbond_db_assign_loop = 131, RulePlanar_group_loop = 132, RuleFor_condition = 133, 
+    RuleWhile_condition = 134, RuleAttribute_cw = 135
   };
 
   explicit XplorMRParser(antlr4::TokenStream *input);
@@ -250,6 +250,7 @@ public:
   class Number_fContext;
   class Number_sContext;
   class Number_aContext;
+  class Simple_name_fContext;
   class ClassificationContext;
   class Class_nameContext;
   class Flag_statementContext;
@@ -2397,16 +2398,11 @@ public:
     antlr4::tree::TerminalNode *R_paren();
     antlr4::tree::TerminalNode *All();
     antlr4::tree::TerminalNode *Atom();
-    std::vector<antlr4::tree::TerminalNode *> Simple_names();
-    antlr4::tree::TerminalNode* Simple_names(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name();
-    antlr4::tree::TerminalNode* Simple_name(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Double_quote_string();
-    antlr4::tree::TerminalNode* Double_quote_string(size_t i);
+    std::vector<Simple_name_fContext *> simple_name_f();
+    Simple_name_fContext* simple_name_f(size_t i);
     antlr4::tree::TerminalNode *Integers();
     std::vector<antlr4::tree::TerminalNode *> Integer();
     antlr4::tree::TerminalNode* Integer(size_t i);
-    antlr4::tree::TerminalNode *Logical();
     antlr4::tree::TerminalNode *Attribute();
     antlr4::tree::TerminalNode *Attr_properties();
     antlr4::tree::TerminalNode *Comparison_ops();
@@ -2418,12 +2414,18 @@ public:
     antlr4::tree::TerminalNode *ByGroup();
     antlr4::tree::TerminalNode *ByRes();
     antlr4::tree::TerminalNode *Chemical();
+    antlr4::tree::TerminalNode *Simple_names();
+    std::vector<antlr4::tree::TerminalNode *> Simple_name();
+    antlr4::tree::TerminalNode* Simple_name(size_t i);
     antlr4::tree::TerminalNode *Symbol_name();
     antlr4::tree::TerminalNode *Colon();
     antlr4::tree::TerminalNode *Hydrogen();
     antlr4::tree::TerminalNode *Id();
     antlr4::tree::TerminalNode *Known();
     antlr4::tree::TerminalNode *Name();
+    std::vector<antlr4::tree::TerminalNode *> Double_quote_string();
+    antlr4::tree::TerminalNode* Double_quote_string(size_t i);
+    antlr4::tree::TerminalNode *Logical();
     antlr4::tree::TerminalNode *Not_op();
     antlr4::tree::TerminalNode *Point();
     antlr4::tree::TerminalNode *Cut();
@@ -2533,6 +2535,22 @@ public:
   };
 
   Number_aContext* number_a();
+
+  class  Simple_name_fContext : public antlr4::ParserRuleContext {
+  public:
+    Simple_name_fContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Simple_name();
+    antlr4::tree::TerminalNode *Simple_names();
+    antlr4::tree::TerminalNode *Double_quote_string();
+    antlr4::tree::TerminalNode *Logical();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Simple_name_fContext* simple_name_f();
 
   class  ClassificationContext : public antlr4::ParserRuleContext {
   public:

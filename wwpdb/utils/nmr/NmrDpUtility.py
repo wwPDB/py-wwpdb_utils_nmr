@@ -16188,7 +16188,8 @@ class NmrDpUtility:
 
             if len(dist_rows) == 0\
                or any(True for row in dist_rows
-                      if row[constraint_subtype_col] not in subtypes_not_derived_from_noes
+                      if row[constraint_subtype_col] is not None
+                      and row[constraint_subtype_col] not in subtypes_not_derived_from_noes
                       and '(lower bound)' not in row[constraint_subtype_col]
                       and row[constraint_subsubtype_col] == 'simple'):
                 return True
@@ -16217,7 +16218,8 @@ class NmrDpUtility:
                 return False
 
             block_ids = {row[block_id_col]: row[file_name_col] for row in dist_rows
-                         if row[constraint_subtype_col] not in subtypes_not_derived_from_noes
+                         if row[constraint_subtype_col] is not None
+                         and row[constraint_subtype_col] not in subtypes_not_derived_from_noes
                          and '(lower bound)' not in row[constraint_subtype_col]}
 
             for block_id in block_ids:
@@ -16319,6 +16321,7 @@ class NmrDpUtility:
                 err = "There are no attractive distance restraints expressed by upper limit potential, "\
                       f"except for repulsive distance restraints, {lower_bound_sf_names}. "\
                       "It means that your restraints do not have sufficient power to determine the structure. "\
+                      "Tips for CYANA, the file extension '.upl' must be used for upper limit distance restraints. "\
                       "Please re-upload all restraints used for the structure determination."
 
                 self.__reg.report.error.appendDescription('missing_mandatory_content',

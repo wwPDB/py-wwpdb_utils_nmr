@@ -73,6 +73,7 @@ class SA_CnsMRTranslator : public CnsMRParserBaseVisitor {
     PyObject *Number_fContext_cls = NULL;
     PyObject *Number_sContext_cls = NULL;
     PyObject *Number_aContext_cls = NULL;
+    PyObject *Simple_name_fContext_cls = NULL;
     PyObject *ClassificationContext_cls = NULL;
     PyObject *Class_nameContext_cls = NULL;
     PyObject *Flag_statementContext_cls = NULL;
@@ -222,6 +223,8 @@ class SA_CnsMRTranslator : public CnsMRParserBaseVisitor {
     antlrcpp::Any visitNumber_s(CnsMRParser::Number_sContext *ctx);
 
     antlrcpp::Any visitNumber_a(CnsMRParser::Number_aContext *ctx);
+
+    antlrcpp::Any visitSimple_name_f(CnsMRParser::Simple_name_fContext *ctx);
 
     antlrcpp::Any visitClassification(CnsMRParser::ClassificationContext *ctx);
 

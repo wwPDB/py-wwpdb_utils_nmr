@@ -117,6 +117,8 @@ public:
 
     virtual std::any visitNumber_s(CharmmMRParser::Number_sContext *context) = 0;
 
+    virtual std::any visitSimple_name_f(CharmmMRParser::Simple_name_fContext *context) = 0;
+
     virtual std::any visitSet_statement(CharmmMRParser::Set_statementContext *context) = 0;
 
 

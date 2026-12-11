@@ -369,6 +369,9 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
     lenAtomId = len(atomId)
     lenRefCompId = 0 if refCompId is None else len(refCompId)
 
+    if lenAtomId > 2 and atomId[0].isdigit() and atomId[1] == 'H':
+        atomId = atomId[1:] + atomId[0]
+
     if None not in (refCompId, ccU):
         refCompId = translateToStdResName(refCompId, ccU=ccU)
         if ccU.updateChemCompDict(refCompId):
@@ -381,6 +384,10 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
                     return "H1'A"
                 if atomId == "H1''" and "H1'" in _refAtomIdList:
                     return "H1'"
+                if atomId == "H1'1" and "H1'" in _refAtomIdList:
+                    return "H1'"
+                if atomId == "H1'2" and "H1''" in _refAtomIdList:
+                    return "H1''"
             elif atomId.startswith("H2'"):
                 if atomId == "H2'" and "H2'1" in _refAtomIdList:  # DCZ, THM
                     return "H2'1"
@@ -408,16 +415,28 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
                     return "H22'"
                 if atomId == "H2'" and "H21'" in _refAtomIdList:  # 8YN
                     return "H21'"
+                if atomId == "H2'1" and "H2'" in _refAtomIdList:
+                    return "H2'"
+                if atomId == "H2'2" and "H2''" in _refAtomIdList:
+                    return "H2''"
             elif atomId.startswith("H3'"):
                 if atomId == "H3''" and "H3'A" in _refAtomIdList:
                     return "H3'A"
                 if atomId == "H3''" and "H3'" in _refAtomIdList:
                     return "H3'"
+                if atomId == "H3'1" and "H3'" in _refAtomIdList:
+                    return "H3'"
+                if atomId == "H3'2" and "H3''" in _refAtomIdList:
+                    return "H3''"
             elif atomId.startswith("H4'"):
                 if atomId == "H4''" and "H4'A" in _refAtomIdList:  # 4DG
                     return "H4'A"
                 if atomId == "H4''" and "H4'" in _refAtomIdList:
                     return "H4'"
+                if atomId == "H4'1" and "H4'" in _refAtomIdList:
+                    return "H4'"
+                if atomId == "H4'2" and "H4''" in _refAtomIdList:
+                    return "H4''"
             elif atomId.startswith("H5'"):
                 if atomId == "H5'" and "H5'1" in _refAtomIdList:  # DCZ, THM
                     return "H5'1"
@@ -436,6 +455,10 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
                 if atomId == "H5''1" and "H5'" in _refAtomIdList:
                     return "H5'"
                 if atomId == "H5''2" and "H5''" in _refAtomIdList:
+                    return "H5''"
+                if atomId == "H5'1" and "H5'" in _refAtomIdList:
+                    return "H5'"
+                if atomId == "H5'2" and "H5''" in _refAtomIdList:
                     return "H5''"
 
             if atomId.startswith('NH'):
@@ -952,6 +975,9 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
     lenAtomId = len(atomId)
     lenRefCompId = 0 if refCompId is None else len(refCompId)
 
+    if lenAtomId > 2 and atomId[0].isdigit() and atomId[1] == 'H':
+        atomId = atomId[1:] + atomId[0]
+
     if atomId in refAtomIdList:
         return atomId
 
@@ -977,6 +1003,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H1'A"
                 if atomId == "H1''" and "H1'" in _refAtomIdList:
                     return "H1'"
+                if atomId == "H1'1" and "H1'" in _refAtomIdList:
+                    return "H1'"
+                if atomId == "H1'2" and "H1''" in _refAtomIdList:
+                    return "H1''"
             elif atomId.startswith("H2'"):
                 if atomId == "H2'" and "H2'1" in refAtomIdList:  # DCZ, THM
                     return "H2'1"
@@ -1030,6 +1060,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H22'"
                 if atomId == "H2'" and "H21'" in _refAtomIdList:  # 8YN
                     return "H21'"
+                if atomId == "H2'1" and "H2'" in _refAtomIdList:
+                    return "H2'"
+                if atomId == "H2'2" and "H2''" in _refAtomIdList:
+                    return "H2''"
             elif atomId.startswith("H3'"):
                 if atomId == "H3''" and "H3'A" in refAtomIdList:
                     return "H3'A"
@@ -1039,6 +1073,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H3'A"
                 if atomId == "H3''" and "H3'" in _refAtomIdList:
                     return "H3'"
+                if atomId == "H3'1" and "H3'" in _refAtomIdList:
+                    return "H3'"
+                if atomId == "H3'2" and "H3''" in _refAtomIdList:
+                    return "H3''"
             elif atomId.startswith("H4'"):
                 if atomId == "H4''" and "H4'A" in refAtomIdList:  # 4DG
                     return "H4'A"
@@ -1048,6 +1086,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H4'A"
                 if atomId == "H4''" and "H4'" in _refAtomIdList:
                     return "H4'"
+                if atomId == "H4'1" and "H4'" in _refAtomIdList:
+                    return "H4'"
+                if atomId == "H4'2" and "H4''" in _refAtomIdList:
+                    return "H4''"
             elif atomId.startswith("H5'"):
                 if atomId == "H5'" and "H5'1" in refAtomIdList:  # DCZ, THM
                     return "H5'1"
@@ -1084,6 +1126,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                 if atomId == "H5''1" and "H5'" in _refAtomIdList:
                     return "H5'"
                 if atomId == "H5''2" and "H5''" in _refAtomIdList:
+                    return "H5''"
+                if atomId == "H5'1" and "H5'" in _refAtomIdList:
+                    return "H5'"
+                if atomId == "H5'2" and "H5''" in _refAtomIdList:
                     return "H5''"
             elif atomId == 'H2"':  # 6dm7
                 if "H2''" in refAtomIdList:
@@ -4951,7 +4997,7 @@ def isLongRangeRestraint(atoms: List[dict], polySeq: Optional[List[dict]] = None
     return False
 
 
-def isDefinedSegmentRestraint(atoms: List[dict]) -> bool:
+def isDefinedSegmentRestraint(atoms: List[dict], csStat) -> bool:
     """ Return whether inter-chain restraint matches condition defined by 'segment_id' attribute.
     """
 
@@ -4965,7 +5011,9 @@ def isDefinedSegmentRestraint(atoms: List[dict]) -> bool:
     chainId2 = atoms[1]['chain_id']
 
     if segmentId1 == segmentId2:
-        return chainId1 != chainId2
+        carbo1 = csStat.getTypeOfCompId(atoms[0]['comp_id'])[2]
+        carbo2 = csStat.getTypeOfCompId(atoms[1]['comp_id'])[2]
+        return chainId1 != chainId2 and carbo1 == carbo2  # segment mismatch allowed because of carbohydrate remediation (1bp8)
 
     negate1 = segmentId1.startswith('not ')
     negate2 = segmentId2.startswith('not ')

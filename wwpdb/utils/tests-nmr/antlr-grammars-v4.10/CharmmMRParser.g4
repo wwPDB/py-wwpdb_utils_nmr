@@ -328,7 +328,7 @@ factor:
 	All |
 	factor Around number_f |
 	factor Subset (Integers | Integer (Colon Integer)? | Symbol_name) |
-	Atom (Simple_names | Simple_name) (Integers | Integer) (Simple_names | Simple_name) |
+	Atom simple_name_f (Integers | Integer) simple_name_f |
 	Property Abs? Attr_properties Comparison_ops number_f |
 	Bonded factor |
 	ByGroup factor |
@@ -359,6 +359,10 @@ number_f:
 /* number expression in statement */
 number_s:
 	Real | Integer | Symbol_name;
+
+/* string expression in factor */
+simple_name_f:
+	Simple_name | Simple_names;
 
 set_statement:
 	Set Simple_name_VE Equ_op_VE? (Real_VE | Integer_VE | Simple_name_VE) RETURN_VE;

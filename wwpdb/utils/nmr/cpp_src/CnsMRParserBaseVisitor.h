@@ -259,6 +259,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitSimple_name_f(CnsMRParser::Simple_name_fContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitClassification(CnsMRParser::ClassificationContext *ctx) override {
     return visitChildren(ctx);
   }

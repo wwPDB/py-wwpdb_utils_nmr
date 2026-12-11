@@ -211,6 +211,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitSimple_name_f(CharmmMRParser::Simple_name_fContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitSet_statement(CharmmMRParser::Set_statementContext *ctx) override {
     return visitChildren(ctx);
   }

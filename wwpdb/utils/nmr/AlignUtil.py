@@ -2320,11 +2320,16 @@ def retrieveAtomIdentFromMRMap(ccU, mrAtomNameMapping: List[dict], seqId: int, c
     """ Retrieve atom identifiers from atom name mapping of public MR file.
     """
 
+    if atomId in EMPTY_VALUE:
+        return seqId, compId, atomId
+
     if atomId.endswith('"'):
         atomId = f"{atomId[:-1]}''"
     lenAtomId = len(atomId)
 
     elemName = atomId[0]
+
+    isRe = '.' in atomId or '*' in atomId
 
     mapping = [item for item in mrAtomNameMapping
                if (item['original_seq_id'] == seqId or ignoreSeqId)
@@ -2333,6 +2338,21 @@ def retrieveAtomIdentFromMRMap(ccU, mrAtomNameMapping: List[dict], seqId: int, c
 
     if len(mapping) == 0:
         return seqId, compId, atomId
+
+    if isRe:  # 1bp8
+        pattern = re.compile(atomId)
+
+        item = next((item for item in mapping
+                     if pattern.match(item['original_atom_id'])), None)
+
+        if item is not None:
+            _atomId = item['auth_atom_id']
+            __atomId = item['auth_atom_id'][1:] + item['auth_atom_id'][0] if item['auth_atom_id'][0].isdigit() else _atomId
+
+            if coordAtomSite is not None and (_atomId in coordAtomSite['atom_id'] or __atomId in coordAtomSite['atom_id']):
+                return item['auth_seq_id'], item['auth_comp_id'], _atomId if _atomId in coordAtomSite['atom_id'] else __atomId
+
+            return item['auth_seq_id'], item['auth_comp_id'], _atomId
 
     if atomId.startswith('QQ') and lenAtomId > 2 and atomId not in ('QQR', 'QQM'):
         item = next((item for item in mapping
@@ -2659,11 +2679,16 @@ def retrieveAtomIdFromMRMap(ccU, mrAtomNameMapping: List[dict], cifSeqId: int, c
     """ Retrieve atom_id from atom name mapping of public MR file.
     """
 
+    if atomId in EMPTY_VALUE:
+        return atomId
+
     if atomId.endswith('"'):
         atomId = f"{atomId[:-1]}''"
     lenAtomId = len(atomId)
 
     elemName = atomId[0]
+
+    isRe = '.' in atomId or '*' in atomId
 
     mapping = [item for item in mrAtomNameMapping
                if (item['auth_seq_id'] == cifSeqId or ignoreSeqId)
@@ -2687,6 +2712,21 @@ def retrieveAtomIdFromMRMap(ccU, mrAtomNameMapping: List[dict], cifSeqId: int, c
                 _item['original_atom_id'] = item['original_atom_id'][1:] + item['original_atom_id'][0]
                 _mapping.append(_item)
         mapping = _mapping
+
+    if isRe:  # 1bp8
+        pattern = re.compile(atomId)
+
+        item = next((item for item in mapping
+                     if pattern.match(item['original_atom_id'])), None)
+
+        if item is not None:
+            _atomId = item['auth_atom_id']
+            __atomId = item['auth_atom_id'][1:] + item['auth_atom_id'][0] if item['auth_atom_id'][0].isdigit() else _atomId
+
+            if coordAtomSite is not None and (_atomId in coordAtomSite['atom_id'] or __atomId in coordAtomSite['atom_id']):
+                return _atomId if _atomId in coordAtomSite['atom_id'] else __atomId
+
+            return _atomId
 
     if atomId.startswith('QQ') and lenAtomId > 2 and atomId not in ('QQR', 'QQM'):
         item = next((item for item in mapping

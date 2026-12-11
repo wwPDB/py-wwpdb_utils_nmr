@@ -227,6 +227,8 @@ public:
 
     virtual std::any visitNumber_a(XplorMRParser::Number_aContext *context) = 0;
 
+    virtual std::any visitSimple_name_f(XplorMRParser::Simple_name_fContext *context) = 0;
+
     virtual std::any visitClassification(XplorMRParser::ClassificationContext *context) = 0;
 
     virtual std::any visitClass_name(XplorMRParser::Class_nameContext *context) = 0;

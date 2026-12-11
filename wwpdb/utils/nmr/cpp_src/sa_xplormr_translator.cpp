@@ -115,6 +115,7 @@ SA_XplorMRTranslator::~SA_XplorMRTranslator() {
     Py_XDECREF(Number_fContext_cls);
     Py_XDECREF(Number_sContext_cls);
     Py_XDECREF(Number_aContext_cls);
+    Py_XDECREF(Simple_name_fContext_cls);
     Py_XDECREF(ClassificationContext_cls);
     Py_XDECREF(Class_nameContext_cls);
     Py_XDECREF(Flag_statementContext_cls);
@@ -770,6 +771,12 @@ antlrcpp::Any SA_XplorMRTranslator::visitNumber_s(XplorMRParser::Number_sContext
 antlrcpp::Any SA_XplorMRTranslator::visitNumber_a(XplorMRParser::Number_aContext *ctx){
     if(!Number_aContext_cls) Number_aContext_cls = PyObject_GetAttrString(translator->parser_cls, "Number_aContext");
     PyObject *py_ctx = translator->convert_ctx(this, ctx, Number_aContext_cls);
+    return py_ctx;
+}
+
+antlrcpp::Any SA_XplorMRTranslator::visitSimple_name_f(XplorMRParser::Simple_name_fContext *ctx){
+    if(!Simple_name_fContext_cls) Simple_name_fContext_cls = PyObject_GetAttrString(translator->parser_cls, "Simple_name_fContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, Simple_name_fContext_cls);
     return py_ctx;
 }
 

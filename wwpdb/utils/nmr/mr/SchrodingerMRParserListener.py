@@ -325,7 +325,7 @@ class SchrodingerMRParserListener(ParseTreeListener, BaseStackedMRParserListener
                 for atom1, atom2 in itertools.product(self.atomSelectionSet[i],
                                                       self.atomSelectionSet[i + 1]):
                     atoms = [atom1, atom2]
-                    if isDefinedSegmentRestraint(atoms):
+                    if isDefinedSegmentRestraint(atoms, self.csStat):
                         continue
                     if isIdenticalRestraint(atoms, self.nefT, assert_uniq_segment_id):
                         continue
@@ -884,7 +884,7 @@ class SchrodingerMRParserListener(ParseTreeListener, BaseStackedMRParserListener
                 for atom1, atom2 in itertools.product(self.atomSelectionSet[i],
                                                       self.atomSelectionSet[i + 1]):
                     atoms = [atom1, atom2]
-                    if isDefinedSegmentRestraint(atoms):
+                    if isDefinedSegmentRestraint(atoms, self.csStat):
                         continue
                     if isIdenticalRestraint(atoms, self.nefT, assert_uniq_segment_id):
                         continue

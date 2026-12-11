@@ -4122,6 +4122,9 @@ class BaseStackedMRParserListener():
         else:
             self.__cur_auth_atom_id = ''
 
+        if 'resolved_by_mr_map' in _factor and 'alt_atom_id' in _factor:
+            self.__cur_auth_atom_id = _factor['alt_atom_id']
+
         ambig_atom_sel = False
         if 'atom_id' not in _factor and 'atom_ids' not in _factor\
            and 'type_symbol' not in _factor and 'type_symbols' not in _factor:
@@ -4543,123 +4546,133 @@ class BaseStackedMRParserListener():
                                             _factor['chain_id'].remove(chainId)
 
             _atomIdSelect = set()
-            for compId in _compIdSelect:
-                if self.ccU.updateChemCompDict(compId):
-                    nucleotide = self.csStat.getTypeOfCompId(compId)[1]
-                    refAtomIdList = [cca['atom_id'] for cca in self.ccU.lastAtomDictList]
-                    tmpAtomId = _factor['atom_ids'][0].upper()
-                    if lenAtomIds == 1:
-                        atomId = _atomId = translateToStdAtomName(tmpAtomId, compId, refAtomIdList, ccU=self.ccU, unambig=unambig)
-                        if atomId[-1] in ('%', '*', '#'):
-                            if atomId[0] == 'H' and len(atomId) > 2:
-                                if atomId[1] != 'M':
-                                    _atomId = f'Q{atomId[1:-1]}'
-                                else:
-                                    _atomId = atomId[1:-1]
-                            elif atomId[0] in ('Q', 'M'):
-                                _atomId = atomId[:-1]
-                            elif atomId[:-1] in XPLOR_NITROXIDE_NAMES:
-                                _atomIdSelect.add(atomId[:-1])
-                                _factor['alt_atom_id'] = atomId
-                        atomIds, _, details = self.nefT.get_valid_star_atom(compId, _atomId, leave_unmatched=True)
-                        if details is not None:
-                            atomIds, _, details = self.nefT.get_valid_star_atom_in_xplor(compId, _atomId, leave_unmatched=True)
-                        if details is not None and atomId[-1] in ('%', '*', '#'):
-                            _atomIds, _, _details =\
-                                self.nefT.get_valid_star_atom_in_xplor(compId, atomId[:-1], leave_unmatched=True)
-                            if _details is None and len(_atomIds) > 0:  # 5z4f: GLU:HG1# -> GLU:HG3
-                                if nucleotide and atomId[0] in PROTON_BEGIN_CODE and len(atomId) > 1 and len(_atomIds[0]) > 1\
-                                   and atomId[1].isdigit() and _atomIds[0][1].isdigit() and atomId[1] != _atomIds[0][0]:
-                                    pass  # 2lzv
-                                else:
-                                    atomId = _atomIds[0]
-                                    atomIds, details = _atomIds, _details
-                        atomId_ex = toNefEx(toRegEx(atomId))
-                        if atomId_ex.endswith('.') and details is None:
-                            atomId_ex += '$'  # HT# -> H. should match with H1/2/3 and not with HA2/3 (5iew)
-                        # remove excess wild card code e.g. LYS:HB1* -> LYS:HB3 (5kqj)
-                        elif atomId_ex.endswith('.*') and details is not None:
-                            _atomIds, _, _details =\
-                                self.nefT.get_valid_star_atom_in_xplor(compId, atomId_ex[:-2], leave_unmatched=True)
-                            if len(_atomIds) > 0 and _details is None:
-                                atomId_ex = _atomIds[0]
-                                atomIds, details = _atomIds, _details
-                        tmpAtomId_ex = toNefEx(toRegEx(tmpAtomId))
-                    elif lenAtomIds == 2:
-                        atomId1 = translateToStdAtomName(tmpAtomId, compId, refAtomIdList, ccU=self.ccU, unambig=unambig)
-                        atomId2 = translateToStdAtomName(_factor['atom_ids'][1], compId, refAtomIdList,
-                                                         ccU=self.ccU, unambig=unambig)
-                    _atomIds = [cca['atom_id'] for cca in self.ccU.lastAtomDictList if cca['leaving_atom_flag'] != 'Y']
-                    if lenAtomIds == 1 and nucleotide:
-                        _matchedAtomIds = [_atomId_ for _atomId_ in _atomIds if re.match(atomId_ex, _atomId_)]
-                    matched = False
-                    for realAtomId in _atomIds:
+
+            tmpAtomId = _factor['atom_ids'][0][1:-2]  # 1bp8
+            if '*' not in tmpAtomId and '%' not in tmpAtomId and '#' not in tmpAtomId and '+' not in tmpAtomId:
+                for compId in _compIdSelect:
+                    if self.ccU.updateChemCompDict(compId):
+                        nucleotide = self.csStat.getTypeOfCompId(compId)[1]
+                        refAtomIdList = [cca['atom_id'] for cca in self.ccU.lastAtomDictList]
+                        tmpAtomId = _factor['atom_ids'][0].upper()
                         if lenAtomIds == 1:
-                            if re.match(atomId_ex, realAtomId):
-                                if nucleotide and not is_real_nucleic_atom_id(realAtomId, atomId, tmpAtomId, _matchedAtomIds):
-                                    continue
-                                _atomIdSelect.add(realAtomId)
-                                _factor['alt_atom_id'] = _factor['atom_ids'][0]
-                                matched = True
-                            elif details is None:
-                                # len(atomIds) == 1 to allow map HR# to H[DE][12]
-                                if len(atomIds) == 1 and not re.match(tmpAtomId_ex, atomIds[0]):
-                                    continue
-                                _atomIdSelect |= set(atomIds)
-                                _factor['alt_atom_id'] = _factor['atom_ids'][0]
-                                matched = True
+                            atomId = _atomId = translateToStdAtomName(tmpAtomId, compId, refAtomIdList,
+                                                                      ccU=self.ccU, unambig=unambig)
+                            if atomId[-1] in ('%', '*', '#'):
+                                if atomId[0] == 'H' and len(atomId) > 2:
+                                    if atomId[1] != 'M':
+                                        _atomId = f'Q{atomId[1:-1]}'
+                                    else:
+                                        _atomId = atomId[1:-1]
+                                elif atomId[0] in ('Q', 'M'):
+                                    _atomId = atomId[:-1]
+                                elif atomId[:-1] in XPLOR_NITROXIDE_NAMES:
+                                    _atomIdSelect.add(atomId[:-1])
+                                    _factor['alt_atom_id'] = atomId
+                            atomIds, _, details = self.nefT.get_valid_star_atom(compId, _atomId, leave_unmatched=True)
+                            if details is not None:
+                                atomIds, _, details = self.nefT.get_valid_star_atom_in_xplor(compId, _atomId, leave_unmatched=True)
+                            if details is not None and atomId[-1] in ('%', '*', '#'):
+                                _atomIds, _, _details =\
+                                    self.nefT.get_valid_star_atom_in_xplor(compId, atomId[:-1], leave_unmatched=True)
+                                if _details is None and len(_atomIds) > 0:  # 5z4f: GLU:HG1# -> GLU:HG3
+                                    if nucleotide and atomId[0] in PROTON_BEGIN_CODE and len(atomId) > 1 and len(_atomIds[0]) > 1\
+                                       and atomId[1].isdigit() and _atomIds[0][1].isdigit() and atomId[1] != _atomIds[0][0]:
+                                        pass  # 2lzv
+                                    else:
+                                        atomId = _atomIds[0]
+                                        atomIds, details = _atomIds, _details
+                            atomId_ex = toNefEx(toRegEx(atomId))
+                            if atomId_ex.endswith('.') and details is None:
+                                atomId_ex += '$'  # HT# -> H. should match with H1/2/3 and not with HA2/3 (5iew)
+                            # remove excess wild card code e.g. LYS:HB1* -> LYS:HB3 (5kqj)
+                            elif atomId_ex.endswith('.*') and details is not None:
+                                _atomIds, _, _details =\
+                                    self.nefT.get_valid_star_atom_in_xplor(compId, atomId_ex[:-2], leave_unmatched=True)
+                                if len(_atomIds) > 0 and _details is None:
+                                    atomId_ex = _atomIds[0]
+                                    atomIds, details = _atomIds, _details
+                            tmpAtomId_ex = toNefEx(toRegEx(tmpAtomId))
                         elif lenAtomIds == 2:
-                            if (atomId1 < atomId2 and atomId1 <= realAtomId <= atomId2)\
-                               or (atomId1 > atomId2 and atomId2 <= realAtomId <= atomId1):
-                                _atomIdSelect.add(realAtomId)
-                    if lenAtomIds == 1 and not matched:
-                        for chainId in _factor['chain_id']:
-                            ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
-                            if ps is not None:
-                                for realSeqId, realCompId in zip(ps['auth_seq_id'], ps['comp_id']):
-                                    if realSeqId is None or realCompId != compId:
+                            atomId1 = translateToStdAtomName(tmpAtomId, compId, refAtomIdList, ccU=self.ccU, unambig=unambig)
+                            atomId2 = translateToStdAtomName(_factor['atom_ids'][1], compId, refAtomIdList,
+                                                             ccU=self.ccU, unambig=unambig)
+                        _atomIds = [cca['atom_id'] for cca in self.ccU.lastAtomDictList if cca['leaving_atom_flag'] != 'Y']
+                        if lenAtomIds == 1 and nucleotide:
+                            _matchedAtomIds = [_atomId_ for _atomId_ in _atomIds if re.match(atomId_ex, _atomId_)]
+                        matched = False
+                        for realAtomId in _atomIds:
+                            if lenAtomIds == 1:
+                                if re.match(atomId_ex, realAtomId):
+                                    if nucleotide and not is_real_nucleic_atom_id(realAtomId, atomId, tmpAtomId, _matchedAtomIds):
                                         continue
-                                    if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
-                                        if self.getOrigSeqId(ps, realSeqId) not in _factor['seq_id']:
-                                            if self.reasons is None:
-                                                continue
-                                            realSeqId = get_real_seq_id(ps, realSeqId)
-                                            if realSeqId is None:
-                                                continue
-                                        _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
-                                        if coordAtomSite is not None:
-                                            for realAtomId in coordAtomSite['atom_id']:
-                                                if re.match(atomId_ex, realAtomId) or re.match(tmpAtomId_ex, realAtomId):
-                                                    if nucleotide and not is_real_nucleic_atom_id(realAtomId, atomId,
-                                                                                                  tmpAtomId, _matchedAtomIds):
-                                                        continue
-                                                    _atomIdSelect.add(realAtomId)
-                                                    _factor['alt_atom_id'] = _factor['atom_ids'][0]
-                            if self.hasNonPolySeq:
-                                np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
-                                if np is not None:
-                                    for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
+                                    _atomIdSelect.add(realAtomId)
+                                    _factor['alt_atom_id'] = _factor['atom_ids'][0]
+                                    matched = True
+                                elif details is None:
+                                    # len(atomIds) == 1 to allow map HR# to H[DE][12]
+                                    if len(atomIds) == 1 and not re.match(tmpAtomId_ex, atomIds[0]):
+                                        continue
+                                    _atomIdSelect |= set(atomIds)
+                                    _factor['alt_atom_id'] = _factor['atom_ids'][0]
+                                    matched = True
+                            elif lenAtomIds == 2:
+                                if (atomId1 < atomId2 and atomId1 <= realAtomId <= atomId2)\
+                                   or (atomId1 > atomId2 and atomId2 <= realAtomId <= atomId1):
+                                    _atomIdSelect.add(realAtomId)
+                        if lenAtomIds == 1 and not matched:
+                            for chainId in _factor['chain_id']:
+                                ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
+                                if ps is not None:
+                                    for realSeqId, realCompId in zip(ps['auth_seq_id'], ps['comp_id']):
                                         if realSeqId is None or realCompId != compId:
                                             continue
                                         if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
-                                            ptnr = None
-                                            if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
-                                                ptnr = getStructConnPtnr(self.cR, chainId, realSeqId, realCompId)
-                                                if ptnr is None:
+                                            if self.getOrigSeqId(ps, realSeqId) not in _factor['seq_id']:
+                                                if self.reasons is None:
+                                                    continue
+                                                realSeqId = get_real_seq_id(ps, realSeqId)
+                                                if realSeqId is None:
                                                     continue
                                             _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
                                             if coordAtomSite is not None:
                                                 for realAtomId in coordAtomSite['atom_id']:
                                                     if re.match(atomId_ex, realAtomId) or re.match(tmpAtomId_ex, realAtomId):
-                                                        if nucleotide and not is_real_nucleic_atom_id(realAtomId, atomId,
-                                                                                                      tmpAtomId, _matchedAtomIds):
+                                                        if nucleotide\
+                                                           and not is_real_nucleic_atom_id(realAtomId, atomId,
+                                                                                           tmpAtomId, _matchedAtomIds):
                                                             continue
                                                         _atomIdSelect.add(realAtomId)
                                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
-                                                        if ptnr is not None:
-                                                            _factor['seq_id'] = [realSeqId]
+                                if self.hasNonPolySeq:
+                                    np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
+                                    if np is not None:
+                                        for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
+                                            if realSeqId is None or realCompId != compId:
+                                                continue
+                                            carbo = self.csStat.getTypeOfCompId(realCompId)[2]
+                                            if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                                                ptnr = None
+                                                if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
+                                                    ptnr = getStructConnPtnr(self.cR, chainId, realSeqId, realCompId)
+                                                    if ptnr is None and not carbo:
+                                                        continue
+                                                _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
+                                                if coordAtomSite is not None:
+                                                    for realAtomId in coordAtomSite['atom_id']:
+                                                        if re.match(atomId_ex, realAtomId) or re.match(tmpAtomId_ex, realAtomId):
+                                                            if nucleotide\
+                                                               and not is_real_nucleic_atom_id(realAtomId, atomId,
+                                                                                               tmpAtomId, _matchedAtomIds):
+                                                                continue
+                                                            _atomIdSelect.add(realAtomId)
+                                                            _factor['alt_atom_id'] = _factor['atom_ids'][0]
+                                                            if ptnr is not None or carbo:
+                                                                _factor['seq_id'] = [realSeqId]
+                                                                _factor['comp_id'] = [realCompId]
 
             _factor['atom_id'] = list(_atomIdSelect)
+            if len(_atomIdSelect) > 0:
+                _factor['resolved_by_mr_map'] = True  # 1bp8
 
             if len(_compIdSelect) > 0 and len(_atomIdSelect) == 0 and self.mrAtomNameMapping is not None:
                 tmpAtomId = f"Q{_factor['atom_ids'][0][1:-1].upper()}"
@@ -4692,11 +4705,12 @@ class BaseStackedMRParserListener():
                             for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
                                 if realSeqId is None:
                                     continue
+                                carbo = self.csStat.getTypeOfCompId(realCompId)[2]
                                 if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
                                     ptnr = None
                                     if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
                                         ptnr = getStructConnPtnr(self.cR, chainId, realSeqId, realCompId)
-                                        if ptnr is None:
+                                        if ptnr is None and not carbo:
                                             continue
                                     _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
                                     atomId = retrieveAtomIdFromMRMap(self.ccU, self.mrAtomNameMapping,
@@ -4706,10 +4720,69 @@ class BaseStackedMRParserListener():
                                     if details is None:
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
-                                        if ptnr is not None:
+                                        if ptnr is not None or carbo:
                                             _factor['seq_id'] = [realSeqId]
+                                            _factor['comp_id'] = [realCompId]
 
                 _factor['atom_id'] = list(_atomIdSelect)
+                if len(_atomIdSelect) > 0:
+                    _factor['resolved_by_mr_map'] = True  # 1bp8
+
+                if len(_atomIdSelect) == 0 and lenAtomIds == 1:  # 1bp8
+                    atomId_ex = toRegEx(_factor['atom_ids'][0])
+                    for chainId in _factor['chain_id']:
+                        ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
+                        if ps is not None:
+                            for realSeqId in ps['auth_seq_id']:
+                                if realSeqId is None:
+                                    continue
+                                if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                                    if self.getOrigSeqId(ps, realSeqId) not in _factor['seq_id']:
+                                        if self.reasons is None:
+                                            continue
+                                        realSeqId = get_real_seq_id(ps, realSeqId)
+                                        if realSeqId is None:
+                                            continue
+                                idx = ps['auth_seq_id'].index(realSeqId)
+                                realCompId = ps['comp_id'][idx]
+                                if realCompId not in STD_MON_DICT and realCompId in _compIdSelect:
+                                    _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
+                                    atomId = retrieveAtomIdFromMRMap(self.ccU, self.mrAtomNameMapping,
+                                                                     realSeqId, realCompId, atomId_ex, coordAtomSite,
+                                                                     ignoreSeqId=True)
+                                    atomIds, _, details = self.nefT.get_valid_star_atom(realCompId, atomId, leave_unmatched=True)
+                                    if details is None:
+                                        _atomIdSelect |= set(atomIds)
+                                        _factor['alt_atom_id'] = _factor['atom_ids'][0]
+                        if self.hasNonPolySeq:
+                            np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
+                            if np is not None:
+                                for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
+                                    if realSeqId is None:
+                                        continue
+                                    carbo = self.csStat.getTypeOfCompId(realCompId)[2]
+                                    if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                                        ptnr = None
+                                        if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
+                                            ptnr = getStructConnPtnr(self.cR, chainId, realSeqId, realCompId)
+                                            if ptnr is None and not carbo:
+                                                continue
+                                        _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
+                                        atomId = retrieveAtomIdFromMRMap(self.ccU, self.mrAtomNameMapping,
+                                                                         realSeqId, realCompId, atomId_ex, coordAtomSite,
+                                                                         ignoreSeqId=True)
+                                        atomIds, _, details =\
+                                            self.nefT.get_valid_star_atom(realCompId, atomId, leave_unmatched=True)
+                                        if details is None:
+                                            _atomIdSelect |= set(atomIds)
+                                            _factor['alt_atom_id'] = _factor['atom_ids'][0]
+                                            if ptnr is not None or carbo:
+                                                _factor['seq_id'] = [realSeqId]
+                                                _factor['comp_id'] = [realCompId]
+
+                    if len(_atomIdSelect) == 1:
+                        _factor['atom_id'] = list(_atomIdSelect)
+                        _factor['resolved_by_mr_map'] = True
 
             if len(_factor['atom_id']) == 0:
                 if self.reasons is None:
@@ -4933,6 +5006,126 @@ class BaseStackedMRParserListener():
                 else:
                     _factor['atom_id'] = [None]
 
+        if 'atom_ids' not in _factor and 'atom_id' in _factor and len(_factor['atom_id']) == 1\
+           and self.hasNonPolySeq and self.mrAtomNameMapping is not None:
+            atomId = _factor['atom_id'][0]
+            _compIdSelect = set()
+            for chainId in _factor['chain_id']:
+                ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
+                if ps is not None:
+                    for realSeqId in ps['auth_seq_id']:
+                        if realSeqId is None:
+                            continue
+                        if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                            if self.getOrigSeqId(ps, realSeqId) not in _factor['seq_id']:
+                                if self.reasons is None:
+                                    continue
+                                realSeqId = get_real_seq_id(ps, realSeqId)
+                                if realSeqId is None:
+                                    continue
+                        idx = ps['auth_seq_id'].index(realSeqId)
+                        realCompId = ps['comp_id'][idx]
+                        if 'comp_id' in _factor and len(_factor['comp_id']) > 0:
+                            if not match_comp_id(realCompId, ps['auth_comp_id'][idx]):
+                                continue
+                        _compIdSelect.add(realCompId)
+            if self.hasNonPolySeq:
+                for chainId in _factor['chain_id']:
+                    npList = [np for np in self.nonPolySeq if np['auth_chain_id'] == chainId]
+                    for np in npList:
+                        for realSeqId in np['auth_seq_id']:
+                            if realSeqId is None:
+                                continue
+                            if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                                seqId = _factor['seq_id'][0]
+                                if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
+                                    if seqId not in np['seq_id']:
+                                        continue
+                                    realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                            idx = np['auth_seq_id'].index(realSeqId)
+                            realCompId = self.getRealCompId(np['comp_id'][idx])
+                            if 'comp_id' in _factor and len(_factor['comp_id']) > 0:
+                                if not match_comp_id(realCompId, np['auth_comp_id'][idx]):
+                                    continue
+                            _compIdSelect.add(realCompId)
+
+            found_comp_id = False
+            for compId in _compIdSelect:
+                if self.ccU.updateChemCompDict(compId):
+                    if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
+                        found_comp_id = True
+                        break
+                    atomIds, _, details =\
+                        self.nefT.get_valid_star_atom(compId, atomId, leave_unmatched=True)
+                    if details is None:
+                        found_comp_id = True
+                        break
+                    atomIds, _, details = self.nefT.get_valid_star_atom_in_xplor(compId, atomId, leave_unmatched=True)
+                    if details is None:
+                        found_comp_id = True
+                        break
+                    atomId_ = translateToStdAtomName(atomId, compId, ccU=self.ccU)
+                    atomIds, _, details = self.nefT.get_valid_star_atom_in_xplor(compId, atomId_, leave_unmatched=True)
+                    if details is None:
+                        found_comp_id = True
+                        break
+
+            if not found_comp_id:  # 1bp8
+                _atomIdSelect = set()
+                for chainId in _factor['chain_id']:
+                    ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
+                    if ps is not None:
+                        for realSeqId in ps['auth_seq_id']:
+                            if realSeqId is None:
+                                continue
+                            if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                                if self.getOrigSeqId(ps, realSeqId) not in _factor['seq_id']:
+                                    if self.reasons is None:
+                                        continue
+                                    realSeqId = get_real_seq_id(ps, realSeqId)
+                                    if realSeqId is None:
+                                        continue
+                            idx = ps['auth_seq_id'].index(realSeqId)
+                            realCompId = ps['comp_id'][idx]
+                            if realCompId not in STD_MON_DICT and realCompId in _compIdSelect:
+                                _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
+                                atomId = retrieveAtomIdFromMRMap(self.ccU, self.mrAtomNameMapping,
+                                                                 realSeqId, realCompId, atomId, coordAtomSite,
+                                                                 ignoreSeqId=True)
+                                atomIds, _, details = self.nefT.get_valid_star_atom(realCompId, atomId, leave_unmatched=True)
+                                if details is None:
+                                    _atomIdSelect |= set(atomIds)
+                                    _factor['alt_atom_id'] = _factor['atom_id'][0]
+                    if self.hasNonPolySeq:
+                        np = next((np for np in self.nonPolySeq if np['auth_chain_id'] == chainId), None)
+                        if np is not None:
+                            for realSeqId, realCompId in zip(np['auth_seq_id'], np['comp_id']):
+                                if realSeqId is None:
+                                    continue
+                                carbo = self.csStat.getTypeOfCompId(realCompId)[2]
+                                if 'seq_id' in _factor and len(_factor['seq_id']) > 0:
+                                    ptnr = None
+                                    if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
+                                        ptnr = getStructConnPtnr(self.cR, chainId, realSeqId, realCompId)
+                                        if ptnr is None and not carbo:
+                                            continue
+                                    _, coordAtomSite = self.getCoordAtomSiteOf(chainId, realSeqId, cifCheck=cifCheck)
+                                    atomId = retrieveAtomIdFromMRMap(self.ccU, self.mrAtomNameMapping,
+                                                                     realSeqId, realCompId, atomId, coordAtomSite,
+                                                                     ignoreSeqId=True)
+                                    atomIds, _, details =\
+                                        self.nefT.get_valid_star_atom(realCompId, atomId, leave_unmatched=True)
+                                    if details is None:
+                                        _atomIdSelect |= set(atomIds)
+                                        _factor['alt_atom_id'] = _factor['atom_id'][0]
+                                        if ptnr is not None or carbo:
+                                            _factor['seq_id'] = [realSeqId]
+                                            _factor['comp_id'] = [realCompId]
+
+                if len(_atomIdSelect) == 1:
+                    _factor['atom_id'] = list(_atomIdSelect)
+                    _factor['resolved_by_mr_map'] = True
+
         if 'comp_id' in _factor and len(_factor['comp_id']) > 0:
             for chainId in _factor['chain_id']:
                 ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
@@ -5051,6 +5244,28 @@ class BaseStackedMRParserListener():
             if compIds is not None:
                 if len(compIds) == 1:
                     updatePolySeqRst(self.__polySeqRstValid, _factor['chain_id'][0], _factor['seq_id'][0], compIds[0])
+
+        if 'resolved_by_mr_map' in _factor:  # 1bp8
+            if 'alt_chain_id' in _factor and 'alt_atom_id' in _factor and len(atomSelection) > 0:
+                alt_chain_id = _factor['alt_chain_id']
+                alt_atom_id = _factor['alt_atom_id']
+                chain_id_mapping = sorted(list(set(d['chain_id'] for d in _factor['atom_selection'])))
+                atom_id_mapping = sorted(list(set(d['atom_id'] for d in _factor['atom_selection'])))
+                if self.reasons is None and (len(_factor['chain_id']) > 1 or alt_chain_id != _factor['chain_id'][0]):
+                    if 'segment_id_resolved_by_mr_map' not in self.reasonsForReParsing:
+                        self.reasonsForReParsing['segment_id_resolved_by_mr_map'] = {}
+                    if alt_chain_id not in self.reasonsForReParsing['segment_id_resolved_by_mr_map']:
+                        self.reasonsForReParsing['segment_id_resolved_by_mr_map'][alt_chain_id] = {}
+                    if alt_atom_id not in self.reasonsForReParsing['segment_id_resolved_by_mr_map'][alt_chain_id]:
+                        self.reasonsForReParsing['segment_id_resolved_by_mr_map'][alt_chain_id][alt_atom_id] = chain_id_mapping
+                    if 'atom_id_resolved_by_mr_map' not in self.reasonsForReParsing:
+                        self.reasonsForReParsing['atom_id_resolved_by_mr_map'] = {}
+                    if alt_chain_id not in self.reasonsForReParsing['atom_id_resolved_by_mr_map']:
+                        self.reasonsForReParsing['atom_id_resolved_by_mr_map'][alt_chain_id] = {}
+                    if alt_atom_id not in self.reasonsForReParsing['atom_id_resolved_by_mr_map'][alt_chain_id]:
+                        self.reasonsForReParsing['atom_id_resolved_by_mr_map'][alt_chain_id][alt_atom_id] = atom_id_mapping
+
+            del _factor['resolved_by_mr_map']
 
         if 'chain_id' in _factor:
             del _factor['chain_id']
@@ -5357,7 +5572,8 @@ class BaseStackedMRParserListener():
                                         if _atomId in XPLOR_RDC_PRINCIPAL_AXIS_NAMES:
                                             continue
                                     atomId = atomId.upper()
-                                    if __compId not in STD_MON_DICT and self.mrAtomNameMapping is not None:
+                                    if __compId not in STD_MON_DICT and self.mrAtomNameMapping is not None\
+                                       and 'resolved_by_mr_map' not in _factor:  # 1bp8
                                         authCompId = ps['auth_comp_id'][ps['auth_seq_id'].index(__seqId)]
                                         atomId = retrieveAtomIdFromMRMap(self.ccU, self.mrAtomNameMapping,
                                                                          __seqId, authCompId, atomId, __coordAtomSite)
@@ -5551,7 +5767,8 @@ class BaseStackedMRParserListener():
                             if compId not in STD_MON_DICT\
                                and ((_seqId in ps['auth_seq_id'] or _seqId_ in ps['auth_seq_id'])
                                     or ('alt_auth_seq_id' in ps
-                                        and (_seqId in ps['alt_auth_seq_id'] or _seqId_ in ps['alt_auth_seq_id']))):
+                                        and (_seqId in ps['alt_auth_seq_id'] or _seqId_ in ps['alt_auth_seq_id'])))\
+                               and 'resolved_by_mr_map' not in _factor:  # 1bp8
                                 if _seqId in ps['auth_seq_id']:
                                     authCompId = ps['auth_comp_id'][ps['auth_seq_id'].index(_seqId)]
                                 elif _seqId_ in ps['auth_seq_id']:
@@ -6223,6 +6440,7 @@ class BaseStackedMRParserListener():
                                     self.f.append(f"[{warn_title}] {self.getCurrentRestraint()}"
                                                   f"{chainId}:{seqId}:{compId}:{origAtomId0} "
                                                   "is not present in the coordinates.")
+
                                     if warn_title in ('Coordinate issue', 'Hydrogen not instantiated'):
                                         _atomSelection.append(selection)
                                         return

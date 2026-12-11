@@ -763,7 +763,7 @@ factor:
 	L_paren selection_expression R_paren |
 	All |
 	factor Around number_f |
-	Atom (Simple_names | Simple_name | Double_quote_string) (Integers | Integer) (Simple_names | Simple_name | Double_quote_string | Logical) |
+	Atom simple_name_f (Integers | Integer) simple_name_f |
 	Attribute Abs? Attr_properties Comparison_ops number_f |
 	BondedTo factor |
 	ByGroup factor |
@@ -811,6 +811,10 @@ number_s:
 /* number expression in annotation */
 number_a:
 	Real | Integer;
+
+/* string expression in factor */
+simple_name_f:
+	Simple_name | Simple_names | Double_quote_string | Logical;
 
 /* classification */
 classification:

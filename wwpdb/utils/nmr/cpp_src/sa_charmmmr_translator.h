@@ -61,6 +61,7 @@ class SA_CharmmMRTranslator : public CharmmMRParserBaseVisitor {
     PyObject *NumberContext_cls = NULL;
     PyObject *Number_fContext_cls = NULL;
     PyObject *Number_sContext_cls = NULL;
+    PyObject *Simple_name_fContext_cls = NULL;
     PyObject *Set_statementContext_cls = NULL;
 
     public:
@@ -163,6 +164,8 @@ class SA_CharmmMRTranslator : public CharmmMRParserBaseVisitor {
     antlrcpp::Any visitNumber_f(CharmmMRParser::Number_fContext *ctx);
 
     antlrcpp::Any visitNumber_s(CharmmMRParser::Number_sContext *ctx);
+
+    antlrcpp::Any visitSimple_name_f(CharmmMRParser::Simple_name_fContext *ctx);
 
     antlrcpp::Any visitSet_statement(CharmmMRParser::Set_statementContext *ctx);
 

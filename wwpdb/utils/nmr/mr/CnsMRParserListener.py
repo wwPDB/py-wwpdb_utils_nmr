@@ -19,7 +19,7 @@ import itertools
 import re
 import sys
 from operator import itemgetter
-from typing import IO, List, Optional
+from typing import IO, List, Optional, Tuple
 
 from antlr4 import ParseTreeListener
 
@@ -51,7 +51,6 @@ try:
                                                AUTH_ATOM_CARTN_DATA_ITEMS,
                                                PTNR1_AUTH_ATOM_DATA_ITEMS,
                                                PTNR2_AUTH_ATOM_DATA_ITEMS,
-                                               HALF_SPIN_NUCLEUS,
                                                INSTRUCTION_FOR_FULL_SEQUENCE)
     from wwpdb.utils.nmr.NmrVrptUtility import (to_np_array,
                                                 distance)
@@ -107,7 +106,6 @@ except ImportError:
                                    AUTH_ATOM_CARTN_DATA_ITEMS,
                                    PTNR1_AUTH_ATOM_DATA_ITEMS,
                                    PTNR2_AUTH_ATOM_DATA_ITEMS,
-                                   HALF_SPIN_NUCLEUS,
                                    INSTRUCTION_FOR_FULL_SEQUENCE)
     from nmr.NmrVrptUtility import (to_np_array,
                                     distance)
@@ -920,7 +918,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                      self.zipLoopSelections(self.atomSelectionSet[i],
                                                             self.atomSelectionSet[i + 1])):
                     atoms = [atom1, atom2]
-                    if isDefinedSegmentRestraint(atoms):
+                    if isDefinedSegmentRestraint(atoms, self.csStat):
                         continue
                     if isIdenticalRestraint(atoms, self.nefT, assert_uniq_segment_id):
                         continue
@@ -1614,7 +1612,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                  self.zipLoopSelections(self.atomSelectionSet[4],
                                                         self.atomSelectionSet[5])):
                 atoms = [atom1, atom2]
-                if isDefinedSegmentRestraint(atoms):
+                if isDefinedSegmentRestraint(atoms, self.csStat):
                     continue
                 if isIdenticalRestraint(atoms, self.nefT):
                     continue
@@ -1653,7 +1651,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                          self.zipLoopSelections(self.atomSelectionSet[i],
                                                                 self.atomSelectionSet[i + 1])):
                         atoms = [atom1, atom2]
-                        if isDefinedSegmentRestraint(atoms):
+                        if isDefinedSegmentRestraint(atoms, self.csStat):
                             continue
                         if isIdenticalRestraint(atoms, self.nefT):
                             continue
@@ -2970,7 +2968,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             for atom1, atom2 in itertools.product(self.atomSelectionSet[4],
                                                   self.atomSelectionSet[5]):
                 atoms = [atom1, atom2]
-                if isDefinedSegmentRestraint(atoms):
+                if isDefinedSegmentRestraint(atoms, self.csStat):
                     continue
                 if isIdenticalRestraint(atoms, self.nefT):
                     continue
@@ -3732,56 +3730,17 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 if not self.hasPolySeq and not self.hasNonPolySeq:
                     return
 
-                def get_chain_atom_score(name):
-                    chain_like = atom_like = 0
-                    if any(name in ps['auth_chain_id'] for ps in self.polySeq):
-                        chain_like += 2
-                    if name in self.csStat.getAtomLikeNameSet():
-                        chain_like -= 1
-                        atom_like += 2
-                    if name[0].upper() in HALF_SPIN_NUCLEUS:
-                        atom_like += 1
-                    return chain_like - atom_like
+                chainId, wildcard_at_chain = self.getSimple_name_f(ctx.simple_name_f(0))
+                atomId, wildcard_at_atom = self.getSimple_name_f(ctx.simple_name_f(1))
 
-                # these indices are necessary to deal with mixing case of 'Simple_name' and 'Simple_names'
-                simpleNameIndex = simpleNamesIndex = dqStringIndex = 0
+                # 1bp8
+                if self.reasons is not None and 'segment_id_resolved_by_mr_map' in self.reasons\
+                   and chainId in self.reasons['segment_id_resolved_by_mr_map']\
+                   and atomId in self.reasons['segment_id_resolved_by_mr_map'][chainId]:
+                    self.factor['chain_id'] = self.reasons['segment_id_resolved_by_mr_map'][chainId][atomId]
 
-                t = s = -1
-                if ctx.Logical() or (ctx.Simple_name(0) and ctx.Simple_name(1))\
-                   or (ctx.Simple_names(0) and ctx.Simple_names(1))\
-                   or (ctx.Double_quote_string(0) and ctx.Double_quote_string(1)):
-                    pass
-                else:
-                    name_score = [None] * 3
-                    if ctx.Simple_name(0):
-                        name_score[0] = get_chain_atom_score(str(ctx.Simple_name(0)))
-                    if ctx.Simple_names(0):
-                        name_score[1] = get_chain_atom_score(str(ctx.Simple_names(0)))
-                    if ctx.Double_quote_string(0):
-                        name_score[2] = get_chain_atom_score(str(ctx.Double_quote_string(0)).strip('"').strip())
-                    t = name_score.index(max(filter(None, name_score), default=None))
-                    s = name_score.index(min(filter(None, name_score), default=None))
+                elif wildcard_at_chain:
 
-                if (ctx.Simple_name(0) and t in (-1, 0))\
-                   or (ctx.Double_quote_string(0) and (t in (-1, 2) or t == s == 1)):
-                    if ctx.Simple_name(0) and t in (-1, 0):
-                        chainId = str(ctx.Simple_name(0))
-                        simpleNameIndex += 1
-                    elif ctx.Double_quote_string(0) and (t in (-1, 2) or t == s == 1):
-                        chainId = str(ctx.Double_quote_string(0)).strip('"').strip()
-                        if len(chainId) == 0:
-                            return
-                        dqStringIndex += 1
-                    self.factor['chain_id'] = [ps['auth_chain_id'] for ps in self.polySeq
-                                               if ps['auth_chain_id'] == self.getRealChainId(chainId, ps['auth_chain_id'])]
-                    if self.hasNonPolySeq:
-                        for np in self.nonPolySeq:
-                            _chainId = np['auth_chain_id']
-                            if _chainId == self.getRealChainId(chainId, _chainId) and _chainId not in self.factor['chain_id']:
-                                self.factor['chain_id'].append(_chainId)
-
-                elif ctx.Simple_names(0) and t in (-1, 1):
-                    chainId = str(ctx.Simple_names(0))
                     if self.reasons is not None and 'segment_id_mismatch' in self.reasons\
                        and chainId in self.reasons['segment_id_mismatch']\
                        and self.reasons['segment_id_mismatch'][chainId] in self.reasons['segment_id_match_stats'][chainId]:
@@ -3798,7 +3757,16 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                 __chainId = np['auth_chain_id']
                                 if re.match(chainId_ex, __chainId) and __chainId not in self.factor['chain_id']:
                                     self.factor['chain_id'].append(__chainId)
-                    simpleNamesIndex += 1
+
+                else:
+
+                    self.factor['chain_id'] = [ps['auth_chain_id'] for ps in self.polySeq
+                                               if ps['auth_chain_id'] == self.getRealChainId(chainId, ps['auth_chain_id'])]
+                    if self.hasNonPolySeq:
+                        for np in self.nonPolySeq:
+                            _chainId = np['auth_chain_id']
+                            if _chainId == self.getRealChainId(chainId, _chainId) and _chainId not in self.factor['chain_id']:
+                                self.factor['chain_id'].append(_chainId)
 
                 if 'chain_id' not in self.factor or len(self.factor['chain_id']) == 0:
                     if len(self.fibril_chain_ids) > 0 and not self.hasNonPoly:
@@ -3862,44 +3830,17 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     self.factor['seq_id'] = list(_seqIdSelect)
 
                 _atomIdSelect = set()
-                if ctx.Logical():  # 7rno: ON
-                    atomId = str(ctx.Logical())
-                    for chainId in self.factor['chain_id']:
-                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
-                        for ps in psList:
-                            isPolySeq = ps in self.polySeq
-                            for seqId in self.factor['seq_id']:
-                                if seqId in ps['auth_seq_id']:
-                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
-                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
-                                    if self.ccU.updateChemCompDict(compId):
-                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
-                                            _atomIdSelect.add(atomId)
 
-                elif (ctx.Simple_name(simpleNameIndex) and s in (-1, 0))\
-                        or (ctx.Double_quote_string(dqStringIndex) and s in (-1, 2)):
-                    if ctx.Simple_name(simpleNameIndex) and s in (-1, 0):
-                        atomId = str(ctx.Simple_name(simpleNameIndex))
-                    elif ctx.Double_quote_string(dqStringIndex) and s in (-1, 2):
-                        atomId = str(ctx.Double_quote_string(dqStringIndex)).strip('"').strip()
-                        if len(atomId) == 0:
-                            return
-                    for chainId in self.factor['chain_id']:
-                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
-                        for ps in psList:
-                            isPolySeq = ps in self.polySeq
-                            for seqId in self.factor['seq_id']:
-                                if seqId in ps['auth_seq_id']:
-                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
-                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
-                                    if self.ccU.updateChemCompDict(compId):
-                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
-                                            _atomIdSelect.add(atomId)
+                # 1bp8
+                if self.reasons is not None and 'atom_id_resolved_by_mr_map' in self.reasons\
+                   and chainId in self.reasons['atom_id_resolved_by_mr_map']\
+                   and atomId in self.reasons['atom_id_resolved_by_mr_map'][chainId]:
+                    self.factor['atom_id'] = self.reasons['atom_id_resolved_by_mr_map'][chainId][atomId]
+                    self.factor['alt_atom_id'] = atomId
+                    self.factor['resolved_by_mr_map'] = True
 
-                elif ctx.Simple_names(simpleNamesIndex) and s in (-1, 1):
-                    atomId = translateToStdAtomName(str(ctx.Simple_names(simpleNamesIndex)),
-                                                    None if 'comp_id' not in self.factor else self.factor['comp_id'][0],
-                                                    ccU=self.ccU)
+                elif wildcard_at_atom:
+
                     atomId_ex = toRegEx(atomId)
                     for chainId in self.factor['chain_id']:
                         psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
@@ -3916,9 +3857,48 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                 if re.match(atomId_ex, realAtomId):
                                                     _atomIdSelect.add(realAtomId)
 
-                self.factor['atom_id'] = list(_atomIdSelect)
+                    if len(_atomIdSelect) == 0:  # 1bp8
+                        _atomIdSelect.add(atomId)
 
-                self.consumeFactor_expressions("'atom' clause", False)
+                    self.factor['atom_id2'] = list(_atomIdSelect)
+
+                else:
+
+                    for chainId in self.factor['chain_id']:
+                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
+                        for ps in psList:
+                            isPolySeq = ps in self.polySeq
+                            for seqId in self.factor['seq_id']:
+                                if seqId in ps['auth_seq_id']:
+                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
+                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
+                                    if self.ccU.updateChemCompDict(compId):
+                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
+                                            _atomIdSelect.add(atomId)
+                                        else:
+                                            atomIds, _, details =\
+                                                self.nefT.get_valid_star_atom(compId, atomId, leave_unmatched=True)
+                                            if details is None:
+                                                _atomIdSelect.update(atomIds)
+                                            else:
+                                                atomIds, _, details =\
+                                                    self.nefT.get_valid_star_atom_in_xplor(compId, atomId, leave_unmatched=True)
+                                                if details is None:
+                                                    _atomIdSelect.update(atomIds)
+                                                else:
+                                                    atomId_ = translateToStdAtomName(atomId, compId, ccU=self.ccU)  # 1bp8
+                                                    atomIds, _, details =\
+                                                        self.nefT.get_valid_star_atom_in_xplor(compId, atomId_,
+                                                                                               leave_unmatched=True)
+                                                    if details is None:
+                                                        _atomIdSelect.update(atomIds)
+
+                    if len(_atomIdSelect) == 0:  # 1bp8
+                        _atomIdSelect.add(atomId)
+
+                    self.factor['atom_id'] = list(_atomIdSelect)
+
+                self.consumeFactor_expressions("'atom' clause", True)  # False -> True (1bp8)
 
             elif ctx.Attribute():
                 if self.verbose_debug:
@@ -4497,8 +4477,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 elif ctx.Simple_name(0):
                     self.factor['type_symbol'] = [str(ctx.Simple_name(0)).upper()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['type_symbols'] = [str(ctx.Simple_names(0)).upper()]
+                elif ctx.Simple_names():
+                    self.factor['type_symbols'] = [str(ctx.Simple_names()).upper()]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -4675,8 +4655,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     elif ctx.Double_quote_string(0):
                         self.factor['atom_id'] = [str(ctx.Double_quote_string(0)).strip('"').strip()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['atom_ids'] = [str(ctx.Simple_names(0))]
+                elif ctx.Simple_names():
+                    self.factor['atom_ids'] = [str(ctx.Simple_names())]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -5083,8 +5063,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 elif ctx.Simple_name(0):
                     self.factor['comp_id'] = [str(ctx.Simple_name(0)).upper()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['comp_ids'] = [str(ctx.Simple_names(0)).upper()]
+                elif ctx.Simple_names():
+                    self.factor['comp_ids'] = [str(ctx.Simple_names()).upper()]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -5197,8 +5177,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                         self.factor['segment_id'] = chainId
                         if self.factor['chain_id'] != [chainId]:
                             self.factor['alt_chain_id'] = chainId
-                    if ctx.Simple_names(0):
-                        chainId = str(ctx.Simple_names(0))
+                    if ctx.Simple_names():
+                        chainId = str(ctx.Simple_names())
                         if self.reasons is not None and 'segment_id_mismatch' in self.reasons\
                            and chainId in self.reasons['segment_id_mismatch']\
                            and self.reasons['segment_id_mismatch'][chainId] in self.reasons['segment_id_match_stats'][chainId]:
@@ -5503,6 +5483,37 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             return float(str(ctx.Integer()))
 
         return None
+
+    def enterSimple_name_f(self, ctx: CnsMRParser.Simple_name_fContext):  # pylint: disable=unused-argument
+        """ Enter a parse tree produced by CnsMRParser#simple_name_f.
+        """
+
+    def exitSimple_name_f(self, ctx: CnsMRParser.Simple_name_fContext):  # pylint: disable=unused-argument
+        """ Exit a parse tree produced by CnsMRParser#simple_name_f.
+        """
+
+    def getSimple_name_f(self, ctx: CnsMRParser.Simple_name_fContext  # pylint: disable=no-self-use
+                         ) -> Tuple[Optional[str], bool]:
+        """ Retrieve context of Simple_name_f.
+            @return: string, bool (whether the string contains wildcard characters)
+        """
+
+        if ctx is None:
+            return None, False
+
+        if ctx.Simple_name():
+            return str(ctx.Simple_name()), False
+
+        if ctx.Simple_names():
+            return str(ctx.Simple_names()), True
+
+        if ctx.Double_quote_string():
+            return str(ctx.Double_quote_string()).strip('"'), False
+
+        if ctx.Logical():
+            return str(ctx.Logical()), False
+
+        return None, False
 
     def enterClassification(self, ctx: CnsMRParser.ClassificationContext):
         """ Enter a parse tree produced by CnsMRParser#classification.

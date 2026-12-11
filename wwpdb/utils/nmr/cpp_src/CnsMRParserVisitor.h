@@ -141,6 +141,8 @@ public:
 
     virtual std::any visitNumber_a(CnsMRParser::Number_aContext *context) = 0;
 
+    virtual std::any visitSimple_name_f(CnsMRParser::Simple_name_fContext *context) = 0;
+
     virtual std::any visitClassification(CnsMRParser::ClassificationContext *context) = 0;
 
     virtual std::any visitClass_name(CnsMRParser::Class_nameContext *context) = 0;

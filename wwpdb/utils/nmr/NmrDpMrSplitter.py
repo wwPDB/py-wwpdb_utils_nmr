@@ -3622,13 +3622,16 @@ class NmrDpMrSplitter:
                             col = line.split()
                             len_col = len(col)
                             if len_col == 10:
+                                original_atom_id = col[4].upper()
+                                if original_atom_id[0].isdigit():
+                                    original_atom_id = original_atom_id[1:] + original_atom_id[0]  # 1bp8
                                 original_comp_id = col[5].upper()
                                 if original_comp_id not in STD_MON_DICT:  # extract non-standard residues
                                     try:
                                         atom_map = {'auth_atom_id': col[1],
                                                     'auth_comp_id': col[2],
                                                     'auth_seq_id': int(col[3]),
-                                                    'original_atom_id': col[4].upper(),
+                                                    'original_atom_id': original_atom_id,
                                                     'original_comp_id': original_comp_id,
                                                     'original_seq_id': int(col[6])}
                                         if atom_map not in self.__reg.mr_atom_name_mapping:
@@ -3653,24 +3656,30 @@ class NmrDpMrSplitter:
                                     auth_comp_id, auth_seq_id = split_concat_comp_id_seq_id(col[2])
 
                                     if len(col[4]) > 4 and len_col == 8:
+                                        original_atom_id = col[3].upper()
+                                        if original_atom_id[0].isdigit():
+                                            original_atom_id = original_atom_id[1:] + original_atom_id[0]  # 1bp8
                                         orig_comp_id, orig_seq_id = split_concat_comp_id_seq_id(col[4])
                                         if auth_comp_id is not None and orig_comp_id is not None\
                                            and orig_comp_id.upper() not in STD_MON_DICT:
                                             atom_map = {'auth_atom_id': col[1],
                                                         'auth_comp_id': auth_comp_id,
                                                         'auth_seq_id': auth_seq_id,
-                                                        'original_atom_id': col[3].upper(),
+                                                        'original_atom_id': original_atom_id,
                                                         'original_comp_id': orig_comp_id.upper(),
                                                         'original_seq_id': orig_seq_id}
                                             if atom_map not in self.__reg.mr_atom_name_mapping:
                                                 self.__reg.mr_atom_name_mapping.append(atom_map)
                                     elif len_col == 9:
+                                        original_atom_id = col[3].upper()
+                                        if original_atom_id[0].isdigit():
+                                            original_atom_id = original_atom_id[1:] + original_atom_id[0]  # abp8
                                         if auth_comp_id is not None and col[4] not in STD_MON_DICT:
                                             try:
                                                 atom_map = {'auth_atom_id': col[1],
                                                             'auth_comp_id': auth_comp_id,
                                                             'auth_seq_id': auth_seq_id,
-                                                            'original_atom_id': col[3].upper(),
+                                                            'original_atom_id': original_atom_id,
                                                             'original_comp_id': col[4].upper(),
                                                             'original_seq_id': int(col[5])}
                                                 if atom_map not in self.__reg.mr_atom_name_mapping:
@@ -3678,13 +3687,16 @@ class NmrDpMrSplitter:
                                             except ValueError:
                                                 pass
                                 elif len(col[5]) > 4 and len_col == 9:
+                                    original_atom_id = col[4].upper()
+                                    if original_atom_id[0].isdigit():
+                                        original_atom_id = original_atom_id[1:] + original_atom_id[0]  # 1bp8
                                     orig_comp_id, orig_seq_id = split_concat_comp_id_seq_id(col[5])
                                     if orig_comp_id is not None and orig_comp_id.upper() not in STD_MON_DICT:
                                         try:
                                             atom_map = {'auth_atom_id': col[1],
                                                         'auth_comp_id': col[2],
                                                         'auth_seq_id': int(col[3]),
-                                                        'original_atom_id': col[4].upper(),
+                                                        'original_atom_id': original_atom_id,
                                                         'original_comp_id': orig_comp_id.upper(),
                                                         'original_seq_id': orig_seq_id}
                                             if atom_map not in self.__reg.mr_atom_name_mapping:

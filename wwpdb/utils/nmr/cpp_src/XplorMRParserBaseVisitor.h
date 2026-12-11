@@ -431,6 +431,10 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitSimple_name_f(XplorMRParser::Simple_name_fContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitClassification(XplorMRParser::ClassificationContext *ctx) override {
     return visitChildren(ctx);
   }

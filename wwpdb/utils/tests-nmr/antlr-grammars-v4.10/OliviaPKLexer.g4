@@ -62,8 +62,8 @@ RETURN:			[\r\n]+;
 fragment COMMENT_START_CHAR:	('!' | '\\' | '&' | '/' | '=');
 
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' | COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '='+) ' '* RETURN -> channel(HIDDEN);
-LINE_COMMENT:		(('#' (' ' | ALPHA_NUM)) | COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '='+) ~[\r\n]* RETURN -> channel(HIDDEN);
+SECTION_COMMENT:	('#' | COMMENT_START_CHAR+) ' '* RETURN -> channel(HIDDEN);
+LINE_COMMENT:		(('#' (' ' | ALPHA_NUM)) | COMMENT_START_CHAR+) ~[\r\n]* RETURN -> channel(HIDDEN);
 
 mode TYPEDEF_MODE;
 

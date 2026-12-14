@@ -273,6 +273,7 @@ class NmrDpRemediationMr(NmrDpRemediationBase):
             dat = loop.get_tag(tags)
 
             is_rad = False
+            idx_rad = []
 
             for idx, row in enumerate(dat):
 
@@ -296,16 +297,20 @@ class NmrDpRemediationMr(NmrDpRemediationBase):
                        and 0.0 <= target_value - lower_limit < 1.0\
                        and 0.0 <= upper_limit - target_value < 1.0:
                         is_rad = True
-                        break
+                        idx_rad.append(idx)
 
-            if is_rad:
-                target_value_col = loop.tags.index(item_names['target_value'])
-                lower_limit_col = loop.tags.index(item_names['lower_limit'])
-                upper_limit_col = loop.tags.index(item_names['upper_limit'])
-                lower_linear_limit_col = loop.tags.index(item_names['lower_linear_limit'])\
-                    if item_names['lower_linear_limit'] in loop.tags else -1
-                upper_linear_limit_col = loop.tags.index(item_names['upper_linear_limit'])\
-                    if item_names['upper_linear_limit'] in loop.tags else -1
+            if not is_rad:
+                return modified
+
+            target_value_col = loop.tags.index(item_names['target_value'])
+            lower_limit_col = loop.tags.index(item_names['lower_limit'])
+            upper_limit_col = loop.tags.index(item_names['upper_limit'])
+            lower_linear_limit_col = loop.tags.index(item_names['lower_linear_limit'])\
+                if item_names['lower_linear_limit'] in loop.tags else -1
+            upper_linear_limit_col = loop.tags.index(item_names['upper_linear_limit'])\
+                if item_names['upper_linear_limit'] in loop.tags else -1
+
+            if len(idx_rad) / len(dat) > 0.05:
 
                 for idx, row in enumerate(loop):
                     if row[target_value_col] not in EMPTY_VALUE:
@@ -319,7 +324,23 @@ class NmrDpRemediationMr(NmrDpRemediationBase):
                     if upper_linear_limit_col != -1 and row[upper_linear_limit_col] not in EMPTY_VALUE:
                         loop.data[idx][upper_linear_limit_col] = f'{numpy.degrees(float(row[upper_linear_limit_col])):.3f}'
 
-                modified = True
+            else:  # 2kki
+
+                for idx in idx_rad:
+                    row = loop.data[idx]
+
+                    if row[target_value_col] not in EMPTY_VALUE:
+                        loop.data[idx][target_value_col] = f'{numpy.degrees(float(row[target_value_col])):.3f}'
+                    if row[lower_limit_col] not in EMPTY_VALUE:
+                        loop.data[idx][lower_limit_col] = f'{numpy.degrees(float(row[lower_limit_col])):.3f}'
+                    if row[upper_limit_col] not in EMPTY_VALUE:
+                        loop.data[idx][upper_limit_col] = f'{numpy.degrees(float(row[upper_limit_col])):.3f}'
+                    if lower_linear_limit_col != -1 and row[lower_linear_limit_col] not in EMPTY_VALUE:
+                        loop.data[idx][lower_linear_limit_col] = f'{numpy.degrees(float(row[lower_linear_limit_col])):.3f}'
+                    if upper_linear_limit_col != -1 and row[upper_linear_limit_col] not in EMPTY_VALUE:
+                        loop.data[idx][upper_linear_limit_col] = f'{numpy.degrees(float(row[upper_linear_limit_col])):.3f}'
+
+            modified = True
 
         return modified
 

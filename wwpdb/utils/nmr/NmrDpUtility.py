@@ -16314,7 +16314,7 @@ class NmrDpUtility:
                             if 'lower-bound' in potential_type:
                                 lower_bound_sf_names.append(f'{sf.name!r}')
 
-            if not has_upper_bound and len(lower_bound_sf_names) > 0:
+            if not has_upper_bound and len(lower_bound_sf_names) > 0 and not self.__reg.internal_mode:
                 if len(lower_bound_sf_names) == 0:
                     lower_bound_sf_names = lower_bound_sf_names[0]
 

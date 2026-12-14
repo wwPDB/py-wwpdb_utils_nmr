@@ -140,9 +140,12 @@ class NmrStar2MRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
                 hasOr = len(self.__constraint_node[constraint_id]) > 1
                 memberId = 0 if hasOr else '.'
-                _atom1 = _atom2 = None
+                sf = _atom1 = _atom2 = None
 
                 for idx, (node_id, node) in enumerate(self.__constraint_node[constraint_id].items()):
+
+                    if None in node:
+                        continue
 
                     d = self.__constraint_boudary[constraint_id][node_id]
                     weight = d.get('weight', 1.0)

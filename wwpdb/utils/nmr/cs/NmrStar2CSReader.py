@@ -229,6 +229,10 @@ class NmrStar2CSReader:
 if __name__ == "__main__":
     reader = NmrStar2CSReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2kki/chemical_shifts.str')
+
+    reader = NmrStar2CSReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/2v1n/2v1n-trimmed.str')
 
     reader = NmrStar2CSReader(True)

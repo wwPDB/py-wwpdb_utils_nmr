@@ -19,28 +19,26 @@ parser grammar NmrStar2GEParser;
 options { tokenVocab=NmrStar2GELexer; }
 
 nmrstar2_ge:
-	(RETURN? Data_block RETURN | RETURN)?
 	(
-	saveframe |
-	loop |
-	RETURN
-	)*
+	 RETURN* (Data_block RETURN*)?
+	 (saveframe | loop)+
+	)+
 	EOF?;
 
 saveframe:
-	Saveframe_block RETURN
-	Saveframe_category Simple_name RETURN
-	(Item_name any_tag_value RETURN?)*
+	Saveframe_block RETURN*
+	Saveframe_category Simple_name RETURN*
+	(Item_name any_tag_value RETURN*)*
 	RETURN?
 	loop*
-	RETURN? Save (RETURN | EOF)?;
+	RETURN* Save (RETURN | EOF)?;
 
 loop:
-	Loop RETURN?
-	(Item_name RETURN?)+
+	Loop RETURN*
+	(Item_name RETURN*)+
 	RETURN?
 	loop_data*
-	RETURN? Stop (RETURN | EOF)?;
+	RETURN* Stop (RETURN | EOF)?;
 
 loop_data:
 	any+ RETURN;

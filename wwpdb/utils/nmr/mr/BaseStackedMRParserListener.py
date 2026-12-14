@@ -4623,6 +4623,8 @@ class BaseStackedMRParserListener():
                                    or (atomId1 > atomId2 and atomId2 <= realAtomId <= atomId1):
                                     _atomIdSelect.add(realAtomId)
                         if lenAtomIds == 1 and not matched:
+                            _pairedChainIdSet = {}
+                            _seqIds = []
                             for chainId in _factor['chain_id']:
                                 ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
                                 if ps is not None:
@@ -4647,7 +4649,6 @@ class BaseStackedMRParserListener():
                                                         _atomIdSelect.add(realAtomId)
                                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                 if self.hasNonPolySeq:
-                                    _seqIds = []
                                     for np in self.nonPolySeq:
                                         if np['auth_chain_id'] != chainId:
                                             continue
@@ -4672,11 +4673,15 @@ class BaseStackedMRParserListener():
                                                             _atomIdSelect.add(realAtomId)
                                                             _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                                             if ptnr is not None or carbo:
+                                                                if realSeqId not in _pairedChainIdSet:
+                                                                    _pairedChainIdSet[realSeqId] = set()
+                                                                _pairedChainIdSet[realSeqId].add(chainId)
                                                                 _seqIds.append(realSeqId)
                                                                 _factor['comp_id'] = [realCompId]
                                                                 _factor['validated_comp_id'] = True
-                                    if len(_seqIds) > 0:
-                                        _factor['seq_id'] = sorted(list(set(_seqIds)))
+                            if len(_seqIds) > 0:
+                                _factor['seq_id'] = sorted(list(set(_seqIds)))
+                                _factor['paired_chain_id_set_for_seq_id'] = _pairedChainIdSet
 
             _factor['atom_id'] = list(_atomIdSelect)
             if len(_atomIdSelect) > 0:
@@ -4684,6 +4689,8 @@ class BaseStackedMRParserListener():
 
             if len(_compIdSelect) > 0 and len(_atomIdSelect) == 0 and self.mrAtomNameMapping is not None:
                 tmpAtomId = f"Q{_factor['atom_ids'][0][1:-1].upper()}"
+                _pairedChainIdSet = {}
+                _seqIds = []
                 for chainId in _factor['chain_id']:
                     ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
                     if ps is not None:
@@ -4708,7 +4715,6 @@ class BaseStackedMRParserListener():
                                     _atomIdSelect |= set(atomIds)
                                     _factor['alt_atom_id'] = _factor['atom_ids'][0]
                     if self.hasNonPolySeq:
-                        _seqIds = []
                         for np in self.nonPolySeq:
                             if np['auth_chain_id'] != chainId:
                                 continue
@@ -4731,11 +4737,15 @@ class BaseStackedMRParserListener():
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                         if ptnr is not None or carbo:
+                                            if realSeqId not in _pairedChainIdSet:
+                                                _pairedChainIdSet[realSeqId] = set()
+                                            _pairedChainIdSet[realSeqId].add(chainId)
                                             _seqIds.append(realSeqId)
                                             _factor['comp_id'] = [realCompId]
                                             _factor['validated_comp_id'] = True
-                        if len(_seqIds) > 0:
-                            _factor['seq_id'] = sorted(list(set(_seqIds)))
+                if len(_seqIds) > 0:
+                    _factor['seq_id'] = sorted(list(set(_seqIds)))
+                    _factor['paired_chain_id_set_for_seq_id'] = _pairedChainIdSet
 
                 _factor['atom_id'] = list(_atomIdSelect)
                 if len(_atomIdSelect) > 0:
@@ -4743,6 +4753,8 @@ class BaseStackedMRParserListener():
 
                 if len(_atomIdSelect) == 0 and lenAtomIds == 1:  # 1bp8
                     atomId_ex = toRegEx(_factor['atom_ids'][0])
+                    _pairedChainIdSet = {}
+                    _seqIds = []
                     for chainId in _factor['chain_id']:
                         ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
                         if ps is not None:
@@ -4768,7 +4780,6 @@ class BaseStackedMRParserListener():
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_ids'][0]
                         if self.hasNonPolySeq:
-                            _seqIds = []
                             for np in self.nonPolySeq:
                                 if np['auth_chain_id'] != chainId:
                                     continue
@@ -4792,11 +4803,15 @@ class BaseStackedMRParserListener():
                                             _atomIdSelect |= set(atomIds)
                                             _factor['alt_atom_id'] = _factor['atom_ids'][0]
                                             if ptnr is not None or carbo:
+                                                if realSeqId not in _pairedChainIdSet:
+                                                    _pairedChainIdSet[realSeqId] = set()
+                                                _pairedChainIdSet[realSeqId].add(chainId)
                                                 _seqIds.append(realSeqId)
                                                 _factor['comp_id'] = [realCompId]
                                                 _factor['validated_comp_id'] = True
-                            if len(_seqIds) > 0:
-                                _factor['seq_id'] = sorted(list(set(_seqIds)))
+                    if len(_seqIds) > 0:
+                        _factor['seq_id'] = sorted(list(set(_seqIds)))
+                        _factor['paired_chain_id_set_for_seq_id'] = _pairedChainIdSet
 
                     if len(_atomIdSelect) == 1:
                         _factor['atom_id'] = list(_atomIdSelect)
@@ -5095,6 +5110,8 @@ class BaseStackedMRParserListener():
 
             if not found_comp_id:  # 1bp8
                 _atomIdSelect = set()
+                _pairedChainIdSet = {}
+                _seqIds = []
                 for chainId in _factor['chain_id']:
                     ps = next((ps for ps in self.polySeq if ps['auth_chain_id'] == chainId), None)
                     if ps is not None:
@@ -5120,7 +5137,6 @@ class BaseStackedMRParserListener():
                                     _atomIdSelect |= set(atomIds)
                                     _factor['alt_atom_id'] = _factor['atom_id'][0]
                     if self.hasNonPolySeq:
-                        _seqIds = []
                         for np in self.nonPolySeq:
                             if np['auth_chain_id'] != chainId:
                                 continue
@@ -5144,11 +5160,15 @@ class BaseStackedMRParserListener():
                                         _atomIdSelect |= set(atomIds)
                                         _factor['alt_atom_id'] = _factor['atom_id'][0]
                                         if ptnr is not None or carbo:
+                                            if realSeqId not in _pairedChainIdSet:
+                                                _pairedChainIdSet[realSeqId] = set()
+                                            _pairedChainIdSet[realSeqId].add(chainId)
                                             _seqIds.append(realSeqId)
                                             _factor['comp_id'] = [realCompId]
                                             _factor['validated_comp_id'] = True
-                        if len(_seqIds) > 0:
-                            _factor['seq_id'] = sorted(list(set(_seqIds)))
+                if len(_seqIds) > 0:
+                    _factor['seq_id'] = sorted(list(set(_seqIds)))
+                    _factor['paired_chain_id_set_for_seq_id'] = _pairedChainIdSet
 
                 if len(_atomIdSelect) == 1:
                     _factor['atom_id'] = list(_atomIdSelect)
@@ -5298,6 +5318,9 @@ class BaseStackedMRParserListener():
 
             del _factor['resolved_by_mr_map']
 
+        if 'paired_chain_id_set_for_seq_id' in _factor:
+            del _factor['paired_chain_id_set_for_seq_id']
+
         if 'validated_comp_id' in _factor:  # 2ju4
             del _factor['validated_comp_id']
 
@@ -5423,6 +5446,11 @@ class BaseStackedMRParserListener():
 
                     if seqId is None:
                         continue
+
+                    if 'paired_chain_id_set_for_seq_id' in _factor\
+                       and seqId in _factor['paired_chain_id_set_for_seq_id']:
+                        if chainId not in _factor['paired_chain_id_set_for_seq_id'][seqId]:
+                            continue
 
                     _seqId = seqId
                     if self.reasons is not None:

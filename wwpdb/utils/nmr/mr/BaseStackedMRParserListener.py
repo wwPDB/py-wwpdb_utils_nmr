@@ -4907,7 +4907,10 @@ class BaseStackedMRParserListener():
                                 if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
                                     if seqId not in np['seq_id']:
                                         continue
-                                    realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                                    try:
+                                        realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                                    except IndexError:
+                                        continue
                             idx = np['auth_seq_id'].index(realSeqId)
                             realCompId = self.getRealCompId(np['comp_id'][idx])
                             if 'comp_id' in _factor and len(_factor['comp_id']) > 0:
@@ -5058,7 +5061,10 @@ class BaseStackedMRParserListener():
                                 if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
                                     if seqId not in np['seq_id']:
                                         continue
-                                    realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                                    try:
+                                        realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                                    except IndexError:
+                                        continue
                             idx = np['auth_seq_id'].index(realSeqId)
                             realCompId = self.getRealCompId(np['comp_id'][idx])
                             if 'comp_id' in _factor and len(_factor['comp_id']) > 0:
@@ -5178,7 +5184,10 @@ class BaseStackedMRParserListener():
                                 if self.getOrigSeqId(np, realSeqId, False) not in _factor['seq_id']:
                                     if seqId not in np['seq_id']:
                                         continue
-                                    realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                                    try:
+                                        realSeqId = np['auth_seq_id'][np['seq_id'].index(seqId)]
+                                    except IndexError:
+                                        continue
                             idx = np['auth_seq_id'].index(realSeqId)
                             realCompId = self.getRealCompId(np['comp_id'][idx])
                             if not match_comp_id(realCompId, np['auth_comp_id'][idx]):

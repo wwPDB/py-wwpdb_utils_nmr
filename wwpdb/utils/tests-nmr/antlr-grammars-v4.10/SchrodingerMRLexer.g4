@@ -122,11 +122,13 @@ fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 fragment H_NAME:	[ABCDEGHMNOPQRZ*%#+'"0-9];
 fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n];
+fragment EXC_H_NAME:	~[H\r\n];
+fragment SHARP_SUFFIX:	EXC_H_NAME+ | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'BOND');
 
 SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 EMPTY_COMMENT:		'#'+ ' '* [\r\n]+ -> channel(HIDDEN);
 
-COMMENT:		'#' (~'H' | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'BOND')) '#'* -> channel(HIDDEN);
+COMMENT:		'#' SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
 Simple_names:		(WILDCARD SIMPLE_NAME? | WILDCARD* SIMPLE_NAME WILDCARD+ (SIMPLE_NAME | WILDCARD)*) POST_WC_CHAR*;

@@ -93,7 +93,7 @@ LINE_COMMENT:		('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | 
 mode INSIGHT_II_MODE;
 
 fragment START_CHAR_II: ALPHA_NUM | '_' | '*';
-fragment NAME_CHAR_II:  START_CHAR_II | '\'' | '-' | '+' | '.' | '"' | '#' | ':' | '|';
+fragment NAME_CHAR_II:	START_CHAR_II | '\'' | '-' | '+' | '.' | '"' | '#' | ':' | '|';
 
 Integer_II:		Integer;
 Float_II:		Float;

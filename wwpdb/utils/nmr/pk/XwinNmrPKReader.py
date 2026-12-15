@@ -263,5 +263,10 @@ class XwinNmrPKReader:
 if __name__ == "__main__":
     reader = XwinNmrPKReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/6oqk/bmr30606/work/data/D_1000241019_nmr-peaks-upload_P1.dat.V1',
+                 '../../tests-nmr/mock-data-remediation/6oqk/6oqk.cif')
+
+    reader = XwinNmrPKReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-bruker-peak-list/tspp-xwin.txt',
                  '../../tests-nmr/mock-data-remediation/2js7/2js7.cif')  # dummy

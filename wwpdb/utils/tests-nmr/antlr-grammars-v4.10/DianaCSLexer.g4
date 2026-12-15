@@ -43,10 +43,13 @@ fragment NAME_CHAR:	START_CHAR | '\'' | '-' | '+' | '.' | '"' | '*' | '#' | '|';
 fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 
 SPACE:			[ \t\r\n]+ -> skip;
+
+fragment COMMENT_START_CHAR:	'\\' | '&' | '/' | '=';
+
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
+SECTION_COMMENT:	(('#' | '!')? COMMENT_START_CHAR+ |
 			 'REMARK' 'S'? | 'COORDS' | 'QCONVR' | 'COUNT' | 'JNRL' | 'NOEUPP' | 'NOELOW' | 'HBUPP' | 'HBLOW' | 'SSUPP' | 'SSLOW' | 'JCOUPL' | 'ANGLE' | 'STEREO' | 'MASTER' | 'END') ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		(';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
+LINE_COMMENT:		(('#' | '!')? COMMENT_START_CHAR+ |
 			 'REMARK' 'S'? | 'COORDS' | 'QCONVR' | 'COUNT' | 'JNRL' | 'NOEUPP' | 'NOELOW' | 'HBUPP' | 'HBLOW' | 'SSUPP' | 'SSLOW' | 'JCOUPL' | 'ANGLE' | 'STEREO' | 'MASTER' | 'END') ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;

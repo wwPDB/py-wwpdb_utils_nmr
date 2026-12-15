@@ -12,10 +12,11 @@
 class  BareMRParser : public antlr4::Parser {
 public:
   enum {
-    Data_block = 1, Integer = 2, Float = 3, Real = 4, SHARP_COMMENT = 5, 
-    EXCLM_COMMENT = 6, SMCLN_COMMENT = 7, Number_of_name = 8, Simple_name = 9, 
-    Double_quote_string = 10, Double_quote_integer = 11, Double_quote_float = 12, 
-    SPACE = 13, RETURN = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16
+    Data_block = 1, Integer = 2, Float = 3, Real = 4, EMPTY_COMMENT = 5, 
+    SHARP_COMMENT = 6, EXCLM_COMMENT = 7, SMCLN_COMMENT = 8, Number_of_name = 9, 
+    Simple_name = 10, Double_quote_string = 11, Double_quote_integer = 12, 
+    Double_quote_float = 13, SPACE = 14, RETURN = 15, SECTION_COMMENT = 16, 
+    LINE_COMMENT = 17
   };
 
   enum {

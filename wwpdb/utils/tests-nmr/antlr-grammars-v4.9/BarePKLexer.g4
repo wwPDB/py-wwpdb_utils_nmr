@@ -49,12 +49,12 @@ fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' | '!' | '\\' | '&' | '/' | '*' | '=');
+fragment COMMENT_START_CHAR:	('\\' | '&' | '/' | '*' | '=');
 
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	(COMMENT_START_CHAR+ | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?) ' '* RETURN -> channel(HIDDEN);
-LINE_COMMENT:		(COMMENT_START_CHAR+ | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?) ~[\r\n]* RETURN -> channel(HIDDEN);
+SECTION_COMMENT:	(('#' | '!') | ('#' | '!')? COMMENT_START_CHAR+ | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?) ' '* RETURN -> channel(HIDDEN);
+LINE_COMMENT:		(('#' | '!') | ('#' | '!')? COMMENT_START_CHAR+ | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?) ~[\r\n]* RETURN -> channel(HIDDEN);
 
 mode PEAK_MODE;
 

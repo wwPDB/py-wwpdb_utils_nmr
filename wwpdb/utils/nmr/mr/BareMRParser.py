@@ -10,21 +10,21 @@ else:
 
 def serializedATN():
     return [
-        4,1,16,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
+        4,1,17,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
         0,14,8,0,1,0,1,0,1,0,3,0,19,8,0,1,0,1,0,5,0,23,8,0,10,0,12,0,26,
         9,0,1,0,1,0,1,1,1,1,4,1,32,8,1,11,1,12,1,33,1,2,4,2,37,8,2,11,2,
         12,2,38,1,2,1,2,1,3,4,3,44,8,3,11,3,12,3,45,1,3,1,3,1,4,1,4,1,5,
-        1,5,1,5,0,0,6,0,2,4,6,8,10,0,3,1,1,14,14,2,0,2,4,9,12,1,0,8,10,55,
-        0,18,1,0,0,0,2,29,1,0,0,0,4,36,1,0,0,0,6,43,1,0,0,0,8,49,1,0,0,0,
-        10,51,1,0,0,0,12,14,5,14,0,0,13,12,1,0,0,0,13,14,1,0,0,0,14,15,1,
-        0,0,0,15,16,5,1,0,0,16,19,5,14,0,0,17,19,5,14,0,0,18,13,1,0,0,0,
-        18,17,1,0,0,0,18,19,1,0,0,0,19,24,1,0,0,0,20,23,3,2,1,0,21,23,5,
-        14,0,0,22,20,1,0,0,0,22,21,1,0,0,0,23,26,1,0,0,0,24,22,1,0,0,0,24,
-        25,1,0,0,0,25,27,1,0,0,0,26,24,1,0,0,0,27,28,5,0,0,1,28,1,1,0,0,
-        0,29,31,3,4,2,0,30,32,3,6,3,0,31,30,1,0,0,0,32,33,1,0,0,0,33,31,
+        1,5,1,5,0,0,6,0,2,4,6,8,10,0,3,1,1,15,15,2,0,2,4,10,13,1,0,9,11,
+        55,0,18,1,0,0,0,2,29,1,0,0,0,4,36,1,0,0,0,6,43,1,0,0,0,8,49,1,0,
+        0,0,10,51,1,0,0,0,12,14,5,15,0,0,13,12,1,0,0,0,13,14,1,0,0,0,14,
+        15,1,0,0,0,15,16,5,1,0,0,16,19,5,15,0,0,17,19,5,15,0,0,18,13,1,0,
+        0,0,18,17,1,0,0,0,18,19,1,0,0,0,19,24,1,0,0,0,20,23,3,2,1,0,21,23,
+        5,15,0,0,22,20,1,0,0,0,22,21,1,0,0,0,23,26,1,0,0,0,24,22,1,0,0,0,
+        24,25,1,0,0,0,25,27,1,0,0,0,26,24,1,0,0,0,27,28,5,0,0,1,28,1,1,0,
+        0,0,29,31,3,4,2,0,30,32,3,6,3,0,31,30,1,0,0,0,32,33,1,0,0,0,33,31,
         1,0,0,0,33,34,1,0,0,0,34,3,1,0,0,0,35,37,3,10,5,0,36,35,1,0,0,0,
         37,38,1,0,0,0,38,36,1,0,0,0,38,39,1,0,0,0,39,40,1,0,0,0,40,41,5,
-        14,0,0,41,5,1,0,0,0,42,44,3,8,4,0,43,42,1,0,0,0,44,45,1,0,0,0,45,
+        15,0,0,41,5,1,0,0,0,42,44,3,8,4,0,43,42,1,0,0,0,44,45,1,0,0,0,45,
         43,1,0,0,0,45,46,1,0,0,0,46,47,1,0,0,0,47,48,7,0,0,0,48,7,1,0,0,
         0,49,50,7,1,0,0,50,9,1,0,0,0,51,52,7,2,0,0,52,11,1,0,0,0,7,13,18,
         22,24,33,38,45
@@ -43,10 +43,10 @@ class BareMRParser ( Parser ):
     literalNames = [  ]
 
     symbolicNames = [ "<INVALID>", "Data_block", "Integer", "Float", "Real", 
-                      "SHARP_COMMENT", "EXCLM_COMMENT", "SMCLN_COMMENT", 
-                      "Number_of_name", "Simple_name", "Double_quote_string", 
-                      "Double_quote_integer", "Double_quote_float", "SPACE", 
-                      "RETURN", "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "EMPTY_COMMENT", "SHARP_COMMENT", "EXCLM_COMMENT", 
+                      "SMCLN_COMMENT", "Number_of_name", "Simple_name", 
+                      "Double_quote_string", "Double_quote_integer", "Double_quote_float", 
+                      "SPACE", "RETURN", "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_bare_mr = 0
     RULE_mr_row_format = 1
@@ -63,18 +63,19 @@ class BareMRParser ( Parser ):
     Integer=2
     Float=3
     Real=4
-    SHARP_COMMENT=5
-    EXCLM_COMMENT=6
-    SMCLN_COMMENT=7
-    Number_of_name=8
-    Simple_name=9
-    Double_quote_string=10
-    Double_quote_integer=11
-    Double_quote_float=12
-    SPACE=13
-    RETURN=14
-    SECTION_COMMENT=15
-    LINE_COMMENT=16
+    EMPTY_COMMENT=5
+    SHARP_COMMENT=6
+    EXCLM_COMMENT=7
+    SMCLN_COMMENT=8
+    Number_of_name=9
+    Simple_name=10
+    Double_quote_string=11
+    Double_quote_integer=12
+    Double_quote_float=13
+    SPACE=14
+    RETURN=15
+    SECTION_COMMENT=16
+    LINE_COMMENT=17
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -139,7 +140,7 @@ class BareMRParser ( Parser ):
                 self.state = 13
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==14:
+                if _la==15:
                     self.state = 12
                     self.match(BareMRParser.RETURN)
 
@@ -157,15 +158,15 @@ class BareMRParser ( Parser ):
             self.state = 24
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 18176) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 36352) != 0):
                 self.state = 22
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [8, 9, 10]:
+                if token in [9, 10, 11]:
                     self.state = 20
                     self.mr_row_format()
                     pass
-                elif token in [14]:
+                elif token in [15]:
                     self.state = 21
                     self.match(BareMRParser.RETURN)
                     pass
@@ -297,7 +298,7 @@ class BareMRParser ( Parser ):
                 self.state = 38 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 1792) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 3584) != 0)):
                     break
 
             self.state = 40
@@ -361,12 +362,12 @@ class BareMRParser ( Parser ):
                 self.state = 45 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 7708) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 15388) != 0)):
                     break
 
             self.state = 47
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==15):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -431,7 +432,7 @@ class BareMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 49
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 7708) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 15388) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -484,7 +485,7 @@ class BareMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 51
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 1792) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 3584) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

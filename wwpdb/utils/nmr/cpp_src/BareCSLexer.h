@@ -12,10 +12,10 @@
 class  BareCSLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, SMCLN_COMMENT = 5, 
-    Number_of_name = 6, Simple_name = 7, Double_quote_string = 8, Double_quote_integer = 9, 
-    Double_quote_float = 10, SPACE = 11, RETURN = 12, CSTYLE_COMMENT = 13, 
-    SECTION_COMMENT = 14, LINE_COMMENT = 15
+    Integer = 1, Float = 2, EMPTY_COMMENT = 3, SHARP_COMMENT = 4, EXCLM_COMMENT = 5, 
+    SMCLN_COMMENT = 6, Number_of_name = 7, Simple_name = 8, Double_quote_string = 9, 
+    Double_quote_integer = 10, Double_quote_float = 11, SPACE = 12, RETURN = 13, 
+    CSTYLE_COMMENT = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16
   };
 
   explicit BareCSLexer(antlr4::CharStream *input);

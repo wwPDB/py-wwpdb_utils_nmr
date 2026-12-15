@@ -42,7 +42,7 @@ fragment NAME_CHAR:	START_CHAR | '\'' | '"' | ',' | ';' | '#' | '%' | '|' | '/' 
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' | '/' | '*' | '-' | '+' | '=' | '>');
+fragment COMMENT_START_CHAR:	'/' | '-' | '+' | '=' | '>';
 
 SECTION_COMMENT:	(';' | '\\' | COMMENT_START_CHAR+ | 'REMARK' 'S'?) ' '* RETURN -> channel(HIDDEN);
 LINE_COMMENT:		(';' | '\\' | COMMENT_START_CHAR+ | 'REMARK' 'S'?) ~[\r\n]* RETURN -> channel(HIDDEN);

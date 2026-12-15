@@ -44,7 +44,7 @@ fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' | '!' | ';' | '\\' | '&' | '/' | '*' | '=');
+fragment COMMENT_START_CHAR:	'#' | '!' | ';' | '\\' | '&' | '/' | '*' | '=';
 
 L_brace:		'{'+ -> pushMode(ENCLOSE_DATA_MODE);
 

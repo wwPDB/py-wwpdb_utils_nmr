@@ -48,7 +48,7 @@ Double_quote_float:	'"' Float '"';
 SPACE:			[, \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' ~[_] | '!' | ';' | '\\' | '&' | '/' | '=');
+fragment COMMENT_START_CHAR:	'#' ~[_] | '!' | ';' | '\\' | '&' | '/' | '=';
 
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);

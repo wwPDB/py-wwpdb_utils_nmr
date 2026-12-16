@@ -666,9 +666,9 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL?) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 fragment H_NAME:	[ABCDEGHMNOPQRZ*%#+'"0-9];
-fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n];
+fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9)];
 fragment EXC_H_NAME:	~[H\r\n];
-fragment SHARP_SUFFIX:	EXC_H_NAME+ | 'H' | 'H' (NON_H_NAME | H_NAME+ NON_H_NAME+ (H_NAME | NON_H_NAME)* | 'BOND');
+fragment SHARP_SUFFIX:	(EXC_H_NAME | 'H' NON_H_NAME | 'H' H_NAME NON_H_NAME | 'H' H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME H_NAME) ~[\r\n]*;
 
 EMPTY_COMMENT:		'#'+ 'H'? ' '* [\r\n]+ -> channel(HIDDEN);
 SHARP_COMMENT:		'#'+ SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);

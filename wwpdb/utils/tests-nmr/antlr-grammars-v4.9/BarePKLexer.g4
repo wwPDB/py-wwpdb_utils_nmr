@@ -30,6 +30,7 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
+EMPTY_COMMENT:		'*'+ ' '* [\r\n]+ -> channel(HIDDEN);
 //SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
@@ -49,7 +50,7 @@ RETURN:			[\r\n]+;
 
 fragment INLINE_COMMENT_MARK:	'#' | '!';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&' | '$';
-fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_CHARS:		'/' '/'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
 fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | [Rr] [Ee] [Mm] [Aa] [Rr] [Kk] [Ss]?;
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);

@@ -57,7 +57,7 @@ RETURN:			[\r\n]+;
 
 fragment INLINE_COMMENT_MARK:	'#' | '!';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
-fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_CHARS:		'/' '/'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
 fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);

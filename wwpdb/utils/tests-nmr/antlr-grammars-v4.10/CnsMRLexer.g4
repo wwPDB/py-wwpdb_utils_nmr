@@ -403,12 +403,10 @@ fragment DECIMAL:	DEC_DIGIT+;
 fragment H_NAME:	[ABCDEGHMNOPQRZ*%#+'"0-9];
 fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n];
 fragment EXC_H_NAME:	~[H\r\n];
-fragment SHARP_SUFFIX:	EXC_H_NAME+ | 'H' (NON_H_NAME | H_NAME NON_H_NAME | 'BOND');
+fragment SHARP_SUFFIX:	EXC_H_NAME+ | 'H' | 'H' (NON_H_NAME | H_NAME+ NON_H_NAME+ (H_NAME | NON_H_NAME)* | 'BOND');
 
 EMPTY_COMMENT:		'#'+ 'H'? ' '* [\r\n]+ -> channel(HIDDEN);
 SHARP_COMMENT:		'#'+ SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
-EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
 Simple_names:		(WILDCARD SIMPLE_NAME? | WILDCARD* SIMPLE_NAME WILDCARD+ (SIMPLE_NAME | WILDCARD)*) POST_WC_CHAR*;
@@ -441,11 +439,18 @@ Neq_op:			'#';
 
 Symbol_name:		SYMBOL_NAME;
 
+fragment INLINE_COMMENT_MARK:	'!' | ';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+;
+fragment COMMENT_HEADER:	'#' SHARP_SUFFIX | COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
+
 SPACE:			[ \t\r\n]+ -> skip;
+
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' SHARP_SUFFIX | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		('#' SHARP_SUFFIX | '!' | ';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+ | 'REMARK' 'S'?) ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 SET_VARIABLE:		Set ([\r\n]*)? ~[\r\n]* ([\r\n]*)? End -> channel(HIDDEN);
 
 mode ATTR_MODE; // Inside of Attribute tag

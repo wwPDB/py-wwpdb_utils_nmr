@@ -10,14 +10,14 @@ else:
 
 def serializedATN():
     return [
-        4,1,14,45,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,1,0,1,0,5,0,11,8,0,10,
+        4,1,15,45,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,1,0,1,0,5,0,11,8,0,10,
         0,12,0,14,9,0,1,0,1,0,1,1,1,1,5,1,20,8,1,10,1,12,1,23,9,1,1,1,1,
         1,1,2,1,2,1,2,4,2,30,8,2,11,2,12,2,31,1,3,1,3,1,3,1,3,1,3,1,3,1,
-        3,1,3,1,3,1,3,1,3,1,3,0,0,4,0,2,4,6,0,1,1,1,14,14,44,0,12,1,0,0,
+        3,1,3,1,3,1,3,1,3,1,3,0,0,4,0,2,4,6,0,1,1,1,15,15,44,0,12,1,0,0,
         0,2,17,1,0,0,0,4,26,1,0,0,0,6,33,1,0,0,0,8,11,3,2,1,0,9,11,3,4,2,
         0,10,8,1,0,0,0,10,9,1,0,0,0,11,14,1,0,0,0,12,10,1,0,0,0,12,13,1,
         0,0,0,13,15,1,0,0,0,14,12,1,0,0,0,15,16,5,0,0,1,16,1,1,0,0,0,17,
-        21,5,4,0,0,18,20,5,12,0,0,19,18,1,0,0,0,20,23,1,0,0,0,21,19,1,0,
+        21,5,4,0,0,18,20,5,13,0,0,19,18,1,0,0,0,20,23,1,0,0,0,21,19,1,0,
         0,0,21,22,1,0,0,0,22,24,1,0,0,0,23,21,1,0,0,0,24,25,7,0,0,0,25,3,
         1,0,0,0,26,27,5,1,0,0,27,29,5,5,0,0,28,30,3,6,3,0,29,28,1,0,0,0,
         30,31,1,0,0,0,31,29,1,0,0,0,31,32,1,0,0,0,32,5,1,0,0,0,33,34,5,1,
@@ -41,8 +41,8 @@ class CharmmCRDParser ( Parser ):
 
     symbolicNames = [ "<INVALID>", "Integer", "Float", "Double_quote_string", 
                       "COMMENT", "Ext", "Simple_name", "SPACE", "CONTINUE", 
-                      "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
-                      "Any_name", "SPACE_CM", "RETURN_CM" ]
+                      "INLINE_COMMENT", "ENCLOSE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT", "Any_name", "SPACE_CM", "RETURN_CM" ]
 
     RULE_charmm_crd = 0
     RULE_comment = 1
@@ -60,12 +60,13 @@ class CharmmCRDParser ( Parser ):
     Simple_name=6
     SPACE=7
     CONTINUE=8
-    ENCLOSE_COMMENT=9
-    SECTION_COMMENT=10
-    LINE_COMMENT=11
-    Any_name=12
-    SPACE_CM=13
-    RETURN_CM=14
+    INLINE_COMMENT=9
+    ENCLOSE_COMMENT=10
+    SECTION_COMMENT=11
+    LINE_COMMENT=12
+    Any_name=13
+    SPACE_CM=14
+    RETURN_CM=15
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -202,7 +203,7 @@ class CharmmCRDParser ( Parser ):
             self.state = 21
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==12:
+            while _la==13:
                 self.state = 18
                 self.match(CharmmCRDParser.Any_name)
                 self.state = 23
@@ -211,7 +212,7 @@ class CharmmCRDParser ( Parser ):
 
             self.state = 24
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==15):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

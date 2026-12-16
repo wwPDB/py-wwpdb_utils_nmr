@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,73,212,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,74,212,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,1,0,1,0,1,0,1,0,5,
         0,29,8,0,10,0,12,0,32,9,0,1,0,1,0,1,1,1,1,5,1,38,8,1,10,1,12,1,41,
         9,1,1,1,1,1,1,2,1,2,1,2,3,2,48,8,2,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,
@@ -26,18 +26,18 @@ def serializedATN():
         11,1,11,1,11,1,11,1,11,3,11,186,8,11,1,11,1,11,1,11,1,11,1,11,1,
         11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,
         11,1,11,1,11,1,11,1,11,1,11,1,11,0,0,12,0,2,4,6,8,10,12,14,16,18,
-        20,22,0,6,1,1,73,73,1,0,4,5,1,0,53,54,1,0,10,13,2,0,54,54,57,57,
+        20,22,0,6,1,1,74,74,1,0,4,5,1,0,53,54,1,0,10,13,2,0,54,54,57,57,
         1,0,59,62,217,0,30,1,0,0,0,2,35,1,0,0,0,4,44,1,0,0,0,6,49,1,0,0,
         0,8,68,1,0,0,0,10,79,1,0,0,0,12,90,1,0,0,0,14,101,1,0,0,0,16,110,
         1,0,0,0,18,114,1,0,0,0,20,143,1,0,0,0,22,151,1,0,0,0,24,29,3,2,1,
         0,25,29,3,4,2,0,26,29,3,18,9,0,27,29,3,22,11,0,28,24,1,0,0,0,28,
         25,1,0,0,0,28,26,1,0,0,0,28,27,1,0,0,0,29,32,1,0,0,0,30,28,1,0,0,
         0,30,31,1,0,0,0,31,33,1,0,0,0,32,30,1,0,0,0,33,34,5,0,0,1,34,1,1,
-        0,0,0,35,39,5,63,0,0,36,38,5,71,0,0,37,36,1,0,0,0,38,41,1,0,0,0,
+        0,0,0,35,39,5,63,0,0,36,38,5,72,0,0,37,36,1,0,0,0,38,41,1,0,0,0,
         39,37,1,0,0,0,39,40,1,0,0,0,40,42,1,0,0,0,41,39,1,0,0,0,42,43,7,
         0,0,0,43,3,1,0,0,0,44,45,3,6,3,0,45,47,3,8,4,0,46,48,3,10,5,0,47,
         46,1,0,0,0,47,48,1,0,0,0,48,5,1,0,0,0,49,50,5,1,0,0,50,51,5,57,0,
-        0,51,52,5,2,0,0,52,53,5,69,0,0,53,54,5,47,0,0,54,55,5,58,0,0,55,
+        0,51,52,5,2,0,0,52,53,5,70,0,0,53,54,5,47,0,0,54,55,5,58,0,0,55,
         56,5,51,0,0,56,57,5,58,0,0,57,63,5,3,0,0,58,64,5,56,0,0,59,60,5,
         56,0,0,60,61,7,1,0,0,61,64,5,56,0,0,62,64,5,6,0,0,63,58,1,0,0,0,
         63,59,1,0,0,0,63,62,1,0,0,0,64,65,1,0,0,0,65,66,5,48,0,0,66,67,5,
@@ -126,9 +126,9 @@ class CyanaNOAParser ( Parser ):
                       "Equ_op", "Add_op", "Sub_op", "Div_op", "Angstrome", 
                       "Integer", "Float", "Numerical_report1", "Numerical_report2", 
                       "Numerical_report3", "Numerical_report4", "COMMENT", 
-                      "Simple_name", "SPACE", "ENCLOSE_COMMENT", "SECTION_COMMENT", 
-                      "LINE_COMMENT", "File_name", "SPACE_FN", "Any_name", 
-                      "SPACE_CM", "RETURN_CM" ]
+                      "Simple_name", "SPACE", "INLINE_COMMENT", "ENCLOSE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT", "File_name", "SPACE_FN", 
+                      "Any_name", "SPACE_CM", "RETURN_CM" ]
 
     RULE_cyana_noa = 0
     RULE_comment = 1
@@ -213,14 +213,15 @@ class CyanaNOAParser ( Parser ):
     COMMENT=63
     Simple_name=64
     SPACE=65
-    ENCLOSE_COMMENT=66
-    SECTION_COMMENT=67
-    LINE_COMMENT=68
-    File_name=69
-    SPACE_FN=70
-    Any_name=71
-    SPACE_CM=72
-    RETURN_CM=73
+    INLINE_COMMENT=66
+    ENCLOSE_COMMENT=67
+    SECTION_COMMENT=68
+    LINE_COMMENT=69
+    File_name=70
+    SPACE_FN=71
+    Any_name=72
+    SPACE_CM=73
+    RETURN_CM=74
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -379,7 +380,7 @@ class CyanaNOAParser ( Parser ):
             self.state = 39
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==71:
+            while _la==72:
                 self.state = 36
                 self.match(CyanaNOAParser.Any_name)
                 self.state = 41
@@ -388,7 +389,7 @@ class CyanaNOAParser ( Parser ):
 
             self.state = 42
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==73):
+            if not(_la==-1 or _la==74):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

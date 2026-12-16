@@ -12,9 +12,9 @@
 class  XeasyPROTLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, SMCLN_COMMENT = 5, 
-    Simple_name = 6, SPACE = 7, RETURN = 8, ENCLOSE_COMMENT = 9, CSTYLE_COMMENT = 10, 
-    SECTION_COMMENT = 11, LINE_COMMENT = 12
+    Integer = 1, Float = 2, INLINE_COMMENT = 3, Simple_name = 4, SPACE = 5, 
+    RETURN = 6, ENCLOSE_COMMENT = 7, CSTYLE_COMMENT = 8, SECTION_COMMENT = 9, 
+    LINE_COMMENT = 10
   };
 
   explicit XeasyPROTLexer(antlr4::CharStream *input);

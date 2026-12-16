@@ -15,9 +15,8 @@ public:
     L_brkt = 1, R_brkt = 2, Distance_restraints = 3, Dihedral_restraints = 4, 
     Orientation_restraints = 5, Angle_restraints = 6, Angle_restraints_z = 7, 
     Position_restraints = 8, Intermolecular_interactions = 9, Integer = 10, 
-    Float = 11, SHARP_COMMENT = 12, EXCLM_COMMENT = 13, SMCLN_COMMENT = 14, 
-    Simple_name = 15, SPACE = 16, ENCLOSE_COMMENT = 17, CSTYLE_COMMENT = 18, 
-    SECTION_COMMENT = 19, LINE_COMMENT = 20
+    Float = 11, Simple_name = 12, SPACE = 13, INLINE_COMMENT = 14, ENCLOSE_COMMENT = 15, 
+    CSTYLE_COMMENT = 16, SECTION_COMMENT = 17, LINE_COMMENT = 18
   };
 
   enum {

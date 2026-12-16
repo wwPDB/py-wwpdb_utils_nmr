@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,20,158,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,18,158,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,5,0,38,8,0,10,0,12,0,41,9,0,
         1,0,1,0,1,1,1,1,1,1,1,1,4,1,49,8,1,11,1,12,1,50,1,2,1,2,1,2,1,2,
@@ -35,31 +35,31 @@ def serializedATN():
         0,49,50,1,0,0,0,50,48,1,0,0,0,50,51,1,0,0,0,51,3,1,0,0,0,52,53,5,
         10,0,0,53,54,5,10,0,0,54,55,5,10,0,0,55,56,5,10,0,0,56,57,5,10,0,
         0,57,58,3,26,13,0,58,59,3,26,13,0,59,60,3,26,13,0,60,62,3,26,13,
-        0,61,63,5,15,0,0,62,61,1,0,0,0,62,63,1,0,0,0,63,5,1,0,0,0,64,65,
+        0,61,63,5,12,0,0,62,61,1,0,0,0,62,63,1,0,0,0,63,5,1,0,0,0,64,65,
         5,1,0,0,65,66,5,4,0,0,66,68,5,2,0,0,67,69,3,8,4,0,68,67,1,0,0,0,
         69,70,1,0,0,0,70,68,1,0,0,0,70,71,1,0,0,0,71,7,1,0,0,0,72,73,5,10,
         0,0,73,74,5,10,0,0,74,75,5,10,0,0,75,76,5,10,0,0,76,77,5,10,0,0,
-        77,78,3,26,13,0,78,79,3,26,13,0,79,81,3,26,13,0,80,82,5,15,0,0,81,
+        77,78,3,26,13,0,78,79,3,26,13,0,79,81,3,26,13,0,80,82,5,12,0,0,81,
         80,1,0,0,0,81,82,1,0,0,0,82,9,1,0,0,0,83,84,5,1,0,0,84,85,5,5,0,
         0,85,87,5,2,0,0,86,88,3,12,6,0,87,86,1,0,0,0,88,89,1,0,0,0,89,87,
         1,0,0,0,89,90,1,0,0,0,90,11,1,0,0,0,91,92,5,10,0,0,92,93,5,10,0,
         0,93,94,5,10,0,0,94,95,5,10,0,0,95,96,5,10,0,0,96,97,3,26,13,0,97,
-        98,3,26,13,0,98,99,3,26,13,0,99,101,3,26,13,0,100,102,5,15,0,0,101,
+        98,3,26,13,0,98,99,3,26,13,0,99,101,3,26,13,0,100,102,5,12,0,0,101,
         100,1,0,0,0,101,102,1,0,0,0,102,13,1,0,0,0,103,104,5,1,0,0,104,105,
         5,6,0,0,105,107,5,2,0,0,106,108,3,16,8,0,107,106,1,0,0,0,108,109,
         1,0,0,0,109,107,1,0,0,0,109,110,1,0,0,0,110,15,1,0,0,0,111,112,5,
         10,0,0,112,113,5,10,0,0,113,114,5,10,0,0,114,115,5,10,0,0,115,116,
         5,10,0,0,116,117,3,26,13,0,117,118,3,26,13,0,118,120,5,10,0,0,119,
-        121,5,15,0,0,120,119,1,0,0,0,120,121,1,0,0,0,121,17,1,0,0,0,122,
+        121,5,12,0,0,120,119,1,0,0,0,120,121,1,0,0,0,121,17,1,0,0,0,122,
         123,5,1,0,0,123,124,5,7,0,0,124,126,5,2,0,0,125,127,3,20,10,0,126,
         125,1,0,0,0,127,128,1,0,0,0,128,126,1,0,0,0,128,129,1,0,0,0,129,
         19,1,0,0,0,130,131,5,10,0,0,131,132,5,10,0,0,132,133,5,10,0,0,133,
-        134,3,26,13,0,134,135,3,26,13,0,135,137,5,10,0,0,136,138,5,15,0,
+        134,3,26,13,0,134,135,3,26,13,0,135,137,5,10,0,0,136,138,5,12,0,
         0,137,136,1,0,0,0,137,138,1,0,0,0,138,21,1,0,0,0,139,140,5,1,0,0,
         140,141,5,8,0,0,141,143,5,2,0,0,142,144,3,24,12,0,143,142,1,0,0,
         0,144,145,1,0,0,0,145,143,1,0,0,0,145,146,1,0,0,0,146,23,1,0,0,0,
         147,148,5,10,0,0,148,149,5,10,0,0,149,150,3,26,13,0,150,151,3,26,
-        13,0,151,153,3,26,13,0,152,154,5,15,0,0,153,152,1,0,0,0,153,154,
+        13,0,151,153,3,26,13,0,152,154,5,12,0,0,153,152,1,0,0,0,153,154,
         1,0,0,0,154,25,1,0,0,0,155,156,7,0,0,0,156,27,1,0,0,0,14,37,39,50,
         62,70,81,89,101,109,120,128,137,145,153
     ]
@@ -81,9 +81,9 @@ class GromacsMRParser ( Parser ):
     symbolicNames = [ "<INVALID>", "L_brkt", "R_brkt", "Distance_restraints", 
                       "Dihedral_restraints", "Orientation_restraints", "Angle_restraints", 
                       "Angle_restraints_z", "Position_restraints", "Intermolecular_interactions", 
-                      "Integer", "Float", "SHARP_COMMENT", "EXCLM_COMMENT", 
-                      "SMCLN_COMMENT", "Simple_name", "SPACE", "ENCLOSE_COMMENT", 
-                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "Integer", "Float", "Simple_name", "SPACE", "INLINE_COMMENT", 
+                      "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT" ]
 
     RULE_gromacs_mr = 0
     RULE_distance_restraints = 1
@@ -118,15 +118,13 @@ class GromacsMRParser ( Parser ):
     Intermolecular_interactions=9
     Integer=10
     Float=11
-    SHARP_COMMENT=12
-    EXCLM_COMMENT=13
-    SMCLN_COMMENT=14
-    Simple_name=15
-    SPACE=16
-    ENCLOSE_COMMENT=17
-    CSTYLE_COMMENT=18
-    SECTION_COMMENT=19
-    LINE_COMMENT=20
+    Simple_name=12
+    SPACE=13
+    INLINE_COMMENT=14
+    ENCLOSE_COMMENT=15
+    CSTYLE_COMMENT=16
+    SECTION_COMMENT=17
+    LINE_COMMENT=18
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -426,7 +424,7 @@ class GromacsMRParser ( Parser ):
             self.state = 62
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==15:
+            if _la==12:
                 self.state = 61
                 self.match(GromacsMRParser.Simple_name)
 
@@ -574,7 +572,7 @@ class GromacsMRParser ( Parser ):
             self.state = 81
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==15:
+            if _la==12:
                 self.state = 80
                 self.match(GromacsMRParser.Simple_name)
 
@@ -724,7 +722,7 @@ class GromacsMRParser ( Parser ):
             self.state = 101
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==15:
+            if _la==12:
                 self.state = 100
                 self.match(GromacsMRParser.Simple_name)
 
@@ -872,7 +870,7 @@ class GromacsMRParser ( Parser ):
             self.state = 120
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==15:
+            if _la==12:
                 self.state = 119
                 self.match(GromacsMRParser.Simple_name)
 
@@ -1016,7 +1014,7 @@ class GromacsMRParser ( Parser ):
             self.state = 137
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==15:
+            if _la==12:
                 self.state = 136
                 self.match(GromacsMRParser.Simple_name)
 
@@ -1158,7 +1156,7 @@ class GromacsMRParser ( Parser ):
             self.state = 153
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==15:
+            if _la==12:
                 self.state = 152
                 self.match(GromacsMRParser.Simple_name)
 

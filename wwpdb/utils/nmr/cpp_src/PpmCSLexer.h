@@ -12,9 +12,9 @@
 class  PpmCSLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, Atom_selection_2d_ex = 5, 
-    Atom_selection_3d_ex = 6, Simple_name = 7, SPACE = 8, RETURN = 9, CSTYLE_COMMENT = 10, 
-    SECTION_COMMENT = 11, LINE_COMMENT = 12
+    Integer = 1, Float = 2, Atom_selection_2d_ex = 3, Atom_selection_3d_ex = 4, 
+    Simple_name = 5, SPACE = 6, RETURN = 7, INLINE_COMMENT = 8, CSTYLE_COMMENT = 9, 
+    SECTION_COMMENT = 10, LINE_COMMENT = 11
   };
 
   explicit PpmCSLexer(antlr4::CharStream *input);

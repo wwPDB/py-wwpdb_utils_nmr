@@ -13,10 +13,9 @@ class  BareMRLexer : public antlr4::Lexer {
 public:
   enum {
     Data_block = 1, Integer = 2, Float = 3, Real = 4, EMPTY_COMMENT = 5, 
-    SHARP_COMMENT = 6, EXCLM_COMMENT = 7, SMCLN_COMMENT = 8, Number_of_name = 9, 
-    Simple_name = 10, Double_quote_string = 11, Double_quote_integer = 12, 
-    Double_quote_float = 13, SPACE = 14, RETURN = 15, SECTION_COMMENT = 16, 
-    LINE_COMMENT = 17
+    SHARP_COMMENT = 6, Number_of_name = 7, Simple_name = 8, Double_quote_string = 9, 
+    Double_quote_integer = 10, Double_quote_float = 11, SPACE = 12, RETURN = 13, 
+    INLINE_COMMENT = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16
   };
 
   explicit BareMRLexer(antlr4::CharStream *input);

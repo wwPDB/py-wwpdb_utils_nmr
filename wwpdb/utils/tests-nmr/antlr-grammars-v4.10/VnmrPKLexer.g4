@@ -29,9 +29,6 @@ fragment DECIMAL:	DEC_DIGIT+;
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 Double_quote_string:	'"' ~["\r\n]* '"';
 
-EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 fragment ASS_EACH_AXIS:	SIMPLE_NAME ([:;&/,.] SIMPLE_NAME)*;
 
 Assignment_2d_ex:	ASS_EACH_AXIS '-' ASS_EACH_AXIS;
@@ -53,11 +50,15 @@ fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	';' | '\\' | '&' | '/' | '=';
+fragment INLINE_COMMENT_MARK:	';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
 
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	(('#' | '!')? COMMENT_START_CHAR+ | 'REMARK' 'S'?) ' '* -> channel(HIDDEN);
-LINE_COMMENT:		(('#' | '!')? COMMENT_START_CHAR+ | 'REMARK' 'S'?) ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER ' '* -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 /* VNMR: Peak list format
  See also https://sites.google.com/site/ccpnwiki/home/documentation/contributed-software/bruce-d-ray-utility-programs/readme

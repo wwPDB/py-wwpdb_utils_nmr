@@ -61,8 +61,6 @@ fragment DECIMAL:	DEC_DIGIT+;
 Orientation_header:	'#' [ \t]* O R I E N T A T I O N [ \t]+ M A G N I T U D E [ \t]+ R H O M B I C I T Y [ \t]+ O R I [ \t]+ R E S I D U E [ \t]+ N U M B E R [ \t]* [\r\n]+;
 Tensor_header:		'#' [ \t]* T E N S O R [ \t]+ M A G N I T U D E [ \t]+ R H O M B I C I T Y [ \t]+ R E S I D U E [ \t]* [\r\n]+;
 
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 /* DIANA restraint headers */
@@ -132,12 +130,20 @@ fragment NAME_CHAR:	START_CHAR | '\'' | '-' | '+' | '.' | '"' | '#' | '|';
 //fragment ATM_NAME_CHAR:	ALPHA_NUM | '\'';
 fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 
+fragment INLINE_COMMENT_MARK:	';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '<#' | '>#' | ';' | '\\' | '&' | '<' | '>';
+fragment COMMENT_MARK_EXT:	COMMENT_MARK | '#' | '!';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS |
+				 R E M A R K S? | C O O R D S | Q C O N V R | C O U N T | J N R L | S H I F T S | M A S T E R | E N D;
+fragment COMMENT_HEADER_EXT:	COMMENT_MARK_EXT | COMMENT_MARK_EXT? COMMENT_CHARS | R E M A R K S?;
+
 SPACE:			[ \t\r\n]+ -> skip;
+
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
-			 R E M A R K S? | C O O R D S | Q C O N V R | C O U N T | J N R L | S H I F T S | M A S T E R | E N D) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		('<#' | '>#' | ';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ |
-			 R E M A R K S? | C O O R D S | Q C O N V R | C O U N T | J N R L | S H I F T S | M A S T E R | E N D) ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;
 
@@ -171,8 +177,8 @@ Simple_name_HB:		SIMPLE_NAME;
 SPACE_HB:		[ \t]+ -> skip;
 RETURN_HB:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_HB:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT_HB:	('#' | '!' | ';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
+//SECTION_COMMENT_HB:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT_HB:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode PRINT_MODE;
 
@@ -183,8 +189,8 @@ Simple_name_PR:		SIMPLE_NAME;
 SPACE_PR:		[ \t]+ -> skip;
 RETURN_PR:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_PR:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT_PR:	('#' | '!' | ';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
+//SECTION_COMMENT_PR:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT_PR:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode VARIABLE_MODE;
 
@@ -193,8 +199,8 @@ Simple_name_VA:		SIMPLE_NAME;
 SPACE_VA:		[ \t]+ -> skip;
 RETURN_VA:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_VA:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT_VA:	('#' | '!' | ';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
+//SECTION_COMMENT_VA:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT_VA:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode MAP_MODE;
 
@@ -207,8 +213,8 @@ Equ_op_MP:		'=';
 SPACE_MP:		[ \t]+ -> skip;
 RETURN_MP:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_MP:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT_MP:	('#' | '!' | ';' | '\\' | '&' | '<' | '>' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
+//SECTION_COMMENT_MP:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT_MP:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode QCONVR_MODE;
 

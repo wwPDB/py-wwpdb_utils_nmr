@@ -14,9 +14,9 @@ public:
   enum {
     Integer = 1, Float = 2, COMMENT = 3, Hetatm_decimal = 4, Integer_concat_alt = 5, 
     Float_concat_2 = 6, Float_concat_3 = 7, Atom = 8, Hetatm = 9, Ter = 10, 
-    End = 11, Simple_name = 12, Null_value = 13, SPACE = 14, ENCLOSE_COMMENT = 15, 
-    SECTION_COMMENT = 16, LINE_COMMENT = 17, Any_name = 18, SPACE_CM = 19, 
-    RETURN_CM = 20
+    End = 11, Simple_name = 12, Null_value = 13, SPACE = 14, INLINE_COMMENT = 15, 
+    ENCLOSE_COMMENT = 16, SECTION_COMMENT = 17, LINE_COMMENT = 18, Any_name = 19, 
+    SPACE_CM = 20, RETURN_CM = 21
   };
 
   enum {

@@ -18,11 +18,10 @@ public:
     Angles = 16, Dihedrals = 17, Exclusions = 18, Constraints = 19, Settles = 20, 
     Virtual_sites1 = 21, Virtual_sites2 = 22, Virtual_sites3 = 23, Virtual_sites4 = 24, 
     Virtual_sitesn = 25, System = 26, Molecules = 27, Position_restraints = 28, 
-    Intermolecular_interactions = 29, Integer = 30, Real = 31, SHARP_COMMENT = 32, 
-    EXCLM_COMMENT = 33, SMCLN_COMMENT = 34, Simple_name = 35, SPACE = 36, 
-    ENCLOSE_COMMENT = 37, CSTYLE_COMMENT = 38, SECTION_COMMENT = 39, LINE_COMMENT = 40, 
-    R_brkt_AA = 41, SECTION_COMMENT_AA = 42, LINE_COMMENT_AA = 43, Simple_name_AA = 44, 
-    SPACE_AA = 45, RETURN_AA = 46
+    Intermolecular_interactions = 29, Integer = 30, Real = 31, Simple_name = 32, 
+    SPACE = 33, INLINE_COMMENT = 34, ENCLOSE_COMMENT = 35, CSTYLE_COMMENT = 36, 
+    SECTION_COMMENT = 37, LINE_COMMENT = 38, R_brkt_AA = 39, SECTION_COMMENT_AA = 40, 
+    LINE_COMMENT_AA = 41, Simple_name_AA = 42, SPACE_AA = 43, RETURN_AA = 44
   };
 
   enum {

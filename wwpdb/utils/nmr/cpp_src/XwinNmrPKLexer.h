@@ -13,8 +13,9 @@ class  XwinNmrPKLexer : public antlr4::Lexer {
 public:
   enum {
     Num_of_dim = 1, Integer = 2, Float = 3, COMMENT = 4, SPACE = 5, RETURN = 6, 
-    SECTION_COMMENT = 7, LINE_COMMENT = 8, Annotation = 9, Integer_ND = 10, 
-    SPACE_ND = 11, RETURN_ND = 12, Any_name = 13, SPACE_CM = 14, RETURN_CM = 15
+    INLINE_COMMENT = 7, SECTION_COMMENT = 8, LINE_COMMENT = 9, Annotation = 10, 
+    Integer_ND = 11, SPACE_ND = 12, RETURN_ND = 13, Any_name = 14, SPACE_CM = 15, 
+    RETURN_CM = 16
   };
 
   enum {

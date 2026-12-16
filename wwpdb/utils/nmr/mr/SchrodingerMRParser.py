@@ -62,8 +62,8 @@ def serializedATN():
         1,30,1,30,1,30,1,30,1,30,3,30,583,8,30,1,31,1,31,1,32,1,32,1,33,
         1,33,1,33,1,33,1,33,0,0,34,0,2,4,6,8,10,12,14,16,18,20,22,24,26,
         28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,0,11,
-        2,0,20,20,31,31,1,0,75,76,2,0,21,21,32,32,1,0,80,84,2,0,22,22,37,
-        37,2,0,67,67,75,76,2,0,23,23,38,38,1,0,95,101,1,0,103,108,2,0,24,
+        2,0,20,20,31,31,1,0,74,75,2,0,21,21,32,32,1,0,79,83,2,0,22,22,37,
+        37,2,0,67,67,74,75,2,0,23,23,38,38,1,0,95,101,1,0,103,108,2,0,24,
         24,47,47,2,0,67,67,69,69,676,0,82,1,0,0,0,2,87,1,0,0,0,4,95,1,0,
         0,0,6,100,1,0,0,0,8,104,1,0,0,0,10,108,1,0,0,0,12,128,1,0,0,0,14,
         130,1,0,0,0,16,136,1,0,0,0,18,159,1,0,0,0,20,161,1,0,0,0,22,168,
@@ -148,17 +148,17 @@ def serializedATN():
         0,317,318,3,62,31,0,318,319,3,62,31,0,319,51,1,0,0,0,320,321,5,19,
         0,0,321,322,5,67,0,0,322,323,5,67,0,0,323,324,5,67,0,0,324,325,5,
         67,0,0,325,326,3,62,31,0,326,327,3,62,31,0,327,328,3,62,31,0,328,
-        329,3,62,31,0,329,53,1,0,0,0,330,331,5,78,0,0,331,332,3,56,28,0,
-        332,333,5,79,0,0,333,55,1,0,0,0,334,339,3,58,29,0,335,336,5,58,0,
+        329,3,62,31,0,329,53,1,0,0,0,330,331,5,77,0,0,331,332,3,56,28,0,
+        332,333,5,78,0,0,333,55,1,0,0,0,334,339,3,58,29,0,335,336,5,58,0,
         0,336,338,3,58,29,0,337,335,1,0,0,0,338,341,1,0,0,0,339,337,1,0,
         0,0,339,340,1,0,0,0,340,57,1,0,0,0,341,339,1,0,0,0,342,349,3,60,
         30,0,343,345,5,59,0,0,344,343,1,0,0,0,344,345,1,0,0,0,345,346,1,
         0,0,0,346,348,3,60,30,0,347,344,1,0,0,0,348,351,1,0,0,0,349,347,
         1,0,0,0,349,350,1,0,0,0,350,59,1,0,0,0,351,349,1,0,0,0,352,353,5,
-        78,0,0,353,354,3,56,28,0,354,355,5,79,0,0,355,583,1,0,0,0,356,357,
+        77,0,0,353,354,3,56,28,0,354,355,5,78,0,0,355,583,1,0,0,0,356,357,
         7,0,0,0,357,362,7,1,0,0,358,359,5,15,0,0,359,361,7,1,0,0,360,358,
         1,0,0,0,361,364,1,0,0,0,362,360,1,0,0,0,362,363,1,0,0,0,363,583,
-        1,0,0,0,364,362,1,0,0,0,365,376,7,2,0,0,366,377,5,77,0,0,367,377,
+        1,0,0,0,364,362,1,0,0,0,365,376,7,2,0,0,366,377,5,76,0,0,367,377,
         5,68,0,0,368,373,5,67,0,0,369,370,5,15,0,0,370,372,5,67,0,0,371,
         369,1,0,0,0,372,375,1,0,0,0,373,371,1,0,0,0,373,374,1,0,0,0,374,
         377,1,0,0,0,375,373,1,0,0,0,376,366,1,0,0,0,376,367,1,0,0,0,376,
@@ -183,7 +183,7 @@ def serializedATN():
         1,0,0,0,438,436,1,0,0,0,438,439,1,0,0,0,439,583,1,0,0,0,440,438,
         1,0,0,0,441,442,5,41,0,0,442,583,7,7,0,0,443,444,5,42,0,0,444,583,
         7,8,0,0,445,446,5,43,0,0,446,447,3,64,32,0,447,448,3,64,32,0,448,
-        583,1,0,0,0,449,450,5,44,0,0,450,583,5,75,0,0,451,452,5,45,0,0,452,
+        583,1,0,0,0,449,450,5,44,0,0,450,583,5,74,0,0,451,452,5,45,0,0,452,
         457,7,1,0,0,453,454,5,15,0,0,454,456,7,1,0,0,455,453,1,0,0,0,456,
         459,1,0,0,0,457,455,1,0,0,0,457,458,1,0,0,0,458,583,1,0,0,0,459,
         457,1,0,0,0,460,461,5,46,0,0,461,466,7,1,0,0,462,463,5,15,0,0,463,
@@ -220,8 +220,8 @@ def serializedATN():
         0,0,565,566,5,65,0,0,566,567,5,67,0,0,567,583,3,60,30,0,568,569,
         5,66,0,0,569,570,5,67,0,0,570,583,3,60,30,0,571,583,5,25,0,0,572,
         583,5,26,0,0,573,583,5,27,0,0,574,583,5,28,0,0,575,583,5,29,0,0,
-        576,577,5,30,0,0,577,583,5,75,0,0,578,583,5,71,0,0,579,580,5,60,
-        0,0,580,583,3,60,30,0,581,583,5,75,0,0,582,352,1,0,0,0,582,356,1,
+        576,577,5,30,0,0,577,583,5,74,0,0,578,583,5,71,0,0,579,580,5,60,
+        0,0,580,583,3,60,30,0,581,583,5,74,0,0,582,352,1,0,0,0,582,356,1,
         0,0,0,582,365,1,0,0,0,582,378,1,0,0,0,582,381,1,0,0,0,582,383,1,
         0,0,0,582,390,1,0,0,0,582,397,1,0,0,0,582,406,1,0,0,0,582,423,1,
         0,0,0,582,432,1,0,0,0,582,441,1,0,0,0,582,443,1,0,0,0,582,445,1,
@@ -233,7 +233,7 @@ def serializedATN():
         0,0,0,582,571,1,0,0,0,582,572,1,0,0,0,582,573,1,0,0,0,582,574,1,
         0,0,0,582,575,1,0,0,0,582,576,1,0,0,0,582,578,1,0,0,0,582,579,1,
         0,0,0,582,581,1,0,0,0,583,61,1,0,0,0,584,585,7,10,0,0,585,63,1,0,
-        0,0,586,587,7,10,0,0,587,65,1,0,0,0,588,589,5,1,0,0,589,590,5,75,
+        0,0,586,587,7,10,0,0,587,65,1,0,0,0,588,589,5,1,0,0,589,590,5,74,
         0,0,590,591,3,56,28,0,591,67,1,0,0,0,53,80,82,91,121,126,128,152,
         157,159,184,189,191,208,213,215,240,245,247,272,277,279,303,308,
         310,339,344,349,362,373,376,388,395,403,411,418,421,429,438,457,
@@ -267,8 +267,8 @@ class SchrodingerMRParser ( Parser ):
                      "'fillres'", "'fillmol'", "'within'", "'beyond'", "'withinbonds'", 
                      "'beyondbonds'", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "'('", "')'", "'<'", "'>'", "'<='", "'>='" ]
+                     "<INVALID>", "<INVALID>", "<INVALID>", "'('", "')'", 
+                     "'<'", "'>'", "'<='", "'>='" ]
 
     symbolicNames = [ "<INVALID>", "Set", "Struct", "Dist", "Tors", "Angle", 
                       "End", "Atom1", "Atom2", "Atom3", "Atom4", "Lo", "Up", 
@@ -287,9 +287,9 @@ class SchrodingerMRParser ( Parser ):
                       "Not_op", "Fillres_op", "Fillmol_op", "Within_op", 
                       "Beyond_op", "Withinbonds_op", "Beyondbonds_op", "Integer", 
                       "IntRange", "Float", "FloatRange", "Slash_quote_string", 
-                      "SMCLN_COMMENT", "EMPTY_COMMENT", "COMMENT", "Simple_name", 
-                      "Simple_names", "Integers", "L_paren", "R_paren", 
-                      "Lt_op", "Gt_op", "Leq_op", "Geq_op", "Equ_op", "SPACE", 
+                      "EMPTY_COMMENT", "COMMENT", "Simple_name", "Simple_names", 
+                      "Integers", "L_paren", "R_paren", "Lt_op", "Gt_op", 
+                      "Leq_op", "Geq_op", "Equ_op", "SPACE", "INLINE_COMMENT", 
                       "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
                       "LINE_COMMENT", "Param_name", "Equ_op_SM", "SPACE_SM", 
                       "RETURN_SM", "End_SM", "Hydrophilic", "Hydrophobic", 
@@ -417,20 +417,20 @@ class SchrodingerMRParser ( Parser ):
     Float=69
     FloatRange=70
     Slash_quote_string=71
-    SMCLN_COMMENT=72
-    EMPTY_COMMENT=73
-    COMMENT=74
-    Simple_name=75
-    Simple_names=76
-    Integers=77
-    L_paren=78
-    R_paren=79
-    Lt_op=80
-    Gt_op=81
-    Leq_op=82
-    Geq_op=83
-    Equ_op=84
-    SPACE=85
+    EMPTY_COMMENT=72
+    COMMENT=73
+    Simple_name=74
+    Simple_names=75
+    Integers=76
+    L_paren=77
+    R_paren=78
+    Lt_op=79
+    Gt_op=80
+    Leq_op=81
+    Geq_op=82
+    Equ_op=83
+    SPACE=84
+    INLINE_COMMENT=85
     ENCLOSE_COMMENT=86
     CSTYLE_COMMENT=87
     SECTION_COMMENT=88
@@ -583,7 +583,7 @@ class SchrodingerMRParser ( Parser ):
             self.state = 82
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 983102) != 0) or _la==78:
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 983102) != 0) or _la==77:
                 self.state = 80
                 self._errHandler.sync(self)
                 la_ = self._interp.adaptivePredict(self._input,0,self._ctx)
@@ -1022,7 +1022,7 @@ class SchrodingerMRParser ( Parser ):
                 self.state = 117
                 self.match(SchrodingerMRParser.Fc)
                 pass
-            elif token in [78]:
+            elif token in [77]:
                 self.enterOuterAlt(localctx, 3)
                 self.state = 119 
                 self._errHandler.sync(self)
@@ -1033,7 +1033,7 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 121 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==78):
+                    if not (_la==77):
                         break
 
                 pass
@@ -1269,7 +1269,7 @@ class SchrodingerMRParser ( Parser ):
                 self.state = 148
                 self.match(SchrodingerMRParser.Fc)
                 pass
-            elif token in [78]:
+            elif token in [77]:
                 self.enterOuterAlt(localctx, 3)
                 self.state = 150 
                 self._errHandler.sync(self)
@@ -1280,7 +1280,7 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 152 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==78):
+                    if not (_la==77):
                         break
 
                 pass
@@ -1515,7 +1515,7 @@ class SchrodingerMRParser ( Parser ):
                 self.state = 180
                 self.match(SchrodingerMRParser.Fc)
                 pass
-            elif token in [78]:
+            elif token in [77]:
                 self.enterOuterAlt(localctx, 3)
                 self.state = 182 
                 self._errHandler.sync(self)
@@ -1526,7 +1526,7 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 184 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==78):
+                    if not (_la==77):
                         break
 
                 pass
@@ -3068,7 +3068,7 @@ class SchrodingerMRParser ( Parser ):
             self.state = 582
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [78]:
+            if token in [77]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 352
                 self.match(SchrodingerMRParser.L_paren)
@@ -3089,7 +3089,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 357
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3102,7 +3102,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 359
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3124,7 +3124,7 @@ class SchrodingerMRParser ( Parser ):
                 self.state = 376
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [77]:
+                if token in [76]:
                     self.state = 366
                     self.match(SchrodingerMRParser.Integers)
                     pass
@@ -3183,10 +3183,10 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 385
                     self.match(SchrodingerMRParser.Integer)
                     pass
-                elif token in [80, 81, 82, 83, 84]:
+                elif token in [79, 80, 81, 82, 83]:
                     self.state = 386
                     _la = self._input.LA(1)
-                    if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                    if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3213,10 +3213,10 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 392
                     self.match(SchrodingerMRParser.Integer)
                     pass
-                elif token in [80, 81, 82, 83, 84]:
+                elif token in [79, 80, 81, 82, 83]:
                     self.state = 393
                     _la = self._input.LA(1)
-                    if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                    if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3240,7 +3240,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 398
                 _la = self._input.LA(1)
-                if not(((((_la - 67)) & ~0x3f) == 0 and ((1 << (_la - 67)) & 769) != 0)):
+                if not(((((_la - 67)) & ~0x3f) == 0 and ((1 << (_la - 67)) & 385) != 0)):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3253,7 +3253,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 400
                     _la = self._input.LA(1)
-                    if not(((((_la - 67)) & ~0x3f) == 0 and ((1 << (_la - 67)) & 769) != 0)):
+                    if not(((((_la - 67)) & ~0x3f) == 0 and ((1 << (_la - 67)) & 385) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3275,7 +3275,7 @@ class SchrodingerMRParser ( Parser ):
                 self.state = 421
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [67, 68, 80, 81, 82, 83, 84]:
+                if token in [67, 68, 79, 80, 81, 82, 83]:
                     self.state = 411
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
@@ -3287,10 +3287,10 @@ class SchrodingerMRParser ( Parser ):
                         self.state = 408
                         self.match(SchrodingerMRParser.Integer)
                         pass
-                    elif token in [80, 81, 82, 83, 84]:
+                    elif token in [79, 80, 81, 82, 83]:
                         self.state = 409
                         _la = self._input.LA(1)
-                        if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                        if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                             self._errHandler.recoverInline(self)
                         else:
                             self._errHandler.reportMatch(self)
@@ -3302,10 +3302,10 @@ class SchrodingerMRParser ( Parser ):
                         raise NoViableAltException(self)
 
                     pass
-                elif token in [75, 76]:
+                elif token in [74, 75]:
                     self.state = 413
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3318,7 +3318,7 @@ class SchrodingerMRParser ( Parser ):
                         self.match(SchrodingerMRParser.Comma)
                         self.state = 415
                         _la = self._input.LA(1)
-                        if not(_la==75 or _la==76):
+                        if not(_la==74 or _la==75):
                             self._errHandler.recoverInline(self)
                         else:
                             self._errHandler.reportMatch(self)
@@ -3339,7 +3339,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 424
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3352,7 +3352,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 426
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3369,7 +3369,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 433
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3382,7 +3382,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 435
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3439,7 +3439,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 452
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3452,7 +3452,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 454
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3469,7 +3469,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 461
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3482,7 +3482,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 463
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3597,7 +3597,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 506
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3610,7 +3610,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 508
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3627,7 +3627,7 @@ class SchrodingerMRParser ( Parser ):
 
                 self.state = 515
                 _la = self._input.LA(1)
-                if not(_la==75 or _la==76):
+                if not(_la==74 or _la==75):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -3640,7 +3640,7 @@ class SchrodingerMRParser ( Parser ):
                     self.match(SchrodingerMRParser.Comma)
                     self.state = 517
                     _la = self._input.LA(1)
-                    if not(_la==75 or _la==76):
+                    if not(_la==74 or _la==75):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3665,10 +3665,10 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 525
                     self.match(SchrodingerMRParser.Integer)
                     pass
-                elif token in [80, 81, 82, 83, 84]:
+                elif token in [79, 80, 81, 82, 83]:
                     self.state = 526
                     _la = self._input.LA(1)
-                    if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                    if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3695,10 +3695,10 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 532
                     self.match(SchrodingerMRParser.Integer)
                     pass
-                elif token in [80, 81, 82, 83, 84]:
+                elif token in [79, 80, 81, 82, 83]:
                     self.state = 533
                     _la = self._input.LA(1)
-                    if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                    if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3725,10 +3725,10 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 539
                     self.match(SchrodingerMRParser.Float)
                     pass
-                elif token in [80, 81, 82, 83, 84]:
+                elif token in [79, 80, 81, 82, 83]:
                     self.state = 540
                     _la = self._input.LA(1)
-                    if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                    if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3755,10 +3755,10 @@ class SchrodingerMRParser ( Parser ):
                     self.state = 546
                     self.match(SchrodingerMRParser.Integer)
                     pass
-                elif token in [80, 81, 82, 83, 84]:
+                elif token in [79, 80, 81, 82, 83]:
                     self.state = 547
                     _la = self._input.LA(1)
-                    if not(((((_la - 80)) & ~0x3f) == 0 and ((1 << (_la - 80)) & 31) != 0)):
+                    if not(((((_la - 79)) & ~0x3f) == 0 and ((1 << (_la - 79)) & 31) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
@@ -3874,7 +3874,7 @@ class SchrodingerMRParser ( Parser ):
                 self.state = 580
                 self.factor()
                 pass
-            elif token in [75]:
+            elif token in [74]:
                 self.enterOuterAlt(localctx, 43)
                 self.state = 581
                 self.match(SchrodingerMRParser.Simple_name)

@@ -10,13 +10,13 @@ else:
 
 def serializedATN():
     return [
-        4,1,12,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,
+        4,1,11,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,
         0,12,0,12,1,0,5,0,16,8,0,10,0,12,0,19,9,0,1,0,1,0,1,1,1,1,1,1,3,
-        1,26,8,1,1,1,3,1,29,8,1,1,2,1,2,1,2,0,0,3,0,2,4,0,3,1,0,5,7,1,1,
-        9,9,2,0,1,2,7,7,34,0,7,1,0,0,0,2,22,1,0,0,0,4,30,1,0,0,0,6,8,5,9,
+        1,26,8,1,1,1,3,1,29,8,1,1,2,1,2,1,2,0,0,3,0,2,4,0,3,1,0,3,5,1,1,
+        7,7,2,0,1,2,5,5,34,0,7,1,0,0,0,2,22,1,0,0,0,4,30,1,0,0,0,6,8,5,7,
         0,0,7,6,1,0,0,0,7,8,1,0,0,0,8,10,1,0,0,0,9,11,3,2,1,0,10,9,1,0,0,
         0,11,12,1,0,0,0,12,10,1,0,0,0,12,13,1,0,0,0,13,17,1,0,0,0,14,16,
-        5,9,0,0,15,14,1,0,0,0,16,19,1,0,0,0,17,15,1,0,0,0,17,18,1,0,0,0,
+        5,7,0,0,15,14,1,0,0,0,16,19,1,0,0,0,17,15,1,0,0,0,17,18,1,0,0,0,
         18,20,1,0,0,0,19,17,1,0,0,0,20,21,5,0,0,1,21,1,1,0,0,0,22,23,7,0,
         0,0,23,25,3,4,2,0,24,26,5,1,0,0,25,24,1,0,0,0,25,26,1,0,0,0,26,28,
         1,0,0,0,27,29,7,1,0,0,28,27,1,0,0,0,28,29,1,0,0,0,29,3,1,0,0,0,30,
@@ -35,10 +35,10 @@ class PpmCSParser ( Parser ):
 
     literalNames = [  ]
 
-    symbolicNames = [ "<INVALID>", "Integer", "Float", "SHARP_COMMENT", 
-                      "EXCLM_COMMENT", "Atom_selection_2d_ex", "Atom_selection_3d_ex", 
-                      "Simple_name", "SPACE", "RETURN", "CSTYLE_COMMENT", 
-                      "SECTION_COMMENT", "LINE_COMMENT" ]
+    symbolicNames = [ "<INVALID>", "Integer", "Float", "Atom_selection_2d_ex", 
+                      "Atom_selection_3d_ex", "Simple_name", "SPACE", "RETURN", 
+                      "INLINE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT" ]
 
     RULE_ppm_cs = 0
     RULE_ppm_list = 1
@@ -49,16 +49,15 @@ class PpmCSParser ( Parser ):
     EOF = Token.EOF
     Integer=1
     Float=2
-    SHARP_COMMENT=3
-    EXCLM_COMMENT=4
-    Atom_selection_2d_ex=5
-    Atom_selection_3d_ex=6
-    Simple_name=7
-    SPACE=8
-    RETURN=9
-    CSTYLE_COMMENT=10
-    SECTION_COMMENT=11
-    LINE_COMMENT=12
+    Atom_selection_2d_ex=3
+    Atom_selection_3d_ex=4
+    Simple_name=5
+    SPACE=6
+    RETURN=7
+    INLINE_COMMENT=8
+    CSTYLE_COMMENT=9
+    SECTION_COMMENT=10
+    LINE_COMMENT=11
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -116,7 +115,7 @@ class PpmCSParser ( Parser ):
             self.state = 7
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==9:
+            if _la==7:
                 self.state = 6
                 self.match(PpmCSParser.RETURN)
 
@@ -130,13 +129,13 @@ class PpmCSParser ( Parser ):
                 self.state = 12 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 224) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 56) != 0)):
                     break
 
             self.state = 17
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==9:
+            while _la==7:
                 self.state = 14
                 self.match(PpmCSParser.RETURN)
                 self.state = 19
@@ -206,7 +205,7 @@ class PpmCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 22
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 224) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 56) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -227,7 +226,7 @@ class PpmCSParser ( Parser ):
             if la_ == 1:
                 self.state = 27
                 _la = self._input.LA(1)
-                if not(_la==-1 or _la==9):
+                if not(_la==-1 or _la==7):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -282,7 +281,7 @@ class PpmCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 30
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 134) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 38) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

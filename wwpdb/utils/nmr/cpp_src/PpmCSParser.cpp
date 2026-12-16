@@ -57,18 +57,18 @@ void ppmcsparserParserInitialize() {
     std::vector<std::string>{
     },
     std::vector<std::string>{
-      "", "Integer", "Float", "SHARP_COMMENT", "EXCLM_COMMENT", "Atom_selection_2d_ex", 
-      "Atom_selection_3d_ex", "Simple_name", "SPACE", "RETURN", "CSTYLE_COMMENT", 
+      "", "Integer", "Float", "Atom_selection_2d_ex", "Atom_selection_3d_ex", 
+      "Simple_name", "SPACE", "RETURN", "INLINE_COMMENT", "CSTYLE_COMMENT", 
       "SECTION_COMMENT", "LINE_COMMENT"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,12,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,0,12,
+  	4,1,11,33,2,0,7,0,2,1,7,1,2,2,7,2,1,0,3,0,8,8,0,1,0,4,0,11,8,0,11,0,12,
   	0,12,1,0,5,0,16,8,0,10,0,12,0,19,9,0,1,0,1,0,1,1,1,1,1,1,3,1,26,8,1,1,
-  	1,3,1,29,8,1,1,2,1,2,1,2,0,0,3,0,2,4,0,3,1,0,5,7,1,1,9,9,2,0,1,2,7,7,
-  	34,0,7,1,0,0,0,2,22,1,0,0,0,4,30,1,0,0,0,6,8,5,9,0,0,7,6,1,0,0,0,7,8,
+  	1,3,1,29,8,1,1,2,1,2,1,2,0,0,3,0,2,4,0,3,1,0,3,5,1,1,7,7,2,0,1,2,5,5,
+  	34,0,7,1,0,0,0,2,22,1,0,0,0,4,30,1,0,0,0,6,8,5,7,0,0,7,6,1,0,0,0,7,8,
   	1,0,0,0,8,10,1,0,0,0,9,11,3,2,1,0,10,9,1,0,0,0,11,12,1,0,0,0,12,10,1,
-  	0,0,0,12,13,1,0,0,0,13,17,1,0,0,0,14,16,5,9,0,0,15,14,1,0,0,0,16,19,1,
+  	0,0,0,12,13,1,0,0,0,13,17,1,0,0,0,14,16,5,7,0,0,15,14,1,0,0,0,16,19,1,
   	0,0,0,17,15,1,0,0,0,17,18,1,0,0,0,18,20,1,0,0,0,19,17,1,0,0,0,20,21,5,
   	0,0,1,21,1,1,0,0,0,22,23,7,0,0,0,23,25,3,4,2,0,24,26,5,1,0,0,25,24,1,
   	0,0,0,25,26,1,0,0,0,26,28,1,0,0,0,27,29,7,1,0,0,28,27,1,0,0,0,28,29,1,
@@ -192,7 +192,7 @@ PpmCSParser::Ppm_csContext* PpmCSParser::ppm_cs() {
       _errHandler->sync(this);
       _la = _input->LA(1);
     } while ((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 224) != 0));
+      ((1ULL << _la) & 56) != 0));
     setState(17);
     _errHandler->sync(this);
     _la = _input->LA(1);
@@ -280,7 +280,7 @@ PpmCSParser::Ppm_listContext* PpmCSParser::ppm_list() {
     setState(22);
     _la = _input->LA(1);
     if (!((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 224) != 0))) {
+      ((1ULL << _la) & 56) != 0))) {
     _errHandler->recoverInline(this);
     }
     else {
@@ -378,7 +378,7 @@ PpmCSParser::NumberContext* PpmCSParser::number() {
     setState(30);
     _la = _input->LA(1);
     if (!((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 134) != 0))) {
+      ((1ULL << _la) & 38) != 0))) {
     _errHandler->recoverInline(this);
     }
     else {

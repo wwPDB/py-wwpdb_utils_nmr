@@ -86,9 +86,9 @@ def serializedATN():
         78,80,82,84,86,88,90,92,94,96,98,100,0,19,1,1,177,177,1,0,16,17,
         1,0,18,20,4,0,28,28,30,30,46,46,49,49,2,0,85,85,88,89,1,0,90,91,
         3,0,24,24,95,98,101,101,1,0,18,19,2,0,9,9,109,109,1,0,111,112,4,
-        0,9,9,11,11,109,109,114,114,2,0,111,112,115,115,2,0,144,144,152,
-        152,2,0,22,22,127,127,3,0,126,126,128,128,130,130,2,0,144,145,163,
-        163,1,0,144,145,1,0,150,151,1,0,170,172,1005,0,120,1,0,0,0,2,125,
+        0,9,9,11,11,109,109,114,114,2,0,111,112,115,115,2,0,144,144,151,
+        151,2,0,22,22,127,127,3,0,126,126,128,128,130,130,2,0,144,145,162,
+        162,1,0,144,145,1,0,149,150,1,0,170,172,1005,0,120,1,0,0,0,2,125,
         1,0,0,0,4,134,1,0,0,0,6,143,1,0,0,0,8,152,1,0,0,0,10,163,1,0,0,0,
         12,171,1,0,0,0,14,179,1,0,0,0,16,187,1,0,0,0,18,195,1,0,0,0,20,203,
         1,0,0,0,22,213,1,0,0,0,24,220,1,0,0,0,26,227,1,0,0,0,28,239,1,0,
@@ -110,7 +110,7 @@ def serializedATN():
         0,0,0,118,112,1,0,0,0,118,113,1,0,0,0,118,114,1,0,0,0,118,115,1,
         0,0,0,118,116,1,0,0,0,118,117,1,0,0,0,119,122,1,0,0,0,120,118,1,
         0,0,0,120,121,1,0,0,0,121,123,1,0,0,0,122,120,1,0,0,0,123,124,5,
-        0,0,1,124,1,1,0,0,0,125,129,5,149,0,0,126,128,5,175,0,0,127,126,
+        0,0,1,124,1,1,0,0,0,125,129,5,148,0,0,126,128,5,175,0,0,127,126,
         1,0,0,0,128,131,1,0,0,0,129,127,1,0,0,0,129,130,1,0,0,0,130,132,
         1,0,0,0,131,129,1,0,0,0,132,133,7,0,0,0,133,3,1,0,0,0,134,138,5,
         55,0,0,135,137,3,32,16,0,136,135,1,0,0,0,137,140,1,0,0,0,138,136,
@@ -201,15 +201,15 @@ def serializedATN():
         1,0,0,0,394,41,1,0,0,0,395,396,3,84,42,0,396,397,3,84,42,0,397,398,
         3,84,42,0,398,399,3,84,42,0,399,434,1,0,0,0,400,401,5,22,0,0,401,
         402,5,144,0,0,402,403,5,144,0,0,403,404,5,144,0,0,404,434,5,144,
-        0,0,405,406,5,144,0,0,406,407,5,150,0,0,407,408,5,144,0,0,408,409,
-        5,150,0,0,409,410,5,144,0,0,410,411,5,150,0,0,411,412,5,144,0,0,
-        412,434,5,150,0,0,413,415,5,150,0,0,414,413,1,0,0,0,414,415,1,0,
-        0,0,415,416,1,0,0,0,416,417,5,144,0,0,417,419,5,150,0,0,418,420,
-        5,150,0,0,419,418,1,0,0,0,419,420,1,0,0,0,420,421,1,0,0,0,421,422,
-        5,144,0,0,422,424,5,150,0,0,423,425,5,150,0,0,424,423,1,0,0,0,424,
-        425,1,0,0,0,425,426,1,0,0,0,426,427,5,144,0,0,427,429,5,150,0,0,
-        428,430,5,150,0,0,429,428,1,0,0,0,429,430,1,0,0,0,430,431,1,0,0,
-        0,431,432,5,144,0,0,432,434,5,150,0,0,433,395,1,0,0,0,433,400,1,
+        0,0,405,406,5,144,0,0,406,407,5,149,0,0,407,408,5,144,0,0,408,409,
+        5,149,0,0,409,410,5,144,0,0,410,411,5,149,0,0,411,412,5,144,0,0,
+        412,434,5,149,0,0,413,415,5,149,0,0,414,413,1,0,0,0,414,415,1,0,
+        0,0,415,416,1,0,0,0,416,417,5,144,0,0,417,419,5,149,0,0,418,420,
+        5,149,0,0,419,418,1,0,0,0,419,420,1,0,0,0,420,421,1,0,0,0,421,422,
+        5,144,0,0,422,424,5,149,0,0,423,425,5,149,0,0,424,423,1,0,0,0,424,
+        425,1,0,0,0,425,426,1,0,0,0,426,427,5,144,0,0,427,429,5,149,0,0,
+        428,430,5,149,0,0,429,428,1,0,0,0,429,430,1,0,0,0,430,431,1,0,0,
+        0,431,432,5,144,0,0,432,434,5,149,0,0,433,395,1,0,0,0,433,400,1,
         0,0,0,433,405,1,0,0,0,433,414,1,0,0,0,434,43,1,0,0,0,435,437,5,5,
         0,0,436,435,1,0,0,0,436,437,1,0,0,0,437,441,1,0,0,0,438,440,3,46,
         23,0,439,438,1,0,0,0,440,443,1,0,0,0,441,439,1,0,0,0,441,442,1,0,
@@ -262,7 +262,7 @@ def serializedATN():
         0,0,0,587,590,1,0,0,0,588,589,5,48,0,0,589,591,5,144,0,0,590,588,
         1,0,0,0,590,591,1,0,0,0,591,594,1,0,0,0,592,593,5,51,0,0,593,595,
         3,92,46,0,594,592,1,0,0,0,594,595,1,0,0,0,595,65,1,0,0,0,596,599,
-        5,52,0,0,597,598,5,53,0,0,598,600,5,150,0,0,599,597,1,0,0,0,599,
+        5,52,0,0,597,598,5,53,0,0,598,600,5,149,0,0,599,597,1,0,0,0,599,
         600,1,0,0,0,600,603,1,0,0,0,601,603,5,54,0,0,602,596,1,0,0,0,602,
         601,1,0,0,0,603,67,1,0,0,0,604,615,5,56,0,0,605,606,7,4,0,0,606,
         615,3,92,46,0,607,608,7,5,0,0,608,615,5,144,0,0,609,615,5,92,0,0,
@@ -295,19 +295,19 @@ def serializedATN():
         1,0,0,0,682,87,1,0,0,0,683,681,1,0,0,0,684,689,3,90,45,0,685,686,
         5,118,0,0,686,688,3,90,45,0,687,685,1,0,0,0,688,691,1,0,0,0,689,
         687,1,0,0,0,689,690,1,0,0,0,690,89,1,0,0,0,691,689,1,0,0,0,692,693,
-        6,45,-1,0,693,694,5,153,0,0,694,695,3,86,43,0,695,696,5,154,0,0,
+        6,45,-1,0,693,694,5,152,0,0,694,695,3,86,43,0,695,696,5,153,0,0,
         696,800,1,0,0,0,697,800,5,142,0,0,698,699,5,133,0,0,699,700,3,98,
         49,0,700,701,7,12,0,0,701,702,3,98,49,0,702,800,1,0,0,0,703,705,
         5,134,0,0,704,706,5,178,0,0,705,704,1,0,0,0,705,706,1,0,0,0,706,
         707,1,0,0,0,707,708,5,179,0,0,708,709,5,180,0,0,709,800,3,94,47,
         0,710,711,5,122,0,0,711,800,3,90,45,18,712,713,5,124,0,0,713,800,
         3,90,45,17,714,715,5,123,0,0,715,800,3,90,45,16,716,724,5,131,0,
-        0,717,725,5,151,0,0,718,721,5,150,0,0,719,720,5,155,0,0,720,722,
-        5,150,0,0,721,719,1,0,0,0,721,722,1,0,0,0,722,725,1,0,0,0,723,725,
-        5,163,0,0,724,717,1,0,0,0,724,718,1,0,0,0,724,723,1,0,0,0,725,800,
-        1,0,0,0,726,734,5,132,0,0,727,735,5,151,0,0,728,731,5,150,0,0,729,
-        730,5,155,0,0,730,732,5,150,0,0,731,729,1,0,0,0,731,732,1,0,0,0,
-        732,735,1,0,0,0,733,735,5,163,0,0,734,727,1,0,0,0,734,728,1,0,0,
+        0,717,725,5,150,0,0,718,721,5,149,0,0,719,720,5,154,0,0,720,722,
+        5,149,0,0,721,719,1,0,0,0,721,722,1,0,0,0,722,725,1,0,0,0,723,725,
+        5,162,0,0,724,717,1,0,0,0,724,718,1,0,0,0,724,723,1,0,0,0,725,800,
+        1,0,0,0,726,734,5,132,0,0,727,735,5,150,0,0,728,731,5,149,0,0,729,
+        730,5,154,0,0,730,732,5,149,0,0,731,729,1,0,0,0,731,732,1,0,0,0,
+        732,735,1,0,0,0,733,735,5,162,0,0,734,727,1,0,0,0,734,728,1,0,0,
         0,734,733,1,0,0,0,735,800,1,0,0,0,736,800,5,136,0,0,737,800,5,137,
         0,0,738,800,5,138,0,0,739,800,5,143,0,0,740,741,5,119,0,0,741,800,
         3,90,45,9,742,743,5,135,0,0,743,744,3,94,47,0,744,745,3,94,47,0,
@@ -315,30 +315,30 @@ def serializedATN():
         0,0,748,749,1,0,0,0,749,751,1,0,0,0,750,752,5,24,0,0,751,750,1,0,
         0,0,751,752,1,0,0,0,752,800,1,0,0,0,753,800,5,139,0,0,754,800,5,
         140,0,0,755,756,5,141,0,0,756,800,5,144,0,0,757,766,7,13,0,0,758,
-        767,5,152,0,0,759,762,5,144,0,0,760,761,5,155,0,0,761,763,5,144,
-        0,0,762,760,1,0,0,0,762,763,1,0,0,0,763,767,1,0,0,0,764,767,5,163,
+        767,5,151,0,0,759,762,5,144,0,0,760,761,5,154,0,0,761,763,5,144,
+        0,0,762,760,1,0,0,0,762,763,1,0,0,0,763,767,1,0,0,0,764,767,5,162,
         0,0,765,767,5,146,0,0,766,758,1,0,0,0,766,759,1,0,0,0,766,764,1,
         0,0,0,766,765,1,0,0,0,767,800,1,0,0,0,768,777,5,129,0,0,769,778,
-        5,151,0,0,770,773,5,150,0,0,771,772,5,155,0,0,772,774,5,150,0,0,
-        773,771,1,0,0,0,773,774,1,0,0,0,774,778,1,0,0,0,775,778,5,163,0,
+        5,150,0,0,770,773,5,149,0,0,771,772,5,154,0,0,772,774,5,149,0,0,
+        773,771,1,0,0,0,773,774,1,0,0,0,774,778,1,0,0,0,775,778,5,162,0,
         0,776,778,5,146,0,0,777,769,1,0,0,0,777,770,1,0,0,0,777,775,1,0,
         0,0,777,776,1,0,0,0,778,800,1,0,0,0,779,793,5,125,0,0,780,794,5,
-        151,0,0,781,784,5,150,0,0,782,783,5,155,0,0,783,785,5,150,0,0,784,
+        150,0,0,781,784,5,149,0,0,782,783,5,154,0,0,783,785,5,149,0,0,784,
         782,1,0,0,0,784,785,1,0,0,0,785,794,1,0,0,0,786,789,5,146,0,0,787,
-        788,5,155,0,0,788,790,5,146,0,0,789,787,1,0,0,0,789,790,1,0,0,0,
-        790,794,1,0,0,0,791,794,5,163,0,0,792,794,5,144,0,0,793,780,1,0,
+        788,5,154,0,0,788,790,5,146,0,0,789,787,1,0,0,0,789,790,1,0,0,0,
+        790,794,1,0,0,0,791,794,5,162,0,0,792,794,5,144,0,0,793,780,1,0,
         0,0,793,781,1,0,0,0,793,786,1,0,0,0,793,791,1,0,0,0,793,792,1,0,
         0,0,794,800,1,0,0,0,795,796,7,14,0,0,796,797,5,144,0,0,797,798,5,
-        155,0,0,798,800,5,144,0,0,799,692,1,0,0,0,799,697,1,0,0,0,799,698,
+        154,0,0,798,800,5,144,0,0,799,692,1,0,0,0,799,697,1,0,0,0,799,698,
         1,0,0,0,799,703,1,0,0,0,799,710,1,0,0,0,799,712,1,0,0,0,799,714,
         1,0,0,0,799,716,1,0,0,0,799,726,1,0,0,0,799,736,1,0,0,0,799,737,
         1,0,0,0,799,738,1,0,0,0,799,739,1,0,0,0,799,740,1,0,0,0,799,742,
         1,0,0,0,799,753,1,0,0,0,799,754,1,0,0,0,799,755,1,0,0,0,799,757,
         1,0,0,0,799,768,1,0,0,0,799,779,1,0,0,0,799,795,1,0,0,0,800,817,
         1,0,0,0,801,802,10,22,0,0,802,803,5,120,0,0,803,816,3,94,47,0,804,
-        805,10,21,0,0,805,813,5,121,0,0,806,814,5,152,0,0,807,810,5,144,
-        0,0,808,809,5,155,0,0,809,811,5,144,0,0,810,808,1,0,0,0,810,811,
-        1,0,0,0,811,814,1,0,0,0,812,814,5,163,0,0,813,806,1,0,0,0,813,807,
+        805,10,21,0,0,805,813,5,121,0,0,806,814,5,151,0,0,807,810,5,144,
+        0,0,808,809,5,154,0,0,809,811,5,144,0,0,810,808,1,0,0,0,810,811,
+        1,0,0,0,811,814,1,0,0,0,812,814,5,162,0,0,813,806,1,0,0,0,813,807,
         1,0,0,0,813,812,1,0,0,0,814,816,1,0,0,0,815,801,1,0,0,0,815,804,
         1,0,0,0,816,819,1,0,0,0,817,815,1,0,0,0,817,818,1,0,0,0,818,91,1,
         0,0,0,819,817,1,0,0,0,820,821,7,15,0,0,821,93,1,0,0,0,822,823,7,
@@ -395,8 +395,8 @@ class CharmmMRParser ( Parser ):
                      "'LONE'", "<INVALID>", "'USER'", "<INVALID>", "<INVALID>", 
                      "'ALL'", "'NONE'", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "<INVALID>", "'('", "')'", "':'", "'.EQ.'", 
-                     "'.LT.'", "'.GT.'", "'.LE.'", "'.GE.'", "'.NE.'", "'.AE.'", 
+                     "<INVALID>", "'('", "')'", "':'", "'.EQ.'", "'.LT.'", 
+                     "'.GT.'", "'.LE.'", "'.GE.'", "'.NE.'", "'.AE.'", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "'='", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
@@ -428,10 +428,10 @@ class CharmmMRParser ( Parser ):
                       "Chemical", "Atom", "Property", "Point", "Initial", 
                       "Lone", "Hydrogen", "User", "Previous", "Recall", 
                       "All", "NONE", "Integer", "Real", "Double_quote_string", 
-                      "SMCLN_COMMENT", "EMPTY_COMMENT", "COMMENT", "Simple_name", 
-                      "Simple_names", "Integers", "L_paren", "R_paren", 
-                      "Colon", "Equ_op", "Lt_op", "Gt_op", "Leq_op", "Geq_op", 
-                      "Neq_op", "Aeq_op", "Symbol_name", "SPACE", "CONTINUE", 
+                      "EMPTY_COMMENT", "COMMENT", "Simple_name", "Simple_names", 
+                      "Integers", "L_paren", "R_paren", "Colon", "Equ_op", 
+                      "Lt_op", "Gt_op", "Leq_op", "Geq_op", "Neq_op", "Aeq_op", 
+                      "Symbol_name", "SPACE", "CONTINUE", "INLINE_COMMENT", 
                       "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
                       "Equ_op_VE", "Integer_VE", "Real_VE", "Simple_name_VE", 
                       "SPACE_VE", "RETURN_VE", "Any_name", "SPACE_CM", "RETURN_CM", 
@@ -654,25 +654,25 @@ class CharmmMRParser ( Parser ):
     Integer=144
     Real=145
     Double_quote_string=146
-    SMCLN_COMMENT=147
-    EMPTY_COMMENT=148
-    COMMENT=149
-    Simple_name=150
-    Simple_names=151
-    Integers=152
-    L_paren=153
-    R_paren=154
-    Colon=155
-    Equ_op=156
-    Lt_op=157
-    Gt_op=158
-    Leq_op=159
-    Geq_op=160
-    Neq_op=161
-    Aeq_op=162
-    Symbol_name=163
-    SPACE=164
-    CONTINUE=165
+    EMPTY_COMMENT=147
+    COMMENT=148
+    Simple_name=149
+    Simple_names=150
+    Integers=151
+    L_paren=152
+    R_paren=153
+    Colon=154
+    Equ_op=155
+    Lt_op=156
+    Gt_op=157
+    Leq_op=158
+    Geq_op=159
+    Neq_op=160
+    Aeq_op=161
+    Symbol_name=162
+    SPACE=163
+    CONTINUE=164
+    INLINE_COMMENT=165
     ENCLOSE_COMMENT=166
     SECTION_COMMENT=167
     LINE_COMMENT=168
@@ -845,7 +845,7 @@ class CharmmMRParser ( Parser ):
             self.state = 120
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 180152781187842058) != 0) or ((((_la - 87)) & ~0x3f) == 0 and ((1 << (_la - 87)) & 4611686018496594049) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 180152781187842058) != 0) or ((((_la - 87)) & ~0x3f) == 0 and ((1 << (_la - 87)) & 2305843009282900097) != 0):
                 self.state = 118
                 self._errHandler.sync(self)
                 la_ = self._interp.adaptivePredict(self._input,0,self._ctx)
@@ -1062,7 +1062,7 @@ class CharmmMRParser ( Parser ):
             self.state = 138
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while ((((_la - 56)) & ~0x3f) == 0 and ((1 << (_la - 56)) & 1707229181) != 0) or _la==149:
+            while ((((_la - 56)) & ~0x3f) == 0 and ((1 << (_la - 56)) & 1707229181) != 0) or _la==148:
                 self.state = 135
                 self.noe_statement()
                 self.state = 140
@@ -1126,7 +1126,7 @@ class CharmmMRParser ( Parser ):
             self.state = 147
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while ((((_la - 56)) & ~0x3f) == 0 and ((1 << (_la - 56)) & 1707343869) != 0) or _la==149:
+            while ((((_la - 56)) & ~0x3f) == 0 and ((1 << (_la - 56)) & 1707343869) != 0) or _la==148:
                 self.state = 144
                 self.pnoe_statement()
                 self.state = 149
@@ -1199,7 +1199,7 @@ class CharmmMRParser ( Parser ):
                 self.state = 157
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                while (((_la) & ~0x3f) == 0 and ((1 << _la) & 63701504) != 0) or ((((_la - 116)) & ~0x3f) == 0 and ((1 << (_la - 116)) & 17448304641) != 0):
+                while (((_la) & ~0x3f) == 0 and ((1 << _la) & 63701504) != 0) or ((((_la - 116)) & ~0x3f) == 0 and ((1 << (_la - 116)) & 8858370049) != 0):
                     self.state = 154
                     self.dihedral_statement()
                     self.state = 159
@@ -1589,7 +1589,7 @@ class CharmmMRParser ( Parser ):
             self.state = 211
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [-1, 1, 3, 43, 45, 52, 54, 55, 57, 87, 94, 108, 113, 116, 149]:
+            if token in [-1, 1, 3, 43, 45, 52, 54, 55, 57, 87, 94, 108, 113, 116, 148]:
                 self.state = 207
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
@@ -1789,7 +1789,7 @@ class CharmmMRParser ( Parser ):
             self.state = 237
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [-1, 1, 3, 7, 9, 10, 16, 17, 18, 19, 43, 55, 57, 87, 94, 103, 104, 106, 107, 108, 113, 116, 149]:
+            if token in [-1, 1, 3, 7, 9, 10, 16, 17, 18, 19, 43, 55, 57, 87, 94, 103, 104, 106, 107, 108, 113, 116, 148]:
                 self.state = 232
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
@@ -2065,7 +2065,7 @@ class CharmmMRParser ( Parser ):
             self.state = 309
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [149]:
+            if token in [148]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 253
                 self.comment()
@@ -2443,7 +2443,7 @@ class CharmmMRParser ( Parser ):
             self.state = 377
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [149]:
+            if token in [148]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 315
                 self.comment()
@@ -2760,7 +2760,7 @@ class CharmmMRParser ( Parser ):
             self.state = 393
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [22, 116, 144, 150]:
+            if token in [22, 116, 144, 149]:
                 self.enterOuterAlt(localctx, 1)
                 self.state = 382
                 self.dihedral_assign()
@@ -2918,7 +2918,7 @@ class CharmmMRParser ( Parser ):
                 self.state = 414
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==150:
+                if _la==149:
                     self.state = 413
                     self.match(CharmmMRParser.Simple_name)
 
@@ -2930,7 +2930,7 @@ class CharmmMRParser ( Parser ):
                 self.state = 419
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==150:
+                if _la==149:
                     self.state = 418
                     self.match(CharmmMRParser.Simple_name)
 
@@ -2942,7 +2942,7 @@ class CharmmMRParser ( Parser ):
                 self.state = 424
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==150:
+                if _la==149:
                     self.state = 423
                     self.match(CharmmMRParser.Simple_name)
 
@@ -2954,7 +2954,7 @@ class CharmmMRParser ( Parser ):
                 self.state = 429
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==150:
+                if _la==149:
                     self.state = 428
                     self.match(CharmmMRParser.Simple_name)
 
@@ -3978,7 +3978,7 @@ class CharmmMRParser ( Parser ):
             self.state = 582
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [-1, 1, 3, 18, 43, 45, 47, 48, 51, 52, 54, 55, 57, 87, 94, 108, 113, 116, 149]:
+            if token in [-1, 1, 3, 18, 43, 45, 47, 48, 51, 52, 54, 55, 57, 87, 94, 108, 113, 116, 148]:
                 self.state = 578
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
@@ -5264,7 +5264,7 @@ class CharmmMRParser ( Parser ):
             self.state = 799
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [153]:
+            if token in [152]:
                 self.state = 693
                 self.match(CharmmMRParser.L_paren)
                 self.state = 694
@@ -5283,7 +5283,7 @@ class CharmmMRParser ( Parser ):
                 self.simple_name_f()
                 self.state = 700
                 _la = self._input.LA(1)
-                if not(_la==144 or _la==152):
+                if not(_la==144 or _la==151):
                     self._errHandler.recoverInline(self)
                 else:
                     self._errHandler.reportMatch(self)
@@ -5333,11 +5333,11 @@ class CharmmMRParser ( Parser ):
                 self.state = 724
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [151]:
+                if token in [150]:
                     self.state = 717
                     self.match(CharmmMRParser.Simple_names)
                     pass
-                elif token in [150]:
+                elif token in [149]:
                     self.state = 718
                     self.match(CharmmMRParser.Simple_name)
                     self.state = 721
@@ -5351,7 +5351,7 @@ class CharmmMRParser ( Parser ):
 
 
                     pass
-                elif token in [163]:
+                elif token in [162]:
                     self.state = 723
                     self.match(CharmmMRParser.Symbol_name)
                     pass
@@ -5365,11 +5365,11 @@ class CharmmMRParser ( Parser ):
                 self.state = 734
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [151]:
+                if token in [150]:
                     self.state = 727
                     self.match(CharmmMRParser.Simple_names)
                     pass
-                elif token in [150]:
+                elif token in [149]:
                     self.state = 728
                     self.match(CharmmMRParser.Simple_name)
                     self.state = 731
@@ -5383,7 +5383,7 @@ class CharmmMRParser ( Parser ):
 
 
                     pass
-                elif token in [163]:
+                elif token in [162]:
                     self.state = 733
                     self.match(CharmmMRParser.Symbol_name)
                     pass
@@ -5466,7 +5466,7 @@ class CharmmMRParser ( Parser ):
                 self.state = 766
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [152]:
+                if token in [151]:
                     self.state = 758
                     self.match(CharmmMRParser.Integers)
                     pass
@@ -5484,7 +5484,7 @@ class CharmmMRParser ( Parser ):
 
 
                     pass
-                elif token in [163]:
+                elif token in [162]:
                     self.state = 764
                     self.match(CharmmMRParser.Symbol_name)
                     pass
@@ -5502,11 +5502,11 @@ class CharmmMRParser ( Parser ):
                 self.state = 777
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [151]:
+                if token in [150]:
                     self.state = 769
                     self.match(CharmmMRParser.Simple_names)
                     pass
-                elif token in [150]:
+                elif token in [149]:
                     self.state = 770
                     self.match(CharmmMRParser.Simple_name)
                     self.state = 773
@@ -5520,7 +5520,7 @@ class CharmmMRParser ( Parser ):
 
 
                     pass
-                elif token in [163]:
+                elif token in [162]:
                     self.state = 775
                     self.match(CharmmMRParser.Symbol_name)
                     pass
@@ -5538,11 +5538,11 @@ class CharmmMRParser ( Parser ):
                 self.state = 793
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [151]:
+                if token in [150]:
                     self.state = 780
                     self.match(CharmmMRParser.Simple_names)
                     pass
-                elif token in [150]:
+                elif token in [149]:
                     self.state = 781
                     self.match(CharmmMRParser.Simple_name)
                     self.state = 784
@@ -5570,7 +5570,7 @@ class CharmmMRParser ( Parser ):
 
 
                     pass
-                elif token in [163]:
+                elif token in [162]:
                     self.state = 791
                     self.match(CharmmMRParser.Symbol_name)
                     pass
@@ -5637,7 +5637,7 @@ class CharmmMRParser ( Parser ):
                         self.state = 813
                         self._errHandler.sync(self)
                         token = self._input.LA(1)
-                        if token in [152]:
+                        if token in [151]:
                             self.state = 806
                             self.match(CharmmMRParser.Integers)
                             pass
@@ -5655,7 +5655,7 @@ class CharmmMRParser ( Parser ):
 
 
                             pass
-                        elif token in [163]:
+                        elif token in [162]:
                             self.state = 812
                             self.match(CharmmMRParser.Symbol_name)
                             pass
@@ -5717,7 +5717,7 @@ class CharmmMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 820
             _la = self._input.LA(1)
-            if not(((((_la - 144)) & ~0x3f) == 0 and ((1 << (_la - 144)) & 524291) != 0)):
+            if not(((((_la - 144)) & ~0x3f) == 0 and ((1 << (_la - 144)) & 262147) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -5820,7 +5820,7 @@ class CharmmMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 824
             _la = self._input.LA(1)
-            if not(((((_la - 144)) & ~0x3f) == 0 and ((1 << (_la - 144)) & 524291) != 0)):
+            if not(((((_la - 144)) & ~0x3f) == 0 and ((1 << (_la - 144)) & 262147) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -5870,7 +5870,7 @@ class CharmmMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 826
             _la = self._input.LA(1)
-            if not(_la==150 or _la==151):
+            if not(_la==149 or _la==150):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

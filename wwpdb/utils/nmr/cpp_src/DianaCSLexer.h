@@ -12,9 +12,9 @@
 class  DianaCSLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, SMCLN_COMMENT = 3, COMMENT = 4, Shifts = 5, 
-    Simple_name = 6, SPACE = 7, ENCLOSE_COMMENT = 8, SECTION_COMMENT = 9, 
-    LINE_COMMENT = 10, Any_name = 11, SPACE_CM = 12, RETURN_CM = 13
+    Integer = 1, Float = 2, COMMENT = 3, Shifts = 4, Simple_name = 5, SPACE = 6, 
+    INLINE_COMMENT = 7, ENCLOSE_COMMENT = 8, SECTION_COMMENT = 9, LINE_COMMENT = 10, 
+    Any_name = 11, SPACE_CM = 12, RETURN_CM = 13
   };
 
   enum {

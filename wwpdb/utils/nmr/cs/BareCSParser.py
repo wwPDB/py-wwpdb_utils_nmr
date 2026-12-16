@@ -10,19 +10,19 @@ else:
 
 def serializedATN():
     return [
-        4,1,16,49,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
+        4,1,15,49,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
         0,14,8,0,1,0,1,0,5,0,18,8,0,10,0,12,0,21,9,0,1,0,1,0,1,1,1,1,4,1,
         27,8,1,11,1,12,1,28,1,2,4,2,32,8,2,11,2,12,2,33,1,2,1,2,1,3,4,3,
         39,8,3,11,3,12,3,40,1,3,1,3,1,4,1,4,1,5,1,5,1,5,0,0,6,0,2,4,6,8,
-        10,0,3,1,1,13,13,2,0,1,2,8,11,1,0,7,9,48,0,13,1,0,0,0,2,24,1,0,0,
-        0,4,31,1,0,0,0,6,38,1,0,0,0,8,44,1,0,0,0,10,46,1,0,0,0,12,14,5,13,
+        10,0,3,1,1,11,11,2,0,1,2,6,9,1,0,5,7,48,0,13,1,0,0,0,2,24,1,0,0,
+        0,4,31,1,0,0,0,6,38,1,0,0,0,8,44,1,0,0,0,10,46,1,0,0,0,12,14,5,11,
         0,0,13,12,1,0,0,0,13,14,1,0,0,0,14,19,1,0,0,0,15,18,3,2,1,0,16,18,
-        5,13,0,0,17,15,1,0,0,0,17,16,1,0,0,0,18,21,1,0,0,0,19,17,1,0,0,0,
+        5,11,0,0,17,15,1,0,0,0,17,16,1,0,0,0,18,21,1,0,0,0,19,17,1,0,0,0,
         19,20,1,0,0,0,20,22,1,0,0,0,21,19,1,0,0,0,22,23,5,0,0,1,23,1,1,0,
         0,0,24,26,3,4,2,0,25,27,3,6,3,0,26,25,1,0,0,0,27,28,1,0,0,0,28,26,
         1,0,0,0,28,29,1,0,0,0,29,3,1,0,0,0,30,32,3,10,5,0,31,30,1,0,0,0,
         32,33,1,0,0,0,33,31,1,0,0,0,33,34,1,0,0,0,34,35,1,0,0,0,35,36,5,
-        13,0,0,36,5,1,0,0,0,37,39,3,8,4,0,38,37,1,0,0,0,39,40,1,0,0,0,40,
+        11,0,0,36,5,1,0,0,0,37,39,3,8,4,0,38,37,1,0,0,0,39,40,1,0,0,0,40,
         38,1,0,0,0,40,41,1,0,0,0,41,42,1,0,0,0,42,43,7,0,0,0,43,7,1,0,0,
         0,44,45,7,1,0,0,45,9,1,0,0,0,46,47,7,2,0,0,47,11,1,0,0,0,6,13,17,
         19,28,33,40
@@ -41,10 +41,10 @@ class BareCSParser ( Parser ):
     literalNames = [  ]
 
     symbolicNames = [ "<INVALID>", "Integer", "Float", "EMPTY_COMMENT", 
-                      "SHARP_COMMENT", "EXCLM_COMMENT", "SMCLN_COMMENT", 
-                      "Number_of_name", "Simple_name", "Double_quote_string", 
-                      "Double_quote_integer", "Double_quote_float", "SPACE", 
-                      "RETURN", "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
+                      "SHARP_COMMENT", "Number_of_name", "Simple_name", 
+                      "Double_quote_string", "Double_quote_integer", "Double_quote_float", 
+                      "SPACE", "RETURN", "INLINE_COMMENT", "CSTYLE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_bare_cs = 0
     RULE_cs_row_format = 1
@@ -61,18 +61,17 @@ class BareCSParser ( Parser ):
     Float=2
     EMPTY_COMMENT=3
     SHARP_COMMENT=4
-    EXCLM_COMMENT=5
-    SMCLN_COMMENT=6
-    Number_of_name=7
-    Simple_name=8
-    Double_quote_string=9
-    Double_quote_integer=10
-    Double_quote_float=11
-    SPACE=12
-    RETURN=13
-    CSTYLE_COMMENT=14
-    SECTION_COMMENT=15
-    LINE_COMMENT=16
+    Number_of_name=5
+    Simple_name=6
+    Double_quote_string=7
+    Double_quote_integer=8
+    Double_quote_float=9
+    SPACE=10
+    RETURN=11
+    INLINE_COMMENT=12
+    CSTYLE_COMMENT=13
+    SECTION_COMMENT=14
+    LINE_COMMENT=15
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -138,15 +137,15 @@ class BareCSParser ( Parser ):
             self.state = 19
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 9088) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2272) != 0):
                 self.state = 17
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [7, 8, 9]:
+                if token in [5, 6, 7]:
                     self.state = 15
                     self.cs_row_format()
                     pass
-                elif token in [13]:
+                elif token in [11]:
                     self.state = 16
                     self.match(BareCSParser.RETURN)
                     pass
@@ -278,7 +277,7 @@ class BareCSParser ( Parser ):
                 self.state = 33 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 896) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 224) != 0)):
                     break
 
             self.state = 35
@@ -342,12 +341,12 @@ class BareCSParser ( Parser ):
                 self.state = 40 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 3846) != 0)):
+                if not ((((_la) & ~0x3f) == 0 and ((1 << _la) & 966) != 0)):
                     break
 
             self.state = 42
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==13):
+            if not(_la==-1 or _la==11):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -409,7 +408,7 @@ class BareCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 44
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 3846) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 966) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -462,7 +461,7 @@ class BareCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 46
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 896) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 224) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

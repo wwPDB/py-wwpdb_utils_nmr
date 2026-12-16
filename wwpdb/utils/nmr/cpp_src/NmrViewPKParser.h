@@ -12,14 +12,13 @@
 class  NmrViewPKParser : public antlr4::Parser {
 public:
   enum {
-    Label = 1, Integer = 2, Float = 3, Real = 4, SHARP_COMMENT = 5, EXCLM_COMMENT = 6, 
-    SMCLN_COMMENT = 7, Simple_name = 8, SPACE = 9, RETURN = 10, L_brace = 11, 
-    SECTION_COMMENT = 12, LINE_COMMENT = 13, Dataset = 14, Sw = 15, Sf = 16, 
-    Condition = 17, L_name = 18, P_name = 19, W_name = 20, B_name = 21, 
-    E_name = 22, J_name = 23, U_name = 24, Vol = 25, Int = 26, Stat = 27, 
-    Comment = 28, Flag0 = 29, Simple_name_LA = 30, Float_LA = 31, SPACE_LA = 32, 
-    SINGLE_NL_LA = 33, ENCLOSE_DATA_LA = 34, Any_name = 35, SPACE_CM = 36, 
-    R_brace = 37
+    Label = 1, Integer = 2, Float = 3, Real = 4, Simple_name = 5, SPACE = 6, 
+    RETURN = 7, L_brace = 8, INLINE_COMMENT = 9, SECTION_COMMENT = 10, LINE_COMMENT = 11, 
+    Dataset = 12, Sw = 13, Sf = 14, Condition = 15, L_name = 16, P_name = 17, 
+    W_name = 18, B_name = 19, E_name = 20, J_name = 21, U_name = 22, Vol = 23, 
+    Int = 24, Stat = 25, Comment = 26, Flag0 = 27, Simple_name_LA = 28, 
+    Float_LA = 29, SPACE_LA = 30, SINGLE_NL_LA = 31, ENCLOSE_DATA_LA = 32, 
+    Any_name = 33, SPACE_CM = 34, R_brace = 35
   };
 
   enum {

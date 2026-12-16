@@ -24,8 +24,6 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL?) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 Shifts:			'SHIFTS';
@@ -44,13 +42,16 @@ fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 
 SPACE:			[ \t\r\n]+ -> skip;
 
-fragment COMMENT_START_CHAR:	'\\' | '&' | '/' | '=';
+fragment INLINE_COMMENT_MARK:	';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'? |
+				'COORDS' | 'QCONVR' | 'COUNT' | 'JNRL' | 'NOEUPP' | 'NOELOW' | 'HBUPP' | 'HBLOW' | 'SSUPP' | 'SSLOW' | 'JCOUPL' | 'ANGLE' | 'STEREO' | 'MASTER' | 'END';
 
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	(('#' | '!')? COMMENT_START_CHAR+ |
-			 'REMARK' 'S'? | 'COORDS' | 'QCONVR' | 'COUNT' | 'JNRL' | 'NOEUPP' | 'NOELOW' | 'HBUPP' | 'HBLOW' | 'SSUPP' | 'SSLOW' | 'JCOUPL' | 'ANGLE' | 'STEREO' | 'MASTER' | 'END') ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		(('#' | '!')? COMMENT_START_CHAR+ |
-			 'REMARK' 'S'? | 'COORDS' | 'QCONVR' | 'COUNT' | 'JNRL' | 'NOEUPP' | 'NOELOW' | 'HBUPP' | 'HBLOW' | 'SSUPP' | 'SSLOW' | 'JCOUPL' | 'ANGLE' | 'STEREO' | 'MASTER' | 'END') ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;
 

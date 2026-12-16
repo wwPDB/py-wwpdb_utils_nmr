@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,20,133,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,21,133,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         1,0,1,0,1,0,1,0,5,0,33,8,0,10,0,12,0,36,9,0,1,0,1,0,1,1,1,1,5,1,
         42,8,1,10,1,12,1,45,9,1,1,1,1,1,1,2,4,2,50,8,2,11,2,12,2,51,1,3,
@@ -20,7 +20,7 @@ def serializedATN():
         1,7,1,7,1,8,1,8,1,8,1,9,1,9,1,10,1,10,1,11,1,11,1,12,3,12,110,8,
         12,1,12,3,12,113,8,12,1,12,1,12,5,12,117,8,12,10,12,12,12,120,9,
         12,1,12,1,12,1,13,1,13,5,13,126,8,13,10,13,12,13,129,9,13,1,13,1,
-        13,1,13,0,0,14,0,2,4,6,8,10,12,14,16,18,20,22,24,26,0,5,1,1,20,20,
+        13,1,13,0,0,14,0,2,4,6,8,10,12,14,16,18,20,22,24,26,0,5,1,1,21,21,
         2,0,1,1,5,5,2,0,5,5,12,12,2,0,1,2,12,13,1,0,1,2,140,0,34,1,0,0,0,
         2,39,1,0,0,0,4,49,1,0,0,0,6,53,1,0,0,0,8,83,1,0,0,0,10,85,1,0,0,
         0,12,94,1,0,0,0,14,96,1,0,0,0,16,99,1,0,0,0,18,102,1,0,0,0,20,104,
@@ -28,7 +28,7 @@ def serializedATN():
         0,29,33,3,4,2,0,30,33,3,24,12,0,31,33,3,26,13,0,32,28,1,0,0,0,32,
         29,1,0,0,0,32,30,1,0,0,0,32,31,1,0,0,0,33,36,1,0,0,0,34,32,1,0,0,
         0,34,35,1,0,0,0,35,37,1,0,0,0,36,34,1,0,0,0,37,38,5,0,0,1,38,1,1,
-        0,0,0,39,43,5,3,0,0,40,42,5,18,0,0,41,40,1,0,0,0,42,45,1,0,0,0,43,
+        0,0,0,39,43,5,3,0,0,40,42,5,19,0,0,41,40,1,0,0,0,42,45,1,0,0,0,43,
         41,1,0,0,0,43,44,1,0,0,0,44,46,1,0,0,0,45,43,1,0,0,0,46,47,7,0,0,
         0,47,3,1,0,0,0,48,50,3,6,3,0,49,48,1,0,0,0,50,51,1,0,0,0,51,49,1,
         0,0,0,51,52,1,0,0,0,52,5,1,0,0,0,53,54,3,8,4,0,54,55,3,10,5,0,55,
@@ -49,9 +49,9 @@ def serializedATN():
         1,0,0,0,106,107,7,4,0,0,107,23,1,0,0,0,108,110,5,8,0,0,109,108,1,
         0,0,0,109,110,1,0,0,0,110,112,1,0,0,0,111,113,5,9,0,0,112,111,1,
         0,0,0,112,113,1,0,0,0,113,114,1,0,0,0,114,118,5,10,0,0,115,117,5,
-        18,0,0,116,115,1,0,0,0,117,120,1,0,0,0,118,116,1,0,0,0,118,119,1,
+        19,0,0,116,115,1,0,0,0,117,120,1,0,0,0,118,116,1,0,0,0,118,119,1,
         0,0,0,119,121,1,0,0,0,120,118,1,0,0,0,121,122,7,0,0,0,122,25,1,0,
-        0,0,123,127,5,11,0,0,124,126,5,18,0,0,125,124,1,0,0,0,126,129,1,
+        0,0,123,127,5,11,0,0,124,126,5,19,0,0,125,124,1,0,0,0,126,129,1,
         0,0,0,127,125,1,0,0,0,127,128,1,0,0,0,128,130,1,0,0,0,129,127,1,
         0,0,0,130,131,7,0,0,0,131,27,1,0,0,0,15,32,34,43,51,59,63,70,73,
         76,83,94,109,112,118,127
@@ -74,8 +74,8 @@ class BarePDBParser ( Parser ):
     symbolicNames = [ "<INVALID>", "Integer", "Float", "COMMENT", "Hetatm_decimal", 
                       "Integer_concat_alt", "Float_concat_2", "Float_concat_3", 
                       "Atom", "Hetatm", "Ter", "End", "Simple_name", "Null_value", 
-                      "SPACE", "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
-                      "Any_name", "SPACE_CM", "RETURN_CM" ]
+                      "SPACE", "INLINE_COMMENT", "ENCLOSE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT", "Any_name", "SPACE_CM", "RETURN_CM" ]
 
     RULE_bare_pdb = 0
     RULE_comment = 1
@@ -111,12 +111,13 @@ class BarePDBParser ( Parser ):
     Simple_name=12
     Null_value=13
     SPACE=14
-    ENCLOSE_COMMENT=15
-    SECTION_COMMENT=16
-    LINE_COMMENT=17
-    Any_name=18
-    SPACE_CM=19
-    RETURN_CM=20
+    INLINE_COMMENT=15
+    ENCLOSE_COMMENT=16
+    SECTION_COMMENT=17
+    LINE_COMMENT=18
+    Any_name=19
+    SPACE_CM=20
+    RETURN_CM=21
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -277,7 +278,7 @@ class BarePDBParser ( Parser ):
             self.state = 43
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==18:
+            while _la==19:
                 self.state = 40
                 self.match(BarePDBParser.Any_name)
                 self.state = 45
@@ -286,7 +287,7 @@ class BarePDBParser ( Parser ):
 
             self.state = 46
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==20):
+            if not(_la==-1 or _la==21):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1024,7 +1025,7 @@ class BarePDBParser ( Parser ):
             self.state = 118
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==18:
+            while _la==19:
                 self.state = 115
                 self.match(BarePDBParser.Any_name)
                 self.state = 120
@@ -1033,7 +1034,7 @@ class BarePDBParser ( Parser ):
 
             self.state = 121
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==20):
+            if not(_la==-1 or _la==21):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1095,7 +1096,7 @@ class BarePDBParser ( Parser ):
             self.state = 127
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==18:
+            while _la==19:
                 self.state = 124
                 self.match(BarePDBParser.Any_name)
                 self.state = 129
@@ -1104,7 +1105,7 @@ class BarePDBParser ( Parser ):
 
             self.state = 130
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==20):
+            if not(_la==-1 or _la==21):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

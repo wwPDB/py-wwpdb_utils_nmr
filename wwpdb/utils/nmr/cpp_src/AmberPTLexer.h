@@ -30,12 +30,12 @@ public:
     POLARIZABILITY = 55, RADII = 56, RADIUS_SET = 57, RESIDUE_LABEL = 58, 
     RESIDUE_POINTER = 59, SCEE_SCALE_FACTOR = 60, SCNB_SCALE_FACTOR = 61, 
     SCREEN = 62, SOLTY = 63, SOLVENT_POINTERS = 64, TITLE = 65, TREE_CHAIN_CLASSIFICATION = 66, 
-    SHARP_COMMENT = 67, EXCLM_COMMENT = 68, SMCLN_COMMENT = 69, FORMAT = 70, 
-    SPACE = 71, LINE_COMMENT = 72, VERSION_STAMP = 73, DATE = 74, Equ_op = 75, 
-    Version = 76, Date_time = 77, SPACE_VS = 78, FLAG_VS = 79, Fortran_format_A = 80, 
-    Fortran_format_I = 81, Fortran_format_E = 82, Simple_name = 83, SPACE_AA = 84, 
-    FLAG_AA = 85, Integer = 86, SPACE_IA = 87, FLAG_IA = 88, Real = 89, 
-    SPACE_EA = 90, FLAG_EA = 91
+    FORMAT = 67, SPACE = 68, INLINE_COMMENT = 69, SECTION_COMMENT = 70, 
+    LINE_COMMENT = 71, VERSION_STAMP = 72, DATE = 73, Equ_op = 74, Version = 75, 
+    Date_time = 76, SPACE_VS = 77, FLAG_VS = 78, Fortran_format_A = 79, 
+    Fortran_format_I = 80, Fortran_format_E = 81, Simple_name = 82, SPACE_AA = 83, 
+    FLAG_AA = 84, Integer = 85, SPACE_IA = 86, FLAG_IA = 87, Real = 88, 
+    SPACE_EA = 89, FLAG_EA = 90
   };
 
   enum {

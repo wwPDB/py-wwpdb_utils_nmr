@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,41,131,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,39,131,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,1,0,1,0,1,0,1,0,5,0,23,8,0,10,0,12,0,26,9,0,1,
         0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,4,1,36,8,1,11,1,12,1,37,1,1,1,1,1,
         1,1,1,1,1,1,1,5,1,46,8,1,10,1,12,1,49,9,1,1,1,1,1,1,1,1,1,3,1,55,
@@ -25,32 +25,32 @@ def serializedATN():
         23,3,4,2,0,20,23,3,8,4,0,21,23,3,12,6,0,22,18,1,0,0,0,22,19,1,0,
         0,0,22,20,1,0,0,0,22,21,1,0,0,0,23,26,1,0,0,0,24,22,1,0,0,0,24,25,
         1,0,0,0,25,27,1,0,0,0,26,24,1,0,0,0,27,28,5,0,0,1,28,1,1,0,0,0,29,
-        54,5,1,0,0,30,31,5,16,0,0,31,32,5,21,0,0,32,55,5,24,0,0,33,35,5,
-        17,0,0,34,36,5,26,0,0,35,34,1,0,0,0,36,37,1,0,0,0,37,35,1,0,0,0,
-        37,38,1,0,0,0,38,39,1,0,0,0,39,55,5,28,0,0,40,41,5,18,0,0,41,42,
-        5,22,0,0,42,55,5,24,0,0,43,47,5,19,0,0,44,46,5,22,0,0,45,44,1,0,
+        54,5,1,0,0,30,31,5,14,0,0,31,32,5,19,0,0,32,55,5,22,0,0,33,35,5,
+        15,0,0,34,36,5,24,0,0,35,34,1,0,0,0,36,37,1,0,0,0,37,35,1,0,0,0,
+        37,38,1,0,0,0,38,39,1,0,0,0,39,55,5,26,0,0,40,41,5,16,0,0,41,42,
+        5,20,0,0,42,55,5,22,0,0,43,47,5,17,0,0,44,46,5,20,0,0,45,44,1,0,
         0,0,46,49,1,0,0,0,47,45,1,0,0,0,47,48,1,0,0,0,48,50,1,0,0,0,49,47,
-        1,0,0,0,50,55,5,24,0,0,51,52,5,20,0,0,52,53,5,21,0,0,53,55,5,24,
+        1,0,0,0,50,55,5,22,0,0,51,52,5,18,0,0,52,53,5,19,0,0,53,55,5,22,
         0,0,54,30,1,0,0,0,54,33,1,0,0,0,54,40,1,0,0,0,54,43,1,0,0,0,54,51,
-        1,0,0,0,55,3,1,0,0,0,56,57,5,2,0,0,57,58,5,31,0,0,58,59,5,32,0,0,
-        59,60,5,33,0,0,60,61,5,34,0,0,61,62,5,36,0,0,62,63,5,3,0,0,63,64,
-        5,38,0,0,64,65,5,38,0,0,65,66,5,38,0,0,66,67,5,38,0,0,67,69,5,40,
+        1,0,0,0,55,3,1,0,0,0,56,57,5,2,0,0,57,58,5,29,0,0,58,59,5,30,0,0,
+        59,60,5,31,0,0,60,61,5,32,0,0,61,62,5,34,0,0,62,63,5,3,0,0,63,64,
+        5,36,0,0,64,65,5,36,0,0,65,66,5,36,0,0,66,67,5,36,0,0,67,69,5,38,
         0,0,68,70,3,6,3,0,69,68,1,0,0,0,70,71,1,0,0,0,71,69,1,0,0,0,71,72,
-        1,0,0,0,72,5,1,0,0,0,73,74,5,4,0,0,74,75,5,10,0,0,75,76,5,10,0,0,
-        76,77,3,16,8,0,77,7,1,0,0,0,78,79,5,2,0,0,79,80,5,30,0,0,80,81,5,
-        31,0,0,81,82,5,32,0,0,82,83,5,33,0,0,83,84,5,34,0,0,84,85,5,36,0,
-        0,85,86,5,3,0,0,86,87,5,38,0,0,87,88,5,38,0,0,88,89,5,38,0,0,89,
-        90,5,38,0,0,90,91,5,38,0,0,91,93,5,40,0,0,92,94,3,10,5,0,93,92,1,
-        0,0,0,94,95,1,0,0,0,95,93,1,0,0,0,95,96,1,0,0,0,96,9,1,0,0,0,97,
-        98,5,10,0,0,98,99,5,4,0,0,99,100,5,10,0,0,100,101,5,10,0,0,101,102,
-        3,16,8,0,102,11,1,0,0,0,103,104,5,2,0,0,104,105,5,31,0,0,105,106,
-        5,32,0,0,106,107,5,33,0,0,107,108,5,30,0,0,108,109,5,34,0,0,109,
-        110,5,36,0,0,110,111,5,3,0,0,111,112,5,38,0,0,112,113,5,38,0,0,113,
-        114,5,38,0,0,114,115,5,38,0,0,115,116,5,38,0,0,116,118,5,40,0,0,
-        117,119,3,14,7,0,118,117,1,0,0,0,119,120,1,0,0,0,120,118,1,0,0,0,
-        120,121,1,0,0,0,121,13,1,0,0,0,122,123,5,4,0,0,123,124,5,10,0,0,
-        124,125,5,10,0,0,125,126,5,10,0,0,126,127,3,16,8,0,127,15,1,0,0,
-        0,128,129,7,0,0,0,129,17,1,0,0,0,8,22,24,37,47,54,71,95,120
+        1,0,0,0,72,5,1,0,0,0,73,74,5,4,0,0,74,75,5,7,0,0,75,76,5,7,0,0,76,
+        77,3,16,8,0,77,7,1,0,0,0,78,79,5,2,0,0,79,80,5,28,0,0,80,81,5,29,
+        0,0,81,82,5,30,0,0,82,83,5,31,0,0,83,84,5,32,0,0,84,85,5,34,0,0,
+        85,86,5,3,0,0,86,87,5,36,0,0,87,88,5,36,0,0,88,89,5,36,0,0,89,90,
+        5,36,0,0,90,91,5,36,0,0,91,93,5,38,0,0,92,94,3,10,5,0,93,92,1,0,
+        0,0,94,95,1,0,0,0,95,93,1,0,0,0,95,96,1,0,0,0,96,9,1,0,0,0,97,98,
+        5,7,0,0,98,99,5,4,0,0,99,100,5,7,0,0,100,101,5,7,0,0,101,102,3,16,
+        8,0,102,11,1,0,0,0,103,104,5,2,0,0,104,105,5,29,0,0,105,106,5,30,
+        0,0,106,107,5,31,0,0,107,108,5,28,0,0,108,109,5,32,0,0,109,110,5,
+        34,0,0,110,111,5,3,0,0,111,112,5,36,0,0,112,113,5,36,0,0,113,114,
+        5,36,0,0,114,115,5,36,0,0,115,116,5,36,0,0,116,118,5,38,0,0,117,
+        119,3,14,7,0,118,117,1,0,0,0,119,120,1,0,0,0,120,118,1,0,0,0,120,
+        121,1,0,0,0,121,13,1,0,0,0,122,123,5,4,0,0,123,124,5,7,0,0,124,125,
+        5,7,0,0,125,126,5,7,0,0,126,127,3,16,8,0,127,15,1,0,0,0,128,129,
+        7,0,0,0,129,17,1,0,0,0,8,22,24,37,47,54,71,95,120
     ]
 
 class NmrPipeCSParser ( Parser ):
@@ -66,24 +66,22 @@ class NmrPipeCSParser ( Parser ):
     literalNames = [ "<INVALID>", "'DATA'", "'VARS'", "'FORMAT'", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "<INVALID>", "<INVALID>", "'FIRST_RESID'", 
-                     "'SEQUENCE'", "'DB_NAME'", "'TAB_NAME'", "'TAB_ID'", 
+                     "<INVALID>", "'FIRST_RESID'", "'SEQUENCE'", "'DB_NAME'", 
+                     "'TAB_NAME'", "'TAB_ID'", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "'SEGNAME'", "'RESID'", "'RESNAME'", "'ATOMNAME'", 
-                     "'SHIFT'" ]
+                     "<INVALID>", "<INVALID>", "<INVALID>", "'SEGNAME'", 
+                     "'RESID'", "'RESNAME'", "'ATOMNAME'", "'SHIFT'" ]
 
     symbolicNames = [ "<INVALID>", "Data", "Vars", "Format", "Integer", 
-                      "Float", "Float_DecimalComma", "SHARP_COMMENT", "EXCLM_COMMENT", 
-                      "SMCLN_COMMENT", "Simple_name", "SPACE", "ENCLOSE_COMMENT", 
-                      "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
-                      "First_resid", "Sequence", "Db_name", "Tab_name", 
-                      "Tab_id", "Integer_DA", "Simple_name_DA", "SPACE_DA", 
-                      "RETURN_DA", "LINE_COMMENT_DA", "One_letter_code", 
-                      "SPACE_SQ", "RETURN_SQ", "LINE_COMMENT_SQ", "Segname", 
-                      "Resid", "Resname", "Atomname", "Shift", "SPACE_VA", 
-                      "RETURN_VA", "LINE_COMMENT_VA", "Format_code", "SPACE_FO", 
-                      "RETURN_FO", "LINE_COMMENT_FO" ]
+                      "Float", "Float_DecimalComma", "Simple_name", "SPACE", 
+                      "INLINE_COMMENT", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT", "First_resid", 
+                      "Sequence", "Db_name", "Tab_name", "Tab_id", "Integer_DA", 
+                      "Simple_name_DA", "SPACE_DA", "RETURN_DA", "LINE_COMMENT_DA", 
+                      "One_letter_code", "SPACE_SQ", "RETURN_SQ", "LINE_COMMENT_SQ", 
+                      "Segname", "Resid", "Resname", "Atomname", "Shift", 
+                      "SPACE_VA", "RETURN_VA", "LINE_COMMENT_VA", "Format_code", 
+                      "SPACE_FO", "RETURN_FO", "LINE_COMMENT_FO" ]
 
     RULE_nmrpipe_cs = 0
     RULE_sequence = 1
@@ -107,41 +105,39 @@ class NmrPipeCSParser ( Parser ):
     Integer=4
     Float=5
     Float_DecimalComma=6
-    SHARP_COMMENT=7
-    EXCLM_COMMENT=8
-    SMCLN_COMMENT=9
-    Simple_name=10
-    SPACE=11
-    ENCLOSE_COMMENT=12
-    CSTYLE_COMMENT=13
-    SECTION_COMMENT=14
-    LINE_COMMENT=15
-    First_resid=16
-    Sequence=17
-    Db_name=18
-    Tab_name=19
-    Tab_id=20
-    Integer_DA=21
-    Simple_name_DA=22
-    SPACE_DA=23
-    RETURN_DA=24
-    LINE_COMMENT_DA=25
-    One_letter_code=26
-    SPACE_SQ=27
-    RETURN_SQ=28
-    LINE_COMMENT_SQ=29
-    Segname=30
-    Resid=31
-    Resname=32
-    Atomname=33
-    Shift=34
-    SPACE_VA=35
-    RETURN_VA=36
-    LINE_COMMENT_VA=37
-    Format_code=38
-    SPACE_FO=39
-    RETURN_FO=40
-    LINE_COMMENT_FO=41
+    Simple_name=7
+    SPACE=8
+    INLINE_COMMENT=9
+    ENCLOSE_COMMENT=10
+    CSTYLE_COMMENT=11
+    SECTION_COMMENT=12
+    LINE_COMMENT=13
+    First_resid=14
+    Sequence=15
+    Db_name=16
+    Tab_name=17
+    Tab_id=18
+    Integer_DA=19
+    Simple_name_DA=20
+    SPACE_DA=21
+    RETURN_DA=22
+    LINE_COMMENT_DA=23
+    One_letter_code=24
+    SPACE_SQ=25
+    RETURN_SQ=26
+    LINE_COMMENT_SQ=27
+    Segname=28
+    Resid=29
+    Resname=30
+    Atomname=31
+    Shift=32
+    SPACE_VA=33
+    RETURN_VA=34
+    LINE_COMMENT_VA=35
+    Format_code=36
+    SPACE_FO=37
+    RETURN_FO=38
+    LINE_COMMENT_FO=39
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -326,7 +322,7 @@ class NmrPipeCSParser ( Parser ):
             self.state = 54
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [16]:
+            if token in [14]:
                 self.state = 30
                 self.match(NmrPipeCSParser.First_resid)
                 self.state = 31
@@ -334,7 +330,7 @@ class NmrPipeCSParser ( Parser ):
                 self.state = 32
                 self.match(NmrPipeCSParser.RETURN_DA)
                 pass
-            elif token in [17]:
+            elif token in [15]:
                 self.state = 33
                 self.match(NmrPipeCSParser.Sequence)
                 self.state = 35 
@@ -346,13 +342,13 @@ class NmrPipeCSParser ( Parser ):
                     self.state = 37 
                     self._errHandler.sync(self)
                     _la = self._input.LA(1)
-                    if not (_la==26):
+                    if not (_la==24):
                         break
 
                 self.state = 39
                 self.match(NmrPipeCSParser.RETURN_SQ)
                 pass
-            elif token in [18]:
+            elif token in [16]:
                 self.state = 40
                 self.match(NmrPipeCSParser.Db_name)
                 self.state = 41
@@ -360,13 +356,13 @@ class NmrPipeCSParser ( Parser ):
                 self.state = 42
                 self.match(NmrPipeCSParser.RETURN_DA)
                 pass
-            elif token in [19]:
+            elif token in [17]:
                 self.state = 43
                 self.match(NmrPipeCSParser.Tab_name)
                 self.state = 47
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                while _la==22:
+                while _la==20:
                     self.state = 44
                     self.match(NmrPipeCSParser.Simple_name_DA)
                     self.state = 49
@@ -376,7 +372,7 @@ class NmrPipeCSParser ( Parser ):
                 self.state = 50
                 self.match(NmrPipeCSParser.RETURN_DA)
                 pass
-            elif token in [20]:
+            elif token in [18]:
                 self.state = 51
                 self.match(NmrPipeCSParser.Tab_id)
                 self.state = 52
@@ -668,7 +664,7 @@ class NmrPipeCSParser ( Parser ):
                 self.state = 95 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==10):
+                if not (_la==7):
                     break
 
         except RecognitionException as re:

@@ -13,8 +13,9 @@ class  CharmmCRDLexer : public antlr4::Lexer {
 public:
   enum {
     Integer = 1, Float = 2, Double_quote_string = 3, COMMENT = 4, Ext = 5, 
-    Simple_name = 6, SPACE = 7, CONTINUE = 8, ENCLOSE_COMMENT = 9, SECTION_COMMENT = 10, 
-    LINE_COMMENT = 11, Any_name = 12, SPACE_CM = 13, RETURN_CM = 14
+    Simple_name = 6, SPACE = 7, CONTINUE = 8, INLINE_COMMENT = 9, ENCLOSE_COMMENT = 10, 
+    SECTION_COMMENT = 11, LINE_COMMENT = 12, Any_name = 13, SPACE_CM = 14, 
+    RETURN_CM = 15
   };
 
   enum {

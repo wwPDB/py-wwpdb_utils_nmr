@@ -170,6 +170,7 @@ class BaseCSParserListener():
                  '__preferLabelSeqCount',
                  'reasonsForReParsing',
                  'chemShifts',
+                 'mappedChemShifts',
                  'sfDict',
                  '__cachedDictForStarAtom',
                  'chainNumberDict',
@@ -349,6 +350,7 @@ class BaseCSParserListener():
         self.reasonsForReParsing = {}  # reset to prevent interference from the previous run
 
         self.chemShifts = 0
+        self.mappedChemShifts = 0
 
         self.sfDict = {}  # dictionary of pynmrstar saveframes
 
@@ -537,9 +539,10 @@ class BaseCSParserListener():
 
                     trimSequenceAlignment(self.seqAlign, self.chainAssign)
 
-                    if self.reasons is None and any(True for f in self.f
-                                                    if '[Atom not found]' in f or '[Sequence mismatch]' in f
-                                                    or '[Invalid atom nomenclature]' in f):
+                    if self.reasons is None\
+                       and ((self.chemShifts > 0 and self.mappedChemShifts == 0 and len(self.polySeqCsFailed) > 0)
+                            or any(True for f in self.f if '[Atom not found]' in f or '[Sequence mismatch]' in f
+                                   or '[Invalid atom nomenclature]' in f)):
 
                         seqIdRemap = []
 
@@ -1120,6 +1123,8 @@ class BaseCSParserListener():
 
         if len(self.atomSelectionSet) == 0:
             return
+
+        self.mappedChemShifts += 1
 
         if self.__debug:
             if not has_assignments:

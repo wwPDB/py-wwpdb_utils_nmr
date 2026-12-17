@@ -705,6 +705,31 @@ class BaseCSParserListener():
                                         except StopIteration:
                                             pass
 
+                            if len(seq_id_mapping) == 0:  # 1ihv
+                                for ref_seq_id, mid_code, test_seq_id in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
+                                    if test_seq_id is None:
+                                        continue
+                                    if mid_code == '|':
+                                        try:
+                                            seq_id_mapping[test_seq_id] =\
+                                                next(auth_seq_id for auth_seq_id, seq_id
+                                                     in zip(poly_seq_model[self.__seqIdName], poly_seq_model['seq_id'])
+                                                     if auth_seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            if offset is None:
+                                                offset = seq_id_mapping[test_seq_id] - test_seq_id
+                                        except StopIteration:
+                                            pass
+                                    elif mid_code == ' ' and test_seq_id in poly_seq_rst['seq_id']:
+                                        idx = poly_seq_rst['seq_id'].index(test_seq_id)
+                                        if poly_seq_rst['comp_id'][idx] == '.' and poly_seq_rst['auth_comp_id'][idx] not in EMPTY_VALUE:
+                                            try:
+                                                seq_id_mapping[test_seq_id] =\
+                                                    next(auth_seq_id for auth_seq_id, seq_id
+                                                         in zip(poly_seq_model[self.__seqIdName], poly_seq_model['seq_id'])
+                                                         if auth_seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            except StopIteration:
+                                                pass
+
                             if offset is not None and all(v - k == offset for k, v in seq_id_mapping.items()):
                                 test_seq_id_list = list(seq_id_mapping.keys())
                                 min_test_seq_id = min(test_seq_id_list)

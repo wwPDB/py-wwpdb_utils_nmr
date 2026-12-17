@@ -268,6 +268,11 @@ class CyanaMRReader:
 if __name__ == "__main__":
     reader = CyanaMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/1qjk/1qjk-corrected.mr',
+                 '../../tests-nmr/mock-data-remediation/1qjk/1qjk.cif')
+
+    reader = CyanaMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/1i5t/1i5t-corrected.mr',
                  '../../tests-nmr/mock-data-remediation/1i5t/1i5t.cif')
 

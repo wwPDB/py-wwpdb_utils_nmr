@@ -64,23 +64,22 @@ void biosymmrparserParserInitialize() {
     },
     std::vector<std::string>{
       "", "", "", "", "", "", "", "", "'+'", "'restraint'", "", "", "", 
-      "", "", "", "", "", "", "", "'create'", "'function'", "'target'", 
-      "'distance'", "'torsion'", "'quadratic'", "'flatBottomed'", "'relative'", 
-      "'trans'", "", "", "", "", "", "", "", "", "'and'"
+      "", "", "", "", "", "", "'create'", "'function'", "'target'", "'distance'", 
+      "'torsion'", "'quadratic'", "'flatBottomed'", "'relative'", "'trans'", 
+      "", "", "", "", "", "", "", "", "'and'"
     },
     std::vector<std::string>{
       "", "Integer", "Float", "Float_DecimalComma", "Real", "Chiral_code", 
       "Atom_selection", "Ordinal", "Or", "Restraint", "Mixing_times", "SPACE", 
-      "RETURN", "INLINE_COMMENT", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
-      "LINE_COMMENT", "Integer_II", "Float_II", "Create", "Function", "Target", 
-      "Distance", "Torsion", "Quadratic", "Flat_bottomed", "Relative", "Trans", 
-      "Simple_name_II", "Double_quote_string_II", "CONTINUE", "SPACE_II", 
-      "RETURN_II", "Real_MT", "Float_MT", "Integer_MT", "And_MR", "SPACE_MT", 
-      "RETURN_MT"
+      "RETURN", "INLINE_COMMENT", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "LINE_COMMENT", 
+      "Integer_II", "Float_II", "Create", "Function", "Target", "Distance", 
+      "Torsion", "Quadratic", "Flat_bottomed", "Relative", "Trans", "Simple_name_II", 
+      "Double_quote_string_II", "CONTINUE", "SPACE_II", "RETURN_II", "Real_MT", 
+      "Float_MT", "Integer_MT", "And_MR", "SPACE_MT", "RETURN_MT", "LINE_COMMEN_MT"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,39,356,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
+  	4,1,39,357,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
   	7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,2,14,7,
   	14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,7,20,2,21,7,
   	21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,2,27,7,27,2,28,7,
@@ -100,22 +99,22 @@ void biosymmrparserParserInitialize() {
   	12,1,13,4,13,241,8,13,11,13,12,13,242,1,14,3,14,246,8,14,1,14,1,14,1,
   	14,1,14,1,14,1,14,1,14,1,14,1,15,4,15,257,8,15,11,15,12,15,258,1,16,3,
   	16,262,8,16,1,16,1,16,1,16,1,16,1,17,4,17,269,8,17,11,17,12,17,270,1,
-  	18,3,18,274,8,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,1,19,1,19,4,19,285,
-  	8,19,11,19,12,19,286,1,19,1,19,1,20,1,20,1,21,1,21,1,22,1,22,1,22,1,22,
-  	1,23,1,23,1,24,1,24,1,24,3,24,304,8,24,1,25,1,25,1,25,1,25,1,25,1,25,
-  	1,25,1,25,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,27,1,27,
-  	1,27,1,27,1,27,1,27,1,27,1,27,1,27,3,27,333,8,27,1,27,3,27,336,8,27,1,
-  	27,1,27,1,28,1,28,1,28,1,28,1,28,3,28,345,8,28,1,28,1,28,1,28,1,29,1,
-  	29,1,30,1,30,1,31,1,31,1,31,0,0,32,0,2,4,6,8,10,12,14,16,18,20,22,24,
-  	26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,0,6,1,0,34,36,
-  	1,0,1,3,1,0,25,26,2,0,18,18,29,30,1,0,29,30,2,0,18,19,30,30,369,0,65,
-  	1,0,0,0,2,88,1,0,0,0,4,93,1,0,0,0,6,117,1,0,0,0,8,122,1,0,0,0,10,142,
+  	18,3,18,274,8,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,1,19,1,19,5,19,285,
+  	8,19,10,19,12,19,288,9,19,1,19,1,19,1,20,1,20,1,21,1,21,1,22,1,22,1,22,
+  	1,22,1,23,1,23,1,24,1,24,1,24,3,24,305,8,24,1,25,1,25,1,25,1,25,1,25,
+  	1,25,1,25,1,25,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,26,1,27,
+  	1,27,1,27,1,27,1,27,1,27,1,27,1,27,1,27,3,27,334,8,27,1,27,3,27,337,8,
+  	27,1,27,1,27,1,28,1,28,1,28,1,28,1,28,3,28,346,8,28,1,28,1,28,1,28,1,
+  	29,1,29,1,30,1,30,1,31,1,31,1,31,0,0,32,0,2,4,6,8,10,12,14,16,18,20,22,
+  	24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,0,6,1,0,33,
+  	35,1,0,1,3,1,0,24,25,2,0,17,17,28,29,1,0,28,29,2,0,17,18,29,29,370,0,
+  	65,1,0,0,0,2,88,1,0,0,0,4,93,1,0,0,0,6,117,1,0,0,0,8,122,1,0,0,0,10,142,
   	1,0,0,0,12,147,1,0,0,0,14,167,1,0,0,0,16,172,1,0,0,0,18,203,1,0,0,0,20,
   	208,1,0,0,0,22,224,1,0,0,0,24,229,1,0,0,0,26,240,1,0,0,0,28,245,1,0,0,
   	0,30,256,1,0,0,0,32,261,1,0,0,0,34,268,1,0,0,0,36,273,1,0,0,0,38,282,
-  	1,0,0,0,40,290,1,0,0,0,42,292,1,0,0,0,44,294,1,0,0,0,46,298,1,0,0,0,48,
-  	300,1,0,0,0,50,305,1,0,0,0,52,313,1,0,0,0,54,323,1,0,0,0,56,339,1,0,0,
-  	0,58,349,1,0,0,0,60,351,1,0,0,0,62,353,1,0,0,0,64,66,5,12,0,0,65,64,1,
+  	1,0,0,0,40,291,1,0,0,0,42,293,1,0,0,0,44,295,1,0,0,0,46,299,1,0,0,0,48,
+  	301,1,0,0,0,50,306,1,0,0,0,52,314,1,0,0,0,54,324,1,0,0,0,56,340,1,0,0,
+  	0,58,350,1,0,0,0,60,352,1,0,0,0,62,354,1,0,0,0,64,66,5,12,0,0,65,64,1,
   	0,0,0,65,66,1,0,0,0,66,82,1,0,0,0,67,81,3,2,1,0,68,81,3,6,3,0,69,81,3,
   	10,5,0,70,81,3,14,7,0,71,81,3,18,9,0,72,81,3,22,11,0,73,81,3,26,13,0,
   	74,81,3,30,15,0,75,81,3,34,17,0,76,81,3,38,19,0,77,81,3,42,21,0,78,81,
@@ -174,28 +173,28 @@ void biosymmrparserParserInitialize() {
   	3,36,18,0,268,267,1,0,0,0,269,270,1,0,0,0,270,268,1,0,0,0,270,271,1,0,
   	0,0,271,35,1,0,0,0,272,274,5,7,0,0,273,272,1,0,0,0,273,274,1,0,0,0,274,
   	275,1,0,0,0,275,276,5,6,0,0,276,277,5,6,0,0,277,278,5,6,0,0,278,279,5,
-  	6,0,0,279,280,5,6,0,0,280,281,5,12,0,0,281,37,1,0,0,0,282,284,5,10,0,
-  	0,283,285,7,0,0,0,284,283,1,0,0,0,285,286,1,0,0,0,286,284,1,0,0,0,286,
-  	287,1,0,0,0,287,288,1,0,0,0,288,289,5,39,0,0,289,39,1,0,0,0,290,291,7,
-  	1,0,0,291,41,1,0,0,0,292,293,3,44,22,0,293,43,1,0,0,0,294,295,3,50,25,
-  	0,295,296,3,54,27,0,296,297,3,56,28,0,297,45,1,0,0,0,298,299,3,48,24,
-  	0,299,47,1,0,0,0,300,301,3,52,26,0,301,303,3,54,27,0,302,304,3,56,28,
-  	0,303,302,1,0,0,0,303,304,1,0,0,0,304,49,1,0,0,0,305,306,5,9,0,0,306,
-  	307,5,20,0,0,307,308,3,58,29,0,308,309,5,23,0,0,309,310,3,60,30,0,310,
-  	311,3,60,30,0,311,312,5,33,0,0,312,51,1,0,0,0,313,314,5,9,0,0,314,315,
-  	5,20,0,0,315,316,3,58,29,0,316,317,5,24,0,0,317,318,3,60,30,0,318,319,
-  	3,60,30,0,319,320,3,60,30,0,320,321,3,60,30,0,321,322,5,33,0,0,322,53,
-  	1,0,0,0,323,324,5,9,0,0,324,325,5,21,0,0,325,332,3,58,29,0,326,327,7,
-  	2,0,0,327,328,3,62,31,0,328,329,3,62,31,0,329,333,1,0,0,0,330,331,5,28,
-  	0,0,331,333,3,62,31,0,332,326,1,0,0,0,332,330,1,0,0,0,333,335,1,0,0,0,
-  	334,336,3,62,31,0,335,334,1,0,0,0,335,336,1,0,0,0,336,337,1,0,0,0,337,
-  	338,5,33,0,0,338,55,1,0,0,0,339,340,5,9,0,0,340,341,5,22,0,0,341,344,
-  	3,58,29,0,342,345,3,62,31,0,343,345,5,27,0,0,344,342,1,0,0,0,344,343,
-  	1,0,0,0,345,346,1,0,0,0,346,347,3,62,31,0,347,348,5,33,0,0,348,57,1,0,
-  	0,0,349,350,7,3,0,0,350,59,1,0,0,0,351,352,7,4,0,0,352,61,1,0,0,0,353,
-  	354,7,5,0,0,354,63,1,0,0,0,35,65,80,82,90,93,104,113,119,122,138,144,
-  	147,154,163,169,172,188,193,198,205,208,219,226,229,242,245,258,261,270,
-  	273,286,303,332,335,344
+  	6,0,0,279,280,5,6,0,0,280,281,5,12,0,0,281,37,1,0,0,0,282,286,5,10,0,
+  	0,283,285,7,0,0,0,284,283,1,0,0,0,285,288,1,0,0,0,286,284,1,0,0,0,286,
+  	287,1,0,0,0,287,289,1,0,0,0,288,286,1,0,0,0,289,290,5,38,0,0,290,39,1,
+  	0,0,0,291,292,7,1,0,0,292,41,1,0,0,0,293,294,3,44,22,0,294,43,1,0,0,0,
+  	295,296,3,50,25,0,296,297,3,54,27,0,297,298,3,56,28,0,298,45,1,0,0,0,
+  	299,300,3,48,24,0,300,47,1,0,0,0,301,302,3,52,26,0,302,304,3,54,27,0,
+  	303,305,3,56,28,0,304,303,1,0,0,0,304,305,1,0,0,0,305,49,1,0,0,0,306,
+  	307,5,9,0,0,307,308,5,19,0,0,308,309,3,58,29,0,309,310,5,22,0,0,310,311,
+  	3,60,30,0,311,312,3,60,30,0,312,313,5,32,0,0,313,51,1,0,0,0,314,315,5,
+  	9,0,0,315,316,5,19,0,0,316,317,3,58,29,0,317,318,5,23,0,0,318,319,3,60,
+  	30,0,319,320,3,60,30,0,320,321,3,60,30,0,321,322,3,60,30,0,322,323,5,
+  	32,0,0,323,53,1,0,0,0,324,325,5,9,0,0,325,326,5,20,0,0,326,333,3,58,29,
+  	0,327,328,7,2,0,0,328,329,3,62,31,0,329,330,3,62,31,0,330,334,1,0,0,0,
+  	331,332,5,27,0,0,332,334,3,62,31,0,333,327,1,0,0,0,333,331,1,0,0,0,334,
+  	336,1,0,0,0,335,337,3,62,31,0,336,335,1,0,0,0,336,337,1,0,0,0,337,338,
+  	1,0,0,0,338,339,5,32,0,0,339,55,1,0,0,0,340,341,5,9,0,0,341,342,5,21,
+  	0,0,342,345,3,58,29,0,343,346,3,62,31,0,344,346,5,26,0,0,345,343,1,0,
+  	0,0,345,344,1,0,0,0,346,347,1,0,0,0,347,348,3,62,31,0,348,349,5,32,0,
+  	0,349,57,1,0,0,0,350,351,7,3,0,0,351,59,1,0,0,0,352,353,7,4,0,0,353,61,
+  	1,0,0,0,354,355,7,5,0,0,355,63,1,0,0,0,35,65,80,82,90,93,104,113,119,
+  	122,138,144,147,154,163,169,172,188,193,198,205,208,219,226,229,242,245,
+  	258,261,270,273,286,304,333,336,345
   };
   staticData->serializedATN = antlr4::atn::SerializedATNView(serializedATNSegment, sizeof(serializedATNSegment) / sizeof(serializedATNSegment[0]));
 
@@ -2153,26 +2152,26 @@ BiosymMRParser::Mixing_timeContext* BiosymMRParser::mixing_time() {
     enterOuterAlt(_localctx, 1);
     setState(282);
     match(BiosymMRParser::Mixing_times);
-    setState(284); 
+    setState(286);
     _errHandler->sync(this);
     _la = _input->LA(1);
-    do {
+    while ((((_la & ~ 0x3fULL) == 0) &&
+      ((1ULL << _la) & 60129542144) != 0)) {
       setState(283);
       _la = _input->LA(1);
       if (!((((_la & ~ 0x3fULL) == 0) &&
-        ((1ULL << _la) & 120259084288) != 0))) {
+        ((1ULL << _la) & 60129542144) != 0))) {
       _errHandler->recoverInline(this);
       }
       else {
         _errHandler->reportMatch(this);
         consume();
       }
-      setState(286); 
+      setState(288);
       _errHandler->sync(this);
       _la = _input->LA(1);
-    } while ((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 120259084288) != 0));
-    setState(288);
+    }
+    setState(289);
     match(BiosymMRParser::RETURN_MT);
    
   }
@@ -2230,7 +2229,7 @@ BiosymMRParser::NumberContext* BiosymMRParser::number() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(290);
+    setState(291);
     _la = _input->LA(1);
     if (!((((_la & ~ 0x3fULL) == 0) &&
       ((1ULL << _la) & 14) != 0))) {
@@ -2287,7 +2286,7 @@ BiosymMRParser::Ins_distance_restraintsContext* BiosymMRParser::ins_distance_res
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(292);
+    setState(293);
     ins_distance_restraint();
    
   }
@@ -2344,11 +2343,11 @@ BiosymMRParser::Ins_distance_restraintContext* BiosymMRParser::ins_distance_rest
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(294);
-    decl_create_dist();
     setState(295);
-    decl_function();
+    decl_create_dist();
     setState(296);
+    decl_function();
+    setState(297);
     decl_target();
    
   }
@@ -2397,7 +2396,7 @@ BiosymMRParser::Ins_dihedral_angle_restraintsContext* BiosymMRParser::ins_dihedr
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(298);
+    setState(299);
     ins_dihedral_angle_restraint();
    
   }
@@ -2454,16 +2453,16 @@ BiosymMRParser::Ins_dihedral_angle_restraintContext* BiosymMRParser::ins_dihedra
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(300);
-    decl_create_dihed();
     setState(301);
+    decl_create_dihed();
+    setState(302);
     decl_function();
-    setState(303);
+    setState(304);
     _errHandler->sync(this);
 
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 31, _ctx)) {
     case 1: {
-      setState(302);
+      setState(303);
       decl_target();
       break;
     }
@@ -2542,19 +2541,19 @@ BiosymMRParser::Decl_create_distContext* BiosymMRParser::decl_create_dist() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(305);
-    match(BiosymMRParser::Restraint);
     setState(306);
-    match(BiosymMRParser::Create);
+    match(BiosymMRParser::Restraint);
     setState(307);
-    ins_rst_id();
+    match(BiosymMRParser::Create);
     setState(308);
-    match(BiosymMRParser::Distance);
+    ins_rst_id();
     setState(309);
-    ins_atom_sel();
+    match(BiosymMRParser::Distance);
     setState(310);
     ins_atom_sel();
     setState(311);
+    ins_atom_sel();
+    setState(312);
     match(BiosymMRParser::RETURN_II);
    
   }
@@ -2627,16 +2626,14 @@ BiosymMRParser::Decl_create_dihedContext* BiosymMRParser::decl_create_dihed() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(313);
-    match(BiosymMRParser::Restraint);
     setState(314);
-    match(BiosymMRParser::Create);
+    match(BiosymMRParser::Restraint);
     setState(315);
-    ins_rst_id();
+    match(BiosymMRParser::Create);
     setState(316);
-    match(BiosymMRParser::Torsion);
+    ins_rst_id();
     setState(317);
-    ins_atom_sel();
+    match(BiosymMRParser::Torsion);
     setState(318);
     ins_atom_sel();
     setState(319);
@@ -2644,6 +2641,8 @@ BiosymMRParser::Decl_create_dihedContext* BiosymMRParser::decl_create_dihed() {
     setState(320);
     ins_atom_sel();
     setState(321);
+    ins_atom_sel();
+    setState(322);
     match(BiosymMRParser::RETURN_II);
    
   }
@@ -2725,18 +2724,18 @@ BiosymMRParser::Decl_functionContext* BiosymMRParser::decl_function() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(323);
-    match(BiosymMRParser::Restraint);
     setState(324);
-    match(BiosymMRParser::Function);
+    match(BiosymMRParser::Restraint);
     setState(325);
+    match(BiosymMRParser::Function);
+    setState(326);
     ins_rst_id();
-    setState(332);
+    setState(333);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case BiosymMRParser::Quadratic:
       case BiosymMRParser::Flat_bottomed: {
-        setState(326);
+        setState(327);
         _la = _input->LA(1);
         if (!(_la == BiosymMRParser::Quadratic
 
@@ -2747,17 +2746,17 @@ BiosymMRParser::Decl_functionContext* BiosymMRParser::decl_function() {
           _errHandler->reportMatch(this);
           consume();
         }
-        setState(327);
-        ins_num_sel();
         setState(328);
+        ins_num_sel();
+        setState(329);
         ins_num_sel();
         break;
       }
 
       case BiosymMRParser::Trans: {
-        setState(330);
-        match(BiosymMRParser::Trans);
         setState(331);
+        match(BiosymMRParser::Trans);
+        setState(332);
         ins_num_sel();
         break;
       }
@@ -2765,16 +2764,16 @@ BiosymMRParser::Decl_functionContext* BiosymMRParser::decl_function() {
     default:
       throw NoViableAltException(this);
     }
-    setState(335);
+    setState(336);
     _errHandler->sync(this);
 
     _la = _input->LA(1);
     if ((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 1074528256) != 0)) {
-      setState(334);
+      ((1ULL << _la) & 537264128) != 0)) {
+      setState(335);
       ins_num_sel();
     }
-    setState(337);
+    setState(338);
     match(BiosymMRParser::RETURN_II);
    
   }
@@ -2847,25 +2846,25 @@ BiosymMRParser::Decl_targetContext* BiosymMRParser::decl_target() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(339);
-    match(BiosymMRParser::Restraint);
     setState(340);
-    match(BiosymMRParser::Target);
+    match(BiosymMRParser::Restraint);
     setState(341);
+    match(BiosymMRParser::Target);
+    setState(342);
     ins_rst_id();
-    setState(344);
+    setState(345);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case BiosymMRParser::Integer_II:
       case BiosymMRParser::Float_II:
       case BiosymMRParser::Double_quote_string_II: {
-        setState(342);
+        setState(343);
         ins_num_sel();
         break;
       }
 
       case BiosymMRParser::Relative: {
-        setState(343);
+        setState(344);
         match(BiosymMRParser::Relative);
         break;
       }
@@ -2873,9 +2872,9 @@ BiosymMRParser::Decl_targetContext* BiosymMRParser::decl_target() {
     default:
       throw NoViableAltException(this);
     }
-    setState(346);
-    ins_num_sel();
     setState(347);
+    ins_num_sel();
+    setState(348);
     match(BiosymMRParser::RETURN_II);
    
   }
@@ -2933,10 +2932,10 @@ BiosymMRParser::Ins_rst_idContext* BiosymMRParser::ins_rst_id() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(349);
+    setState(350);
     _la = _input->LA(1);
     if (!((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 1610874880) != 0))) {
+      ((1ULL << _la) & 805437440) != 0))) {
     _errHandler->recoverInline(this);
     }
     else {
@@ -2995,7 +2994,7 @@ BiosymMRParser::Ins_atom_selContext* BiosymMRParser::ins_atom_sel() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(351);
+    setState(352);
     _la = _input->LA(1);
     if (!(_la == BiosymMRParser::Simple_name_II
 
@@ -3062,10 +3061,10 @@ BiosymMRParser::Ins_num_selContext* BiosymMRParser::ins_num_sel() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(353);
+    setState(354);
     _la = _input->LA(1);
     if (!((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 1074528256) != 0))) {
+      ((1ULL << _la) & 537264128) != 0))) {
     _errHandler->recoverInline(this);
     }
     else {

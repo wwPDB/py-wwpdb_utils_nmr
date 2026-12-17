@@ -311,7 +311,7 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL?) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 fragment H_NAME:	[ABCDEGHMNOPQRZ*%#+'"0-9];
-fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9)];
+fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n)];
 fragment EXC_H_NAME:	~[H\r\n];
 fragment SHARP_SUFFIX:	(EXC_H_NAME | 'H' NON_H_NAME | 'H' H_NAME NON_H_NAME | 'H' H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME H_NAME) ~[\r\n]*;
 

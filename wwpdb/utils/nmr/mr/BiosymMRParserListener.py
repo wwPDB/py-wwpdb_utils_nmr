@@ -14,6 +14,7 @@ __version__ = "1.2.0"
 
 import copy
 import itertools
+import re
 import sys
 from typing import IO, List, Optional, Tuple
 
@@ -2167,5 +2168,14 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
 
             return atomSel[0], int(atomSel[1]), atomSel[2]
 
-        except (IndexError, ValueError, TypeError):
+        except ValueError:
+
+            digits = re.findall(r'\d+', atomSel[1])
+
+            if len(digits) > 0:
+                return atomSel[0], int(digits[0]), atomSel[2]
+
+            return None, None, None
+
+        except (IndexError, TypeError):
             return None, None, None

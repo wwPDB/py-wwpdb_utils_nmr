@@ -141,7 +141,7 @@ prochirality_constraint:
 
 mixing_time:
 	Mixing_times
-	(Real_MT | Float_MT | Integer_MT)+
+	(Real_MT | Float_MT | Integer_MT)*
 	RETURN_MT;
 
 /* number expression in restrains */

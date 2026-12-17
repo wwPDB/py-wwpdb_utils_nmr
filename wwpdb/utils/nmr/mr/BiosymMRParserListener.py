@@ -1173,7 +1173,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
         if ANGLE_ERROR_MIN < low < up < ANGLE_ERROR_MAX:
             pass
         else:
-            return True
+            return False
 
         low2 = self.numberSelection[3]
         up2 = self.numberSelection[4]
@@ -1181,7 +1181,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
         if ANGLE_ERROR_MIN < low2 < up2 < ANGLE_ERROR_MAX:
             pass
         else:
-            return True
+            return False
 
         avr = (low + up) / 2.0
         avr2 = (low2 + up2) / 2.0

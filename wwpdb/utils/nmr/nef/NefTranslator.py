@@ -9037,10 +9037,7 @@ class NefTranslator:
                     self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                      f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-            except IndexError:
-                pass
-
-            except re.error:
+            except (IndexError, re.error):
                 if self.__verbose:
                     self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                      f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")

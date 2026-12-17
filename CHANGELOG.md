@@ -1,3 +1,38 @@
+# Changes from 5.5.0 to 5.5.1
+
+## DAOTHER-7829 / 8905 / 9785: comment recognition in lexer grammars
+- Comment lines are now told apart from pseudo-atom names more reliably. The comment rules of the MR, CS and PK lexers were refactored into shared fragments (`COMMENT_HEADER`, `COMMENT_CHARS`, `SHARP_SUFFIX`, `INLINE_COMMENT`), and the parsers and C++ accelerators were regenerated (XPLOR-NIH, CNS, CHARMM, SCHRODINGER: 2a5r, 8ong; XEASY and XWIN-NMR peak lists).
+- Empty decorative comment lines such as '#----' are ignored (`EMPTY_COMMENT`, 5v4u).
+- Tab characters are treated as white space in every lexer grammar.
+
+## DAOTHER-7829 / 8905: BIOSYM
+- Fixed the delegation from dihedral-angle restraints to J-coupling restraints: a restraint whose angle bounds were out of range was delegated, and now is not (1sut, 2mug, 1q80).
+- The comment line after `#mixing time` is ignored, and white space between `#mixing_times` and the line break is allowed (1ugt, 1bm4). Fixed the `LINE_COMMENT` lexer rule (1j7r).
+- Line breaks between the numbers of a restraint are allowed.
+- When the residue number in an atom selection is not a plain integer, its first run of digits is taken as the residue number (1ugt).
+
+## DAOTHER-7829 / 9785: NMR-STAR V2 and dihedral-angle units
+- The NMR-STAR V2 parser accepts multiple data blocks and ignores extra line breaks. Fixed an `UnboundLocalError` and a `TypeError` in `NmrStar2MRParserListener` (2kki).
+- Radian-to-degree conversion of dihedral angles: the whole loop is converted only when more than 5% of its rows look like radians; otherwise only those rows are converted (2kki).
+
+## DAOTHER-7829 / 9785: chemical-shift sequence mapping
+- A software-specific CS file is reparsed when no shift could be mapped but the sequence aligns with a consistent offset (`mappedChemShifts`, 2ezh).
+- When that sequence-ID mapping comes out empty, another sequence numbering scheme is tried (1ihv).
+
+## DAOTHER-7829: restraint remediation
+- `BaseStackedMRParserListener`: a seq_id resolved through the public PDB-MR atom-name mapping is now tied to the chains it was found in (a temporary `paired_chain_id_set_for_seq_id` state), so it no longer selects atoms in other chains (1bp8). Several `IndexError`s while resolving non-polymer seq_ids are caught.
+- In NMR data remediation (internal mode), an entry whose distance restraints are all repulsive is no longer blocked with a missing-content error.
+
+## Fixes
+- `NefTranslator.get_star_atom()`: NEF atom names with repeated wildcard characters (e.g. '**', '#?') raised `re.error: multiple repeat`. The wildcards are now stripped before the pattern is built, and a name left empty is reported as invalid nomenclature.
+- `NmrVrptUtility`: zero-length vectors in `to_unit_vector()` and `dihedral_angles()` no longer cause `RuntimeWarning: invalid value encountered in divide`.
+- `NmrDpUtility`: fixed an `IndexError` for a restraint saveframe without list IDs.
+
+## Other
+- Python 3.15 explicit lazy imports (PEP 810): `NmrDpMrSplitter` and `NmrDpRemediationLegacy{Cs,Mr,Pk}` list their reader modules in `__lazy_modules__`, in both branches of the dual-import idiom. Older Pythons ignore it.
+- BMRB chemical-shift statistics updated.
+- `__version__` bumped to 5.5.1: a patch release; the report JSON schema is unchanged.
+
 # Changes from 5.4.11 to 5.5.0
 
 ## DAOTHER-7829 / 9785: NMR-STAR V2 support

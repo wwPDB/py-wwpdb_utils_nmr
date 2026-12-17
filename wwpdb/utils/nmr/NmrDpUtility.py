@@ -2380,7 +2380,6 @@ class NmrDpUtility:
                                 for auth_asym_id in auth_asym_id_set:
 
                                     offsets = []
-                                    total = 0
 
                                     for _seq_id, _auth_asym_id, auth_seq_id, auth_comp_id in zip(_seq_ids, auth_asym_ids,
                                                                                                  auth_seq_ids, auth_comp_ids):
@@ -2393,7 +2392,6 @@ class NmrDpUtility:
                                             _auth_seq_id = int(auth_seq_id)
 
                                             offsets.append(_auth_seq_id - _seq_id)
-                                            total += 1
 
                                         except ValueError:
 
@@ -2412,39 +2410,40 @@ class NmrDpUtility:
                                                     self.__reg.log.write(f"+{self.__class_name__}.__extractPolymerSequence() "
                                                                          f"++ Warning  - {warn}\n")
 
-                                    if total > 1:
+                                    if len(offsets) < 2:
+                                        continue
 
-                                        offset = collections.Counter(offsets).most_common()[0][0]
+                                    offset = collections.Counter(offsets).most_common()[0][0]
 
-                                        for _seq_id, _auth_asym_id, auth_seq_id, auth_comp_id in zip(_seq_ids, auth_asym_ids,
-                                                                                                     auth_seq_ids, auth_comp_ids):
+                                    for _seq_id, _auth_asym_id, auth_seq_id, auth_comp_id in zip(_seq_ids, auth_asym_ids,
+                                                                                                 auth_seq_ids, auth_comp_ids):
 
-                                            if _auth_asym_id != auth_asym_id or auth_seq_id in EMPTY_VALUE:
-                                                continue
+                                        if _auth_asym_id != auth_asym_id or auth_seq_id in EMPTY_VALUE:
+                                            continue
 
-                                            try:
+                                        try:
 
-                                                _auth_seq_id = int(auth_seq_id)
+                                            _auth_seq_id = int(auth_seq_id)
 
-                                            except ValueError:
-                                                continue
+                                        except ValueError:
+                                            continue
 
-                                            if _auth_seq_id - _seq_id != offset:
+                                        if _auth_seq_id - _seq_id != offset:
 
-                                                if self.__reg.check_auth_seq:
-                                                    warn = f"Auth_seq_ID {str(auth_seq_id)!r} is inconsistent with "\
-                                                        f"{str(_seq_id + offset)!r} "\
-                                                        f"(Auth_asym_ID {auth_asym_id}, Auth_comp_ID {auth_comp_id})."
+                                            if self.__reg.check_auth_seq:
+                                                warn = f"Auth_seq_ID {str(auth_seq_id)!r} is inconsistent with "\
+                                                    f"{str(_seq_id + offset)!r} "\
+                                                    f"(Auth_asym_ID {auth_asym_id}, Auth_comp_ID {auth_comp_id})."
 
-                                                    self.__reg.report.warning.appendDescription('sequence_mismatch',
-                                                                                                {'file_name': file_name,
-                                                                                                 'sf_framecode': sf_framecode,
-                                                                                                 'category': lp_category,
-                                                                                                 'description': warn})
+                                                self.__reg.report.warning.appendDescription('sequence_mismatch',
+                                                                                            {'file_name': file_name,
+                                                                                             'sf_framecode': sf_framecode,
+                                                                                             'category': lp_category,
+                                                                                             'description': warn})
 
-                                                    if self.__reg.verbose:
-                                                        self.__reg.log.write(f"+{self.__class_name__}.__extractPolymerSequence() "
-                                                                             f"++ Warning  - {warn}\n")
+                                                if self.__reg.verbose:
+                                                    self.__reg.log.write(f"+{self.__class_name__}.__extractPolymerSequence() "
+                                                                         f"++ Warning  - {warn}\n")
 
                                 for seq_id, comp_id in zip(seq_ids, comp_ids):
 
@@ -2669,7 +2668,6 @@ class NmrDpUtility:
                             for auth_asym_id in auth_asym_id_set:
 
                                 offsets = []
-                                total = 0
 
                                 for _seq_id, _auth_asym_id, auth_seq_id, auth_comp_id\
                                         in zip(_seq_ids, auth_asym_ids, auth_seq_ids, auth_comp_ids):
@@ -2682,7 +2680,6 @@ class NmrDpUtility:
                                         _auth_seq_id = int(auth_seq_id)
 
                                         offsets.append(_auth_seq_id - _seq_id)
-                                        total += 1
 
                                     except ValueError:
 
@@ -2700,39 +2697,40 @@ class NmrDpUtility:
                                                 self.__reg.log.write(f"+{self.__class_name__}.__extractPolymerSequenceInLoop() "
                                                                      f"++ Warning  - {warn}\n")
 
-                                if total > 1:
+                                if len(offsets) < 2:
+                                    continue
 
-                                    offset = collections.Counter(offsets).most_common()[0][0]
+                                offset = collections.Counter(offsets).most_common()[0][0]
 
-                                    for _seq_id, _auth_asym_id, auth_seq_id, auth_comp_id in zip(_seq_ids, auth_asym_ids,
-                                                                                                 auth_seq_ids, auth_comp_ids):
+                                for _seq_id, _auth_asym_id, auth_seq_id, auth_comp_id in zip(_seq_ids, auth_asym_ids,
+                                                                                             auth_seq_ids, auth_comp_ids):
 
-                                        if _auth_asym_id != auth_asym_id or auth_seq_id in EMPTY_VALUE:
-                                            continue
+                                    if _auth_asym_id != auth_asym_id or auth_seq_id in EMPTY_VALUE:
+                                        continue
 
-                                        try:
+                                    try:
 
-                                            _auth_seq_id = int(auth_seq_id)
+                                        _auth_seq_id = int(auth_seq_id)
 
-                                        except ValueError:
-                                            continue
+                                    except ValueError:
+                                        continue
 
-                                        if _auth_seq_id - _seq_id != offset:
+                                    if _auth_seq_id - _seq_id != offset:
 
-                                            if self.__reg.check_auth_seq:
-                                                warn = f"Auth_seq_ID {str(auth_seq_id)!r} is inconsistent with "\
-                                                    f"{str(_seq_id + offset)!r} "\
-                                                    f"(Auth_asym_ID {auth_asym_id}, Auth_comp_ID {auth_comp_id})."
+                                        if self.__reg.check_auth_seq:
+                                            warn = f"Auth_seq_ID {str(auth_seq_id)!r} is inconsistent with "\
+                                                f"{str(_seq_id + offset)!r} "\
+                                                f"(Auth_asym_ID {auth_asym_id}, Auth_comp_ID {auth_comp_id})."
 
-                                                self.__reg.report.warning.appendDescription('sequence_mismatch',
-                                                                                            {'file_name': file_name,
-                                                                                             'sf_framecode': sf_framecode,
-                                                                                             'category': lp_category,
-                                                                                             'description': warn})
+                                            self.__reg.report.warning.appendDescription('sequence_mismatch',
+                                                                                        {'file_name': file_name,
+                                                                                         'sf_framecode': sf_framecode,
+                                                                                         'category': lp_category,
+                                                                                         'description': warn})
 
-                                                if self.__reg.verbose:
-                                                    self.__reg.log.write(f"+{self.__class_name__}.__extractPolymerSequenceInLoop() "
-                                                                         f"++ Warning  - {warn}\n")
+                                            if self.__reg.verbose:
+                                                self.__reg.log.write(f"+{self.__class_name__}.__extractPolymerSequenceInLoop() "
+                                                                     f"++ Warning  - {warn}\n")
 
                             for seq_id, comp_id in zip(seq_ids, comp_ids):
 
@@ -15864,6 +15862,9 @@ class NmrDpUtility:
                                     continue
 
                                 list_ids.append(val)
+
+                            if len(list_ids) == 0:
+                                continue
 
                             list_id = collections.Counter(list_ids).most_common()[0][0]
 

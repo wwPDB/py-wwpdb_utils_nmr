@@ -104,4 +104,5 @@ position_restraint:
 	Simple_name?;
 
 /* number expression in restrains */
-number:	Float | Integer;
+number:
+	Float | Integer;

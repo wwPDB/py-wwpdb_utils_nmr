@@ -61,7 +61,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode DATA_MODE;
@@ -126,7 +126,7 @@ Simple_name_DA:		SIMPLE_NAME;
 SPACE_DA:		[ \t]+ -> skip;
 RETURN_DA:		[\r\n]+ -> popMode;
 
-//SECTION_COMMENT_DA:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_DA:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_DA:	COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode SEQ_MODE;
@@ -136,7 +136,7 @@ One_letter_code:	[ABCDEFGHIKLMNPQRSTVWYZ]+;
 SPACE_SQ:		[ \t]+ -> skip;
 RETURN_SQ:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_SQ:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_SQ:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_SQ:	COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode VARS_MODE;
@@ -199,7 +199,7 @@ Class:			'CLASS';
 SPACE_VA:		[ \t]+ -> skip;
 RETURN_VA:		[\r\n]+ -> popMode;
 
-//SECTION_COMMENT_VA:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_VA:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_VA:	COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode FORMAT_MODE;
@@ -209,5 +209,5 @@ Format_code:		'%' '+'? DECIMAL? ('s' | 'd' | '.' DECIMAL ('f' | 'e') | '+'? 'e')
 SPACE_FO:		[ \t]+ -> skip;
 RETURN_FO:		[\r\n]+ -> popMode;
 
-//SECTION_COMMENT_FO:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_FO:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_FO:	COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);

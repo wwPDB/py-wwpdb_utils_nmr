@@ -48,7 +48,7 @@ fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' '
 L_brace:		'{'+ -> pushMode(ENCLOSE_DATA_MODE);
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* RETURN -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* RETURN -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* RETURN -> channel(HIDDEN);
 
 /* NMRView: Peak list format
@@ -74,7 +74,7 @@ Vol:			'vol';
 Int:			'int';
 Stat:			'stat';
 Comment:		'comment';
-Flag0:			'flag0' ' '* ('flag' [1-9] ' '*)* [\r\n]+ -> popMode;
+Flag0:			'flag0' [ \t]* ('flag' [1-9] [ \t]*)* [\r\n]+ -> popMode;
 
 Simple_name_LA:		SIMPLE_NAME;
 Float_LA:		Float;
@@ -83,7 +83,7 @@ SPACE_LA:		[ \t\r]+ -> skip;
 
 SINGLE_NL_LA:		'\n';
 
-ENCLOSE_DATA_LA:	'{' ' '* (Float | (SIMPLE_NAME | ' ')*?) ' '* '}';
+ENCLOSE_DATA_LA:	'{' [ \t]* (Float | (SIMPLE_NAME | ' ')*?) [ \t]* '}';
 
 mode ENCLOSE_DATA_MODE;
 

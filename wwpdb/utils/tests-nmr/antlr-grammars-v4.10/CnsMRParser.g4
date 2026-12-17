@@ -443,10 +443,12 @@ vector_3d:
 */
 
 /* number expression in assign */
-number:	Real | Integer | Symbol_name;
+number:
+	Real | Integer | Symbol_name;
 
 /* integer expression in assign */
-integer: Integer | Symbol_name;
+integer:
+	Integer | Symbol_name;
 
 /* number expression in factor */
 number_f:

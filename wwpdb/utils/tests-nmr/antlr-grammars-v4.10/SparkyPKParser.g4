@@ -65,7 +65,9 @@ position:
 	Float | Integer;
 
 /* number expression in peak list */
-number:	Real_vol | Real | Float | Integer;
+number:
+	Real_vol | Real | Float | Integer;
 
 /* note expression in peak list */
-note:	Simple_name | Integer | Float | Note_2d_ex | Note_3d_ex | Note_4d_ex | Note_ex;
+note:
+	Simple_name | Integer | Float | Note_2d_ex | Note_3d_ex | Note_4d_ex | Note_ex;

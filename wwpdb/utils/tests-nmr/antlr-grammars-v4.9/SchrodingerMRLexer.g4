@@ -153,7 +153,7 @@ fragment NON_H_NAME:	~[AaBbCcDdEeGgHhMmNnOoPpQqRrZz*%#+'"0-9 \t\r\n)];
 fragment EXC_H_NAME:	~[Hh\r\n];
 fragment SHARP_SUFFIX:	(EXC_H_NAME | 'H' NON_H_NAME | 'H' H_NAME NON_H_NAME | 'H' H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME H_NAME) ~[\r\n]*;
 
-EMPTY_COMMENT:		'#'+ H? (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		'#'+ H? ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		'#' SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
@@ -198,7 +198,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode STRUCT_MODE;

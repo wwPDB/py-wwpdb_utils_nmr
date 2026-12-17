@@ -97,7 +97,7 @@ Numerical_report3:	Integer Div_op Float Equ_op Integer (NR_EXT)? Comma?;
 Numerical_report4:	'~' Integer Equ_op Integer (NR_EXT)? Comma?;
 fragment NR_EXT:	'...(' Integer ')';
 
-EMPTY_COMMENT:		('#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		('#' | '!')+ ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 fragment ALPHA:		[A-Z];
@@ -117,7 +117,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode FILE_NAME_MODE;

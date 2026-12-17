@@ -46,7 +46,7 @@ loop_data:
 /* any tag value expression */
 any_tag_value:
 	Float | Integer | Simple_name | Double_quote_string | Single_quote_string
-        | SMCLN_COMMENT_START Any_line* SMCLN_COMMENT_END;
+	| SMCLN_COMMENT_START Any_line* SMCLN_COMMENT_END;
 
 /* any data expression */
 any:	Float | Integer | Simple_name | Double_quote_string | Single_quote_string

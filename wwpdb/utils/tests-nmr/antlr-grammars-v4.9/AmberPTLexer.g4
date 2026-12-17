@@ -143,7 +143,7 @@ fragment SIMPLE_NAME:	START_CHAR ANY_CHAR*;
 FORMAT:			'%FORMAT'
 			-> pushMode(FORMAT_MODE);
 
-fragment INLINE_COMMENT_MARK: 	'#' | '!' | ';';
+fragment INLINE_COMMENT_MARK:	'#' | '!' | ';';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\';
 fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
 fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'? | '%COMMENT';
@@ -151,7 +151,7 @@ fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' '
 SPACE:			[ \t\r\n]+ -> skip;
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode VERSION_MODE;

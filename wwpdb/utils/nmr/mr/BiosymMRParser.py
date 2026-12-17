@@ -168,7 +168,7 @@ class BiosymMRParser ( Parser ):
                       "Flat_bottomed", "Relative", "Trans", "Simple_name_II", 
                       "Double_quote_string_II", "CONTINUE", "SPACE_II", 
                       "RETURN_II", "Real_MT", "Float_MT", "Integer_MT", 
-                      "And_MR", "SPACE_MT", "RETURN_MT", "LINE_COMMEN_MT" ]
+                      "And_MT", "SPACE_MT", "RETURN_MT", "LINE_COMMENT_MT" ]
 
     RULE_biosym_mr = 0
     RULE_distance_restraints = 1
@@ -252,10 +252,10 @@ class BiosymMRParser ( Parser ):
     Real_MT=33
     Float_MT=34
     Integer_MT=35
-    And_MR=36
+    And_MT=36
     SPACE_MT=37
     RETURN_MT=38
-    LINE_COMMEN_MT=39
+    LINE_COMMENT_MT=39
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

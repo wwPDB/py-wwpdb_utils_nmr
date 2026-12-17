@@ -48,9 +48,9 @@ Or:			'+';
 /* Insight II distance restraint */
 Restraint:		'restraint' -> pushMode(INSIGHT_II_MODE);
 
-Mixing_times:		'#mixing_times' [\r\n]+ -> pushMode(MIXING_TIME_MODE);
+Mixing_times:		'#mixing_times' [ \t]* [\r\n]+ -> pushMode(MIXING_TIME_MODE);
 
-fragment INLINE_COMMENT_MARK:	'#' | '!' | ';';
+fragment INLINE_COMMENT_MARK:	'#' ~'m' | '!' | ';';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
 fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
 fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
@@ -100,10 +100,9 @@ Real_MT:		Real UNIT_MT?;
 Float_MT:		Float UNIT_MT?;
 Integer_MT:		Integer UNIT_MT?;
 
-And_MR:			'and' -> skip;
-
+And_MT:			'and' -> skip;
 SPACE_MT:		[ \t,.]+ -> skip;
 
 RETURN_MT:		[\r\n]+ -> popMode;
 
-LINE_COMMEN_MT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
+LINE_COMMENT_MT:	COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);

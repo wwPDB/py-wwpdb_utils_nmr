@@ -53,4 +53,5 @@ peak_4d:
 	Float Float Float Float number Simple_name Simple_name Simple_name Simple_name (RETURN | EOF);
 
 /* number expression in peak list */
-number:	Float | Real;
+number:
+	Float | Real;

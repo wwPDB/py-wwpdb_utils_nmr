@@ -605,14 +605,14 @@ Tag:			'TAG';
 */
 Vector:			'VECT' 'O'? 'R'?;			// vector_mode vector_expression selection
 
-Do_Lp:			'DO' ' '* L_paren -> pushMode(VECTOR_EXPR_MODE);
-Identity_Lp:		'IDEN' 'T'? 'I'? 'T'? 'Y'? ' '* L_paren -> pushMode(VECTOR_EXPR_MODE);
+Do_Lp:			'DO' [ \t]* L_paren -> pushMode(VECTOR_EXPR_MODE);
+Identity_Lp:		'IDEN' 'T'? 'I'? 'T'? 'Y'? [ \t]* L_paren -> pushMode(VECTOR_EXPR_MODE);
 Show:			'SHOW' -> pushMode(VECTOR_SHOW_MODE);	// Vector_show_property
 
 /* XPLOR-NIH: Evaluate statement - Syntax_
  See also https://nmr.cit.nih.gov/xplor-nih/xplorMan/node36.html
 */
-Evaluate_Lp:		'EVAL' 'U'? 'A'? 'T'? 'E'? ' '* L_paren -> pushMode(VECTOR_EXPR_MODE);
+Evaluate_Lp:		'EVAL' 'U'? 'A'? 'T'? 'E'? [ \t]* L_paren -> pushMode(VECTOR_EXPR_MODE);
 								// ( evaluate_statement )
 
 /* XPLOR-NIH: Patching the Molecular Structure - Syntax
@@ -670,7 +670,7 @@ fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9 \t\r\n)];
 fragment EXC_H_NAME:	~[H\r\n];
 fragment SHARP_SUFFIX:	(EXC_H_NAME | 'H' NON_H_NAME | 'H' H_NAME NON_H_NAME | 'H' H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME H_NAME) ~[\r\n]*;
 
-EMPTY_COMMENT:		('#'+ 'H'?) (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		('#'+ 'H'?) ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 SHARP_COMMENT:		'#'+ SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
@@ -714,7 +714,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 SET_VARIABLE:		Set ([\r\n]*)? ~[\r\n]* ([\r\n]*)? End -> channel(HIDDEN);
 
@@ -793,7 +793,7 @@ Add_op_VE:		'+';
 Sub_op_VE:		'-';
 Mul_op_VE:		'*';
 Div_op_VE:		'/';
-Exp_op_VE:		('^' | '*' '*');
+Exp_op_VE:		('^' | '**');
 Comma_VE:		',';
 
 Integer_VE:		('+' | '-')? DECIMAL;

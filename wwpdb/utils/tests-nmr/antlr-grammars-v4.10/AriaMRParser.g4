@@ -63,7 +63,9 @@ c_row:
 	C_code Float Float Float Float Float Float Hyphen Integer Simple_name Simple_name Float Float Simple_name Float Float Hyphen Integer Simple_name Simple_name Float Float Simple_name Float Float;
 
 /* number expression in restrains */
-number:	Float | Integer;
+number:
+	Float | Integer;
 
 /* number expression in contributions */
-number_c: Float | Integer;
+number_c:
+	Float | Integer;

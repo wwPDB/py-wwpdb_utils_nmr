@@ -76,7 +76,7 @@ Or:			'+';
 /* Insight II distance restraint */
 Restraint:		'restraint' -> pushMode(INSIGHT_II_MODE);
 
-Mixing_times:		'#mixing_times' [\r\n]+ -> pushMode(MIXING_TIME_MODE);
+Mixing_times:		'#mixing_times' [ \t]* [\r\n]+ -> pushMode(MIXING_TIME_MODE);
 
 fragment INLINE_COMMENT_MARK:	'#' | '!' | ';';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
@@ -93,7 +93,7 @@ LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode INSIGHT_II_MODE;
 
-fragment START_CHAR_II: ALPHA_NUM | '_' | '*';
+fragment START_CHAR_II:	ALPHA_NUM | '_' | '*';
 fragment NAME_CHAR_II:	START_CHAR_II | '\'' | '-' | '+' | '.' | '"' | '#' | ':' | '|';
 
 Integer_II:		Integer;

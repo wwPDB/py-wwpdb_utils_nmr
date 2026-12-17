@@ -632,14 +632,14 @@ Tag:			T A G;
 */
 Vector:			V E C T O? R?;				// vector_mode vector_expression selection
 
-Do_Lp:			D O ' '* L_paren -> pushMode(VECTOR_EXPR_MODE);
-Identity_Lp:		I D E N T? I? T? Y? ' '* L_paren -> pushMode(VECTOR_EXPR_MODE);
+Do_Lp:			D O [ \t]* L_paren -> pushMode(VECTOR_EXPR_MODE);
+Identity_Lp:		I D E N T? I? T? Y? [ \t]* L_paren -> pushMode(VECTOR_EXPR_MODE);
 Show:			S H O W -> pushMode(VECTOR_SHOW_MODE);		// Vector_show_property
 
 /* XPLOR-NIH: Evaluate statement - Syntax_
  See also https://nmr.cit.nih.gov/xplor-nih/xplorMan/node36.html
 */
-Evaluate_Lp:		E V A L U? A? T? E? ' '* L_paren -> pushMode(VECTOR_EXPR_MODE);
+Evaluate_Lp:		E V A L U? A? T? E? [ \t]* L_paren -> pushMode(VECTOR_EXPR_MODE);
 								// ( evaluate_statement )
 
 /* XPLOR-NIH: Patching the Molecular Structure - Syntax
@@ -697,7 +697,7 @@ fragment NON_H_NAME:	~[AaBbCcDdEeGgHhMmNnOoPpQqRrZz*%#+'"0-9 \t\r\n)];
 fragment EXC_H_NAME:	~[Hh\r\n];
 fragment SHARP_SUFFIX:	(EXC_H_NAME | 'H' NON_H_NAME | 'H' H_NAME NON_H_NAME | 'H' H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME H_NAME) ~[\r\n]*;
 
-EMPTY_COMMENT:		'#'+ H? (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		'#'+ H? ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 SHARP_COMMENT:		'#'+ SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
@@ -733,7 +733,7 @@ Symbol_name:		SYMBOL_NAME;
 
 fragment INLINE_COMMENT_MARK:	'!' | ';';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\';
-fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+;
+fragment COMMENT_CHARS:		'/' '/'+ | '*[ \t]*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+;
 fragment COMMENT_HEADER:	'#' SHARP_SUFFIX | COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | R E M A R K S?;
 
 SPACE:			[ \t\r\n]+ -> skip;
@@ -741,7 +741,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 SET_VARIABLE:		Set ([\r\n]*)? ~[\r\n]* ([\r\n]*)? End -> channel(HIDDEN);
 
@@ -820,7 +820,7 @@ Add_op_VE:		'+';
 Sub_op_VE:		'-';
 Mul_op_VE:		'*';
 Div_op_VE:		'/';
-Exp_op_VE:		('^' | '*' '*');
+Exp_op_VE:		('^' | '**');
 Comma_VE:		',';
 
 Integer_VE:		('+' | '-')? DECIMAL;

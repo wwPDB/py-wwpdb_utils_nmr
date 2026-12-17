@@ -95,16 +95,20 @@ peak_4d:
 	(assign assign assign assign Integer? Integer? (RETURN | comment | EOF))*;
 
 /* number expression for peak position */
-position: Float | Integer;
+position:
+	Float | Integer;
 
 /* number expression in peak list */
-number:	Float | Real | Integer | Simple_name;
+number:
+	Float | Real | Integer | Simple_name;
 
 /* type_code expression in peak list */
-type_code:	Integer | Simple_name;
+type_code:
+	Integer | Simple_name;
 
 /* assignment expression in peak list */
-assign: Integer | (Simple_name Integer?);
+assign:
+	Integer | (Simple_name Integer?);
 
 comment:
 	COMMENT Any_name* (RETURN_CM | EOF);

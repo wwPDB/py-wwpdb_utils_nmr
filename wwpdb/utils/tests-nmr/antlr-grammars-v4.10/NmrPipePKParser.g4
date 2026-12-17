@@ -232,4 +232,5 @@ pipp_row_peak_4d:
 	R_paren (RETURN_PR | EOF);
 
 /* number expression in peak list */
-number:	Integer | Float | Real | Any_name;
+number:
+	Integer | Float | Real | Any_name;

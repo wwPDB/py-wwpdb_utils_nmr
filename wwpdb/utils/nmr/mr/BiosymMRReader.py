@@ -245,6 +245,11 @@ class BiosymMRReader:
 if __name__ == "__main__":
     reader = BiosymMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/1bm4/1bm4-trimmed.mr',
+                 '../../tests-nmr/mock-data-remediation/1bm4/1bm4.cif')
+
+    reader = BiosymMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/1j7r/1j7r-trimmed.mr',
                  '../../tests-nmr/mock-data-remediation/1j7r/1j7r.cif')
 

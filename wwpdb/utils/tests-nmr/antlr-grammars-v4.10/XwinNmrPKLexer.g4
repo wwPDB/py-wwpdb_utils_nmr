@@ -25,7 +25,7 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
-EMPTY_COMMENT:		('*' | '#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		('*' | '#' | '!')+ ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('*' | '#' | '!')+ -> mode(COMMENT_MODE);
 
 //Simple_name:		SIMPLE_NAME;
@@ -49,7 +49,7 @@ fragment COMMENT_CHARS:		'/' '/'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+;
 fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* RETURN -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* RETURN -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* RETURN -> channel(HIDDEN);
 
 Annotation:		~[ \t\r\n]+;

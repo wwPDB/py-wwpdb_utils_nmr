@@ -19,8 +19,8 @@ public:
     Create = 19, Function = 20, Target = 21, Distance = 22, Torsion = 23, 
     Quadratic = 24, Flat_bottomed = 25, Relative = 26, Trans = 27, Simple_name_II = 28, 
     Double_quote_string_II = 29, CONTINUE = 30, SPACE_II = 31, RETURN_II = 32, 
-    Real_MT = 33, Float_MT = 34, Integer_MT = 35, And_MR = 36, SPACE_MT = 37, 
-    RETURN_MT = 38, LINE_COMMEN_MT = 39
+    Real_MT = 33, Float_MT = 34, Integer_MT = 35, And_MT = 36, SPACE_MT = 37, 
+    RETURN_MT = 38, LINE_COMMENT_MT = 39
   };
 
   enum {

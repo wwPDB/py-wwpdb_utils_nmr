@@ -343,7 +343,8 @@ ambig_list:
 	Ambig (Simple_name_MP | Ambig_code_MP) Equ_op_MP (Simple_name_MP Integer_MP)+ RETURN_MP;
 
 /* number expression in restrains */
-number:	Float | Float_DecimalComma | Integer;
+number:
+	Float | Float_DecimalComma | Integer;
 
 /* residue number allowing chain identification */
 gen_res_num:
@@ -358,7 +359,8 @@ gen_atom_name:
 	Simple_name | Capital_integer | Integer_capital | Ambig_code;
 
 /* number expression in restrains */
-number_qc: Float_QC | Float_DecimalComma_QC | Integer_QC;
+number_qc:
+	Float_QC | Float_DecimalComma_QC | Integer_QC;
 
 /* residue number allowing chain identification */
 gen_res_num_qc:
@@ -371,4 +373,3 @@ gen_simple_name_qc:
 /* atom id extenstion with ambig code */
 gen_atom_name_qc:
 	Simple_name_QC | Capital_integer_QC | Integer_capital_QC;
-

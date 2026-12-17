@@ -144,10 +144,13 @@ peak_wo_assign_4d:
 	note* (RETURN | EOF);
 
 /* position expression in peak list */
-position: Float | Real | Integer | Simple_name;
+position:
+	Float | Real | Integer | Simple_name;
 
 /* number expression in peak list */
-number:	Float | Real | Integer | Simple_name;
+number:
+	Float | Real | Integer | Simple_name;
 
 /* note expression in peak list */
-note:	Float | Real | Integer | Simple_name | Any_name;
+note:
+	Float | Real | Integer | Simple_name | Any_name;

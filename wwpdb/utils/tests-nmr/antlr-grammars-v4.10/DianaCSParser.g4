@@ -34,7 +34,7 @@ chemical_shifts:
 
 chemical_shift:
 	Shifts Simple_name Integer
-        atom_chemical_shift+
+	atom_chemical_shift+
 	Simple_name? Integer?;
 
 atom_chemical_shift:

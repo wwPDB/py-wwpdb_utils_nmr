@@ -75,7 +75,7 @@ void biosymmrparserParserInitialize() {
       "Integer_II", "Float_II", "Create", "Function", "Target", "Distance", 
       "Torsion", "Quadratic", "Flat_bottomed", "Relative", "Trans", "Simple_name_II", 
       "Double_quote_string_II", "CONTINUE", "SPACE_II", "RETURN_II", "Real_MT", 
-      "Float_MT", "Integer_MT", "And_MR", "SPACE_MT", "RETURN_MT", "LINE_COMMEN_MT"
+      "Float_MT", "Integer_MT", "And_MT", "SPACE_MT", "RETURN_MT", "LINE_COMMENT_MT"
     }
   );
   static const int32_t serializedATNSegment[] = {

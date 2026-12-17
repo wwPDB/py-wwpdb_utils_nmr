@@ -57,7 +57,8 @@ chemical_shift:
 	Simple_name Simple_name Integer Simple_name number number RETURN;
 
 /* number expression in chemical shift */
-number:	Integer | Float | Real;
+number:
+	Integer | Float | Real;
 
 comment:
 	COMMENT Any_name* RETURN_CM;

@@ -270,6 +270,8 @@ integer:
 	Integer | Null_string;
 
 /* number expression in peak list */
-number:	Integer | Float | Real;
+number:
+	Integer | Float | Real;
 
-memo:	Double_quote_string | Single_quote_string | Simple_name;
+memo:
+	Double_quote_string | Single_quote_string | Simple_name;

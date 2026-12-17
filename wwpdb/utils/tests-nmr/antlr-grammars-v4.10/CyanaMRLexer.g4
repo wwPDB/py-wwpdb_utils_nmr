@@ -33,7 +33,7 @@ fragment DECIMAL:	DEC_DIGIT+;
 Orientation_header:	'#' [ \t]* 'ORIENTATION' [ \t]+ 'MAGNITUDE' [ \t]+ 'RHOMBICITY' [ \t]+ 'ORI' [ \t]+ 'RESIDUE' [ \t]+ 'NUMBER' [ \t]* [\r\n]+;
 Tensor_header:		'#' [ \t]* 'TENSOR' [ \t]+ 'MAGNITUDE' [ \t]+ 'RHOMBICITY' [ \t]+ 'RESIDUE' [ \t]* [\r\n]+;
 
-EMPTY_COMMENT:		('#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		('#' | '!')+ ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 /* DIANA restraint headers */
@@ -114,7 +114,7 @@ SPACE:			[ \t\r\n]+ -> skip;
 
 INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;
@@ -149,7 +149,7 @@ Simple_name_HB:		SIMPLE_NAME;
 SPACE_HB:		[ \t]+ -> skip;
 RETURN_HB:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_HB:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_HB:	COMMENT_HEADER_EXT [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_HB:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode PRINT_MODE;
@@ -161,7 +161,7 @@ Simple_name_PR:		SIMPLE_NAME;
 SPACE_PR:		[ \t]+ -> skip;
 RETURN_PR:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_PR:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_PR:	COMMENT_HEADER_EXT [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_PR:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode VARIABLE_MODE;
@@ -171,7 +171,7 @@ Simple_name_VA:		SIMPLE_NAME;
 SPACE_VA:		[ \t]+ -> skip;
 RETURN_VA:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_VA:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_VA:	COMMENT_HEADER_EXT [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_VA:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode MAP_MODE;
@@ -185,7 +185,7 @@ Equ_op_MP:		'=';
 SPACE_MP:		[ \t]+ -> skip;
 RETURN_MP:		[\r\n]+ -> mode(DEFAULT_MODE);
 
-//SECTION_COMMENT_MP:	COMMENT_HEADER_EXT ' '* [\r\n]+ -> channel(HIDDEN);
+//SECTION_COMMENT_MP:	COMMENT_HEADER_EXT [ \t]* [\r\n]+ -> channel(HIDDEN);
 LINE_COMMENT_MP:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);
 
 mode QCONVR_MODE;

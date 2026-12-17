@@ -21,6 +21,20 @@ from typing import List, Optional, Tuple
 import pynmrstar
 
 try:
+    __lazy_modules__ = ["wwpdb.utils.nmr.mr.AmberPTReader",
+                        "wwpdb.utils.nmr.mr.BarePDBReader",
+                        "wwpdb.utils.nmr.mr.CharmmCRDReader",
+                        "wwpdb.utils.nmr.mr.GromacsPTReader",
+                        "wwpdb.utils.nmr.cs.AriaCSReader",
+                        "wwpdb.utils.nmr.cs.BareCSReader",
+                        "wwpdb.utils.nmr.cs.DianaCSReader",
+                        "wwpdb.utils.nmr.cs.GarretCSReader",
+                        "wwpdb.utils.nmr.cs.NmrPipeCSReader",
+                        "wwpdb.utils.nmr.cs.OliviaCSReader",
+                        "wwpdb.utils.nmr.cs.PippCSReader",
+                        "wwpdb.utils.nmr.cs.PpmCSReader",
+                        "wwpdb.utils.nmr.cs.NmrStar2CSReader",
+                        "wwpdb.utils.nmr.cs.XeasyCSReader"]
     from wwpdb.utils.nmr.NmrDpConstant import (AC_FILE_PATH_LIST_KEY,
                                                AR_FILE_PATH_LIST_KEY,
                                                SF_CATEGORIES,
@@ -49,6 +63,20 @@ try:
     from wwpdb.utils.nmr.cs.XeasyCSReader import XeasyCSReader
     from wwpdb.utils.nmr.NmrDpRemediationBase import NmrDpRemediationBase
 except ImportError:
+    __lazy_modules__ = ["nmr.mr.AmberPTReader",
+                        "nmr.mr.BarePDBReader",
+                        "nmr.mr.CharmmCRDReader",
+                        "nmr.mr.GromacsPTReader",
+                        "nmr.cs.AriaCSReader",
+                        "nmr.cs.BareCSReader",
+                        "nmr.cs.DianaCSReader",
+                        "nmr.cs.GarretCSReader",
+                        "nmr.cs.NmrPipeCSReader",
+                        "nmr.cs.OliviaCSReader",
+                        "nmr.cs.PippCSReader",
+                        "nmr.cs.PpmCSReader",
+                        "nmr.cs.NmrStar2CSReader",
+                        "nmr.cs.XeasyCSReader"]
     from nmr.NmrDpConstant import (AC_FILE_PATH_LIST_KEY,
                                    AR_FILE_PATH_LIST_KEY,
                                    SF_CATEGORIES,

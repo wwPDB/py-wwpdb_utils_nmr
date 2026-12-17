@@ -21,6 +21,23 @@ from typing import Optional, Tuple
 import pynmrstar
 
 try:
+    __lazy_modules__ = ["wwpdb.utils.nmr.pk.AriaPKReader",
+                        "wwpdb.utils.nmr.pk.BarePKReader",
+                        "wwpdb.utils.nmr.pk.CcpnPKReader",
+                        "wwpdb.utils.nmr.pk.OliviaPKReader",
+                        "wwpdb.utils.nmr.pk.NmrPipePKReader",
+                        "wwpdb.utils.nmr.pk.PonderosaPKReader",
+                        "wwpdb.utils.nmr.pk.NmrViewPKReader",
+                        "wwpdb.utils.nmr.pk.NmrViewNPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyNPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyRPKReader",
+                        "wwpdb.utils.nmr.pk.SparkySPKReader",
+                        "wwpdb.utils.nmr.pk.TopSpinPKReader",
+                        "wwpdb.utils.nmr.pk.VnmrPKReader",
+                        "wwpdb.utils.nmr.pk.XeasyPKReader",
+                        "wwpdb.utils.nmr.pk.XeasyPROTReader",
+                        "wwpdb.utils.nmr.pk.XwinNmrPKReader"]
     from wwpdb.utils.nmr.NmrDpConstant import (AR_FILE_PATH_LIST_KEY,
                                                SF_CATEGORIES,
                                                EMPTY_VALUE,
@@ -59,6 +76,23 @@ try:
     from wwpdb.utils.nmr.pk.XwinNmrPKReader import XwinNmrPKReader
     from wwpdb.utils.nmr.NmrDpRemediationBase import NmrDpRemediationBase
 except ImportError:
+    __lazy_modules__ = ["nmr.pk.AriaPKReader",
+                        "nmr.pk.BarePKReader",
+                        "nmr.pk.CcpnPKReader",
+                        "nmr.pk.OliviaPKReader",
+                        "nmr.pk.NmrPipePKReader",
+                        "nmr.pk.PonderosaPKReader",
+                        "nmr.pk.NmrViewPKReader",
+                        "nmr.pk.NmrViewNPKReader",
+                        "nmr.pk.SparkyPKReader",
+                        "nmr.pk.SparkyNPKReader",
+                        "nmr.pk.SparkyRPKReader",
+                        "nmr.pk.SparkySPKReader",
+                        "nmr.pk.TopSpinPKReader",
+                        "nmr.pk.VnmrPKReader",
+                        "nmr.pk.XeasyPKReader",
+                        "nmr.pk.XeasyPROTReader",
+                        "nmr.pk.XwinNmrPKReader"]
     from nmr.NmrDpConstant import (AR_FILE_PATH_LIST_KEY,
                                    SF_CATEGORIES,
                                    EMPTY_VALUE,

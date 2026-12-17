@@ -145,7 +145,7 @@ mixing_time:
 	RETURN_MT;
 
 /* number expression in restrains */
-number: Float | Float_DecimalComma | Integer;
+number: RETURN? (Float | Float_DecimalComma | Integer);
 
 /* Insight II distance restraint */
 ins_distance_restraints:

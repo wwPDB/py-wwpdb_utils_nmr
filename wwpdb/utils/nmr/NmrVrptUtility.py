@@ -277,10 +277,15 @@ def to_unit_vector(a: list) -> list:
     """
 
     try:
-        return a / math.hypot(a[0], a[1], a[2])
+        norm = math.hypot(a[0], a[1], a[2])
     except TypeError:
         # Backward compatibility with Python 3.7 and earlier
-        return a / numpy.linalg.norm(a)
+        norm = numpy.linalg.norm(a)
+
+    if norm == 0.0:
+        return a
+
+    return a / norm
 
 
 def dist_inv_6_summed(r_list: List[float]) -> float:
@@ -417,7 +422,7 @@ def dihedral_angles(p0: numpy.ndarray, p1: numpy.ndarray, p2: numpy.ndarray, p3:
     b1 = p2 - p1
     b2 = p3 - p2
 
-    b1 = b1 / numpy.linalg.norm(b1, axis=1, keepdims=True)
+    b1 = b1 / numpy.linalg.norm(numpy.where(b1 == 0.0, 1.0, b1), axis=1, keepdims=True)
 
     v = b0 - numpy.sum(b0 * b1, axis=1, keepdims=True) * b1
     w = b2 - numpy.sum(b2 * b1, axis=1, keepdims=True) * b1

@@ -447,6 +447,7 @@ public:
     antlr4::tree::TerminalNode *Float();
     antlr4::tree::TerminalNode *Float_DecimalComma();
     antlr4::tree::TerminalNode *Integer();
+    antlr4::tree::TerminalNode *RETURN();
 
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;

@@ -9040,6 +9040,11 @@ class NefTranslator:
             except IndexError:
                 pass
 
+            except re.error:
+                if self.__verbose:
+                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
+
             if len(atom_list) == 0:
 
                 if self.__csStat.peptideLike(comp_id):

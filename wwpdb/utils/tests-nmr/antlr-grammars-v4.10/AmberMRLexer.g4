@@ -369,6 +369,7 @@ Residue:		'RESIDUE';
 Mapping:		'MAPPING' -> pushMode(MAP_MODE);
 Ambig:			'AMBIG' -> pushMode(MAP_MODE);
 
+EMPTY_COMMENT:		('#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 fragment INTEGER:	('+' | '-')? DECIMAL;

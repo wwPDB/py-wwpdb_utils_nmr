@@ -37,8 +37,6 @@ fragment DECIMAL:	DEC_DIGIT+;
 
 COMMENT:		'REMARK' -> mode(COMMENT_MODE);
 
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Simple_name:		SIMPLE_NAME;
 
 //Residue_number:	Integer;

@@ -25,10 +25,10 @@ public:
     Long_range_ex = 46, L_paren = 47, R_paren = 48, Colon = 49, Period = 50, 
     Comma = 51, Equ_op = 52, Add_op = 53, Sub_op = 54, Div_op = 55, Angstrome = 56, 
     Integer = 57, Float = 58, Numerical_report1 = 59, Numerical_report2 = 60, 
-    Numerical_report3 = 61, Numerical_report4 = 62, COMMENT = 63, Simple_name = 64, 
-    SPACE = 65, INLINE_COMMENT = 66, ENCLOSE_COMMENT = 67, SECTION_COMMENT = 68, 
-    LINE_COMMENT = 69, File_name = 70, SPACE_FN = 71, Any_name = 72, SPACE_CM = 73, 
-    RETURN_CM = 74
+    Numerical_report3 = 61, Numerical_report4 = 62, EMPTY_COMMENT = 63, 
+    COMMENT = 64, Simple_name = 65, SPACE = 66, INLINE_COMMENT = 67, ENCLOSE_COMMENT = 68, 
+    SECTION_COMMENT = 69, LINE_COMMENT = 70, File_name = 71, SPACE_FN = 72, 
+    Any_name = 73, SPACE_CM = 74, RETURN_CM = 75
   };
 
   enum {

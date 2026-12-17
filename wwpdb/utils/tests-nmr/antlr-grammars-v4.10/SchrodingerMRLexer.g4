@@ -125,7 +125,7 @@ fragment NON_H_NAME:	~[ABCDEGHMNOPQRZ*%#+'"0-9)];
 fragment EXC_H_NAME:	~[H\r\n];
 fragment SHARP_SUFFIX:	(EXC_H_NAME | 'H' NON_H_NAME | 'H' H_NAME NON_H_NAME | 'H' H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME NON_H_NAME | 'H' H_NAME H_NAME H_NAME H_NAME) ~[\r\n]*;
 
-EMPTY_COMMENT:		'#'+ 'H'? ' '* [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		'#'+ 'H'? (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		'#' SHARP_SUFFIX ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;

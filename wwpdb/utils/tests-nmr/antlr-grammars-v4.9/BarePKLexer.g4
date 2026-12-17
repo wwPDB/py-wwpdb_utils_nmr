@@ -30,8 +30,7 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
-EMPTY_COMMENT:		'*'+ ' '* [\r\n]+ -> channel(HIDDEN);
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
+EMPTY_COMMENT:		'*'+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 
 Simple_name:		SIMPLE_NAME;
 //Residue_number:	Integer;

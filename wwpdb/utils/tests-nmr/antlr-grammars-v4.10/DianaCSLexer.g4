@@ -24,6 +24,7 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL?) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
+EMPTY_COMMENT:		('#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 Shifts:			'SHIFTS';

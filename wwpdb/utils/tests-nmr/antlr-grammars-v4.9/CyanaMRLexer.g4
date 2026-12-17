@@ -61,6 +61,7 @@ fragment DECIMAL:	DEC_DIGIT+;
 Orientation_header:	'#' [ \t]* O R I E N T A T I O N [ \t]+ M A G N I T U D E [ \t]+ R H O M B I C I T Y [ \t]+ O R I [ \t]+ R E S I D U E [ \t]+ N U M B E R [ \t]* [\r\n]+;
 Tensor_header:		'#' [ \t]* T E N S O R [ \t]+ M A G N I T U D E [ \t]+ R H O M B I C I T Y [ \t]+ R E S I D U E [ \t]* [\r\n]+;
 
+EMPTY_COMMENT:		('#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 /* DIANA restraint headers */

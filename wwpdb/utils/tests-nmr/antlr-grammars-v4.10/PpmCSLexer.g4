@@ -24,8 +24,6 @@ fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 fragment SEPARATOR:	[,:|/];
 
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Atom_selection_2d_ex:	(Integer | SIMPLE_NAME) SEPARATOR SIMPLE_NAME;
 Atom_selection_3d_ex:	(Integer | SIMPLE_NAME) SEPARATOR (Integer | SIMPLE_NAME) SEPARATOR SIMPLE_NAME;
 

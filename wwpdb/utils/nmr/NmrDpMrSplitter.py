@@ -2888,7 +2888,7 @@ class NmrDpMrSplitter:
                     or len(self.__reg.inputParamDict[MR_FILE_PATH_LIST_KEY]) == 0):
 
                 err = 'Discrepancy was found in the internal input source. '\
-                    'Please verify that the auxiliary STAR-format file is valid.'
+                    'Please verify file permissions and auxiliary STAR-like file, if it exists.'
 
                 self.__reg.report.error.appendDescription('internal_error',
                                                           f"+{self.__class_name__}.detectContentSubTypeOfLegacyMr() "

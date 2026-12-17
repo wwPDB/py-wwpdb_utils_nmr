@@ -44,8 +44,6 @@ fragment DECIMAL:	DEC_DIGIT+;
 fragment SEPARATOR:	[,:|/];
 fragment NOTE:		('+' | '-')? (ALPHA+ '.' DECIMAL | SIMPLE_NAME);
 
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Simple_name:		SIMPLE_NAME;
 //Residue_number:	Integer;
 //Residue_name:		SIMPLE_NAME;

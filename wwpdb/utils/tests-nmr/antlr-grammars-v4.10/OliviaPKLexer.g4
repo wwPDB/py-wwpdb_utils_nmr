@@ -37,8 +37,6 @@ fragment DECIMAL:	DEC_DIGIT+;
 
 COMMENT:		'REMARK' -> mode(COMMENT_MODE);
 
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Double_quote_string:	'"' SIMPLE_NAME? (' ' SIMPLE_NAME)* '"';
 Single_quote_string:	'\'' SIMPLE_NAME? (' ' SIMPLE_NAME)* '\'';
 Simple_name:		SIMPLE_NAME;

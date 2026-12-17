@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,88,898,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,89,898,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
         2,14,7,14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,
         7,20,2,21,7,21,2,22,7,22,2,23,7,23,2,24,7,24,2,25,7,25,2,26,7,26,
@@ -91,9 +91,9 @@ def serializedATN():
         18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,
         62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,
         104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,0,13,
-        1,1,45,45,2,0,2,2,35,37,1,0,8,10,1,0,14,16,1,0,11,13,2,0,74,74,76,
-        76,1,0,2,4,2,0,2,2,35,36,1,0,35,37,2,0,1,1,35,37,1,0,81,83,2,0,81,
-        81,85,86,1,0,84,86,996,0,176,1,0,0,0,2,181,1,0,0,0,4,191,1,0,0,0,
+        1,1,46,46,2,0,2,2,36,38,1,0,9,11,1,0,15,17,1,0,12,14,2,0,75,75,77,
+        77,1,0,2,4,2,0,2,2,36,37,1,0,36,38,2,0,1,1,36,38,1,0,82,84,2,0,82,
+        82,86,87,1,0,85,87,996,0,176,1,0,0,0,2,181,1,0,0,0,4,191,1,0,0,0,
         6,195,1,0,0,0,8,218,1,0,0,0,10,222,1,0,0,0,12,239,1,0,0,0,14,250,
         1,0,0,0,16,255,1,0,0,0,18,269,1,0,0,0,20,280,1,0,0,0,22,285,1,0,
         0,0,24,294,1,0,0,0,26,298,1,0,0,0,28,318,1,0,0,0,30,322,1,0,0,0,
@@ -131,7 +131,7 @@ def serializedATN():
         169,1,0,0,0,174,170,1,0,0,0,174,171,1,0,0,0,174,172,1,0,0,0,174,
         173,1,0,0,0,175,178,1,0,0,0,176,174,1,0,0,0,176,177,1,0,0,0,177,
         179,1,0,0,0,178,176,1,0,0,0,179,180,5,0,0,1,180,1,1,0,0,0,181,185,
-        5,7,0,0,182,184,5,43,0,0,183,182,1,0,0,0,184,187,1,0,0,0,185,183,
+        5,8,0,0,182,184,5,44,0,0,183,182,1,0,0,0,184,187,1,0,0,0,185,183,
         1,0,0,0,185,186,1,0,0,0,186,188,1,0,0,0,187,185,1,0,0,0,188,189,
         7,0,0,0,189,3,1,0,0,0,190,192,3,6,3,0,191,190,1,0,0,0,192,193,1,
         0,0,0,193,191,1,0,0,0,193,194,1,0,0,0,194,5,1,0,0,0,195,196,3,120,
@@ -145,9 +145,9 @@ def serializedATN():
         5,0,218,217,1,0,0,0,219,220,1,0,0,0,220,218,1,0,0,0,220,221,1,0,
         0,0,221,9,1,0,0,0,222,223,3,120,60,0,223,224,3,122,61,0,224,225,
         3,122,61,0,225,226,3,118,59,0,226,228,3,118,59,0,227,229,3,118,59,
-        0,228,227,1,0,0,0,228,229,1,0,0,0,229,233,1,0,0,0,230,231,5,20,0,
-        0,231,232,5,21,0,0,232,234,5,2,0,0,233,230,1,0,0,0,233,234,1,0,0,
-        0,234,236,1,0,0,0,235,237,5,22,0,0,236,235,1,0,0,0,236,237,1,0,0,
+        0,228,227,1,0,0,0,228,229,1,0,0,0,229,233,1,0,0,0,230,231,5,21,0,
+        0,231,232,5,22,0,0,232,234,5,2,0,0,233,230,1,0,0,0,233,234,1,0,0,
+        0,234,236,1,0,0,0,235,237,5,23,0,0,236,235,1,0,0,0,236,237,1,0,0,
         0,237,11,1,0,0,0,238,240,3,14,7,0,239,238,1,0,0,0,240,241,1,0,0,
         0,241,239,1,0,0,0,241,242,1,0,0,0,242,246,1,0,0,0,243,247,5,5,0,
         0,244,247,3,2,1,0,245,247,3,16,8,0,246,243,1,0,0,0,246,244,1,0,0,
@@ -215,9 +215,9 @@ def serializedATN():
         63,0,447,449,3,126,63,0,448,447,1,0,0,0,448,449,1,0,0,0,449,456,
         1,0,0,0,450,451,3,130,65,0,451,452,3,130,65,0,452,453,3,128,64,0,
         453,454,3,130,65,0,454,455,3,126,63,0,455,457,1,0,0,0,456,450,1,
-        0,0,0,456,457,1,0,0,0,457,459,1,0,0,0,458,460,5,84,0,0,459,458,1,
-        0,0,0,459,460,1,0,0,0,460,462,1,0,0,0,461,463,5,81,0,0,462,461,1,
-        0,0,0,462,463,1,0,0,0,463,464,1,0,0,0,464,465,5,88,0,0,465,51,1,
+        0,0,0,456,457,1,0,0,0,457,459,1,0,0,0,458,460,5,85,0,0,459,458,1,
+        0,0,0,459,460,1,0,0,0,460,462,1,0,0,0,461,463,5,82,0,0,462,461,1,
+        0,0,0,462,463,1,0,0,0,463,464,1,0,0,0,464,465,5,89,0,0,465,51,1,
         0,0,0,466,468,3,54,27,0,467,466,1,0,0,0,468,469,1,0,0,0,469,467,
         1,0,0,0,469,470,1,0,0,0,470,53,1,0,0,0,471,472,7,3,0,0,472,473,3,
         130,65,0,473,474,3,128,64,0,474,475,3,130,65,0,475,476,3,130,65,
@@ -225,9 +225,9 @@ def serializedATN():
         3,126,63,0,480,479,1,0,0,0,480,481,1,0,0,0,481,488,1,0,0,0,482,483,
         3,130,65,0,483,484,3,130,65,0,484,485,3,128,64,0,485,486,3,130,65,
         0,486,487,3,126,63,0,487,489,1,0,0,0,488,482,1,0,0,0,488,489,1,0,
-        0,0,489,491,1,0,0,0,490,492,5,84,0,0,491,490,1,0,0,0,491,492,1,0,
-        0,0,492,494,1,0,0,0,493,495,5,81,0,0,494,493,1,0,0,0,494,495,1,0,
-        0,0,495,496,1,0,0,0,496,497,5,88,0,0,497,55,1,0,0,0,498,500,3,58,
+        0,0,489,491,1,0,0,0,490,492,5,85,0,0,491,490,1,0,0,0,491,492,1,0,
+        0,0,492,494,1,0,0,0,493,495,5,82,0,0,494,493,1,0,0,0,494,495,1,0,
+        0,0,495,496,1,0,0,0,496,497,5,89,0,0,497,55,1,0,0,0,498,500,3,58,
         29,0,499,498,1,0,0,0,500,501,1,0,0,0,501,499,1,0,0,0,501,502,1,0,
         0,0,502,57,1,0,0,0,503,504,7,4,0,0,504,505,3,130,65,0,505,506,3,
         128,64,0,506,507,3,130,65,0,507,508,3,130,65,0,508,509,3,128,64,
@@ -235,18 +235,18 @@ def serializedATN():
         1,0,0,0,512,513,1,0,0,0,513,520,1,0,0,0,514,515,3,130,65,0,515,516,
         3,130,65,0,516,517,3,128,64,0,517,518,3,130,65,0,518,519,3,126,63,
         0,519,521,1,0,0,0,520,514,1,0,0,0,520,521,1,0,0,0,521,523,1,0,0,
-        0,522,524,5,84,0,0,523,522,1,0,0,0,523,524,1,0,0,0,524,526,1,0,0,
-        0,525,527,5,81,0,0,526,525,1,0,0,0,526,527,1,0,0,0,527,528,1,0,0,
-        0,528,529,5,88,0,0,529,59,1,0,0,0,530,532,3,62,31,0,531,530,1,0,
+        0,522,524,5,85,0,0,523,522,1,0,0,0,523,524,1,0,0,0,524,526,1,0,0,
+        0,525,527,5,82,0,0,526,525,1,0,0,0,526,527,1,0,0,0,527,528,1,0,0,
+        0,528,529,5,89,0,0,529,59,1,0,0,0,530,532,3,62,31,0,531,530,1,0,
         0,0,532,533,1,0,0,0,533,531,1,0,0,0,533,534,1,0,0,0,534,61,1,0,0,
-        0,535,536,5,18,0,0,536,537,3,130,65,0,537,538,3,128,64,0,538,539,
+        0,535,536,5,19,0,0,536,537,3,130,65,0,537,538,3,128,64,0,538,539,
         3,130,65,0,539,540,3,126,63,0,540,545,3,126,63,0,541,542,3,130,65,
         0,542,543,3,126,63,0,543,544,3,126,63,0,544,546,1,0,0,0,545,541,
-        1,0,0,0,545,546,1,0,0,0,546,548,1,0,0,0,547,549,5,84,0,0,548,547,
-        1,0,0,0,548,549,1,0,0,0,549,551,1,0,0,0,550,552,5,81,0,0,551,550,
-        1,0,0,0,551,552,1,0,0,0,552,553,1,0,0,0,553,554,5,88,0,0,554,63,
+        1,0,0,0,545,546,1,0,0,0,546,548,1,0,0,0,547,549,5,85,0,0,548,547,
+        1,0,0,0,548,549,1,0,0,0,549,551,1,0,0,0,550,552,5,82,0,0,551,550,
+        1,0,0,0,551,552,1,0,0,0,552,553,1,0,0,0,553,554,5,89,0,0,554,63,
         1,0,0,0,555,557,3,66,33,0,556,555,1,0,0,0,557,558,1,0,0,0,558,556,
-        1,0,0,0,558,559,1,0,0,0,559,65,1,0,0,0,560,561,5,17,0,0,561,562,
+        1,0,0,0,558,559,1,0,0,0,559,65,1,0,0,0,560,561,5,18,0,0,561,562,
         3,130,65,0,562,563,3,128,64,0,563,564,3,130,65,0,564,565,3,130,65,
         0,565,567,3,126,63,0,566,568,3,126,63,0,567,566,1,0,0,0,567,568,
         1,0,0,0,568,575,1,0,0,0,569,570,3,130,65,0,570,571,3,130,65,0,571,
@@ -254,13 +254,13 @@ def serializedATN():
         0,574,576,1,0,0,0,575,569,1,0,0,0,575,576,1,0,0,0,576,583,1,0,0,
         0,577,578,3,130,65,0,578,579,3,130,65,0,579,581,3,126,63,0,580,582,
         3,126,63,0,581,580,1,0,0,0,581,582,1,0,0,0,582,584,1,0,0,0,583,577,
-        1,0,0,0,583,584,1,0,0,0,584,586,1,0,0,0,585,587,5,84,0,0,586,585,
-        1,0,0,0,586,587,1,0,0,0,587,589,1,0,0,0,588,590,5,81,0,0,589,588,
-        1,0,0,0,589,590,1,0,0,0,590,591,1,0,0,0,591,592,5,88,0,0,592,67,
-        1,0,0,0,593,594,5,19,0,0,594,595,3,130,65,0,595,599,3,128,64,0,596,
+        1,0,0,0,583,584,1,0,0,0,584,586,1,0,0,0,585,587,5,85,0,0,586,585,
+        1,0,0,0,586,587,1,0,0,0,587,589,1,0,0,0,588,590,5,82,0,0,589,588,
+        1,0,0,0,589,590,1,0,0,0,590,591,1,0,0,0,591,592,5,89,0,0,592,67,
+        1,0,0,0,593,594,5,20,0,0,594,595,3,130,65,0,595,599,3,128,64,0,596,
         598,3,130,65,0,597,596,1,0,0,0,598,601,1,0,0,0,599,597,1,0,0,0,599,
-        600,1,0,0,0,600,603,1,0,0,0,601,599,1,0,0,0,602,604,5,81,0,0,603,
-        602,1,0,0,0,603,604,1,0,0,0,604,605,1,0,0,0,605,606,5,88,0,0,606,
+        600,1,0,0,0,600,603,1,0,0,0,601,599,1,0,0,0,602,604,5,82,0,0,603,
+        602,1,0,0,0,603,604,1,0,0,0,604,605,1,0,0,0,605,606,5,89,0,0,606,
         69,1,0,0,0,607,609,3,72,36,0,608,607,1,0,0,0,609,610,1,0,0,0,610,
         608,1,0,0,0,610,611,1,0,0,0,611,71,1,0,0,0,612,613,5,2,0,0,613,614,
         3,122,61,0,614,615,3,122,61,0,615,616,3,122,61,0,616,617,5,2,0,0,
@@ -292,9 +292,9 @@ def serializedATN():
         695,1,0,0,0,697,698,1,0,0,0,698,83,1,0,0,0,699,700,3,122,61,0,700,
         701,5,2,0,0,701,702,3,122,61,0,702,703,3,122,61,0,703,704,3,118,
         59,0,704,706,3,118,59,0,705,707,3,118,59,0,706,705,1,0,0,0,706,707,
-        1,0,0,0,707,711,1,0,0,0,708,709,5,20,0,0,709,710,5,21,0,0,710,712,
+        1,0,0,0,707,711,1,0,0,0,708,709,5,21,0,0,709,710,5,22,0,0,710,712,
         5,2,0,0,711,708,1,0,0,0,711,712,1,0,0,0,712,714,1,0,0,0,713,715,
-        5,22,0,0,714,713,1,0,0,0,714,715,1,0,0,0,715,85,1,0,0,0,716,718,
+        5,23,0,0,714,713,1,0,0,0,714,715,1,0,0,0,715,85,1,0,0,0,716,718,
         3,88,44,0,717,716,1,0,0,0,718,719,1,0,0,0,719,717,1,0,0,0,719,720,
         1,0,0,0,720,87,1,0,0,0,721,722,3,120,60,0,722,723,3,122,61,0,723,
         724,3,122,61,0,724,725,3,122,61,0,725,727,3,118,59,0,726,728,3,118,
@@ -306,45 +306,45 @@ def serializedATN():
         46,0,742,741,1,0,0,0,743,744,1,0,0,0,744,742,1,0,0,0,744,745,1,0,
         0,0,745,91,1,0,0,0,746,747,3,120,60,0,747,748,3,122,61,0,748,749,
         3,122,61,0,749,750,3,118,59,0,750,751,5,2,0,0,751,752,3,118,59,0,
-        752,753,3,118,59,0,753,754,5,2,0,0,754,93,1,0,0,0,755,756,5,23,0,
-        0,756,757,5,24,0,0,757,95,1,0,0,0,758,766,5,25,0,0,759,760,5,46,
-        0,0,760,763,5,50,0,0,761,763,5,51,0,0,762,759,1,0,0,0,762,761,1,
-        0,0,0,762,763,1,0,0,0,763,764,1,0,0,0,764,767,5,60,0,0,765,767,5,
-        55,0,0,766,762,1,0,0,0,766,765,1,0,0,0,767,775,1,0,0,0,768,769,5,
-        48,0,0,769,772,5,50,0,0,770,772,5,53,0,0,771,768,1,0,0,0,771,770,
-        1,0,0,0,771,772,1,0,0,0,772,773,1,0,0,0,773,776,5,59,0,0,774,776,
-        5,57,0,0,775,771,1,0,0,0,775,774,1,0,0,0,776,784,1,0,0,0,777,778,
-        5,47,0,0,778,781,5,50,0,0,779,781,5,52,0,0,780,777,1,0,0,0,780,779,
-        1,0,0,0,780,781,1,0,0,0,781,782,1,0,0,0,782,785,5,60,0,0,783,785,
-        5,56,0,0,784,780,1,0,0,0,784,783,1,0,0,0,785,793,1,0,0,0,786,787,
-        5,49,0,0,787,790,5,50,0,0,788,790,5,54,0,0,789,786,1,0,0,0,789,788,
-        1,0,0,0,789,790,1,0,0,0,790,791,1,0,0,0,791,794,5,59,0,0,792,794,
-        5,58,0,0,793,789,1,0,0,0,793,792,1,0,0,0,794,795,1,0,0,0,795,796,
-        5,62,0,0,796,97,1,0,0,0,797,798,5,26,0,0,798,799,3,122,61,0,799,
+        752,753,3,118,59,0,753,754,5,2,0,0,754,93,1,0,0,0,755,756,5,24,0,
+        0,756,757,5,25,0,0,757,95,1,0,0,0,758,766,5,26,0,0,759,760,5,47,
+        0,0,760,763,5,51,0,0,761,763,5,52,0,0,762,759,1,0,0,0,762,761,1,
+        0,0,0,762,763,1,0,0,0,763,764,1,0,0,0,764,767,5,61,0,0,765,767,5,
+        56,0,0,766,762,1,0,0,0,766,765,1,0,0,0,767,775,1,0,0,0,768,769,5,
+        49,0,0,769,772,5,51,0,0,770,772,5,54,0,0,771,768,1,0,0,0,771,770,
+        1,0,0,0,771,772,1,0,0,0,772,773,1,0,0,0,773,776,5,60,0,0,774,776,
+        5,58,0,0,775,771,1,0,0,0,775,774,1,0,0,0,776,784,1,0,0,0,777,778,
+        5,48,0,0,778,781,5,51,0,0,779,781,5,53,0,0,780,777,1,0,0,0,780,779,
+        1,0,0,0,780,781,1,0,0,0,781,782,1,0,0,0,782,785,5,61,0,0,783,785,
+        5,57,0,0,784,780,1,0,0,0,784,783,1,0,0,0,785,793,1,0,0,0,786,787,
+        5,50,0,0,787,790,5,51,0,0,788,790,5,55,0,0,789,786,1,0,0,0,789,788,
+        1,0,0,0,789,790,1,0,0,0,790,791,1,0,0,0,791,794,5,60,0,0,792,794,
+        5,59,0,0,793,789,1,0,0,0,793,792,1,0,0,0,794,795,1,0,0,0,795,796,
+        5,63,0,0,796,97,1,0,0,0,797,798,5,27,0,0,798,799,3,122,61,0,799,
         800,3,120,60,0,800,801,3,122,61,0,801,802,3,120,60,0,802,99,1,0,
-        0,0,803,810,5,27,0,0,804,811,5,64,0,0,805,807,5,66,0,0,806,808,5,
-        66,0,0,807,806,1,0,0,0,807,808,1,0,0,0,808,809,1,0,0,0,809,811,5,
-        65,0,0,810,804,1,0,0,0,810,805,1,0,0,0,811,812,1,0,0,0,812,813,5,
-        68,0,0,813,101,1,0,0,0,814,818,5,28,0,0,815,817,5,70,0,0,816,815,
+        0,0,803,810,5,28,0,0,804,811,5,65,0,0,805,807,5,67,0,0,806,808,5,
+        67,0,0,807,806,1,0,0,0,807,808,1,0,0,0,808,809,1,0,0,0,809,811,5,
+        66,0,0,810,804,1,0,0,0,810,805,1,0,0,0,811,812,1,0,0,0,812,813,5,
+        69,0,0,813,101,1,0,0,0,814,818,5,29,0,0,815,817,5,71,0,0,816,815,
         1,0,0,0,817,820,1,0,0,0,818,816,1,0,0,0,818,819,1,0,0,0,819,821,
-        1,0,0,0,820,818,1,0,0,0,821,822,5,72,0,0,822,103,1,0,0,0,823,824,
-        5,30,0,0,824,105,1,0,0,0,825,829,5,29,0,0,826,828,5,70,0,0,827,826,
+        1,0,0,0,820,818,1,0,0,0,821,822,5,73,0,0,822,103,1,0,0,0,823,824,
+        5,31,0,0,824,105,1,0,0,0,825,829,5,30,0,0,826,828,5,71,0,0,827,826,
         1,0,0,0,828,831,1,0,0,0,829,827,1,0,0,0,829,830,1,0,0,0,830,832,
-        1,0,0,0,831,829,1,0,0,0,832,833,5,72,0,0,833,107,1,0,0,0,834,835,
-        5,31,0,0,835,836,5,64,0,0,836,837,5,68,0,0,837,109,1,0,0,0,838,839,
-        5,32,0,0,839,841,3,122,61,0,840,842,3,2,1,0,841,840,1,0,0,0,841,
+        1,0,0,0,831,829,1,0,0,0,832,833,5,73,0,0,833,107,1,0,0,0,834,835,
+        5,32,0,0,835,836,5,65,0,0,836,837,5,69,0,0,837,109,1,0,0,0,838,839,
+        5,33,0,0,839,841,3,122,61,0,840,842,3,2,1,0,841,840,1,0,0,0,841,
         842,1,0,0,0,842,845,1,0,0,0,843,846,3,112,56,0,844,846,3,2,1,0,845,
         843,1,0,0,0,845,844,1,0,0,0,846,847,1,0,0,0,847,845,1,0,0,0,847,
-        848,1,0,0,0,848,111,1,0,0,0,849,850,5,33,0,0,850,851,5,76,0,0,851,
-        853,5,77,0,0,852,854,5,76,0,0,853,852,1,0,0,0,854,855,1,0,0,0,855,
-        853,1,0,0,0,855,856,1,0,0,0,856,857,1,0,0,0,857,858,5,79,0,0,858,
-        113,1,0,0,0,859,860,5,32,0,0,860,862,3,122,61,0,861,863,3,2,1,0,
+        848,1,0,0,0,848,111,1,0,0,0,849,850,5,34,0,0,850,851,5,77,0,0,851,
+        853,5,78,0,0,852,854,5,77,0,0,853,852,1,0,0,0,854,855,1,0,0,0,855,
+        853,1,0,0,0,855,856,1,0,0,0,856,857,1,0,0,0,857,858,5,80,0,0,858,
+        113,1,0,0,0,859,860,5,33,0,0,860,862,3,122,61,0,861,863,3,2,1,0,
         862,861,1,0,0,0,862,863,1,0,0,0,863,866,1,0,0,0,864,867,3,116,58,
         0,865,867,3,2,1,0,866,864,1,0,0,0,866,865,1,0,0,0,867,868,1,0,0,
-        0,868,866,1,0,0,0,868,869,1,0,0,0,869,115,1,0,0,0,870,871,5,34,0,
-        0,871,872,7,5,0,0,872,875,5,77,0,0,873,874,5,76,0,0,874,876,5,75,
+        0,868,866,1,0,0,0,868,869,1,0,0,0,869,115,1,0,0,0,870,871,5,35,0,
+        0,871,872,7,5,0,0,872,875,5,78,0,0,873,874,5,77,0,0,874,876,5,76,
         0,0,875,873,1,0,0,0,876,877,1,0,0,0,877,875,1,0,0,0,877,878,1,0,
-        0,0,878,879,1,0,0,0,879,880,5,79,0,0,880,117,1,0,0,0,881,882,7,6,
+        0,0,878,879,1,0,0,0,879,880,5,80,0,0,880,117,1,0,0,0,881,882,7,6,
         0,0,882,119,1,0,0,0,883,884,7,7,0,0,884,121,1,0,0,0,885,886,7,8,
         0,0,886,123,1,0,0,0,887,888,7,9,0,0,888,125,1,0,0,0,889,890,7,10,
         0,0,890,127,1,0,0,0,891,892,7,11,0,0,892,129,1,0,0,0,893,894,7,12,
@@ -371,38 +371,40 @@ class CyanaMRParser ( Parser ):
 
     literalNames = [ "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "'NOEUPP'", "'NOELOW'", "'NOEUPLO'", "'HBUPP'", "'HBLOW'", 
-                     "'HBUPLO'", "'SSUPP'", "'SSLOW'", "'SSUPLO'", "'JCOUPL'", 
-                     "'ANGLE'", "'STEREO'", "'TYPE'", "<INVALID>", "'OR'", 
-                     "'SSBOND'", "<INVALID>", "'HBOND'", "'LINK'", "<INVALID>", 
-                     "'VAR'", "'UNSET'", "<INVALID>", "'PRINT'", "'RESIDUE'", 
-                     "'MAPPING'", "'AMBIG'", "<INVALID>", "<INVALID>", "<INVALID>", 
+                     "<INVALID>", "'NOEUPP'", "'NOELOW'", "'NOEUPLO'", "'HBUPP'", 
+                     "'HBLOW'", "'HBUPLO'", "'SSUPP'", "'SSLOW'", "'SSUPLO'", 
+                     "'JCOUPL'", "'ANGLE'", "'STEREO'", "'TYPE'", "<INVALID>", 
+                     "'OR'", "'SSBOND'", "<INVALID>", "'HBOND'", "'LINK'", 
+                     "<INVALID>", "'VAR'", "'UNSET'", "<INVALID>", "'PRINT'", 
+                     "'RESIDUE'", "'MAPPING'", "'AMBIG'", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "'ATOM1'", "'ATOM2'", "'RESIDUE1'", "'RESIDUE2'", "<INVALID>", 
-                     "'ATOM1='", "'ATOM2='", "'RESIDUE1='", "'RESIDUE2='" ]
+                     "<INVALID>", "'ATOM1'", "'ATOM2'", "'RESIDUE1'", "'RESIDUE2'", 
+                     "<INVALID>", "'ATOM1='", "'ATOM2='", "'RESIDUE1='", 
+                     "'RESIDUE2='" ]
 
     symbolicNames = [ "<INVALID>", "Ambig_code", "Integer", "Float", "Float_DecimalComma", 
-                      "Orientation_header", "Tensor_header", "COMMENT", 
-                      "NoeUpp", "NoeLow", "NoeUpLo", "HBUpp", "HBLow", "HBUpLo", 
-                      "SSUpp", "SSLow", "SSUpLo", "Jcoupl", "Angle", "Stereo", 
-                      "Type", "Equ_op", "Or", "Ssbond", "Ssbond_resids", 
-                      "Hbond", "Link", "Atom_stereo", "Var", "Unset", "SetVar", 
-                      "Print", "Residue", "Mapping", "Ambig", "Capital_integer", 
-                      "Integer_capital", "Simple_name", "SPACE", "INLINE_COMMENT", 
-                      "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
-                      "Any_name", "SPACE_CM", "RETURN_CM", "Atom1", "Atom2", 
-                      "Residue1", "Residue2", "Equ_op_HB", "Atom1_equ", 
-                      "Atom2_equ", "Residue1_equ", "Residue2_equ", "Concat_atom_1", 
-                      "Concat_atom_2", "Concat_res_1", "Concat_res_2", "Integer_HB", 
-                      "Simple_name_HB", "SPACE_HB", "RETURN_HB", "LINE_COMMENT_HB", 
-                      "Double_quote_string", "Integer_PR", "Simple_name_PR", 
-                      "SPACE_PR", "RETURN_PR", "LINE_COMMENT_PR", "Simple_name_VA", 
-                      "SPACE_VA", "RETURN_VA", "LINE_COMMENT_VA", "Ambig_code_MP", 
-                      "Integer_MP", "Simple_name_MP", "Equ_op_MP", "SPACE_MP", 
-                      "RETURN_MP", "LINE_COMMENT_MP", "Integer_QC", "Float_QC", 
-                      "Float_DecimalComma_QC", "Simple_name_QC", "Capital_integer_QC", 
-                      "Integer_capital_QC", "SPACE_QC", "RETURN_QC" ]
+                      "Orientation_header", "Tensor_header", "EMPTY_COMMENT", 
+                      "COMMENT", "NoeUpp", "NoeLow", "NoeUpLo", "HBUpp", 
+                      "HBLow", "HBUpLo", "SSUpp", "SSLow", "SSUpLo", "Jcoupl", 
+                      "Angle", "Stereo", "Type", "Equ_op", "Or", "Ssbond", 
+                      "Ssbond_resids", "Hbond", "Link", "Atom_stereo", "Var", 
+                      "Unset", "SetVar", "Print", "Residue", "Mapping", 
+                      "Ambig", "Capital_integer", "Integer_capital", "Simple_name", 
+                      "SPACE", "INLINE_COMMENT", "ENCLOSE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT", "Any_name", "SPACE_CM", "RETURN_CM", 
+                      "Atom1", "Atom2", "Residue1", "Residue2", "Equ_op_HB", 
+                      "Atom1_equ", "Atom2_equ", "Residue1_equ", "Residue2_equ", 
+                      "Concat_atom_1", "Concat_atom_2", "Concat_res_1", 
+                      "Concat_res_2", "Integer_HB", "Simple_name_HB", "SPACE_HB", 
+                      "RETURN_HB", "LINE_COMMENT_HB", "Double_quote_string", 
+                      "Integer_PR", "Simple_name_PR", "SPACE_PR", "RETURN_PR", 
+                      "LINE_COMMENT_PR", "Simple_name_VA", "SPACE_VA", "RETURN_VA", 
+                      "LINE_COMMENT_VA", "Ambig_code_MP", "Integer_MP", 
+                      "Simple_name_MP", "Equ_op_MP", "SPACE_MP", "RETURN_MP", 
+                      "LINE_COMMENT_MP", "Integer_QC", "Float_QC", "Float_DecimalComma_QC", 
+                      "Simple_name_QC", "Capital_integer_QC", "Integer_capital_QC", 
+                      "SPACE_QC", "RETURN_QC" ]
 
     RULE_cyana_mr = 0
     RULE_comment = 1
@@ -506,88 +508,89 @@ class CyanaMRParser ( Parser ):
     Float_DecimalComma=4
     Orientation_header=5
     Tensor_header=6
-    COMMENT=7
-    NoeUpp=8
-    NoeLow=9
-    NoeUpLo=10
-    HBUpp=11
-    HBLow=12
-    HBUpLo=13
-    SSUpp=14
-    SSLow=15
-    SSUpLo=16
-    Jcoupl=17
-    Angle=18
-    Stereo=19
-    Type=20
-    Equ_op=21
-    Or=22
-    Ssbond=23
-    Ssbond_resids=24
-    Hbond=25
-    Link=26
-    Atom_stereo=27
-    Var=28
-    Unset=29
-    SetVar=30
-    Print=31
-    Residue=32
-    Mapping=33
-    Ambig=34
-    Capital_integer=35
-    Integer_capital=36
-    Simple_name=37
-    SPACE=38
-    INLINE_COMMENT=39
-    ENCLOSE_COMMENT=40
-    SECTION_COMMENT=41
-    LINE_COMMENT=42
-    Any_name=43
-    SPACE_CM=44
-    RETURN_CM=45
-    Atom1=46
-    Atom2=47
-    Residue1=48
-    Residue2=49
-    Equ_op_HB=50
-    Atom1_equ=51
-    Atom2_equ=52
-    Residue1_equ=53
-    Residue2_equ=54
-    Concat_atom_1=55
-    Concat_atom_2=56
-    Concat_res_1=57
-    Concat_res_2=58
-    Integer_HB=59
-    Simple_name_HB=60
-    SPACE_HB=61
-    RETURN_HB=62
-    LINE_COMMENT_HB=63
-    Double_quote_string=64
-    Integer_PR=65
-    Simple_name_PR=66
-    SPACE_PR=67
-    RETURN_PR=68
-    LINE_COMMENT_PR=69
-    Simple_name_VA=70
-    SPACE_VA=71
-    RETURN_VA=72
-    LINE_COMMENT_VA=73
-    Ambig_code_MP=74
-    Integer_MP=75
-    Simple_name_MP=76
-    Equ_op_MP=77
-    SPACE_MP=78
-    RETURN_MP=79
-    LINE_COMMENT_MP=80
-    Integer_QC=81
-    Float_QC=82
-    Float_DecimalComma_QC=83
-    Simple_name_QC=84
-    Capital_integer_QC=85
-    Integer_capital_QC=86
-    SPACE_QC=87
-    RETURN_QC=88
+    EMPTY_COMMENT=7
+    COMMENT=8
+    NoeUpp=9
+    NoeLow=10
+    NoeUpLo=11
+    HBUpp=12
+    HBLow=13
+    HBUpLo=14
+    SSUpp=15
+    SSLow=16
+    SSUpLo=17
+    Jcoupl=18
+    Angle=19
+    Stereo=20
+    Type=21
+    Equ_op=22
+    Or=23
+    Ssbond=24
+    Ssbond_resids=25
+    Hbond=26
+    Link=27
+    Atom_stereo=28
+    Var=29
+    Unset=30
+    SetVar=31
+    Print=32
+    Residue=33
+    Mapping=34
+    Ambig=35
+    Capital_integer=36
+    Integer_capital=37
+    Simple_name=38
+    SPACE=39
+    INLINE_COMMENT=40
+    ENCLOSE_COMMENT=41
+    SECTION_COMMENT=42
+    LINE_COMMENT=43
+    Any_name=44
+    SPACE_CM=45
+    RETURN_CM=46
+    Atom1=47
+    Atom2=48
+    Residue1=49
+    Residue2=50
+    Equ_op_HB=51
+    Atom1_equ=52
+    Atom2_equ=53
+    Residue1_equ=54
+    Residue2_equ=55
+    Concat_atom_1=56
+    Concat_atom_2=57
+    Concat_res_1=58
+    Concat_res_2=59
+    Integer_HB=60
+    Simple_name_HB=61
+    SPACE_HB=62
+    RETURN_HB=63
+    LINE_COMMENT_HB=64
+    Double_quote_string=65
+    Integer_PR=66
+    Simple_name_PR=67
+    SPACE_PR=68
+    RETURN_PR=69
+    LINE_COMMENT_PR=70
+    Simple_name_VA=71
+    SPACE_VA=72
+    RETURN_VA=73
+    LINE_COMMENT_VA=74
+    Ambig_code_MP=75
+    Integer_MP=76
+    Simple_name_MP=77
+    Equ_op_MP=78
+    SPACE_MP=79
+    RETURN_MP=80
+    LINE_COMMENT_MP=81
+    Integer_QC=82
+    Float_QC=83
+    Float_DecimalComma_QC=84
+    Simple_name_QC=85
+    Capital_integer_QC=86
+    Integer_capital_QC=87
+    SPACE_QC=88
+    RETURN_QC=89
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -882,7 +885,7 @@ class CyanaMRParser ( Parser ):
             self.state = 176
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 266263855076) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 532527710052) != 0):
                 self.state = 174
                 self._errHandler.sync(self)
                 la_ = self._interp.adaptivePredict(self._input,1,self._ctx)
@@ -1142,7 +1145,7 @@ class CyanaMRParser ( Parser ):
             self.state = 185
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==43:
+            while _la==44:
                 self.state = 182
                 self.match(CyanaMRParser.Any_name)
                 self.state = 187
@@ -1151,7 +1154,7 @@ class CyanaMRParser ( Parser ):
 
             self.state = 188
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==45):
+            if not(_la==-1 or _la==46):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1476,7 +1479,7 @@ class CyanaMRParser ( Parser ):
             self.state = 233
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==20:
+            if _la==21:
                 self.state = 230
                 self.match(CyanaMRParser.Type)
                 self.state = 231
@@ -1488,7 +1491,7 @@ class CyanaMRParser ( Parser ):
             self.state = 236
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==22:
+            if _la==23:
                 self.state = 235
                 self.match(CyanaMRParser.Or)
 
@@ -1582,11 +1585,11 @@ class CyanaMRParser ( Parser ):
                         self.state = 243
                         self.match(CyanaMRParser.Orientation_header)
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 244
                         self.comment()
                         pass
-                    elif token in [2, 35, 36]:
+                    elif token in [2, 36, 37]:
                         self.state = 245
                         self.rdc_restraint()
                         pass
@@ -1667,7 +1670,7 @@ class CyanaMRParser ( Parser ):
             self.number()
             self.state = 253
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 240518168580) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 481036337156) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1849,11 +1852,11 @@ class CyanaMRParser ( Parser ):
                         self.state = 273
                         self.match(CyanaMRParser.Orientation_header)
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 274
                         self.comment()
                         pass
-                    elif token in [2, 35, 36]:
+                    elif token in [2, 36, 37]:
                         self.state = 275
                         self.pcs_restraint()
                         pass
@@ -1934,7 +1937,7 @@ class CyanaMRParser ( Parser ):
             self.number()
             self.state = 283
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 240518168580) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 481036337156) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -2157,7 +2160,7 @@ class CyanaMRParser ( Parser ):
                     self.state = 313
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [35, 36, 37]:
+                    if token in [36, 37, 38]:
                         self.state = 303
                         self.gen_simple_name()
                         self.state = 304
@@ -2169,11 +2172,11 @@ class CyanaMRParser ( Parser ):
                         self.state = 307
                         self.number()
                         pass
-                    elif token in [3, 7]:
+                    elif token in [3, 8]:
                         self.state = 311
                         self._errHandler.sync(self)
                         token = self._input.LA(1)
-                        if token in [7]:
+                        if token in [8]:
                             self.state = 309
                             self.comment()
                             pass
@@ -2342,7 +2345,7 @@ class CyanaMRParser ( Parser ):
                     self.state = 338
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [35, 36, 37]:
+                    if token in [36, 37, 38]:
                         self.state = 327
                         self.gen_simple_name()
                         self.state = 328
@@ -2356,11 +2359,11 @@ class CyanaMRParser ( Parser ):
                         self.state = 332
                         self.number()
                         pass
-                    elif token in [3, 7]:
+                    elif token in [3, 8]:
                         self.state = 336
                         self._errHandler.sync(self)
                         token = self._input.LA(1)
-                        if token in [7]:
+                        if token in [8]:
                             self.state = 334
                             self.comment()
                             pass
@@ -2529,7 +2532,7 @@ class CyanaMRParser ( Parser ):
                     self.state = 364
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [35, 36, 37]:
+                    if token in [36, 37, 38]:
                         self.state = 352
                         self.gen_simple_name()
                         self.state = 353
@@ -2545,11 +2548,11 @@ class CyanaMRParser ( Parser ):
                         self.state = 358
                         self.number()
                         pass
-                    elif token in [3, 7]:
+                    elif token in [3, 8]:
                         self.state = 362
                         self._errHandler.sync(self)
                         token = self._input.LA(1)
-                        if token in [7]:
+                        if token in [8]:
                             self.state = 360
                             self.comment()
                             pass
@@ -2714,7 +2717,7 @@ class CyanaMRParser ( Parser ):
                     self.state = 385
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [2, 35, 36]:
+                    if token in [2, 36, 37]:
                         self.state = 379
                         self.gen_res_num()
                         self.state = 380
@@ -2724,7 +2727,7 @@ class CyanaMRParser ( Parser ):
                         self.state = 382
                         self.number()
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 384
                         self.comment()
                         pass
@@ -2881,7 +2884,7 @@ class CyanaMRParser ( Parser ):
                     self.state = 407
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [2, 35, 36]:
+                    if token in [2, 36, 37]:
                         self.state = 400
                         self.gen_res_num()
                         self.state = 401
@@ -2893,7 +2896,7 @@ class CyanaMRParser ( Parser ):
                         self.state = 404
                         self.number()
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 406
                         self.comment()
                         pass
@@ -3050,7 +3053,7 @@ class CyanaMRParser ( Parser ):
                     self.state = 430
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [2, 35, 36]:
+                    if token in [2, 36, 37]:
                         self.state = 422
                         self.gen_res_num()
                         self.state = 423
@@ -3064,7 +3067,7 @@ class CyanaMRParser ( Parser ):
                         self.state = 427
                         self.number()
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 429
                         self.comment()
                         pass
@@ -3213,7 +3216,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 439
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 1792) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 3584) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -3259,7 +3262,7 @@ class CyanaMRParser ( Parser ):
             self.state = 459
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==84:
+            if _la==85:
                 self.state = 458
                 self.match(CyanaMRParser.Simple_name_QC)
 
@@ -3267,7 +3270,7 @@ class CyanaMRParser ( Parser ):
             self.state = 462
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==81:
+            if _la==82:
                 self.state = 461
                 self.match(CyanaMRParser.Integer_QC)
 
@@ -3409,7 +3412,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 471
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 114688) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 229376) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -3455,7 +3458,7 @@ class CyanaMRParser ( Parser ):
             self.state = 491
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==84:
+            if _la==85:
                 self.state = 490
                 self.match(CyanaMRParser.Simple_name_QC)
 
@@ -3463,7 +3466,7 @@ class CyanaMRParser ( Parser ):
             self.state = 494
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==81:
+            if _la==82:
                 self.state = 493
                 self.match(CyanaMRParser.Integer_QC)
 
@@ -3605,7 +3608,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 503
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 14336) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 28672) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -3651,7 +3654,7 @@ class CyanaMRParser ( Parser ):
             self.state = 523
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==84:
+            if _la==85:
                 self.state = 522
                 self.match(CyanaMRParser.Simple_name_QC)
 
@@ -3659,7 +3662,7 @@ class CyanaMRParser ( Parser ):
             self.state = 526
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==81:
+            if _la==82:
                 self.state = 525
                 self.match(CyanaMRParser.Integer_QC)
 
@@ -3817,7 +3820,7 @@ class CyanaMRParser ( Parser ):
             self.state = 548
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==84:
+            if _la==85:
                 self.state = 547
                 self.match(CyanaMRParser.Simple_name_QC)
 
@@ -3825,7 +3828,7 @@ class CyanaMRParser ( Parser ):
             self.state = 551
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==81:
+            if _la==82:
                 self.state = 550
                 self.match(CyanaMRParser.Integer_QC)
 
@@ -4019,7 +4022,7 @@ class CyanaMRParser ( Parser ):
             self.state = 586
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==84:
+            if _la==85:
                 self.state = 585
                 self.match(CyanaMRParser.Simple_name_QC)
 
@@ -4027,7 +4030,7 @@ class CyanaMRParser ( Parser ):
             self.state = 589
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==81:
+            if _la==82:
                 self.state = 588
                 self.match(CyanaMRParser.Integer_QC)
 
@@ -4100,7 +4103,7 @@ class CyanaMRParser ( Parser ):
             self.state = 599
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while ((((_la - 84)) & ~0x3f) == 0 and ((1 << (_la - 84)) & 7) != 0):
+            while ((((_la - 85)) & ~0x3f) == 0 and ((1 << (_la - 85)) & 7) != 0):
                 self.state = 596
                 self.gen_simple_name_qc()
                 self.state = 601
@@ -4110,7 +4113,7 @@ class CyanaMRParser ( Parser ):
             self.state = 603
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==81:
+            if _la==82:
                 self.state = 602
                 self.match(CyanaMRParser.Integer_QC)
 
@@ -4776,7 +4779,7 @@ class CyanaMRParser ( Parser ):
             self.state = 711
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==20:
+            if _la==21:
                 self.state = 708
                 self.match(CyanaMRParser.Type)
                 self.state = 709
@@ -4788,7 +4791,7 @@ class CyanaMRParser ( Parser ):
             self.state = 714
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==22:
+            if _la==23:
                 self.state = 713
                 self.match(CyanaMRParser.Or)
 
@@ -5234,28 +5237,28 @@ class CyanaMRParser ( Parser ):
             self.state = 766
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [46, 51, 60]:
+            if token in [47, 52, 61]:
                 self.state = 762
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [46]:
+                if token in [47]:
                     self.state = 759
                     self.match(CyanaMRParser.Atom1)
                     self.state = 760
                     self.match(CyanaMRParser.Equ_op_HB)
                     pass
-                elif token in [51]:
+                elif token in [52]:
                     self.state = 761
                     self.match(CyanaMRParser.Atom1_equ)
                     pass
-                elif token in [60]:
+                elif token in [61]:
                     pass
                 else:
                     pass
                 self.state = 764
                 self.match(CyanaMRParser.Simple_name_HB)
                 pass
-            elif token in [55]:
+            elif token in [56]:
                 self.state = 765
                 self.match(CyanaMRParser.Concat_atom_1)
                 pass
@@ -5265,28 +5268,28 @@ class CyanaMRParser ( Parser ):
             self.state = 775
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [48, 53, 59]:
+            if token in [49, 54, 60]:
                 self.state = 771
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [48]:
+                if token in [49]:
                     self.state = 768
                     self.match(CyanaMRParser.Residue1)
                     self.state = 769
                     self.match(CyanaMRParser.Equ_op_HB)
                     pass
-                elif token in [53]:
+                elif token in [54]:
                     self.state = 770
                     self.match(CyanaMRParser.Residue1_equ)
                     pass
-                elif token in [59]:
+                elif token in [60]:
                     pass
                 else:
                     pass
                 self.state = 773
                 self.match(CyanaMRParser.Integer_HB)
                 pass
-            elif token in [57]:
+            elif token in [58]:
                 self.state = 774
                 self.match(CyanaMRParser.Concat_res_1)
                 pass
@@ -5296,28 +5299,28 @@ class CyanaMRParser ( Parser ):
             self.state = 784
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [47, 52, 60]:
+            if token in [48, 53, 61]:
                 self.state = 780
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [47]:
+                if token in [48]:
                     self.state = 777
                     self.match(CyanaMRParser.Atom2)
                     self.state = 778
                     self.match(CyanaMRParser.Equ_op_HB)
                     pass
-                elif token in [52]:
+                elif token in [53]:
                     self.state = 779
                     self.match(CyanaMRParser.Atom2_equ)
                     pass
-                elif token in [60]:
+                elif token in [61]:
                     pass
                 else:
                     pass
                 self.state = 782
                 self.match(CyanaMRParser.Simple_name_HB)
                 pass
-            elif token in [56]:
+            elif token in [57]:
                 self.state = 783
                 self.match(CyanaMRParser.Concat_atom_2)
                 pass
@@ -5327,28 +5330,28 @@ class CyanaMRParser ( Parser ):
             self.state = 793
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [49, 54, 59]:
+            if token in [50, 55, 60]:
                 self.state = 789
                 self._errHandler.sync(self)
                 token = self._input.LA(1)
-                if token in [49]:
+                if token in [50]:
                     self.state = 786
                     self.match(CyanaMRParser.Residue2)
                     self.state = 787
                     self.match(CyanaMRParser.Equ_op_HB)
                     pass
-                elif token in [54]:
+                elif token in [55]:
                     self.state = 788
                     self.match(CyanaMRParser.Residue2_equ)
                     pass
-                elif token in [59]:
+                elif token in [60]:
                     pass
                 else:
                     pass
                 self.state = 791
                 self.match(CyanaMRParser.Integer_HB)
                 pass
-            elif token in [58]:
+            elif token in [59]:
                 self.state = 792
                 self.match(CyanaMRParser.Concat_res_2)
                 pass
@@ -5480,17 +5483,17 @@ class CyanaMRParser ( Parser ):
             self.state = 810
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [64]:
+            if token in [65]:
                 self.state = 804
                 self.match(CyanaMRParser.Double_quote_string)
                 pass
-            elif token in [66]:
+            elif token in [67]:
                 self.state = 805
                 self.match(CyanaMRParser.Simple_name_PR)
                 self.state = 807
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if _la==66:
+                if _la==67:
                     self.state = 806
                     self.match(CyanaMRParser.Simple_name_PR)
 
@@ -5557,7 +5560,7 @@ class CyanaMRParser ( Parser ):
             self.state = 818
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==70:
+            while _la==71:
                 self.state = 815
                 self.match(CyanaMRParser.Simple_name_VA)
                 self.state = 820
@@ -5661,7 +5664,7 @@ class CyanaMRParser ( Parser ):
             self.state = 829
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==70:
+            while _la==71:
                 self.state = 826
                 self.match(CyanaMRParser.Simple_name_VA)
                 self.state = 831
@@ -5798,11 +5801,11 @@ class CyanaMRParser ( Parser ):
                     self.state = 845
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [33]:
+                    if token in [34]:
                         self.state = 843
                         self.mapping_list()
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 844
                         self.comment()
                         pass
@@ -5883,7 +5886,7 @@ class CyanaMRParser ( Parser ):
                 self.state = 855 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==76):
+                if not (_la==77):
                     break
 
             self.state = 857
@@ -5965,11 +5968,11 @@ class CyanaMRParser ( Parser ):
                     self.state = 866
                     self._errHandler.sync(self)
                     token = self._input.LA(1)
-                    if token in [34]:
+                    if token in [35]:
                         self.state = 864
                         self.ambig_list()
                         pass
-                    elif token in [7]:
+                    elif token in [8]:
                         self.state = 865
                         self.comment()
                         pass
@@ -6048,7 +6051,7 @@ class CyanaMRParser ( Parser ):
             self.match(CyanaMRParser.Ambig)
             self.state = 871
             _la = self._input.LA(1)
-            if not(_la==74 or _la==76):
+            if not(_la==75 or _la==77):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6066,7 +6069,7 @@ class CyanaMRParser ( Parser ):
                 self.state = 877 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==76):
+                if not (_la==77):
                     break
 
             self.state = 879
@@ -6172,7 +6175,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 883
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 103079215108) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 206158430212) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6225,7 +6228,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 885
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 240518168576) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 481036337152) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6281,7 +6284,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 887
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 240518168578) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 481036337154) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6334,7 +6337,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 889
             _la = self._input.LA(1)
-            if not(((((_la - 81)) & ~0x3f) == 0 and ((1 << (_la - 81)) & 7) != 0)):
+            if not(((((_la - 82)) & ~0x3f) == 0 and ((1 << (_la - 82)) & 7) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6387,7 +6390,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 891
             _la = self._input.LA(1)
-            if not(((((_la - 81)) & ~0x3f) == 0 and ((1 << (_la - 81)) & 49) != 0)):
+            if not(((((_la - 82)) & ~0x3f) == 0 and ((1 << (_la - 82)) & 49) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6440,7 +6443,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 893
             _la = self._input.LA(1)
-            if not(((((_la - 84)) & ~0x3f) == 0 and ((1 << (_la - 84)) & 7) != 0)):
+            if not(((((_la - 85)) & ~0x3f) == 0 and ((1 << (_la - 85)) & 7) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -6493,7 +6496,7 @@ class CyanaMRParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 895
             _la = self._input.LA(1)
-            if not(((((_la - 84)) & ~0x3f) == 0 and ((1 << (_la - 84)) & 7) != 0)):
+            if not(((((_la - 85)) & ~0x3f) == 0 and ((1 << (_la - 85)) & 7) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

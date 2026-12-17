@@ -25,7 +25,7 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL?) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
-EMPTY_COMMENT:		('#' | '*')+ ' '* [\r\n]+ -> channel(HIDDEN);
+EMPTY_COMMENT:		('#' | '*')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 SHARP_COMMENT:		'#'+ ~[_] ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
 
 Number_of_name:		'#_' SIMPLE_NAME;

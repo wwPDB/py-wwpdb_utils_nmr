@@ -397,8 +397,7 @@ Residue:		R E S I D U E;
 Mapping:		M A P P I N G -> pushMode(MAP_MODE);
 Ambig:			A M B I G -> pushMode(MAP_MODE);
 
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
+EMPTY_COMMENT:		('#' | '!')+ (' '* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 fragment INTEGER:	('+' | '-')? DECIMAL;
@@ -432,8 +431,18 @@ L_quot:			'"' -> pushMode(FUNC_CALL_MODE);
 
 Simple_name:		SIMPLE_NAME;
 
+fragment INLINE_COMMENT_MARK:	';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\';
+fragment COMMENT_MARK_EXT:	COMMENT_MARK | '#' | '!';
+fragment COMMENT_CHARS:		'*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS;
+fragment COMMENT_HEADER_EXT:	COMMENT_MARK_EXT | COMMENT_MARK_EXT? COMMENT_CHARS;
+
 SPACE:			[ \t\r\n]+ -> skip;
-SECTION_COMMENT:	('#' | '!' | ';' | '\\' | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+) ' '* [\r\n]+ -> channel(HIDDEN);
+
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER ' '* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;
 

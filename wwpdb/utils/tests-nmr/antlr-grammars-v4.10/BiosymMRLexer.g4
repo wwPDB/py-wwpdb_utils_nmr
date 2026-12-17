@@ -50,7 +50,7 @@ Restraint:		'restraint' -> pushMode(INSIGHT_II_MODE);
 
 Mixing_times:		'#mixing_times' [ \t]* [\r\n]+ -> pushMode(MIXING_TIME_MODE);
 
-fragment INLINE_COMMENT_MARK:	'#' ~'m' | '!' | ';';
+fragment INLINE_COMMENT_MARK:	'#' | '!' | ';';
 fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
 fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
 fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;

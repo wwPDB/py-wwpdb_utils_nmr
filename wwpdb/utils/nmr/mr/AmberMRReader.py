@@ -391,6 +391,12 @@ class AmberMRReader:
 if __name__ == "__main__":
     reader = AmberMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2kyd/2kyd-corrected.mr',
+                 '../../tests-nmr/mock-data-remediation/2kyd/2kyd.cif',
+                 None)
+
+    reader = AmberMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/2kqh/2kqh-corrected.mr',
                  '../../tests-nmr/mock-data-remediation/2kqh/2kqh.cif',
                  None)

@@ -25,9 +25,8 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL?) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
+EMPTY_COMMENT:		('#' | '*')+ ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 SHARP_COMMENT:		'#'+ ~[_] ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
-EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
 
 Number_of_name:		'#_' SIMPLE_NAME;
 
@@ -39,7 +38,7 @@ Simple_name:		SIMPLE_NAME;
 fragment ALPHA:		[A-Za-z];
 fragment ALPHA_NUM:	ALPHA | DEC_DIGIT;
 fragment START_CHAR:	ALPHA_NUM | '_' | '-' | '+' | '.' | '*' | '?' | '(' | '{';
-fragment NAME_CHAR:	START_CHAR | '\'' | '"' | ';' | '#' | '%' | '|' | '/' | ')' | '}';
+fragment NAME_CHAR:	START_CHAR | '\'' | '"' | '#' | '%' | '|' | '/' | ')' | '}';
 //fragment ATM_NAME_CHAR:	ALPHA_NUM | '\'';
 fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 
@@ -50,8 +49,12 @@ Double_quote_float:	'"' Float '"';
 SPACE:			[, \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' ~[_] | '!' | '\\' | '&' | '/' | '=' | '$');
+fragment INLINE_COMMENT_MARK:	'!' | ';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&' | '$';
+fragment COMMENT_CHARS:		'/' '/'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
 
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ' '* RETURN -> channel(HIDDEN);
-LINE_COMMENT:		(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ~[\r\n]* RETURN -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* RETURN -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* RETURN -> channel(HIDDEN);

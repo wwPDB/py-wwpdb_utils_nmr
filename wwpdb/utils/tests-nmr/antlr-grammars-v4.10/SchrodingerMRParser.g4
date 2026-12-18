@@ -184,7 +184,8 @@ factor:
 	Simple_name;
 
 /* number expression in assign */
-number:	Float | Integer;
+number:
+	Float | Integer;
 
 /* number expression in factor */
 number_f:

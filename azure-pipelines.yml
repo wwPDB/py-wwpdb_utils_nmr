@@ -45,8 +45,8 @@ jobs:
   #
   # Binary wheels with the compiled accelerators, alongside the pure sdist/wheel above
   - template: azure-template-wheels-job.yml
-    parameters: {os: 'linux', pythons: ['cp39', 'cp310', 'cp311', 'cp312', 'cp313', 'cp314']}
+    parameters: {os: 'linux', pythons: ['cp39', 'cp310', 'cp311', 'cp312', 'cp313', 'cp314', 'cp315']}
   - template: azure-template-wheels-job.yml
-    parameters: {os: 'macos', pythons: ['cp39', 'cp310', 'cp311', 'cp312', 'cp313', 'cp314']}
+    parameters: {os: 'macos', pythons: ['cp39', 'cp310', 'cp311', 'cp312', 'cp313', 'cp314', 'cp315']}
   #
 

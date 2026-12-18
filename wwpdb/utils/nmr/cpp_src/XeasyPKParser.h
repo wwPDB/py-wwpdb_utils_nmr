@@ -14,14 +14,14 @@ public:
   enum {
     Num_of_dim = 1, Num_of_peaks = 2, Format = 3, XEASY_WO_FORMAT = 4, Iname = 5, 
     Cyana_format = 6, Spectrum = 7, Tolerance = 8, Integer = 9, Float = 10, 
-    Real = 11, COMMENT = 12, EXCLM_COMMENT = 13, SMCLN_COMMENT = 14, Simple_name = 15, 
-    SPACE = 16, RETURN = 17, SECTION_COMMENT = 18, LINE_COMMENT = 19, Integer_ND = 20, 
-    SPACE_ND = 21, RETURN_ND = 22, Integer_NP = 23, SPACE_NP = 24, RETURN_NP = 25, 
-    Simple_name_FO = 26, SPACE_FO = 27, RETURN_FO = 28, Integer_IN = 29, 
-    Simple_name_IN = 30, SPACE_IN = 31, RETURN_IN = 32, Simple_name_CY = 33, 
-    SPACE_CY = 34, RETURN_CY = 35, Simple_name_SP = 36, SPACE_SP = 37, RETURN_SP = 38, 
-    Float_TO = 39, TOACE_TO = 40, RETURN_TO = 41, Any_name = 42, SPACE_CM = 43, 
-    RETURN_CM = 44
+    Real = 11, EMPTY_COMMENT = 12, COMMENT = 13, Simple_name = 14, SPACE = 15, 
+    RETURN = 16, INLINE_COMMENT = 17, SECTION_COMMENT = 18, LINE_COMMENT = 19, 
+    Integer_ND = 20, SPACE_ND = 21, RETURN_ND = 22, Integer_NP = 23, SPACE_NP = 24, 
+    RETURN_NP = 25, Simple_name_FO = 26, SPACE_FO = 27, RETURN_FO = 28, 
+    Integer_IN = 29, Simple_name_IN = 30, SPACE_IN = 31, RETURN_IN = 32, 
+    Simple_name_CY = 33, SPACE_CY = 34, RETURN_CY = 35, Simple_name_SP = 36, 
+    SPACE_SP = 37, RETURN_SP = 38, Float_TO = 39, TOACE_TO = 40, RETURN_TO = 41, 
+    Any_name = 42, SPACE_CM = 43, RETURN_CM = 44
   };
 
   enum {

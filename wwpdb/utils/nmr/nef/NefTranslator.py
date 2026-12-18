@@ -148,7 +148,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi, Kumaran Baskaran"
 __email__ = "yokochi@protein.osaka-u.ac.jp, baskaran@uchc.edu"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import collections
 import copy
@@ -7878,7 +7878,7 @@ class NefTranslator:
                 pattern = re.compile(fr'{atom_type}\S\d+')
 
                 alist2 = [a for a in atoms
-                          if re.match(pattern, a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
+                          if pattern.match(a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
 
                 xid = sorted(set(int(a[len_atom_type]) for a in alist2))
 
@@ -7957,7 +7957,7 @@ class NefTranslator:
                         self.__log.write(f"+{self.__class_name__}.get_star_atom_for_ligand_remap() ++ Error  - "
                                          f"Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-                atom_list = [a for a in atoms if re.match(pattern, a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
+                atom_list = [a for a in atoms if pattern.match(a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
 
                 if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                    and any(a in AMINO_PROTON_CODE for a in atom_list)\
@@ -7988,7 +7988,7 @@ class NefTranslator:
 
                 pattern = re.compile(fr'{atom_type}[^\']+')
 
-                atom_list = [a for a in atoms if re.match(pattern, a)]
+                atom_list = [a for a in atoms if pattern.match(a)]
 
                 atom_list_len = len(atom_list)
 
@@ -8022,7 +8022,7 @@ class NefTranslator:
                     self.__log.write(f"+{self.__class_name__}.get_star_atom_for_ligand_remap() ++ Error  - "
                                      f"Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-                atom_list = [a for a in atoms if re.match(pattern, a)]
+                atom_list = [a for a in atoms if pattern.match(a)]
 
                 if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                    and any(a in AMINO_PROTON_CODE for a in atom_list)\
@@ -8766,6 +8766,25 @@ class NefTranslator:
                                     return 1
                     return None
 
+                def rstrip_wc(string):
+                    while len(string) > 0:
+                        if string[-1] in ('*', '#', '?', '+'):
+                            string = string[:-1]
+                        else:
+                            break
+                    return string
+
+                def lstrip_wc(string):
+                    while len(string) > 0:
+                        if string[0] in ('*', '#', '?', '+'):
+                            string = string[1:]
+                        else:
+                            break
+                    return string
+
+                def strip_wc(string):
+                    return rstrip_wc(lstrip_wc(string))
+
                 ref_atom = re.findall(r'([^ \t\r\n\f\v\(\)\{\}\[\]]+)([xyXY])([%*])$'
                                       r'|([^ \t\r\n\f\v\(\)\{\}\[\]]+)([%*])$|([^ \t\r\n\f\v\(\)\{\}\[\]]+)([xyXY]$)'
                                       r'|([%*])([^ \t\r\n\f\v\(\)\{\}\[\]]+)', nef_atom)[0]
@@ -8781,42 +8800,51 @@ class NefTranslator:
 
                     len_atom_type = len(atom_type)
 
-                    pattern = re.compile(fr'{atom_type}\S\d+')
+                    atom_type = rstrip_wc(atom_type)
 
-                    alist2 = [a for a in atoms
-                              if re.match(pattern, a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
+                    if len(atom_type) > 0:
+                        pattern = re.compile(fr'{atom_type}\S\d+')
 
-                    xid = sorted(set(int(a[len_atom_type]) for a in alist2))
+                        alist2 = [a for a in atoms
+                                  if pattern.match(a) and a[len_atom_type].isdigit()]  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
 
-                    # DAOTHER-8817: select proper atom groups
-                    xid_count = {}
-                    for _xid in xid:
-                        xid_count[_xid] = len([a for a in alist2 if int(a[len_atom_type]) == _xid])
-                    _xid_count = next((k for k, v in collections.Counter(xid_count.values()).most_common() if v == 2), None)
-                    if _xid_count is None:
-                        _xid_count = next((k for k, v in collections.Counter(xid_count.values()).most_common() if v == 1), None)
-                    xid = [k for k, v in xid_count.items() if v == _xid_count]
+                        xid = sorted(set(int(a[len_atom_type]) for a in alist2))
 
-                    if xy_code == 'x':
-                        atom_list = [a for a in alist2 if int(a[len_atom_type]) == xid[0]]
-                        if len(atom_list) > 3:  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
-                            atom_list[3:] = []
+                        # DAOTHER-8817: select proper atom groups
+                        xid_count = {}
+                        for _xid in xid:
+                            xid_count[_xid] = len([a for a in alist2 if int(a[len_atom_type]) == _xid])
+                        _xid_count = next((k for k, v in collections.Counter(xid_count.values()).most_common() if v == 2), None)
+                        if _xid_count is None:
+                            _xid_count = next((k for k, v in collections.Counter(xid_count.values()).most_common() if v == 1), None)
+                        xid = [k for k, v in xid_count.items() if v == _xid_count]
 
-                    else:
-                        atom_list = [a for a in alist2 if int(a[len_atom_type]) == xid[1]]
-                        if len(atom_list) > 3:  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
-                            atom_list[3:] = []
+                        if xy_code == 'x':
+                            atom_list = [a for a in alist2 if int(a[len_atom_type]) == xid[0]]
+                            if len(atom_list) > 3:  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
+                                atom_list[3:] = []
 
-                    ambiguity_code = self.__csStat.getMaxAmbigCodeWoSetId(comp_id, atom_list[0])
+                        else:
+                            atom_list = [a for a in alist2 if int(a[len_atom_type]) == xid[1]]
+                            if len(atom_list) > 3:  # bmrb_id: 15879, pdb_id: 2k6r, comp_id: DNS
+                                atom_list[3:] = []
 
-                    # DAOTHER-8817: guess ambiguity code from pseudo CCD
-                    if ambiguity_code == 0:
-                        ambiguity_code = min([len(xid), 2]) if atom_list[0] in methyl_atoms else guess_ambiguity_code(atom_list)
+                        ambiguity_code = self.__csStat.getMaxAmbigCodeWoSetId(comp_id, atom_list[0])
+
+                        # DAOTHER-8817: guess ambiguity code from pseudo CCD
+                        if ambiguity_code == 0:
+                            ambiguity_code = min([len(xid), 2]) if atom_list[0] in methyl_atoms else guess_ambiguity_code(atom_list)
+
+                    elif self.__verbose:
+                        self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                         f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
 
                 elif atm_set == [3, 4]:  # endswith [%*] but neither [xyXY][%*]
 
                     atom_type = _atom_type = ref_atom[3]
                     wc_code = ref_atom[4]
+
+                    pattern = None
 
                     if atom_type[0] not in ('%', '*'):
                         # DAOTHER-8817: H\S*[xyXY]\S+[%*]
@@ -8824,18 +8852,41 @@ class NefTranslator:
                                                                   or 'x' in atom_type or 'y' in atom_type):
                             _atom_type = atom_type.replace('X', '').replace('Y', '').replace('x', '').replace('y', '').rstrip('*')
                             if wc_code == '%':
-                                pattern = re.compile(fr'{_atom_type}\d+') if is_std_comp_id else re.compile(fr'{_atom_type}\S?$')
+                                if not is_std_comp_id:
+                                    _atom_type = rstrip_wc(_atom_type)
+                                if len(_atom_type) > 0:
+                                    pattern = re.compile(fr'{_atom_type}\d+') if is_std_comp_id\
+                                        else re.compile(fr'{_atom_type}\S?$')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif wc_code == '*':
-                                pattern = re.compile(fr'{_atom_type}\S+')
+                                _atom_type = rstrip_wc(_atom_type)
+                                if len(_atom_type) > 0:
+                                    pattern = re.compile(fr'{_atom_type}\S+')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif self.__verbose:
                                 self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                                  f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                         else:
                             atom_type = atom_type.rstrip('*')
                             if wc_code == '%':
-                                pattern = re.compile(fr'{atom_type}\d+') if is_std_comp_id else re.compile(fr'{atom_type}\S?$')
+                                if not is_std_comp_id:
+                                    atom_type = rstrip_wc(atom_type)
+                                if len(atom_type) > 0:
+                                    pattern = re.compile(fr'{atom_type}\d+') if is_std_comp_id else re.compile(fr'{atom_type}\S?$')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif wc_code == '*':
-                                pattern = re.compile(fr'{atom_type}\S+')
+                                atom_type = rstrip_wc(atom_type)
+                                if len(atom_type) > 0:
+                                    pattern = re.compile(fr'{atom_type}\S+')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif self.__verbose:
                                 self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                                  f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
@@ -8845,20 +8896,41 @@ class NefTranslator:
 
                         if _wc_code == '%':
                             if wc_code == '%':
-                                pattern = re.compile(fr'\d+{atom_type}\d+')\
-                                    if is_std_comp_id else re.compile(fr'\S?{atom_type}\S?$')
+                                if not is_std_comp_id:
+                                    atom_type = strip_wc(atom_type)
+                                if len(atom_type) > 0:
+                                    pattern = re.compile(fr'\d+{atom_type}\d+')\
+                                        if is_std_comp_id else re.compile(fr'\S?{atom_type}\S?$')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif wc_code == '*':
-                                pattern = re.compile(fr'\d+{atom_type}\S+')\
-                                    if is_std_comp_id else re.compile(fr'\S?{atom_type}\S+$')
+                                atom_type = rstrip_wc(atom_type) if is_std_comp_id else strip_wc(atom_type)
+                                if len(atom_type) > 0:
+                                    pattern = re.compile(fr'\d+{atom_type}\S+')\
+                                        if is_std_comp_id else re.compile(fr'\S?{atom_type}\S+$')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif self.__verbose:
                                 self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                                  f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                         elif _wc_code == '*':
                             if wc_code == '%':
-                                pattern = re.compile(fr'\S+{atom_type}\d+')\
-                                    if is_std_comp_id else re.compile(fr'\S+{atom_type}\S?$')
+                                atom_type = lstrip_wc(atom_type) if is_std_comp_id else strip_wc(atom_type)
+                                if len(atom_type) > 0:
+                                    pattern = re.compile(fr'\S+{atom_type}\d+')\
+                                        if is_std_comp_id else re.compile(fr'\S+{atom_type}\S?$')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif wc_code == '*':
-                                pattern = re.compile(fr'\S+{atom_type}\S+')
+                                atom_type = strip_wc(atom_type)
+                                if len(atom_type) > 0:
+                                    pattern = re.compile(fr'\S+{atom_type}\S+')
+                                elif self.__verbose:
+                                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                             elif self.__verbose:
                                 self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                                  f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
@@ -8866,29 +8938,30 @@ class NefTranslator:
                             self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                              f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
 
-                    atom_list = [a for a in atoms if re.match(pattern, a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
+                    if pattern is not None:
+                        atom_list = [a for a in atoms if pattern.match(a) and nef_atom[0] in ('H', '1', '2', '3', a[0])]
 
-                    if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
-                       and any(a in AMINO_PROTON_CODE for a in atom_list)\
-                       and any(a not in AMINO_PROTON_CODE for a in atom_list):
-                        atom_list = [a for a in atom_list if a not in AMINO_PROTON_CODE]  # ACA:H21, H22, H2 (5nwu)
+                        if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
+                           and any(a in AMINO_PROTON_CODE for a in atom_list)\
+                           and any(a not in AMINO_PROTON_CODE for a in atom_list):
+                            atom_list = [a for a in atom_list if a not in AMINO_PROTON_CODE]  # ACA:H21, H22, H2 (5nwu)
 
-                    if atom_type != _atom_type and self.chemCompBond is not None and comp_id in self.chemCompBond:
-                        _atom_list = []
-                        for a in atom_list:
-                            for v in self.chemCompBond[comp_id].values():
-                                if a in v and len(v) > 1:
-                                    _atom_list.extend(v)
+                        if atom_type != _atom_type and self.chemCompBond is not None and comp_id in self.chemCompBond:
+                            _atom_list = []
+                            for a in atom_list:
+                                for v in self.chemCompBond[comp_id].values():
+                                    if a in v and len(v) > 1:
+                                        _atom_list.extend(v)
 
-                        if len(_atom_list) > 0:
-                            atom_list = _atom_list
+                            if len(_atom_list) > 0:
+                                atom_list = _atom_list
 
-                    ambiguity_code = 1 if atom_list[0] in methyl_atoms\
-                        else self.__csStat.getMaxAmbigCodeWoSetId(comp_id, atom_list[0])
+                        ambiguity_code = 1 if atom_list[0] in methyl_atoms\
+                            else self.__csStat.getMaxAmbigCodeWoSetId(comp_id, atom_list[0])
 
-                    # DAOTHER-8817: guess ambiguity code from pseudo CCD
-                    if ambiguity_code == 0:
-                        ambiguity_code = guess_ambiguity_code(atom_list)
+                        # DAOTHER-8817: guess ambiguity code from pseudo CCD
+                        if ambiguity_code == 0:
+                            ambiguity_code = guess_ambiguity_code(atom_list)
 
                 elif atm_set == [5, 6]:  # endswith [xyXY]
 
@@ -8897,7 +8970,7 @@ class NefTranslator:
 
                     pattern = re.compile(fr'{atom_type}[^\']+')
 
-                    atom_list = [a for a in atoms if re.match(pattern, a)]
+                    atom_list = [a for a in atoms if pattern.match(a)]
 
                     atom_list_len = len(atom_list)
 
@@ -8925,21 +8998,28 @@ class NefTranslator:
 
                     pattern = None
 
-                    if atom_type in ('#', '?', '+'):
-                        if self.__verbose:
+                    if wc_code == '%':
+                        if not is_std_comp_id:
+                            atom_type = lstrip_wc(atom_type)
+                        if len(atom_type) > 0:
+                            pattern = re.compile(fr'\d+{atom_type}') if is_std_comp_id else re.compile(fr'\S?{atom_type}')
+                        elif self.__verbose:
                             self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                              f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
-                    elif wc_code == '%':
-                        pattern = re.compile(fr'\d+{atom_type}') if is_std_comp_id else re.compile(fr'\S?{atom_type}')
                     elif wc_code == '*':
-                        pattern = re.compile(fr'\S+{atom_type}')
+                        atom_type = lstrip_wc(atom_type)
+                        if len(atom_type) > 0:
+                            pattern = re.compile(fr'\S+{atom_type}')
+                        elif self.__verbose:
+                            self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                             f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
                     elif self.__verbose:
                         self.__log.write(f"+{self.__class_name__}.get_star_atom() "
                                          f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
 
                     if pattern is not None:
 
-                        atom_list = [a for a in atoms if re.match(pattern, a)]
+                        atom_list = [a for a in atoms if pattern.match(a)]
 
                         if not is_std_comp_id and self.__csStat.peptideLike(comp_id)\
                            and any(a in AMINO_PROTON_CODE for a in atom_list)\
@@ -8959,6 +9039,11 @@ class NefTranslator:
 
             except IndexError:
                 pass
+
+            except re.error:
+                if self.__verbose:
+                    self.__log.write(f"+{self.__class_name__}.get_star_atom() "
+                                     f"++ Error  - Invalid NEF atom nomenclature {nef_atom} found.\n")
 
             if len(atom_list) == 0:
 

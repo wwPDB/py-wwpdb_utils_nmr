@@ -57,18 +57,17 @@ void isdmrparserParserInitialize() {
     std::vector<std::string>{
     },
     std::vector<std::string>{
-      "", "Distance", "Integer", "Float", "SHARP_COMMENT", "EXCLM_COMMENT", 
-      "SMCLN_COMMENT", "Atom_selection", "SPACE", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", 
-      "SECTION_COMMENT", "LINE_COMMENT"
+      "", "Distance", "Integer", "Float", "Atom_selection", "SPACE", "INLINE_COMMENT", 
+      "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,12,24,2,0,7,0,2,1,7,1,2,2,7,2,1,0,5,0,8,8,0,10,0,12,0,11,9,0,1,0,
+  	4,1,10,24,2,0,7,0,2,1,7,1,2,2,7,2,1,0,5,0,8,8,0,10,0,12,0,11,9,0,1,0,
   	1,0,1,1,1,1,4,1,17,8,1,11,1,12,1,18,1,2,1,2,1,2,1,2,0,0,3,0,2,4,0,0,22,
   	0,9,1,0,0,0,2,14,1,0,0,0,4,20,1,0,0,0,6,8,3,2,1,0,7,6,1,0,0,0,8,11,1,
   	0,0,0,9,7,1,0,0,0,9,10,1,0,0,0,10,12,1,0,0,0,11,9,1,0,0,0,12,13,5,0,0,
   	1,13,1,1,0,0,0,14,16,5,1,0,0,15,17,3,4,2,0,16,15,1,0,0,0,17,18,1,0,0,
-  	0,18,16,1,0,0,0,18,19,1,0,0,0,19,3,1,0,0,0,20,21,5,7,0,0,21,22,5,7,0,
+  	0,18,16,1,0,0,0,18,19,1,0,0,0,19,3,1,0,0,0,20,21,5,4,0,0,21,22,5,4,0,
   	0,22,5,1,0,0,0,2,9,18
   };
   staticData->serializedATN = antlr4::atn::SerializedATNView(serializedATNSegment, sizeof(serializedATNSegment) / sizeof(serializedATNSegment[0]));

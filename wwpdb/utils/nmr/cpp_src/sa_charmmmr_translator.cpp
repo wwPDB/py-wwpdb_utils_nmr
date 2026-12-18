@@ -60,6 +60,7 @@ SA_CharmmMRTranslator::~SA_CharmmMRTranslator() {
     Py_XDECREF(NumberContext_cls);
     Py_XDECREF(Number_fContext_cls);
     Py_XDECREF(Number_sContext_cls);
+    Py_XDECREF(Simple_name_fContext_cls);
     Py_XDECREF(Set_statementContext_cls);
 }
 
@@ -355,6 +356,12 @@ antlrcpp::Any SA_CharmmMRTranslator::visitNumber_f(CharmmMRParser::Number_fConte
 antlrcpp::Any SA_CharmmMRTranslator::visitNumber_s(CharmmMRParser::Number_sContext *ctx){
     if(!Number_sContext_cls) Number_sContext_cls = PyObject_GetAttrString(translator->parser_cls, "Number_sContext");
     PyObject *py_ctx = translator->convert_ctx(this, ctx, Number_sContext_cls);
+    return py_ctx;
+}
+
+antlrcpp::Any SA_CharmmMRTranslator::visitSimple_name_f(CharmmMRParser::Simple_name_fContext *ctx){
+    if(!Simple_name_fContext_cls) Simple_name_fContext_cls = PyObject_GetAttrString(translator->parser_cls, "Simple_name_fContext");
+    PyObject *py_ctx = translator->convert_ctx(this, ctx, Simple_name_fContext_cls);
     return py_ctx;
 }
 

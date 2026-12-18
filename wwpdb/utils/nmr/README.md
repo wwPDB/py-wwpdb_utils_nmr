@@ -583,7 +583,7 @@ NmrDpUtility|OneDep&nbsp;(DepUI)|OneDep (content type / format)|description
 `nm-res-amb`|`nm-res-amb`|`nmr-restraints` / `amber`|Restraint file in AMBER format
 `nm-res-ari`|`nm-res-ari`|`nmr-restraints` / `aria`|Restraint file in ARIA format
 `nm-res-arx`|**internal use**|`nmr-restraints` / `aria`|Restraint file in ARIA XML format
-`nm-res-bar`|**internal use**|`nmr-restraints` / `any`|Bare WSV/TSV/CSV distance restraint file with a header (MARDIGAS, AQUA's NOE restraint output, or a user-defined header)
+`nm-res-bar`|**internal use**|`nmr-restraints` / `any`|Bare WSV/TSV/CSV distance and torsion angle restraint file with a header (MARDIGAS, AQUA's NOE restraint output, or a user-defined header)
 `nm-res-bio`|`nm-res-bio`|`nmr-restraints` / `biosym`|Restraint file in BIOSYM format (including INSIGHT-II)
 `nm-aux-cha`|`nm-aux-cha`|`nmr-restraints` / `any`|Topology file in CHARMM/CRD format
 `nm-res-cha`|`nm-res-cha`|`nmr-restraints` / `charmm`|Restraint file in CHARMM format
@@ -597,13 +597,14 @@ NmrDpUtility|OneDep&nbsp;(DepUI)|OneDep (content type / format)|description
 `nm-aux-pdb`|**internal use**|`nmr-restraints` / `any`|Topology file in Bare PDB format for AMBER/CHARMM/GROMACS/SCHRODINGER systems
 `nm-res-ros`|`nm-res-ros`|`nmr-restraints` / `rosetta`|Restraint file in ROSETTA format (including CS-ROSETTA extension for disulfide bond and RDC)
 `nm-res-sch`|`nm-res-sch`|`nmr-restraints` / `schrodinger`|Restraint file in Schrödinger/ASL format
+`nm-res-st2`|**internal use**|`nmr-restraints` / `any`|NMR-STAR V2 restraint file
 `nm-res-syb`|`nm-res-syb`|`nmr-restraints` / `sybyl`|Restraint file in SYBYL format
 `nm-res-xpl`|`nm-res-xpl`|`nmr-restraints` / `xplor-nih`|Restraint file in XPLOR-NIH format
 `nm-res-oth`|`nm-res-oth`|`nmr-restraints` / `any`|Restraint file in other format including NMR-STAR V3
 `nm-res-mr`|**internal use**|`nmr-restraints` / `pdb-mr`|Restraint file in PDB-MR format
 `nm-res-sax`|**internal use**|`nmr-restraints` / `any`|SAX WSV/TSV/CSV file (q, I(q), sigma(I))
 `nm-pea-ari`|`nm-pea-any`|`nmr-peaks` / `any`|Spectral peak list file in ARIA format
-`nm-pea-bar`|**internal use**|`nmr-peaks` / `any`|Bare WSV/TSV spectral peak list file with a header
+`nm-pea-bar`|**internal use**|`nmr-peaks` / `any`|Bare WSV/TSV spectral peak list file with a user-defined header
 `nm-pea-ccp`|`nm-pea-any`|`nmr-peaks` / `any`|Spectral peak list file in CCPN format
 `nm-pea-oli`|`nm-pea-any`|`nmr-peaks` / `any`|Spectral peak list file in OLIVIA format
 `nm-pea-pip`|`nm-pea-any`|`nmr-peaks` / `any`|Spectral peak list file in NMRPIPE/PIPP format
@@ -626,7 +627,7 @@ NmrDpUtility|OneDep&nbsp;(DepUI)|OneDep (content type / format)|description
 `nm-shi-oli`|**internal use**|`nmr-chemical-shifts` / `any`|OLIVIA chemical shift file
 `nm-shi-pip`|**internal use**|`nmr-chemical-shifts` / `any`|PIPP chemical shift file
 `nm-shi-ppm`|**internal use**|`nmr-chemical-shifts` / `any`|PPM chemical shift file (NMRVIEW, CAMRA)
-`nm-shi-st2`|**internal use**|`nmr-chemical-shifts` / `any`|NMR-STAR V2 chemical shift file (loop only)
+`nm-shi-st2`|**internal use**|`nmr-chemical-shifts` / `any`|NMR-STAR V2 chemical shift file
 `nm-shi-xea`|**internal use**|`nmr-chemical-shifts` / `any`|XEASY chemical shift file same as `nm-aux-xea`
 `nm-csp-ari`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|ARIA chemical shift perturbation file
 `nm-csp-bar`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|Bare WSV/TSV/CSV chemical shift perturbation file (residue per line, atom per line, or SPARKY's resonance list)
@@ -635,6 +636,6 @@ NmrDpUtility|OneDep&nbsp;(DepUI)|OneDep (content type / format)|description
 `nm-csp-oli`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|OLIVIA chemical shift perturbation file
 `nm-csp-pip`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|PIPP chemical shift perturbation file
 `nm-csp-ppm`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|PPM chemical shift perturbation file (NMRVIEW, CAMRA)
-`nm-csp-st2`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|NMR-STAR V2 chemical shift perturbation file (loop only)
+`nm-csp-st2`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|NMR-STAR V2 chemical shift perturbation file
 `nm-csp-xea`|**internal use**|`nmr-chemical-shifts-perturbation` / `any`|XEASY chemical shift perturbation file same as `nm-aux-xea`
 

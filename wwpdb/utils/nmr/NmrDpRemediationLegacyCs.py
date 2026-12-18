@@ -11,7 +11,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import copy
 import os
@@ -21,6 +21,20 @@ from typing import List, Optional, Tuple
 import pynmrstar
 
 try:
+    __lazy_modules__ = ["wwpdb.utils.nmr.mr.AmberPTReader",
+                        "wwpdb.utils.nmr.mr.BarePDBReader",
+                        "wwpdb.utils.nmr.mr.CharmmCRDReader",
+                        "wwpdb.utils.nmr.mr.GromacsPTReader",
+                        "wwpdb.utils.nmr.cs.AriaCSReader",
+                        "wwpdb.utils.nmr.cs.BareCSReader",
+                        "wwpdb.utils.nmr.cs.DianaCSReader",
+                        "wwpdb.utils.nmr.cs.GarretCSReader",
+                        "wwpdb.utils.nmr.cs.NmrPipeCSReader",
+                        "wwpdb.utils.nmr.cs.OliviaCSReader",
+                        "wwpdb.utils.nmr.cs.PippCSReader",
+                        "wwpdb.utils.nmr.cs.PpmCSReader",
+                        "wwpdb.utils.nmr.cs.NmrStar2CSReader",
+                        "wwpdb.utils.nmr.cs.XeasyCSReader"]
     from wwpdb.utils.nmr.NmrDpConstant import (AC_FILE_PATH_LIST_KEY,
                                                AR_FILE_PATH_LIST_KEY,
                                                SF_CATEGORIES,
@@ -49,6 +63,20 @@ try:
     from wwpdb.utils.nmr.cs.XeasyCSReader import XeasyCSReader
     from wwpdb.utils.nmr.NmrDpRemediationBase import NmrDpRemediationBase
 except ImportError:
+    __lazy_modules__ = ["nmr.mr.AmberPTReader",
+                        "nmr.mr.BarePDBReader",
+                        "nmr.mr.CharmmCRDReader",
+                        "nmr.mr.GromacsPTReader",
+                        "nmr.cs.AriaCSReader",
+                        "nmr.cs.BareCSReader",
+                        "nmr.cs.DianaCSReader",
+                        "nmr.cs.GarretCSReader",
+                        "nmr.cs.NmrPipeCSReader",
+                        "nmr.cs.OliviaCSReader",
+                        "nmr.cs.PippCSReader",
+                        "nmr.cs.PpmCSReader",
+                        "nmr.cs.NmrStar2CSReader",
+                        "nmr.cs.XeasyCSReader"]
     from nmr.NmrDpConstant import (AC_FILE_PATH_LIST_KEY,
                                    AR_FILE_PATH_LIST_KEY,
                                    SF_CATEGORIES,
@@ -76,28 +104,6 @@ except ImportError:
     from nmr.cs.NmrStar2CSReader import NmrStar2CSReader
     from nmr.cs.XeasyCSReader import XeasyCSReader
     from nmr.NmrDpRemediationBase import NmrDpRemediationBase
-
-# Reader dispatch for validateLegacyCs() and validateLegacyCsp(). Both run the
-# same nine-format sequence over the same readers and labels; only the CSP mode
-# flag and the reporting method name differ, so one table serves both.
-_CS_READERS = {
-    'ari': (AriaCSReader, 'ARIA'),
-    'bar': (BareCSReader, 'Bare WSV/TSV/CSV or Sparky resonance list'),
-    'dia': (DianaCSReader, 'DIANA'),
-    'gar': (GarretCSReader, 'GARRET'),
-    'npi': (NmrPipeCSReader, 'NMRPIPE'),
-    'oli': (OliviaCSReader, 'OLIVIA'),
-    'pip': (PippCSReader, 'PIPP'),
-    'ppm': (PpmCSReader, 'PPM'),
-    'st2': (NmrStar2CSReader, 'NMR-STAR V2.1'),
-    'xea': (XeasyCSReader, 'XEASY'),
-}
-
-LEGACY_CS_READERS = {f'nm-shi-{k}': v for k, v in _CS_READERS.items()}
-# an XEASY PROT file may arrive as an auxiliary file
-LEGACY_CS_READERS['nm-aux-xea'] = _CS_READERS['xea']
-
-LEGACY_CSP_READERS = {f'nm-csp-{k}': v for k, v in _CS_READERS.items()}
 
 
 class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
@@ -164,6 +170,26 @@ class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
     def validateLegacyCs(self) -> bool:
         """ Validate data content of legacy NMR chemical shift files and merge them if possible.
         """
+
+        # Reader dispatch for validateLegacyCs() and validateLegacyCsp(). Both run the
+        # same nine-format sequence over the same readers and labels; only the CSP mode
+        # flag and the reporting method name differ, so one table serves both.
+        _CS_READERS = {
+            'ari': (AriaCSReader, 'ARIA'),
+            'bar': (BareCSReader, 'Bare WSV/TSV/CSV or Sparky resonance list'),
+            'dia': (DianaCSReader, 'DIANA'),
+            'gar': (GarretCSReader, 'GARRET'),
+            'npi': (NmrPipeCSReader, 'NMRPIPE'),
+            'oli': (OliviaCSReader, 'OLIVIA'),
+            'pip': (PippCSReader, 'PIPP'),
+            'ppm': (PpmCSReader, 'PPM'),
+            'st2': (NmrStar2CSReader, 'NMR-STAR V2.1'),
+            'xea': (XeasyCSReader, 'XEASY'),
+        }
+
+        LEGACY_CS_READERS = {f'nm-shi-{k}': v for k, v in _CS_READERS.items()}
+        # an XEASY PROT file may arrive as an auxiliary file
+        LEGACY_CS_READERS['nm-aux-xea'] = _CS_READERS['xea']
 
         if self._reg.combined_mode or (not self._reg.conversion_server and not self._reg.permit_missing_cs_file):
             return True
@@ -707,6 +733,24 @@ class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
     def validateLegacyCsp(self) -> bool:
         """ Validate data content of legacy NMR chemical shift perturbation files and merge them if possible.
         """
+
+        # Reader dispatch for validateLegacyCs() and validateLegacyCsp(). Both run the
+        # same nine-format sequence over the same readers and labels; only the CSP mode
+        # flag and the reporting method name differ, so one table serves both.
+        _CS_READERS = {
+            'ari': (AriaCSReader, 'ARIA'),
+            'bar': (BareCSReader, 'Bare WSV/TSV/CSV or Sparky resonance list'),
+            'dia': (DianaCSReader, 'DIANA'),
+            'gar': (GarretCSReader, 'GARRET'),
+            'npi': (NmrPipeCSReader, 'NMRPIPE'),
+            'oli': (OliviaCSReader, 'OLIVIA'),
+            'pip': (PippCSReader, 'PIPP'),
+            'ppm': (PpmCSReader, 'PPM'),
+            'st2': (NmrStar2CSReader, 'NMR-STAR V2.1'),
+            'xea': (XeasyCSReader, 'XEASY'),
+        }
+
+        LEGACY_CSP_READERS = {f'nm-csp-{k}': v for k, v in _CS_READERS.items()}
 
         if not self._reg.combined_mode or not self._reg.conversion_server:
             return True

@@ -12,14 +12,14 @@
 class  AriaMRLexer : public antlr4::Lexer {
 public:
   enum {
-    COMMA = 1, Integer = 2, Float = 3, Real = 4, SHARP_COMMENT = 5, EXCLM_COMMENT = 6, 
-    SMCLN_COMMENT = 7, RefSpec = 8, RefPeak = 9, Id = 10, D = 11, U = 12, 
-    UViol = 13, PViol = 14, Viol = 15, Reliable = 16, AType = 17, Weight = 18, 
-    PlusMinus = 19, Hyphen = 20, P_code = 21, A_code = 22, C_code = 23, 
-    Simple_name = 24, SPACE = 25, ENCLOSE_COMMENT = 26, CSTYLE_COMMENT = 27, 
-    SECTION_COMMENT = 28, LINE_COMMENT = 29, SPACE_RS = 30, RefSpecName = 31, 
-    RETURN_RS = 32, SPACE_V = 33, ViolFlag = 34, RETURN_V = 35, SPACE_R = 36, 
-    ReliableFlag = 37, RETURN_R = 38, SPACE_A = 39, ATypeFlag = 40, RETURN_A = 41
+    COMMA = 1, Integer = 2, Float = 3, Real = 4, RefSpec = 5, RefPeak = 6, 
+    Id = 7, D = 8, U = 9, UViol = 10, PViol = 11, Viol = 12, Reliable = 13, 
+    AType = 14, Weight = 15, PlusMinus = 16, Hyphen = 17, P_code = 18, A_code = 19, 
+    C_code = 20, Simple_name = 21, SPACE = 22, INLINE_COMMENT = 23, ENCLOSE_COMMENT = 24, 
+    CSTYLE_COMMENT = 25, SECTION_COMMENT = 26, LINE_COMMENT = 27, SPACE_RS = 28, 
+    RefSpecName = 29, RETURN_RS = 30, SPACE_V = 31, ViolFlag = 32, RETURN_V = 33, 
+    SPACE_R = 34, ReliableFlag = 35, RETURN_R = 36, SPACE_A = 37, ATypeFlag = 38, 
+    RETURN_A = 39
   };
 
   enum {

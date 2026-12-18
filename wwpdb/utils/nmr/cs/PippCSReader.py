@@ -227,6 +227,10 @@ class PippCSReader:
 
 
 if __name__ == "__main__":
+    reader = PippCSReader(True)
+    reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2ezh/chemical_shifts.txt')
+
     nmr_poly_seq = [
                 {
                   "chain_id": "1",

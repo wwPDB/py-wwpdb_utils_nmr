@@ -237,6 +237,71 @@ if USE_C_IMPLEMENTATION:
 factorCacheKey = factorKey if USE_C_IMPLEMENTATION else str
 
 
+def atomBucketKey(atom: Any) -> Any:
+    """ Return a cheap hashable key that is equal for any two atoms that compare equal (but not only for them):
+        (chain_id, seq_id, atom_id, auth_atom_id) of an atom dictionary, or the element itself otherwise (e.g. the '*'
+        wildcard). auth_atom_id is part of the key because several author atoms often map onto one atom_id.
+        Raise TypeError for an unhashable value.
+    """
+
+    if isinstance(atom, dict):
+        return (atom.get('chain_id'), atom.get('seq_id'), atom.get('atom_id'), atom.get('auth_atom_id'))
+    return atom
+
+
+class AtomIndex():
+    """ Set-like membership index of atoms that compares by equality, as a list scan does, at O(1) per lookup
+        when the atoms carry distinct atomBucketKey()s. Atoms are bucketed by atomBucketKey() and
+        compared by == within a bucket, which avoids building a frozenset of the items of every atom dictionary:
+        about 4 times faster than a set of frozensets over the atom selections of 6ccx (DAOTHER-7829, 9785).
+        Raise TypeError for an unhashable bucket key.
+    """
+
+    __slots__ = ('__buckets',)
+
+    def __init__(self, atoms: Optional[list] = None):
+        self.__buckets = {}
+        if atoms is not None:
+            for atom in atoms:
+                self.add(atom)
+
+    def add(self, atom: Any, key: Any = None) -> bool:
+        """ Add an atom unless an equal one is already in, and return whether it was added.
+            'key', if given, must be atomBucketKey(atom).
+        """
+
+        if key is None:
+            key = atomBucketKey(atom)
+        bucket = self.__buckets.get(key)
+        if bucket is None:
+            self.__buckets[key] = [atom]
+            return True
+        if atom in bucket:
+            return False
+        bucket.append(atom)
+        return True
+
+    def __contains__(self, atom: Any) -> bool:
+        bucket = self.__buckets.get(atomBucketKey(atom))
+        return bucket is not None and atom in bucket
+
+
+def uniqueAtomDicts(atoms: list) -> List[dict]:
+    """ Return copies of the atom dictionaries in a given list, dropping non-dictionary elements and keeping only
+        the first of equal atoms, i.e. [dict(s) for s in dict.fromkeys(frozenset(a.items()) for a in atoms
+        if isinstance(a, dict))]. Atom selections rarely hold duplicates, so when the atomBucketKey()s are all
+        distinct, which proves that no two atoms are equal, the frozenset keys are skipped: 3 times faster over
+        the atom selections of 6ccx (DAOTHER-7829, 9785). Unlike the frozenset round trip, the copies keep the
+        key order of the originals.
+    """
+
+    _atoms = atoms if all(isinstance(a, dict) for a in atoms) else [a for a in atoms if isinstance(a, dict)]
+    get = dict.get
+    if len({(get(a, 'chain_id'), get(a, 'seq_id'), get(a, 'atom_id'), get(a, 'auth_atom_id')) for a in _atoms}) == len(_atoms):
+        return list(map(dict.copy, _atoms))
+    return [dict(s) for s in dict.fromkeys(frozenset(a.items()) for a in _atoms)]
+
+
 def toRegEx(string: str) -> str:
     """ Return regular expression for a given string including XPLOR-NIH wildcard format.
     """
@@ -304,6 +369,9 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
     lenAtomId = len(atomId)
     lenRefCompId = 0 if refCompId is None else len(refCompId)
 
+    if lenAtomId > 2 and atomId[0].isdigit() and atomId[1] == 'H':
+        atomId = atomId[1:] + atomId[0]
+
     if None not in (refCompId, ccU):
         refCompId = translateToStdResName(refCompId, ccU=ccU)
         if ccU.updateChemCompDict(refCompId):
@@ -316,6 +384,10 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
                     return "H1'A"
                 if atomId == "H1''" and "H1'" in _refAtomIdList:
                     return "H1'"
+                if atomId == "H1'1" and "H1'" in _refAtomIdList:
+                    return "H1'"
+                if atomId == "H1'2" and "H1''" in _refAtomIdList:
+                    return "H1''"
             elif atomId.startswith("H2'"):
                 if atomId == "H2'" and "H2'1" in _refAtomIdList:  # DCZ, THM
                     return "H2'1"
@@ -343,16 +415,28 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
                     return "H22'"
                 if atomId == "H2'" and "H21'" in _refAtomIdList:  # 8YN
                     return "H21'"
+                if atomId == "H2'1" and "H2'" in _refAtomIdList:
+                    return "H2'"
+                if atomId == "H2'2" and "H2''" in _refAtomIdList:
+                    return "H2''"
             elif atomId.startswith("H3'"):
                 if atomId == "H3''" and "H3'A" in _refAtomIdList:
                     return "H3'A"
                 if atomId == "H3''" and "H3'" in _refAtomIdList:
                     return "H3'"
+                if atomId == "H3'1" and "H3'" in _refAtomIdList:
+                    return "H3'"
+                if atomId == "H3'2" and "H3''" in _refAtomIdList:
+                    return "H3''"
             elif atomId.startswith("H4'"):
                 if atomId == "H4''" and "H4'A" in _refAtomIdList:  # 4DG
                     return "H4'A"
                 if atomId == "H4''" and "H4'" in _refAtomIdList:
                     return "H4'"
+                if atomId == "H4'1" and "H4'" in _refAtomIdList:
+                    return "H4'"
+                if atomId == "H4'2" and "H4''" in _refAtomIdList:
+                    return "H4''"
             elif atomId.startswith("H5'"):
                 if atomId == "H5'" and "H5'1" in _refAtomIdList:  # DCZ, THM
                     return "H5'1"
@@ -371,6 +455,10 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
                 if atomId == "H5''1" and "H5'" in _refAtomIdList:
                     return "H5'"
                 if atomId == "H5''2" and "H5''" in _refAtomIdList:
+                    return "H5''"
+                if atomId == "H5'1" and "H5'" in _refAtomIdList:
+                    return "H5'"
+                if atomId == "H5'2" and "H5''" in _refAtomIdList:
                     return "H5''"
 
             if atomId.startswith('NH'):
@@ -887,6 +975,9 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
     lenAtomId = len(atomId)
     lenRefCompId = 0 if refCompId is None else len(refCompId)
 
+    if lenAtomId > 2 and atomId[0].isdigit() and atomId[1] == 'H':
+        atomId = atomId[1:] + atomId[0]
+
     if atomId in refAtomIdList:
         return atomId
 
@@ -912,6 +1003,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H1'A"
                 if atomId == "H1''" and "H1'" in _refAtomIdList:
                     return "H1'"
+                if atomId == "H1'1" and "H1'" in _refAtomIdList:
+                    return "H1'"
+                if atomId == "H1'2" and "H1''" in _refAtomIdList:
+                    return "H1''"
             elif atomId.startswith("H2'"):
                 if atomId == "H2'" and "H2'1" in refAtomIdList:  # DCZ, THM
                     return "H2'1"
@@ -965,6 +1060,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H22'"
                 if atomId == "H2'" and "H21'" in _refAtomIdList:  # 8YN
                     return "H21'"
+                if atomId == "H2'1" and "H2'" in _refAtomIdList:
+                    return "H2'"
+                if atomId == "H2'2" and "H2''" in _refAtomIdList:
+                    return "H2''"
             elif atomId.startswith("H3'"):
                 if atomId == "H3''" and "H3'A" in refAtomIdList:
                     return "H3'A"
@@ -974,6 +1073,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H3'A"
                 if atomId == "H3''" and "H3'" in _refAtomIdList:
                     return "H3'"
+                if atomId == "H3'1" and "H3'" in _refAtomIdList:
+                    return "H3'"
+                if atomId == "H3'2" and "H3''" in _refAtomIdList:
+                    return "H3''"
             elif atomId.startswith("H4'"):
                 if atomId == "H4''" and "H4'A" in refAtomIdList:  # 4DG
                     return "H4'A"
@@ -983,6 +1086,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                     return "H4'A"
                 if atomId == "H4''" and "H4'" in _refAtomIdList:
                     return "H4'"
+                if atomId == "H4'1" and "H4'" in _refAtomIdList:
+                    return "H4'"
+                if atomId == "H4'2" and "H4''" in _refAtomIdList:
+                    return "H4''"
             elif atomId.startswith("H5'"):
                 if atomId == "H5'" and "H5'1" in refAtomIdList:  # DCZ, THM
                     return "H5'1"
@@ -1019,6 +1126,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                 if atomId == "H5''1" and "H5'" in _refAtomIdList:
                     return "H5'"
                 if atomId == "H5''2" and "H5''" in _refAtomIdList:
+                    return "H5''"
+                if atomId == "H5'1" and "H5'" in _refAtomIdList:
+                    return "H5'"
+                if atomId == "H5'2" and "H5''" in _refAtomIdList:
                     return "H5''"
             elif atomId == 'H2"':  # 6dm7
                 if "H2''" in refAtomIdList:
@@ -4886,7 +4997,7 @@ def isLongRangeRestraint(atoms: List[dict], polySeq: Optional[List[dict]] = None
     return False
 
 
-def isDefinedSegmentRestraint(atoms: List[dict]) -> bool:
+def isDefinedSegmentRestraint(atoms: List[dict], csStat) -> bool:
     """ Return whether inter-chain restraint matches condition defined by 'segment_id' attribute.
     """
 
@@ -4900,7 +5011,9 @@ def isDefinedSegmentRestraint(atoms: List[dict]) -> bool:
     chainId2 = atoms[1]['chain_id']
 
     if segmentId1 == segmentId2:
-        return chainId1 != chainId2
+        carbo1 = csStat.getTypeOfCompId(atoms[0]['comp_id'])[2]
+        carbo2 = csStat.getTypeOfCompId(atoms[1]['comp_id'])[2]
+        return chainId1 != chainId2 and carbo1 == carbo2  # segment mismatch allowed because of carbohydrate remediation (1bp8)
 
     negate1 = segmentId1.startswith('not ')
     negate2 = segmentId2.startswith('not ')
@@ -5139,10 +5252,15 @@ def hasIntraChainRestraint(atomSelectionSet: List[List[dict]]
         @return: whether intra-chain distance restraints, representative set of chain_id
     """
 
-    for atom1, atom2 in itertools.product(atomSelectionSet[0],
-                                          atomSelectionSet[1]):
-        if atom1['chain_id'] == atom2['chain_id']:
-            return True, getRepIntraChainIds(atomSelectionSet)
+    try:
+
+        for atom1, atom2 in itertools.product(atomSelectionSet[0],
+                                              atomSelectionSet[1]):
+            if atom1['chain_id'] == atom2['chain_id']:
+                return True, getRepIntraChainIds(atomSelectionSet)
+
+    except IndexError:
+        pass
 
     return False, None
 
@@ -5151,10 +5269,15 @@ def hasInterChainRestraint(atomSelectionSet: List[List[dict]]) -> bool:
     """ Return whether there are inter-chain distance restraints in the atom selection.
     """
 
-    for atom1, atom2 in itertools.product(atomSelectionSet[0],
-                                          atomSelectionSet[1]):
-        if atom1['chain_id'] != atom2['chain_id']:
-            return True
+    try:
+
+        for atom1, atom2 in itertools.product(atomSelectionSet[0],
+                                              atomSelectionSet[1]):
+            if atom1['chain_id'] != atom2['chain_id']:
+                return True
+
+    except IndexError:
+        pass
 
     return False
 
@@ -5164,15 +5287,21 @@ def getRepIntraChainIds(atomSelectionSet: List[List[dict]]) -> Set[str]:
     """
 
     intraChainIds = set()
-    for atom1, atom2 in itertools.product(atomSelectionSet[0],
-                                          atomSelectionSet[1]):
-        if atom1['chain_id'] == atom2['chain_id']:
-            intraChainIds.add(atom1['chain_id'])
 
-    if len(intraChainIds) > MAX_MAG_IDENT_ASYM_ID:
-        for chainId in LARGE_ASYM_ID:
-            if chainId in intraChainIds:
-                return {chainId}
+    try:
+
+        for atom1, atom2 in itertools.product(atomSelectionSet[0],
+                                              atomSelectionSet[1]):
+            if atom1['chain_id'] == atom2['chain_id']:
+                intraChainIds.add(atom1['chain_id'])
+
+        if len(intraChainIds) > MAX_MAG_IDENT_ASYM_ID:
+            for chainId in LARGE_ASYM_ID:
+                if chainId in intraChainIds:
+                    return {chainId}
+
+    except IndexError:
+        pass
 
     return intraChainIds
 
@@ -10089,7 +10218,7 @@ def getDistConstraintType(atomSelectionSet: List[List[dict]], dstFunc: dict, csS
         return 'NOE build-up'
 
     if 'not' in _hint and 'seen' in _hint:
-        if (upperLimit <= DIST_AMBIG_LOW or upperLimit >= DIST_AMBIG_MED):
+        if upperLimit <= DIST_AMBIG_LOW or upperLimit >= DIST_AMBIG_MED:
             return 'NOE not seen'
 
     if upperLimit >= DIST_AMBIG_UP or lowerLimit >= DIST_AMBIG_UP:

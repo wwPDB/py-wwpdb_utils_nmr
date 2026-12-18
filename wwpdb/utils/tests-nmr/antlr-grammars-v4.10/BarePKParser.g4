@@ -137,7 +137,9 @@ peak_list_row_4d:
 	Integer position position position position number* Simple_name* (RETURN | EOF);
 
 /* position expression in peak list */
-position: Float | Integer | Ambig_float;
+position:
+	Float | Integer | Ambig_float;
 
 /* number expression in peak list */
-number:	Float | Real | Integer;
+number:
+	Float | Real | Integer;

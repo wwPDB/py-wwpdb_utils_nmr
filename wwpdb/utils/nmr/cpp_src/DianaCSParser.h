@@ -12,9 +12,10 @@
 class  DianaCSParser : public antlr4::Parser {
 public:
   enum {
-    Integer = 1, Float = 2, SMCLN_COMMENT = 3, COMMENT = 4, Shifts = 5, 
-    Simple_name = 6, SPACE = 7, ENCLOSE_COMMENT = 8, SECTION_COMMENT = 9, 
-    LINE_COMMENT = 10, Any_name = 11, SPACE_CM = 12, RETURN_CM = 13
+    Integer = 1, Float = 2, EMPTY_COMMENT = 3, COMMENT = 4, Shifts = 5, 
+    Simple_name = 6, SPACE = 7, INLINE_COMMENT = 8, ENCLOSE_COMMENT = 9, 
+    SECTION_COMMENT = 10, LINE_COMMENT = 11, Any_name = 12, SPACE_CM = 13, 
+    RETURN_CM = 14
   };
 
   enum {

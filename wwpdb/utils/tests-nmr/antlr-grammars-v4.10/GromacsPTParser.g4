@@ -253,7 +253,8 @@ molecules:
 	Simple_name Integer;				// name number
 
 /* number expression in restrains */
-number:	Real | Integer;
+number:
+	Real | Integer;
 
 /* GROMACS 2022.1 Referece Manual - Position restraints
  See also https://manual.gromacs.org/documentation/current/reference-manual/functions/restraints.html#position-restraints

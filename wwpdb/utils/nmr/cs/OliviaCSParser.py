@@ -10,37 +10,37 @@ else:
 
 def serializedATN():
     return [
-        4,1,42,103,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,41,103,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,1,0,3,0,16,8,0,1,0,1,0,1,0,1,0,5,0,22,8,0,10,0,12,0,25,9,0,1,0,
         1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
         1,1,4,1,45,8,1,11,1,12,1,46,1,1,1,1,1,2,1,2,1,2,1,2,1,2,1,3,1,3,
         1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,
         1,3,1,3,1,3,1,3,4,3,78,8,3,11,3,12,3,79,1,3,1,3,1,4,1,4,1,4,1,4,
         1,4,1,4,1,4,1,4,1,5,1,5,1,6,1,6,5,6,96,8,6,10,6,12,6,99,9,6,1,6,
-        1,6,1,6,0,0,7,0,2,4,6,8,10,12,0,3,1,0,24,26,1,0,19,21,1,0,7,9,103,
+        1,6,1,6,0,0,7,0,2,4,6,8,10,12,0,3,1,0,23,25,1,0,18,20,1,0,7,9,103,
         0,15,1,0,0,0,2,28,1,0,0,0,4,50,1,0,0,0,6,55,1,0,0,0,8,83,1,0,0,0,
-        10,91,1,0,0,0,12,93,1,0,0,0,14,16,5,15,0,0,15,14,1,0,0,0,15,16,1,
+        10,91,1,0,0,0,12,93,1,0,0,0,14,16,5,13,0,0,15,14,1,0,0,0,15,16,1,
         0,0,0,16,23,1,0,0,0,17,22,3,12,6,0,18,22,3,2,1,0,19,22,3,6,3,0,20,
-        22,5,15,0,0,21,17,1,0,0,0,21,18,1,0,0,0,21,19,1,0,0,0,21,20,1,0,
+        22,5,13,0,0,21,17,1,0,0,0,21,18,1,0,0,0,21,19,1,0,0,0,21,20,1,0,
         0,0,22,25,1,0,0,0,23,21,1,0,0,0,23,24,1,0,0,0,24,26,1,0,0,0,25,23,
-        1,0,0,0,26,27,5,0,0,1,27,1,1,0,0,0,28,29,5,1,0,0,29,30,5,18,0,0,
-        30,31,5,23,0,0,31,32,5,2,0,0,32,33,7,0,0,0,33,34,5,28,0,0,34,35,
-        5,3,0,0,35,36,5,29,0,0,36,37,5,30,0,0,37,38,5,31,0,0,38,39,5,36,
-        0,0,39,40,5,37,0,0,40,41,5,37,0,0,41,42,5,37,0,0,42,44,5,39,0,0,
+        1,0,0,0,26,27,5,0,0,1,27,1,1,0,0,0,28,29,5,1,0,0,29,30,5,17,0,0,
+        30,31,5,22,0,0,31,32,5,2,0,0,32,33,7,0,0,0,33,34,5,27,0,0,34,35,
+        5,3,0,0,35,36,5,28,0,0,36,37,5,29,0,0,37,38,5,30,0,0,38,39,5,35,
+        0,0,39,40,5,36,0,0,40,41,5,36,0,0,41,42,5,36,0,0,42,44,5,38,0,0,
         43,45,3,4,2,0,44,43,1,0,0,0,45,46,1,0,0,0,46,44,1,0,0,0,46,47,1,
-        0,0,0,47,48,1,0,0,0,48,49,5,4,0,0,49,3,1,0,0,0,50,51,5,13,0,0,51,
-        52,5,13,0,0,52,53,5,7,0,0,53,54,5,15,0,0,54,5,1,0,0,0,55,56,5,1,
-        0,0,56,57,7,1,0,0,57,58,5,23,0,0,58,59,5,2,0,0,59,60,7,0,0,0,60,
-        61,5,28,0,0,61,62,5,3,0,0,62,63,5,29,0,0,63,64,5,30,0,0,64,65,5,
-        31,0,0,65,66,5,32,0,0,66,67,5,33,0,0,67,68,5,34,0,0,68,69,5,36,0,
-        0,69,70,5,37,0,0,70,71,5,37,0,0,71,72,5,37,0,0,72,73,5,37,0,0,73,
-        74,5,37,0,0,74,75,5,37,0,0,75,77,5,39,0,0,76,78,3,8,4,0,77,76,1,
+        0,0,0,47,48,1,0,0,0,48,49,5,4,0,0,49,3,1,0,0,0,50,51,5,11,0,0,51,
+        52,5,11,0,0,52,53,5,7,0,0,53,54,5,13,0,0,54,5,1,0,0,0,55,56,5,1,
+        0,0,56,57,7,1,0,0,57,58,5,22,0,0,58,59,5,2,0,0,59,60,7,0,0,0,60,
+        61,5,27,0,0,61,62,5,3,0,0,62,63,5,28,0,0,63,64,5,29,0,0,64,65,5,
+        30,0,0,65,66,5,31,0,0,66,67,5,32,0,0,67,68,5,33,0,0,68,69,5,35,0,
+        0,69,70,5,36,0,0,70,71,5,36,0,0,71,72,5,36,0,0,72,73,5,36,0,0,73,
+        74,5,36,0,0,74,75,5,36,0,0,75,77,5,38,0,0,76,78,3,8,4,0,77,76,1,
         0,0,0,78,79,1,0,0,0,79,77,1,0,0,0,79,80,1,0,0,0,80,81,1,0,0,0,81,
-        82,5,4,0,0,82,7,1,0,0,0,83,84,5,13,0,0,84,85,5,13,0,0,85,86,5,7,
-        0,0,86,87,5,13,0,0,87,88,3,10,5,0,88,89,3,10,5,0,89,90,5,15,0,0,
+        82,5,4,0,0,82,7,1,0,0,0,83,84,5,11,0,0,84,85,5,11,0,0,85,86,5,7,
+        0,0,86,87,5,11,0,0,87,88,3,10,5,0,88,89,3,10,5,0,89,90,5,13,0,0,
         90,9,1,0,0,0,91,92,7,2,0,0,92,11,1,0,0,0,93,97,5,10,0,0,94,96,5,
-        40,0,0,95,94,1,0,0,0,96,99,1,0,0,0,97,95,1,0,0,0,97,98,1,0,0,0,98,
-        100,1,0,0,0,99,97,1,0,0,0,100,101,5,42,0,0,101,13,1,0,0,0,6,15,21,
+        39,0,0,95,94,1,0,0,0,96,99,1,0,0,0,97,95,1,0,0,0,97,98,1,0,0,0,98,
+        100,1,0,0,0,99,97,1,0,0,0,100,101,5,41,0,0,101,13,1,0,0,0,6,15,21,
         23,46,79,97
     ]
 
@@ -58,21 +58,20 @@ class OliviaCSParser ( Parser ):
                      "'UNFORMAT'", "'EOF'", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "'REMARK'", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
-                     "<INVALID>", "'SEQUENCE'", "'ASS_TBL_H2O'", "'ASS_TBL_TRO'", 
-                     "'ASS_TBL_D2O'", "<INVALID>", "<INVALID>", "'TAB'", 
-                     "'COMMA'", "'SPACE'", "<INVALID>", "<INVALID>", "'CHAIN'", 
-                     "'RESNAME'", "'SEQNUM'", "'ATOMNAME'", "'SHIFT'", "'STDDEV'" ]
+                     "'SEQUENCE'", "'ASS_TBL_H2O'", "'ASS_TBL_TRO'", "'ASS_TBL_D2O'", 
+                     "<INVALID>", "<INVALID>", "'TAB'", "'COMMA'", "'SPACE'", 
+                     "<INVALID>", "<INVALID>", "'CHAIN'", "'RESNAME'", "'SEQNUM'", 
+                     "'ATOMNAME'", "'SHIFT'", "'STDDEV'" ]
 
     symbolicNames = [ "<INVALID>", "Typedef", "Separator", "Format", "Unformat", 
                       "Eof", "Null_string", "Integer", "Float", "Real", 
-                      "COMMENT", "SHARP_COMMENT", "EXCLM_COMMENT", "Simple_name", 
-                      "SPACE", "RETURN", "SECTION_COMMENT", "LINE_COMMENT", 
-                      "Sequence", "Ass_tbl_h2o", "Ass_tbl_tro", "Ass_tbl_d2o", 
-                      "SPACE_TD", "RETURN_TD", "Tab", "Comma", "Space", 
-                      "SPACE_SE", "RETURN_SE", "Chain", "Resname", "Seqnum", 
-                      "Atomname", "Shift", "Stddev", "SPACE_FO", "RETURN_FO", 
-                      "Printf_string", "SPACE_PF", "RETURN_PF", "Any_name", 
-                      "SPACE_CM", "RETURN_CM" ]
+                      "COMMENT", "Simple_name", "SPACE", "RETURN", "INLINE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT", "Sequence", "Ass_tbl_h2o", 
+                      "Ass_tbl_tro", "Ass_tbl_d2o", "SPACE_TD", "RETURN_TD", 
+                      "Tab", "Comma", "Space", "SPACE_SE", "RETURN_SE", 
+                      "Chain", "Resname", "Seqnum", "Atomname", "Shift", 
+                      "Stddev", "SPACE_FO", "RETURN_FO", "Printf_string", 
+                      "SPACE_PF", "RETURN_PF", "Any_name", "SPACE_CM", "RETURN_CM" ]
 
     RULE_olivia_cs = 0
     RULE_sequence = 1
@@ -96,38 +95,37 @@ class OliviaCSParser ( Parser ):
     Float=8
     Real=9
     COMMENT=10
-    SHARP_COMMENT=11
-    EXCLM_COMMENT=12
-    Simple_name=13
-    SPACE=14
-    RETURN=15
-    SECTION_COMMENT=16
-    LINE_COMMENT=17
-    Sequence=18
-    Ass_tbl_h2o=19
-    Ass_tbl_tro=20
-    Ass_tbl_d2o=21
-    SPACE_TD=22
-    RETURN_TD=23
-    Tab=24
-    Comma=25
-    Space=26
-    SPACE_SE=27
-    RETURN_SE=28
-    Chain=29
-    Resname=30
-    Seqnum=31
-    Atomname=32
-    Shift=33
-    Stddev=34
-    SPACE_FO=35
-    RETURN_FO=36
-    Printf_string=37
-    SPACE_PF=38
-    RETURN_PF=39
-    Any_name=40
-    SPACE_CM=41
-    RETURN_CM=42
+    Simple_name=11
+    SPACE=12
+    RETURN=13
+    INLINE_COMMENT=14
+    SECTION_COMMENT=15
+    LINE_COMMENT=16
+    Sequence=17
+    Ass_tbl_h2o=18
+    Ass_tbl_tro=19
+    Ass_tbl_d2o=20
+    SPACE_TD=21
+    RETURN_TD=22
+    Tab=23
+    Comma=24
+    Space=25
+    SPACE_SE=26
+    RETURN_SE=27
+    Chain=28
+    Resname=29
+    Seqnum=30
+    Atomname=31
+    Shift=32
+    Stddev=33
+    SPACE_FO=34
+    RETURN_FO=35
+    Printf_string=36
+    SPACE_PF=37
+    RETURN_PF=38
+    Any_name=39
+    SPACE_CM=40
+    RETURN_CM=41
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -207,7 +205,7 @@ class OliviaCSParser ( Parser ):
             self.state = 23
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 33794) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 9218) != 0):
                 self.state = 21
                 self._errHandler.sync(self)
                 la_ = self._interp.adaptivePredict(self._input,1,self._ctx)
@@ -343,7 +341,7 @@ class OliviaCSParser ( Parser ):
             self.match(OliviaCSParser.Separator)
             self.state = 32
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 117440512) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 58720256) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -377,7 +375,7 @@ class OliviaCSParser ( Parser ):
                 self.state = 46 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==13):
+                if not (_la==11):
                     break
 
             self.state = 48
@@ -552,7 +550,7 @@ class OliviaCSParser ( Parser ):
             self.match(OliviaCSParser.Typedef)
             self.state = 56
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 3670016) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 1835008) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -563,7 +561,7 @@ class OliviaCSParser ( Parser ):
             self.match(OliviaCSParser.Separator)
             self.state = 59
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 117440512) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 58720256) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -609,7 +607,7 @@ class OliviaCSParser ( Parser ):
                 self.state = 79 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==13):
+                if not (_la==11):
                     break
 
             self.state = 81
@@ -790,7 +788,7 @@ class OliviaCSParser ( Parser ):
             self.state = 97
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==40:
+            while _la==39:
                 self.state = 94
                 self.match(OliviaCSParser.Any_name)
                 self.state = 99

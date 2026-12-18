@@ -10,18 +10,18 @@
 #include <any>
 
 #include "antlr4-runtime.h"
-#include "NmrStar2CSLexer.h"
-#include "NmrStar2CSParser.h"
+#include "NmrStar2GELexer.h"
+#include "NmrStar2GEParser.h"
 #include "speedy_antlr.h"
 #include "latin1_input_stream.h"  // wwPDB
 
-#include "sa_nmrstar2cs_translator.h"
-antlr4::tree::ParseTree* get_parse_tree_nmrstar2_cs(NmrStar2CSParser *parser) {return parser->nmrstar2_cs();}
+#include "sa_nmrstar2ge_translator.h"
+antlr4::tree::ParseTree* get_parse_tree_nmrstar2_ge(NmrStar2GEParser *parser) {return parser->nmrstar2_ge();}
 
-antlr4::tree::ParseTree* get_parse_tree(NmrStar2CSParser *parser, const char *entry_rule_name) {
-    static std::map<std::string, antlr4::tree::ParseTree* (*)(NmrStar2CSParser*)> table
+antlr4::tree::ParseTree* get_parse_tree(NmrStar2GEParser *parser, const char *entry_rule_name) {
+    static std::map<std::string, antlr4::tree::ParseTree* (*)(NmrStar2GEParser*)> table
     {
-        {"nmrstar2_cs", &get_parse_tree_nmrstar2_cs}
+        {"nmrstar2_ge", &get_parse_tree_nmrstar2_ge}
     };
 
     auto entry = table.find(entry_rule_name);
@@ -96,7 +96,7 @@ PyObject* do_parse(PyObject *self, PyObject *args) {
         speedy_antlr::ErrorTranslatorListener err_listener(&translator, sa_err_listener);
 
         // Lex
-        NmrStar2CSLexer lexer(&cpp_stream);
+        NmrStar2GELexer lexer(&cpp_stream);
         if(sa_err_listener != Py_None){
             lexer.removeErrorListeners();
             lexer.addErrorListener(&err_listener);
@@ -105,7 +105,7 @@ PyObject* do_parse(PyObject *self, PyObject *args) {
         token_stream.fill();
 
         // Parse
-        NmrStar2CSParser parser(&token_stream);
+        NmrStar2GEParser parser(&token_stream);
         if(sa_err_listener != Py_None){
             parser.removeErrorListeners();
             parser.addErrorListener(&err_listener);
@@ -120,7 +120,7 @@ PyObject* do_parse(PyObject *self, PyObject *args) {
         parse_tree = get_parse_tree(&parser, entry_rule_name);
 
         // Translate Parse tree to Python
-        SA_NmrStar2CSTranslator visitor(&translator);
+        SA_NmrStar2GETranslator visitor(&translator);
         result = std::any_cast<PyObject *>(visitor.visit(parse_tree));
 
         // Clean up data
@@ -168,7 +168,7 @@ extern "C" {
 
     static struct PyModuleDef module = {
         PyModuleDef_HEAD_INIT,
-        "sa_nmrstar2cs_cpp_parser",   /* name of module */
+        "sa_nmrstar2ge_cpp_parser",   /* name of module */
         NULL, /* module documentation, may be NULL */
         -1,       /* size of per-interpreter state of the module,
                     or -1 if the module keeps state in global variables. */
@@ -183,7 +183,7 @@ extern "C" {
 #endif
 
 PyMODINIT_FUNC
-PyInit_sa_nmrstar2cs_cpp_parser(void) {
+PyInit_sa_nmrstar2ge_cpp_parser(void) {
     PyObject *m = PyModule_Create(&module);
     if (m != NULL && PyModule_AddStringConstant(m, "GRAMMAR_FINGERPRINT", WWPDB_GRAMMAR_FINGERPRINT) < 0) {
         Py_DECREF(m);

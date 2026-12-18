@@ -12,15 +12,15 @@
 class  BiosymMRLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, Float_DecimalComma = 3, Real = 4, SHARP_COMMENT = 5, 
-    EXCLM_COMMENT = 6, SMCLN_COMMENT = 7, Chiral_code = 8, Atom_selection = 9, 
-    Ordinal = 10, Or = 11, Restraint = 12, Mixing_times = 13, SPACE = 14, 
-    RETURN = 15, ENCLOSE_COMMENT = 16, CSTYLE_COMMENT = 17, SECTION_COMMENT = 18, 
-    LINE_COMMENT = 19, Integer_II = 20, Float_II = 21, Create = 22, Function = 23, 
-    Target = 24, Distance = 25, Torsion = 26, Quadratic = 27, Flat_bottomed = 28, 
-    Relative = 29, Trans = 30, Simple_name_II = 31, Double_quote_string_II = 32, 
-    CONTINUE = 33, SPACE_II = 34, RETURN_II = 35, Real_MT = 36, Float_MT = 37, 
-    Integer_MT = 38, And_MR = 39, SPACE_MT = 40, RETURN_MT = 41
+    Integer = 1, Float = 2, Float_DecimalComma = 3, Real = 4, Chiral_code = 5, 
+    Atom_selection = 6, Ordinal = 7, Or = 8, Restraint = 9, Mixing_times = 10, 
+    SPACE = 11, RETURN = 12, INLINE_COMMENT = 13, ENCLOSE_COMMENT = 14, 
+    CSTYLE_COMMENT = 15, LINE_COMMENT = 16, Integer_II = 17, Float_II = 18, 
+    Create = 19, Function = 20, Target = 21, Distance = 22, Torsion = 23, 
+    Quadratic = 24, Flat_bottomed = 25, Relative = 26, Trans = 27, Simple_name_II = 28, 
+    Double_quote_string_II = 29, CONTINUE = 30, SPACE_II = 31, RETURN_II = 32, 
+    Real_MT = 33, Float_MT = 34, Integer_MT = 35, And_MT = 36, SPACE_MT = 37, 
+    RETURN_MT = 38, LINE_COMMENT_MT = 39
   };
 
   enum {

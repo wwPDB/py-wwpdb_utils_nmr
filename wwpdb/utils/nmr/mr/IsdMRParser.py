@@ -10,13 +10,13 @@ else:
 
 def serializedATN():
     return [
-        4,1,12,24,2,0,7,0,2,1,7,1,2,2,7,2,1,0,5,0,8,8,0,10,0,12,0,11,9,0,
+        4,1,10,24,2,0,7,0,2,1,7,1,2,2,7,2,1,0,5,0,8,8,0,10,0,12,0,11,9,0,
         1,0,1,0,1,1,1,1,4,1,17,8,1,11,1,12,1,18,1,2,1,2,1,2,1,2,0,0,3,0,
         2,4,0,0,22,0,9,1,0,0,0,2,14,1,0,0,0,4,20,1,0,0,0,6,8,3,2,1,0,7,6,
         1,0,0,0,8,11,1,0,0,0,9,7,1,0,0,0,9,10,1,0,0,0,10,12,1,0,0,0,11,9,
         1,0,0,0,12,13,5,0,0,1,13,1,1,0,0,0,14,16,5,1,0,0,15,17,3,4,2,0,16,
         15,1,0,0,0,17,18,1,0,0,0,18,16,1,0,0,0,18,19,1,0,0,0,19,3,1,0,0,
-        0,20,21,5,7,0,0,21,22,5,7,0,0,22,5,1,0,0,0,2,9,18
+        0,20,21,5,4,0,0,21,22,5,4,0,0,22,5,1,0,0,0,2,9,18
     ]
 
 class IsdMRParser ( Parser ):
@@ -31,10 +31,9 @@ class IsdMRParser ( Parser ):
 
     literalNames = [  ]
 
-    symbolicNames = [ "<INVALID>", "Distance", "Integer", "Float", "SHARP_COMMENT", 
-                      "EXCLM_COMMENT", "SMCLN_COMMENT", "Atom_selection", 
-                      "SPACE", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
-                      "LINE_COMMENT" ]
+    symbolicNames = [ "<INVALID>", "Distance", "Integer", "Float", "Atom_selection", 
+                      "SPACE", "INLINE_COMMENT", "ENCLOSE_COMMENT", "CSTYLE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_isd_mr = 0
     RULE_distance_restraints = 1
@@ -46,15 +45,13 @@ class IsdMRParser ( Parser ):
     Distance=1
     Integer=2
     Float=3
-    SHARP_COMMENT=4
-    EXCLM_COMMENT=5
-    SMCLN_COMMENT=6
-    Atom_selection=7
-    SPACE=8
-    ENCLOSE_COMMENT=9
-    CSTYLE_COMMENT=10
-    SECTION_COMMENT=11
-    LINE_COMMENT=12
+    Atom_selection=4
+    SPACE=5
+    INLINE_COMMENT=6
+    ENCLOSE_COMMENT=7
+    CSTYLE_COMMENT=8
+    SECTION_COMMENT=9
+    LINE_COMMENT=10
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -173,7 +170,7 @@ class IsdMRParser ( Parser ):
                 self.state = 18 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==7):
+                if not (_la==4):
                     break
 
         except RecognitionException as re:

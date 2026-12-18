@@ -66,5 +66,5 @@ chemical_shift_ew_segid:
 	Integer Simple_name Simple_name Simple_name number;
 
 /* number expression in restrains */
-number:	Float | Float_DecimalComma | Integer;
-
+number:
+	Float | Float_DecimalComma | Integer;

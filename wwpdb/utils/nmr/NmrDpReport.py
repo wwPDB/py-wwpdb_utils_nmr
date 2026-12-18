@@ -144,6 +144,9 @@
 # 28-Oct-2026  M. Yokochi - add getUnmappedSeqKeyOfModelChainId() (DAOTHER-9785, 10987)
 # 06-Nov-2026  M. Yokochi - add 'nm-shi-dia' file type for DIANA chemical shift file (DAOTHER-8905, 9785)
 # 26-Nov-2026  M. Yokochi - add getInheritableDictByFileName() (DAOTHER-9785, https://github.com/yokochi47/bmrb-extract/issues/124)
+# 08-Dec-2026  M. Yokochi - add 'merged_mr_data_after_parsing' warning type
+#                           (DAOTHER-9785, https://github.com/yokochi47/bmrb-extract/issues/122)
+# 09-Dec-2026  M. Yokochi - add 'nm-res-st2' file type for NMR-STAR V2.1 restraint file (DAOTHER-7829, 9785)
 ##
 """ Wrapper class for NMR data processing report.
     @author: Masashi Yokochi
@@ -152,7 +155,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import copy
 import functools
@@ -2072,7 +2075,7 @@ class NmrDpReportInputSource:
                            'nm-res-amb', 'nm-res-ari', 'nm-res-arx', 'nm-res-bar', 'nm-res-bio',
                            'nm-res-cha', 'nm-res-cns', 'nm-res-cya', 'nm-res-dyn', 'nm-res-gro',
                            'nm-res-isd', 'nm-res-mr', 'nm-res-noa', 'nm-res-oth', 'nm-res-ros',
-                           'nm-res-sax', 'nm-res-sch', 'nm-res-syb', 'nm-res-xpl',
+                           'nm-res-sax', 'nm-res-sch', 'nm-res-st2', 'nm-res-syb', 'nm-res-xpl',
                            'nm-pea-any', 'nm-pea-ari', 'nm-pea-bar', 'nm-pea-ccp', 'nm-pea-oli',
                            'nm-pea-pip', 'nm-pea-pon', 'nm-pea-spa', 'nm-pea-sps', 'nm-pea-top',
                            'nm-pea-vie', 'nm-pea-vnm', 'nm-pea-xea', 'nm-pea-xwi',
@@ -2772,7 +2775,7 @@ class NmrDpReportWarning:
                       'anomalous_data', 'unusual_data', 'unusual/rare_data', 'insufficient_data',
                       'conflicted_data', 'inconsistent_data', 'redundant_data',
                       'insufficient_mr_data', 'conflicted_mr_data', 'inconsistent_mr_data',
-                      'redundant_mr_data', 'unsupported_mr_data',
+                      'redundant_mr_data', 'unsupported_mr_data', 'merged_mr_data_after_parsing',
                       'conflicted_peak_list', 'inconsistent_peak_list', 'unsupported_peak_list',
                       'concatenated_sequence', 'coordinate_issue', 'not_superimposed_model', 'exactly_overlaid_model',
                       'assigned_peak_atom_not_found', 'hydrogen_not_instantiated')
@@ -2786,14 +2789,14 @@ class NmrDpReportWarning:
                             'unusual/rare_data', 'insufficient_data',
                             'conflicted_data', 'inconsistent_data', 'redundant_data',
                             'insufficient_mr_data', 'conflicted_mr_data', 'inconsistent_mr_data',
-                            'redundant_mr_data', 'unsupported_mr_data',
+                            'redundant_mr_data', 'unsupported_mr_data', 'merged_mr_data_after_parsing',
                             'conflicted_peak_list', 'inconsistent_peak_list', 'unsupported_peak_list',
                             'hydrogen_not_instantiated')
 
         self.mr_err_items = ('hydrogen_not_instantiated', 'coordinate_issue',
                              'ambiguous_dihedral_angle', 'anomalous_rdc_vector', 'anomalous_data',
                              'insufficient_mr_data', 'conflicted_mr_data', 'inconsistent_mr_data',
-                             'redundant_mr_data', 'unsupported_mr_data',
+                             'redundant_mr_data', 'unsupported_mr_data', 'merged_mr_data_after_parsing',
                              'conflicted_peak_list', 'inconsistent_peak_list', 'unsupported_peak_list')
 
         self.__contents = {item: None for item in self.items}
@@ -2994,11 +2997,13 @@ class NmrDpReportWarning:
 
         for k, v in self.__contents.items():
 
-            if k == 'total' or v is None:
+            if k in ('total', 'merged_mr_data_after_parsing') or v is None:
                 continue
 
-            dlist = [c for c in v if 'inheritable' in c and c['inheritable']
-                     and 'file_name' in c and c['file_name'] == file_name]
+            dlist = [c for c in v if 'inheritable' in c and c['inheritable'] and 'file_name' in c
+                     and (c['file_name'] == file_name
+                          or c['file_name'].startswith(f'{file_name} (')
+                          or c['file_name'].endswith(f' ({file_name})'))]
 
             if len(dlist) == 0:
                 continue

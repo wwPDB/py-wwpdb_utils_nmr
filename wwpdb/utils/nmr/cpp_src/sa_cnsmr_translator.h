@@ -69,9 +69,11 @@ class SA_CnsMRTranslator : public CnsMRParserBaseVisitor {
     PyObject *TermContext_cls = NULL;
     PyObject *FactorContext_cls = NULL;
     PyObject *NumberContext_cls = NULL;
+    PyObject *IntegerContext_cls = NULL;
     PyObject *Number_fContext_cls = NULL;
     PyObject *Number_sContext_cls = NULL;
     PyObject *Number_aContext_cls = NULL;
+    PyObject *Simple_name_fContext_cls = NULL;
     PyObject *ClassificationContext_cls = NULL;
     PyObject *Class_nameContext_cls = NULL;
     PyObject *Flag_statementContext_cls = NULL;
@@ -93,6 +95,9 @@ class SA_CnsMRTranslator : public CnsMRParserBaseVisitor {
     PyObject *Coup_assign_loopContext_cls = NULL;
     PyObject *Carbon_shift_assign_loopContext_cls = NULL;
     PyObject *Plane_group_loopContext_cls = NULL;
+    PyObject *For_conditionContext_cls = NULL;
+    PyObject *While_conditionContext_cls = NULL;
+    PyObject *Attribute_cwContext_cls = NULL;
 
     public:
     SA_CnsMRTranslator(speedy_antlr::Translator *translator);
@@ -211,11 +216,15 @@ class SA_CnsMRTranslator : public CnsMRParserBaseVisitor {
 
     antlrcpp::Any visitNumber(CnsMRParser::NumberContext *ctx);
 
+    antlrcpp::Any visitInteger(CnsMRParser::IntegerContext *ctx);
+
     antlrcpp::Any visitNumber_f(CnsMRParser::Number_fContext *ctx);
 
     antlrcpp::Any visitNumber_s(CnsMRParser::Number_sContext *ctx);
 
     antlrcpp::Any visitNumber_a(CnsMRParser::Number_aContext *ctx);
+
+    antlrcpp::Any visitSimple_name_f(CnsMRParser::Simple_name_fContext *ctx);
 
     antlrcpp::Any visitClassification(CnsMRParser::ClassificationContext *ctx);
 
@@ -258,5 +267,11 @@ class SA_CnsMRTranslator : public CnsMRParserBaseVisitor {
     antlrcpp::Any visitCarbon_shift_assign_loop(CnsMRParser::Carbon_shift_assign_loopContext *ctx);
 
     antlrcpp::Any visitPlane_group_loop(CnsMRParser::Plane_group_loopContext *ctx);
+
+    antlrcpp::Any visitFor_condition(CnsMRParser::For_conditionContext *ctx);
+
+    antlrcpp::Any visitWhile_condition(CnsMRParser::While_conditionContext *ctx);
+
+    antlrcpp::Any visitAttribute_cw(CnsMRParser::Attribute_cwContext *ctx);
 
 };

@@ -133,11 +133,15 @@ public:
 
     virtual std::any visitNumber(CnsMRParser::NumberContext *context) = 0;
 
+    virtual std::any visitInteger(CnsMRParser::IntegerContext *context) = 0;
+
     virtual std::any visitNumber_f(CnsMRParser::Number_fContext *context) = 0;
 
     virtual std::any visitNumber_s(CnsMRParser::Number_sContext *context) = 0;
 
     virtual std::any visitNumber_a(CnsMRParser::Number_aContext *context) = 0;
+
+    virtual std::any visitSimple_name_f(CnsMRParser::Simple_name_fContext *context) = 0;
 
     virtual std::any visitClassification(CnsMRParser::ClassificationContext *context) = 0;
 
@@ -180,6 +184,12 @@ public:
     virtual std::any visitCarbon_shift_assign_loop(CnsMRParser::Carbon_shift_assign_loopContext *context) = 0;
 
     virtual std::any visitPlane_group_loop(CnsMRParser::Plane_group_loopContext *context) = 0;
+
+    virtual std::any visitFor_condition(CnsMRParser::For_conditionContext *context) = 0;
+
+    virtual std::any visitWhile_condition(CnsMRParser::While_conditionContext *context) = 0;
+
+    virtual std::any visitAttribute_cw(CnsMRParser::Attribute_cwContext *context) = 0;
 
 
 };

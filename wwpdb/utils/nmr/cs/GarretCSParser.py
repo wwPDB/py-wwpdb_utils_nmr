@@ -10,20 +10,20 @@ else:
 
 def serializedATN():
     return [
-        4,1,11,44,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,3,0,12,8,0,
+        4,1,9,44,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,3,0,12,8,0,
         1,0,4,0,15,8,0,11,0,12,0,16,1,0,5,0,20,8,0,10,0,12,0,23,9,0,1,0,
         1,0,1,1,1,1,1,1,1,1,4,1,31,8,1,11,1,12,1,32,1,2,1,2,1,3,1,3,1,3,
-        3,3,40,8,3,1,4,1,4,1,4,0,0,5,0,2,4,6,8,0,2,2,0,1,1,6,6,2,0,1,2,6,
-        6,43,0,11,1,0,0,0,2,26,1,0,0,0,4,34,1,0,0,0,6,36,1,0,0,0,8,41,1,
-        0,0,0,10,12,5,8,0,0,11,10,1,0,0,0,11,12,1,0,0,0,12,14,1,0,0,0,13,
-        15,3,2,1,0,14,13,1,0,0,0,15,16,1,0,0,0,16,14,1,0,0,0,16,17,1,0,0,
-        0,17,21,1,0,0,0,18,20,5,8,0,0,19,18,1,0,0,0,20,23,1,0,0,0,21,19,
-        1,0,0,0,21,22,1,0,0,0,22,24,1,0,0,0,23,21,1,0,0,0,24,25,5,0,0,1,
-        25,1,1,0,0,0,26,27,3,4,2,0,27,28,5,6,0,0,28,30,5,8,0,0,29,31,3,6,
-        3,0,30,29,1,0,0,0,31,32,1,0,0,0,32,30,1,0,0,0,32,33,1,0,0,0,33,3,
-        1,0,0,0,34,35,7,0,0,0,35,5,1,0,0,0,36,37,5,6,0,0,37,39,3,8,4,0,38,
-        40,5,8,0,0,39,38,1,0,0,0,39,40,1,0,0,0,40,7,1,0,0,0,41,42,7,1,0,
-        0,42,9,1,0,0,0,5,11,16,21,32,39
+        3,3,40,8,3,1,4,1,4,1,4,0,0,5,0,2,4,6,8,0,2,2,0,1,1,3,3,1,0,1,3,43,
+        0,11,1,0,0,0,2,26,1,0,0,0,4,34,1,0,0,0,6,36,1,0,0,0,8,41,1,0,0,0,
+        10,12,5,5,0,0,11,10,1,0,0,0,11,12,1,0,0,0,12,14,1,0,0,0,13,15,3,
+        2,1,0,14,13,1,0,0,0,15,16,1,0,0,0,16,14,1,0,0,0,16,17,1,0,0,0,17,
+        21,1,0,0,0,18,20,5,5,0,0,19,18,1,0,0,0,20,23,1,0,0,0,21,19,1,0,0,
+        0,21,22,1,0,0,0,22,24,1,0,0,0,23,21,1,0,0,0,24,25,5,0,0,1,25,1,1,
+        0,0,0,26,27,3,4,2,0,27,28,5,3,0,0,28,30,5,5,0,0,29,31,3,6,3,0,30,
+        29,1,0,0,0,31,32,1,0,0,0,32,30,1,0,0,0,32,33,1,0,0,0,33,3,1,0,0,
+        0,34,35,7,0,0,0,35,5,1,0,0,0,36,37,5,3,0,0,37,39,3,8,4,0,38,40,5,
+        5,0,0,39,38,1,0,0,0,39,40,1,0,0,0,40,7,1,0,0,0,41,42,7,1,0,0,42,
+        9,1,0,0,0,5,11,16,21,32,39
     ]
 
 class GarretCSParser ( Parser ):
@@ -38,9 +38,9 @@ class GarretCSParser ( Parser ):
 
     literalNames = [  ]
 
-    symbolicNames = [ "<INVALID>", "Integer", "Float", "SHARP_COMMENT", 
-                      "EXCLM_COMMENT", "SMCLN_COMMENT", "Simple_name", "SPACE", 
-                      "RETURN", "CSTYLE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT" ]
+    symbolicNames = [ "<INVALID>", "Integer", "Float", "Simple_name", "SPACE", 
+                      "RETURN", "INLINE_COMMENT", "CSTYLE_COMMENT", "SECTION_COMMENT", 
+                      "LINE_COMMENT" ]
 
     RULE_garret_cs = 0
     RULE_residue_list = 1
@@ -54,15 +54,13 @@ class GarretCSParser ( Parser ):
     EOF = Token.EOF
     Integer=1
     Float=2
-    SHARP_COMMENT=3
-    EXCLM_COMMENT=4
-    SMCLN_COMMENT=5
-    Simple_name=6
-    SPACE=7
-    RETURN=8
-    CSTYLE_COMMENT=9
-    SECTION_COMMENT=10
-    LINE_COMMENT=11
+    Simple_name=3
+    SPACE=4
+    RETURN=5
+    INLINE_COMMENT=6
+    CSTYLE_COMMENT=7
+    SECTION_COMMENT=8
+    LINE_COMMENT=9
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -120,7 +118,7 @@ class GarretCSParser ( Parser ):
             self.state = 11
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==8:
+            if _la==5:
                 self.state = 10
                 self.match(GarretCSParser.RETURN)
 
@@ -134,13 +132,13 @@ class GarretCSParser ( Parser ):
                 self.state = 16 
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if not (_la==1 or _la==6):
+                if not (_la==1 or _la==3):
                     break
 
             self.state = 21
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==8:
+            while _la==5:
                 self.state = 18
                 self.match(GarretCSParser.RETURN)
                 self.state = 23
@@ -267,7 +265,7 @@ class GarretCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 34
             _la = self._input.LA(1)
-            if not(_la==1 or _la==6):
+            if not(_la==1 or _la==3):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -378,7 +376,7 @@ class GarretCSParser ( Parser ):
             self.enterOuterAlt(localctx, 1)
             self.state = 41
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 70) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 14) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

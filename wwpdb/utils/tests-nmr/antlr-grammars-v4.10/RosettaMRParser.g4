@@ -182,7 +182,8 @@ atom_pair_w_chain_restraint:
 	(AtomPair | NamedAtomPair | AmbiguousNMRDistance) gen_simple_name Integer gen_simple_name gen_simple_name Integer gen_simple_name func_type_def;
 
 /* number expression in restrains */
-number:	Float | Integer;
+number:
+	Float | Integer;
 
 /* number expression in functions */
 number_f:

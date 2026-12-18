@@ -48,7 +48,7 @@ peak_3d:
 	Assignment_3d_ex position position position number* note* (RETURN | EOF);
 
 peak_4d:
-	Assignment_4d_ex position position position  number* note* (RETURN | EOF);
+	Assignment_4d_ex position position position number* note* (RETURN | EOF);
 
 peak_2d_po:
 	(Assignment_2d_ex | Assignment_3d_ex | Assignment_4d_ex) position position (RETURN | EOF);
@@ -57,14 +57,16 @@ peak_3d_po:
 	(Assignment_3d_ex | Assignment_4d_ex) position position position (RETURN | EOF);
 
 peak_4d_po:
-	Assignment_4d_ex position position position  (RETURN | EOF);
+	Assignment_4d_ex position position position (RETURN | EOF);
 
 /* position expression in peak list */
 position:
 	Float | Integer;
 
 /* number expression in peak list */
-number:	Real_vol | Real | Float | Integer;
+number:
+	Real_vol | Real | Float | Integer;
 
 /* note expression in peak list */
-note:	Simple_name | Integer | Float | Note_2d_ex | Note_3d_ex | Note_4d_ex | Note_ex;
+note:
+	Simple_name | Integer | Float | Note_2d_ex | Note_3d_ex | Note_4d_ex | Note_ex;

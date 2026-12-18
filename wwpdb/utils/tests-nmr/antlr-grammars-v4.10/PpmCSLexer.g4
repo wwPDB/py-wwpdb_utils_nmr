@@ -24,10 +24,6 @@ fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 fragment SEPARATOR:	[,:|/];
 
-SHARP_COMMENT:		'#'+ ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
-EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-//SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Atom_selection_2d_ex:	(Integer | SIMPLE_NAME) SEPARATOR SIMPLE_NAME;
 Atom_selection_3d_ex:	(Integer | SIMPLE_NAME) SEPARATOR (Integer | SIMPLE_NAME) SEPARATOR SIMPLE_NAME;
 
@@ -46,9 +42,13 @@ fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' | '!' | '\\' | '&' | '/' | '=');
+fragment INLINE_COMMENT_MARK:	'#' | '!';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
 
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT* ~[\r\n]* -> channel(HIDDEN);
 //ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ' '* RETURN -> channel(HIDDEN);
-LINE_COMMENT:		(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ~[\r\n]* RETURN -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* RETURN -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* RETURN -> channel(HIDDEN);

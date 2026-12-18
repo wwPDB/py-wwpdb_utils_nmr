@@ -3,6 +3,8 @@
 # Date: 09-Feb-2022
 #
 # Updates:
+# 07-Dec-2026  M. Yokochi - combine the atom selections of a restraint inside a FOR/WHILE loop per iteration
+#                           (zipLoopSelections()), not by position (DAOTHER-7829)
 """ ParserLister class for CNS MR files.
     @author: Masashi Yokochi
 """
@@ -17,7 +19,7 @@ import itertools
 import re
 import sys
 from operator import itemgetter
-from typing import IO, List, Optional
+from typing import IO, List, Optional, Tuple
 
 from antlr4 import ParseTreeListener
 
@@ -49,7 +51,6 @@ try:
                                                AUTH_ATOM_CARTN_DATA_ITEMS,
                                                PTNR1_AUTH_ATOM_DATA_ITEMS,
                                                PTNR2_AUTH_ATOM_DATA_ITEMS,
-                                               HALF_SPIN_NUCLEUS,
                                                INSTRUCTION_FOR_FULL_SEQUENCE)
     from wwpdb.utils.nmr.NmrVrptUtility import (to_np_array,
                                                 distance)
@@ -58,6 +59,7 @@ try:
     from wwpdb.utils.nmr.mr.CnsMRParser import CnsMRParser
     from wwpdb.utils.nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (toRegEx,
+                                                       uniqueAtomDicts,
                                                        copyFactor,
                                                        atomKey,
                                                        translateToStdAtomName,
@@ -104,7 +106,6 @@ except ImportError:
                                    AUTH_ATOM_CARTN_DATA_ITEMS,
                                    PTNR1_AUTH_ATOM_DATA_ITEMS,
                                    PTNR2_AUTH_ATOM_DATA_ITEMS,
-                                   HALF_SPIN_NUCLEUS,
                                    INSTRUCTION_FOR_FULL_SEQUENCE)
     from nmr.NmrVrptUtility import (to_np_array,
                                     distance)
@@ -113,6 +114,7 @@ except ImportError:
     from nmr.mr.CnsMRParser import CnsMRParser
     from nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from nmr.mr.ParserListenerUtil import (toRegEx,
+                                           uniqueAtomDicts,
                                            copyFactor,
                                            atomKey,
                                            translateToStdAtomName,
@@ -913,10 +915,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 for atom1, atom2 in (itertools.product(self.atomSelectionSet[i],
                                                        self.atomSelectionSet[i + 1])
                                      if not self.in_loop else
-                                     zip(self.atomSelectionSet[i],
-                                         self.atomSelectionSet[i + 1])):
+                                     self.zipLoopSelections(self.atomSelectionSet[i],
+                                                            self.atomSelectionSet[i + 1])):
                     atoms = [atom1, atom2]
-                    if isDefinedSegmentRestraint(atoms):
+                    if isDefinedSegmentRestraint(atoms, self.csStat):
                         continue
                     if isIdenticalRestraint(atoms, self.nefT, assert_uniq_segment_id):
                         continue
@@ -1043,20 +1045,21 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         self.atomSelectionSet.clear()
         self.g.clear()
 
-    def exitDihedral_assign(self, ctx: CnsMRParser.Dihedral_assignContext):
+    def exitDihedral_assign(self, ctx: CnsMRParser.Dihedral_assignContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CnsMRParser#dihedral_assign.
         """
 
         try:
 
-            if len(self.numberSelection) == 0 or None in self.numberSelection:
+            if len(self.numberSelection) == 0 or len(self.integerSelection) == 0\
+               or None in self.numberSelection or None in self.integerSelection:
                 self.dihedRestraints -= 1
                 return
 
             energyConst = self.numberSelection[0]
             target = self.numberSelection[1]
             delta = abs(self.numberSelection[2])
-            exponent = int(str(ctx.Integer()))
+            exponent = self.integerSelection[0]
 
             if energyConst <= 0.0:
                 self.f.append(f"[Invalid data] {self.getCurrentRestraint()}"
@@ -1109,7 +1112,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             atomSelTotal = sum(len(s) for s in self.atomSelectionSet)
 
             in_loop = self.in_loop and atomSelTotal > 4\
-                and atomSelTotal % 4 == 0 and all(len(s) == atomSelTotal / 4 for s in self.atomSelectionSet)
+                and ((atomSelTotal % 4 == 0 and all(len(s) == atomSelTotal / 4 for s in self.atomSelectionSet))
+                     or self.getLoopAtomTuples(*self.atomSelectionSet[:4]) is not None)
 
             if isinstance(combinationId, int):
                 fixedAngleName = '.'
@@ -1118,10 +1122,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[2],
                                                                      self.atomSelectionSet[3])
                                                    if not in_loop else
-                                                   zip(self.atomSelectionSet[0],
-                                                       self.atomSelectionSet[1],
-                                                       self.atomSelectionSet[2],
-                                                       self.atomSelectionSet[3])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                          self.atomSelectionSet[1],
+                                                                          self.atomSelectionSet[2],
+                                                                          self.atomSelectionSet[3])):
                     atoms = [atom1, atom2, atom3, atom4]
                     angleName = getTypeOfDihedralRestraint(peptide, nucleotide, carbohydrate,
                                                            atoms,
@@ -1152,10 +1156,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                  self.atomSelectionSet[2],
                                                                  self.atomSelectionSet[3])
                                                if not in_loop else
-                                               zip(self.atomSelectionSet[0],
-                                                   self.atomSelectionSet[1],
-                                                   self.atomSelectionSet[2],
-                                                   self.atomSelectionSet[3])):
+                                               self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                      self.atomSelectionSet[1],
+                                                                      self.atomSelectionSet[2],
+                                                                      self.atomSelectionSet[3])):
                 atoms = [atom1, atom2, atom3, atom4]
                 angleName = getTypeOfDihedralRestraint(peptide, nucleotide, carbohydrate,
                                                        atoms,
@@ -1199,6 +1203,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
         finally:
             self.numberSelection.clear()
+            self.integerSelection.clear()
 
     def enterPlane_statement(self, ctx: CnsMRParser.Plane_statementContext):
         """ Enter a parse tree produced by CnsMRParser#plane_statement.
@@ -1604,10 +1609,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             for atom1, atom2 in (itertools.product(self.atomSelectionSet[4],
                                                    self.atomSelectionSet[5])
                                  if not self.in_loop else
-                                 zip(self.atomSelectionSet[4],
-                                     self.atomSelectionSet[5])):
+                                 self.zipLoopSelections(self.atomSelectionSet[4],
+                                                        self.atomSelectionSet[5])):
                 atoms = [atom1, atom2]
-                if isDefinedSegmentRestraint(atoms):
+                if isDefinedSegmentRestraint(atoms, self.csStat):
                     continue
                 if isIdenticalRestraint(atoms, self.nefT):
                     continue
@@ -1643,10 +1648,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     for atom1, atom2 in (itertools.product(self.atomSelectionSet[i],
                                                            self.atomSelectionSet[i + 1])
                                          if not self.in_loop else
-                                         zip(self.atomSelectionSet[i],
-                                             self.atomSelectionSet[i + 1])):
+                                         self.zipLoopSelections(self.atomSelectionSet[i],
+                                                                self.atomSelectionSet[i + 1])):
                         atoms = [atom1, atom2]
-                        if isDefinedSegmentRestraint(atoms):
+                        if isDefinedSegmentRestraint(atoms, self.csStat):
                             continue
                         if isIdenticalRestraint(atoms, self.nefT):
                             continue
@@ -1865,10 +1870,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[2],
                                                                      self.atomSelectionSet[3])
                                                    if not self.in_loop else
-                                                   zip(self.atomSelectionSet[0],
-                                                       self.atomSelectionSet[1],
-                                                       self.atomSelectionSet[2],
-                                                       self.atomSelectionSet[3])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                          self.atomSelectionSet[1],
+                                                                          self.atomSelectionSet[2],
+                                                                          self.atomSelectionSet[3])):
                     if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                         if {atom1['atom_id'], atom4['atom_id']} != {'H', 'N'}:
                             continue
@@ -1890,10 +1895,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[2],
                                                                      self.atomSelectionSet[3])
                                                    if not self.in_loop else
-                                                   zip(self.atomSelectionSet[0],
-                                                       self.atomSelectionSet[1],
-                                                       self.atomSelectionSet[2],
-                                                       self.atomSelectionSet[3])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                          self.atomSelectionSet[1],
+                                                                          self.atomSelectionSet[2],
+                                                                          self.atomSelectionSet[3])):
                     if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                         if {atom1['atom_id'], atom4['atom_id']} != {'H', 'N'}:
                             continue
@@ -1914,10 +1919,10 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                      self.atomSelectionSet[6],
                                                                      self.atomSelectionSet[7])
                                                    if not self.in_loop else
-                                                   zip(self.atomSelectionSet[4],
-                                                       self.atomSelectionSet[5],
-                                                       self.atomSelectionSet[6],
-                                                       self.atomSelectionSet[7])):
+                                                   self.zipLoopSelections(self.atomSelectionSet[4],
+                                                                          self.atomSelectionSet[5],
+                                                                          self.atomSelectionSet[6],
+                                                                          self.atomSelectionSet[7])):
                     if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                         if {atom1['atom_id'], atom4['atom_id']} != {'H', 'N'}:
                             continue
@@ -2104,11 +2109,11 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                                         self.atomSelectionSet[3],
                                                                         self.atomSelectionSet[4])
                                                       if not self.in_loop else
-                                                      zip(self.atomSelectionSet[0],
-                                                          self.atomSelectionSet[1],
-                                                          self.atomSelectionSet[2],
-                                                          self.atomSelectionSet[3],
-                                                          self.atomSelectionSet[4])):
+                                                      self.zipLoopSelections(self.atomSelectionSet[0],
+                                                                             self.atomSelectionSet[1],
+                                                                             self.atomSelectionSet[2],
+                                                                             self.atomSelectionSet[3],
+                                                                             self.atomSelectionSet[4])):
                 if isLongRangeRestraint([atom1, atom2, atom3, atom4], self.polySeq if self.gapInAuthSeq else None):
                     continue
                 if isLongRangeRestraint([atom2, atom3, atom4, atom5], self.polySeq if self.gapInAuthSeq else None):
@@ -2963,7 +2968,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             for atom1, atom2 in itertools.product(self.atomSelectionSet[4],
                                                   self.atomSelectionSet[5]):
                 atoms = [atom1, atom2]
-                if isDefinedSegmentRestraint(atoms):
+                if isDefinedSegmentRestraint(atoms, self.csStat):
                     continue
                 if isIdenticalRestraint(atoms, self.nefT):
                     continue
@@ -3132,6 +3137,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """ Enter a parse tree produced by CnsMRParser#selection.
         """
 
+        self.resetLoopSeqOffset()
+
         if self.verbose_debug:
             print("  " * self.depth + "enter_selection")
 
@@ -3238,6 +3245,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if self.verbose_debug:
                 print("  " * self.depth + f"atom selection: {atomSelection}")
 
+            self.storeLoopSeqOffset()
             self.atomSelectionSet.append(atomSelection)
 
             return
@@ -3310,6 +3318,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                   "Ambiguous atoms have been selected to create a 3d-vector in the 'head' clause.")
 
         else:
+            self.storeLoopSeqOffset()
             self.atomSelectionSet.append(atomSelection)
 
     def enterSelection_expression(self, ctx: CnsMRParser.Selection_expressionContext):
@@ -3349,9 +3358,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if _term is not None:
                 _atomSelection.extend(_term)
 
-        atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                        for atom in _atomSelection
-                                                        if isinstance(atom, dict))] if len(_atomSelection) > 1 else _atomSelection
+        atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
         if len(atomSelection) > 0:
             if self.depth == 0 and not self.top_union_expr:
@@ -3412,10 +3419,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 if _term is not None and not isinstance(_term, str):
                     _atomSelection.extend(_term)
 
-            atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                            for atom in _atomSelection
-                                                            if isinstance(atom, dict))]\
-                if len(_atomSelection) > 1 else _atomSelection
+            atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
             if len(atomSelection) > 0:
                 self.stackSelections.append(atomSelection)
@@ -3713,9 +3717,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                             self.log.write(f"+{self.__class_name__}.exitFactor() ++ Error  - {str(e)}")
 
                     if len(self.factor['atom_selection']) > 0:
-                        self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                        for atom in _atomSelection
-                                                                                        if isinstance(atom, dict))]
+                        self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                         if len(self.factor['atom_selection']) == 0:
                             self.factor['atom_id'] = [None]
@@ -3728,56 +3730,17 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 if not self.hasPolySeq and not self.hasNonPolySeq:
                     return
 
-                def get_chain_atom_score(name):
-                    chain_like = atom_like = 0
-                    if any(name in ps['auth_chain_id'] for ps in self.polySeq):
-                        chain_like += 2
-                    if name in self.csStat.getAtomLikeNameSet():
-                        chain_like -= 1
-                        atom_like += 2
-                    if name[0].upper() in HALF_SPIN_NUCLEUS:
-                        atom_like += 1
-                    return chain_like - atom_like
+                chainId, wildcard_at_chain = self.getSimple_name_f(ctx.simple_name_f(0))
+                atomId, wildcard_at_atom = self.getSimple_name_f(ctx.simple_name_f(1))
 
-                # these indices are necessary to deal with mixing case of 'Simple_name' and 'Simple_names'
-                simpleNameIndex = simpleNamesIndex = dqStringIndex = 0
+                # 1bp8
+                if self.reasons is not None and 'segment_id_resolved_by_mr_map' in self.reasons\
+                   and chainId in self.reasons['segment_id_resolved_by_mr_map']\
+                   and atomId in self.reasons['segment_id_resolved_by_mr_map'][chainId]:
+                    self.factor['chain_id'] = self.reasons['segment_id_resolved_by_mr_map'][chainId][atomId]
 
-                t = s = -1
-                if ctx.Logical() or (ctx.Simple_name(0) and ctx.Simple_name(1))\
-                   or (ctx.Simple_names(0) and ctx.Simple_names(1))\
-                   or (ctx.Double_quote_string(0) and ctx.Double_quote_string(1)):
-                    pass
-                else:
-                    name_score = [None] * 3
-                    if ctx.Simple_name(0):
-                        name_score[0] = get_chain_atom_score(str(ctx.Simple_name(0)))
-                    if ctx.Simple_names(0):
-                        name_score[1] = get_chain_atom_score(str(ctx.Simple_names(0)))
-                    if ctx.Double_quote_string(0):
-                        name_score[2] = get_chain_atom_score(str(ctx.Double_quote_string(0)).strip('"').strip())
-                    t = name_score.index(max(filter(None, name_score), default=None))
-                    s = name_score.index(min(filter(None, name_score), default=None))
+                elif wildcard_at_chain:
 
-                if (ctx.Simple_name(0) and t in (-1, 0))\
-                   or (ctx.Double_quote_string(0) and (t in (-1, 2) or t == s == 1)):
-                    if ctx.Simple_name(0) and t in (-1, 0):
-                        chainId = str(ctx.Simple_name(0))
-                        simpleNameIndex += 1
-                    elif ctx.Double_quote_string(0) and (t in (-1, 2) or t == s == 1):
-                        chainId = str(ctx.Double_quote_string(0)).strip('"').strip()
-                        if len(chainId) == 0:
-                            return
-                        dqStringIndex += 1
-                    self.factor['chain_id'] = [ps['auth_chain_id'] for ps in self.polySeq
-                                               if ps['auth_chain_id'] == self.getRealChainId(chainId, ps['auth_chain_id'])]
-                    if self.hasNonPolySeq:
-                        for np in self.nonPolySeq:
-                            _chainId = np['auth_chain_id']
-                            if _chainId == self.getRealChainId(chainId, _chainId) and _chainId not in self.factor['chain_id']:
-                                self.factor['chain_id'].append(_chainId)
-
-                elif ctx.Simple_names(0) and t in (-1, 1):
-                    chainId = str(ctx.Simple_names(0))
                     if self.reasons is not None and 'segment_id_mismatch' in self.reasons\
                        and chainId in self.reasons['segment_id_mismatch']\
                        and self.reasons['segment_id_mismatch'][chainId] in self.reasons['segment_id_match_stats'][chainId]:
@@ -3794,7 +3757,16 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                 __chainId = np['auth_chain_id']
                                 if re.match(chainId_ex, __chainId) and __chainId not in self.factor['chain_id']:
                                     self.factor['chain_id'].append(__chainId)
-                    simpleNamesIndex += 1
+
+                else:
+
+                    self.factor['chain_id'] = [ps['auth_chain_id'] for ps in self.polySeq
+                                               if ps['auth_chain_id'] == self.getRealChainId(chainId, ps['auth_chain_id'])]
+                    if self.hasNonPolySeq:
+                        for np in self.nonPolySeq:
+                            _chainId = np['auth_chain_id']
+                            if _chainId == self.getRealChainId(chainId, _chainId) and _chainId not in self.factor['chain_id']:
+                                self.factor['chain_id'].append(_chainId)
 
                 if 'chain_id' not in self.factor or len(self.factor['chain_id']) == 0:
                     if len(self.fibril_chain_ids) > 0 and not self.hasNonPoly:
@@ -3858,44 +3830,17 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     self.factor['seq_id'] = list(_seqIdSelect)
 
                 _atomIdSelect = set()
-                if ctx.Logical():  # 7rno: ON
-                    atomId = str(ctx.Logical())
-                    for chainId in self.factor['chain_id']:
-                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
-                        for ps in psList:
-                            isPolySeq = ps in self.polySeq
-                            for seqId in self.factor['seq_id']:
-                                if seqId in ps['auth_seq_id']:
-                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
-                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
-                                    if self.ccU.updateChemCompDict(compId):
-                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
-                                            _atomIdSelect.add(atomId)
 
-                elif (ctx.Simple_name(simpleNameIndex) and s in (-1, 0))\
-                        or (ctx.Double_quote_string(dqStringIndex) and s in (-1, 2)):
-                    if ctx.Simple_name(simpleNameIndex) and s in (-1, 0):
-                        atomId = str(ctx.Simple_name(simpleNameIndex))
-                    elif ctx.Double_quote_string(dqStringIndex) and s in (-1, 2):
-                        atomId = str(ctx.Double_quote_string(dqStringIndex)).strip('"').strip()
-                        if len(atomId) == 0:
-                            return
-                    for chainId in self.factor['chain_id']:
-                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
-                        for ps in psList:
-                            isPolySeq = ps in self.polySeq
-                            for seqId in self.factor['seq_id']:
-                                if seqId in ps['auth_seq_id']:
-                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
-                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
-                                    if self.ccU.updateChemCompDict(compId):
-                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
-                                            _atomIdSelect.add(atomId)
+                # 1bp8
+                if self.reasons is not None and 'atom_id_resolved_by_mr_map' in self.reasons\
+                   and chainId in self.reasons['atom_id_resolved_by_mr_map']\
+                   and atomId in self.reasons['atom_id_resolved_by_mr_map'][chainId]:
+                    self.factor['atom_id'] = self.reasons['atom_id_resolved_by_mr_map'][chainId][atomId]
+                    self.factor['alt_atom_id'] = atomId
+                    self.factor['resolved_by_mr_map'] = True
 
-                elif ctx.Simple_names(simpleNamesIndex) and s in (-1, 1):
-                    atomId = translateToStdAtomName(str(ctx.Simple_names(simpleNamesIndex)),
-                                                    None if 'comp_id' not in self.factor else self.factor['comp_id'][0],
-                                                    ccU=self.ccU)
+                elif wildcard_at_atom:
+
                     atomId_ex = toRegEx(atomId)
                     for chainId in self.factor['chain_id']:
                         psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
@@ -3912,9 +3857,48 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                 if re.match(atomId_ex, realAtomId):
                                                     _atomIdSelect.add(realAtomId)
 
-                self.factor['atom_id'] = list(_atomIdSelect)
+                    if len(_atomIdSelect) == 0:  # 1bp8
+                        _atomIdSelect.add(atomId)
 
-                self.consumeFactor_expressions("'atom' clause", False)
+                    self.factor['atom_id2'] = list(_atomIdSelect)
+
+                else:
+
+                    for chainId in self.factor['chain_id']:
+                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
+                        for ps in psList:
+                            isPolySeq = ps in self.polySeq
+                            for seqId in self.factor['seq_id']:
+                                if seqId in ps['auth_seq_id']:
+                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
+                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
+                                    if self.ccU.updateChemCompDict(compId):
+                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
+                                            _atomIdSelect.add(atomId)
+                                        else:
+                                            atomIds, _, details =\
+                                                self.nefT.get_valid_star_atom(compId, atomId, leave_unmatched=True)
+                                            if details is None:
+                                                _atomIdSelect.update(atomIds)
+                                            else:
+                                                atomIds, _, details =\
+                                                    self.nefT.get_valid_star_atom_in_xplor(compId, atomId, leave_unmatched=True)
+                                                if details is None:
+                                                    _atomIdSelect.update(atomIds)
+                                                else:
+                                                    atomId_ = translateToStdAtomName(atomId, compId, ccU=self.ccU)  # 1bp8
+                                                    atomIds, _, details =\
+                                                        self.nefT.get_valid_star_atom_in_xplor(compId, atomId_,
+                                                                                               leave_unmatched=True)
+                                                    if details is None:
+                                                        _atomIdSelect.update(atomIds)
+
+                    if len(_atomIdSelect) == 0:  # 1bp8
+                        _atomIdSelect.add(atomId)
+
+                    self.factor['atom_id'] = list(_atomIdSelect)
+
+                self.consumeFactor_expressions("'atom' clause", True)  # False -> True (1bp8)
 
             elif ctx.Attribute():
                 if self.verbose_debug:
@@ -4302,9 +4286,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                         if len(_atom) == 1:
                             _atomSelection.append(_atom[0])
 
-                    self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                    for atom in _atomSelection
-                                                                                    if isinstance(atom, dict))]
+                    self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                     if len(self.factor['atom_selection']) == 0:
                         self.factor['atom_id'] = [None]
@@ -4410,9 +4392,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                     _atomSelection.append({'chain_id': chainId, 'seq_id': seqId,
                                                                            'comp_id': compId, 'atom_id': _atomId})
 
-                    atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                    for atom in _atomSelection
-                                                                    if isinstance(atom, dict))]
+                    atomSelection = uniqueAtomDicts(_atomSelection)
 
                     if len(atomSelection) <= len(self.factor['atom_selection']):
                         self.factor['atom_id'] = [None]
@@ -4476,9 +4456,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                             _atomSelection.append({'chain_id': chainId, 'seq_id': seqId,
                                                                    'comp_id': compId, 'atom_id': atomId})
 
-                    self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                    for atom in _atomSelection
-                                                                                    if isinstance(atom, dict))]
+                    self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                     if len(self.factor['atom_selection']) == 0:
                         self.factor['atom_id'] = [None]
@@ -4499,8 +4477,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 elif ctx.Simple_name(0):
                     self.factor['type_symbol'] = [str(ctx.Simple_name(0)).upper()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['type_symbols'] = [str(ctx.Simple_names(0)).upper()]
+                elif ctx.Simple_names():
+                    self.factor['type_symbols'] = [str(ctx.Simple_names()).upper()]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -4627,9 +4605,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                 if self.verbose:
                                     self.log.write(f"+{self.__class_name__}.exitFactor() ++ Error  - {str(e)}")
 
-                self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                for atom in _atomSelection
-                                                                                if isinstance(atom, dict))]
+                self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                 if len(self.factor['atom_selection']) == 0:
                     self.factor['atom_id'] = [None]
@@ -4679,8 +4655,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     elif ctx.Double_quote_string(0):
                         self.factor['atom_id'] = [str(ctx.Double_quote_string(0)).strip('"').strip()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['atom_ids'] = [str(ctx.Simple_names(0))]
+                elif ctx.Simple_names():
+                    self.factor['atom_ids'] = [str(ctx.Simple_names())]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -5035,6 +5011,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     else:
                         self.f.append(f"[Unsupported data] {self.getCurrentRestraint()}"
                                       f"The symbol {symbol_name!r} is not defined.")
+                    if 'seq_id' in self.factor:
+                        self.noteLoopSeqIds(self.factor['seq_id'])
 
                 elif ctx.Double_quote_string(0):
                     val = str(ctx.Double_quote_string(0)).strip('"').strip()
@@ -5085,8 +5063,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 elif ctx.Simple_name(0):
                     self.factor['comp_id'] = [str(ctx.Simple_name(0)).upper()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['comp_ids'] = [str(ctx.Simple_names(0)).upper()]
+                elif ctx.Simple_names():
+                    self.factor['comp_ids'] = [str(ctx.Simple_names()).upper()]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -5199,8 +5177,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                         self.factor['segment_id'] = chainId
                         if self.factor['chain_id'] != [chainId]:
                             self.factor['alt_chain_id'] = chainId
-                    if ctx.Simple_names(0):
-                        chainId = str(ctx.Simple_names(0))
+                    if ctx.Simple_names():
+                        chainId = str(ctx.Simple_names())
                         if self.reasons is not None and 'segment_id_mismatch' in self.reasons\
                            and chainId in self.reasons['segment_id_mismatch']\
                            and self.reasons['segment_id_mismatch'][chainId] in self.reasons['segment_id_match_stats'][chainId]:
@@ -5417,6 +5395,29 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         else:
             self.numberSelection.append(None)
 
+    def enterInteger(self, ctx: CnsMRParser.IntegerContext):  # pylint: disable=unused-argument
+        """ Enter a parse tree produced by CnsMRParser#integer.
+        """
+
+    def exitInteger(self, ctx: CnsMRParser.IntegerContext):
+        """ Exit a parse tree produced by CnsMRParser#integer.
+        """
+
+        if ctx.Integer():
+            self.integerSelection.append(int(str(ctx.Integer())))
+
+        elif ctx.Symbol_name():
+            symbol_name = str(ctx.Symbol_name())
+            if symbol_name in self.evaluate:
+                self.integerSelection.append(int(self.evaluate[symbol_name]))
+            else:
+                self.f.append(f"[Unsupported data] {self.getCurrentRestraint()}"
+                              f"The symbol {symbol_name!r} is not defined.")
+                self.integerSelection.append(None)
+
+        else:
+            self.integerSelection.append(None)
+
     def enterNumber_f(self, ctx: CnsMRParser.Number_fContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#number_f.
         """
@@ -5482,6 +5483,37 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             return float(str(ctx.Integer()))
 
         return None
+
+    def enterSimple_name_f(self, ctx: CnsMRParser.Simple_name_fContext):  # pylint: disable=unused-argument
+        """ Enter a parse tree produced by CnsMRParser#simple_name_f.
+        """
+
+    def exitSimple_name_f(self, ctx: CnsMRParser.Simple_name_fContext):  # pylint: disable=unused-argument
+        """ Exit a parse tree produced by CnsMRParser#simple_name_f.
+        """
+
+    def getSimple_name_f(self, ctx: CnsMRParser.Simple_name_fContext  # pylint: disable=no-self-use
+                         ) -> Tuple[Optional[str], bool]:
+        """ Retrieve context of Simple_name_f.
+            @return: string, bool (whether the string contains wildcard characters)
+        """
+
+        if ctx is None:
+            return None, False
+
+        if ctx.Simple_name():
+            return str(ctx.Simple_name()), False
+
+        if ctx.Simple_names():
+            return str(ctx.Simple_names()), True
+
+        if ctx.Double_quote_string():
+            return str(ctx.Double_quote_string()).strip('"'), False
+
+        if ctx.Logical():
+            return str(ctx.Logical()), False
+
+        return None, False
 
     def enterClassification(self, ctx: CnsMRParser.ClassificationContext):
         """ Enter a parse tree produced by CnsMRParser#classification.
@@ -5684,6 +5716,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         elif len_stack_vflc == 2:
             n = self.stackVflc[1]
 
+            is_loop_symbol = self.in_loop and self.loopSymbolName == self.cur_symbol_name and self.reasons is None
+
             if self.cur_vflc_op_code in ('', '+', '-', '*', '/', '^'):
                 if isinstance(s, list) and not isinstance(n, list):
                     if self.cur_vflc_op_code in ('', '+'):
@@ -5721,8 +5755,16 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 else:
                     if self.cur_vflc_op_code in ('', '+'):
                         self.evaluate[self.cur_symbol_name] = s + n
+                        if is_loop_symbol and abs(n) != 1:
+                            if 'loop_symbol_abs_step' not in self.reasonsForReParsing:
+                                self.reasonsForReParsing['loop_symbol_abs_step'] = {}
+                            self.reasonsForReParsing['loop_symbol_abs_step'][self.cur_symbol_name] = abs(n)
                     elif self.cur_vflc_op_code == '-':
                         self.evaluate[self.cur_symbol_name] = s - n
+                        if is_loop_symbol and abs(n) != 1:
+                            if 'loop_symbol_abs_step' not in self.reasonsForReParsing:
+                                self.reasonsForReParsing['loop_symbol_abs_step'] = {}
+                            self.reasonsForReParsing['loop_symbol_abs_step'][self.cur_symbol_name] = abs(n)
                     elif self.cur_vflc_op_code == '*':
                         self.evaluate[self.cur_symbol_name] = s * n
                     elif self.cur_vflc_op_code == '/':
@@ -5787,357 +5829,128 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """ Exit a parse tree produced by CnsMRParser#parameter_statement.
         """
 
-    def enterNoe_assign_loop(self, ctx: CnsMRParser.Noe_assign_loopContext):
+    def enterNoe_assign_loop(self, ctx: CnsMRParser.Noe_assign_loopContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#noe_assign_loop.
         """
 
         self.in_loop = True
 
-        symbol_name = None
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-
-        if ctx.Integer_CF(0):
-            int_list = []
-            idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = int_list
-
-        if ctx.Real_CF(0):
-            real_list = []
-            idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name[0] is not None:
-                self.evaluateFor[symbol_name] = real_list
-
-        if ctx.Simple_name_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-        if ctx.Double_quote_string_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-    def exitNoe_assign_loop(self, ctx: CnsMRParser.Noe_assign_loopContext):
+    def exitNoe_assign_loop(self, ctx: CnsMRParser.Noe_assign_loopContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CnsMRParser#noe_assign_loop.
         """
 
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-            if symbol_name in self.evaluateFor:
-                del self.evaluateFor[symbol_name]
+        if self.loopSymbolName in self.evaluateFor:
+            del self.evaluateFor[self.loopSymbolName]
+
+        self.attributeWhileEnd.clear()
+
+        self.loopSymbolName = None
 
         self.in_loop = False
 
-    def enterDihedral_assign_loop(self, ctx: CnsMRParser.Dihedral_assign_loopContext):
+    def enterDihedral_assign_loop(self, ctx: CnsMRParser.Dihedral_assign_loopContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#dihedral_assign_loop.
         """
 
         self.in_loop = True
 
-        symbol_name = None
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-
-        if ctx.Integer_CF(0):
-            int_list = []
-            idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = int_list
-
-        if ctx.Real_CF(0):
-            real_list = []
-            idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name[0] is not None:
-                self.evaluateFor[symbol_name] = real_list
-
-        if ctx.Simple_name_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-        if ctx.Double_quote_string_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-    def exitDihedral_assign_loop(self, ctx: CnsMRParser.Dihedral_assign_loopContext):
+    def exitDihedral_assign_loop(self, ctx: CnsMRParser.Dihedral_assign_loopContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CnsMRParser#dihedral_assign_loop.
         """
 
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-            if symbol_name in self.evaluateFor:
-                del self.evaluateFor[symbol_name]
+        if self.loopSymbolName in self.evaluateFor:
+            del self.evaluateFor[self.loopSymbolName]
+
+        self.attributeWhileEnd.clear()
+
+        self.loopSymbolName = None
 
         self.in_loop = False
 
-    def enterSani_assign_loop(self, ctx: CnsMRParser.Sani_assign_loopContext):
+    def enterSani_assign_loop(self, ctx: CnsMRParser.Sani_assign_loopContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#sani_assign_loop.
         """
 
         self.in_loop = True
 
-        symbol_name = None
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-
-        if ctx.Integer_CF(0):
-            int_list = []
-            idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = int_list
-
-        if ctx.Real_CF(0):
-            real_list = []
-            idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name[0] is not None:
-                self.evaluateFor[symbol_name] = real_list
-
-        if ctx.Simple_name_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-        if ctx.Double_quote_string_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-    def exitSani_assign_loop(self, ctx: CnsMRParser.Sani_assign_loopContext):
+    def exitSani_assign_loop(self, ctx: CnsMRParser.Sani_assign_loopContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CnsMRParser#sani_assign_loop.
         """
 
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-            if symbol_name in self.evaluateFor:
-                del self.evaluateFor[symbol_name]
+        if self.loopSymbolName in self.evaluateFor:
+            del self.evaluateFor[self.loopSymbolName]
+
+        self.attributeWhileEnd.clear()
+
+        self.loopSymbolName = None
 
         self.in_loop = False
 
-    def enterCoup_assign_loop(self, ctx: CnsMRParser.Coup_assign_loopContext):
+    def enterCoup_assign_loop(self, ctx: CnsMRParser.Coup_assign_loopContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#coup_assign_loop.
         """
 
         self.in_loop = True
 
-        symbol_name = None
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-
-        if ctx.Integer_CF(0):
-            int_list = []
-            idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = int_list
-
-        if ctx.Real_CF(0):
-            real_list = []
-            idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name[0] is not None:
-                self.evaluateFor[symbol_name] = real_list
-
-        if ctx.Simple_name_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-        if ctx.Double_quote_string_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-    def exitCoup_assign_loop(self, ctx: CnsMRParser.Coup_assign_loopContext):
+    def exitCoup_assign_loop(self, ctx: CnsMRParser.Coup_assign_loopContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CnsMRParser#coup_assign_loop.
         """
 
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-            if symbol_name in self.evaluateFor:
-                del self.evaluateFor[symbol_name]
+        if self.loopSymbolName in self.evaluateFor:
+            del self.evaluateFor[self.loopSymbolName]
+
+        self.attributeWhileEnd.clear()
+
+        self.loopSymbolName = None
 
         self.in_loop = False
 
-    def enterCarbon_shift_assign_loop(self, ctx: CnsMRParser.Carbon_shift_assign_loopContext):
+    def enterCarbon_shift_assign_loop(self, ctx: CnsMRParser.Carbon_shift_assign_loopContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#carbon_shift_assign_loop.
         """
 
         self.in_loop = True
 
-        symbol_name = None
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-
-        if ctx.Integer_CF(0):
-            int_list = []
-            idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = int_list
-
-        if ctx.Real_CF(0):
-            real_list = []
-            idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
-            if symbol_name[0] is not None:
-                self.evaluateFor[symbol_name] = real_list
-
-        if ctx.Simple_name_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-        if ctx.Double_quote_string_CF(0):
-            str_list = []
-            idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
-            if symbol_name is not None:
-                self.evaluateFor[symbol_name] = str_list
-
-    def exitCarbon_shift_assign_loop(self, ctx: CnsMRParser.Carbon_shift_assign_loopContext):
+    def exitCarbon_shift_assign_loop(self, ctx: CnsMRParser.Carbon_shift_assign_loopContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CnsMRParser#carbon_shift_assign_loop.
         """
 
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-            if symbol_name in self.evaluateFor:
-                del self.evaluateFor[symbol_name]
+        if self.loopSymbolName in self.evaluateFor:
+            del self.evaluateFor[self.loopSymbolName]
+
+        self.attributeWhileEnd.clear()
+
+        self.loopSymbolName = None
 
         self.in_loop = False
 
-    def enterPlane_group_loop(self, ctx: CnsMRParser.Plane_group_loopContext):
+    def enterPlane_group_loop(self, ctx: CnsMRParser.Plane_group_loopContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CnsMRParser#plane_group_loop.
         """
 
         self.in_loop = True
 
+    def exitPlane_group_loop(self, ctx: CnsMRParser.Plane_group_loopContext):  # pylint: disable=unused-argument
+        """ Exit a parse tree produced by CnsMRParser#plane_group_loop.
+        """
+
+        if self.loopSymbolName in self.evaluateFor:
+            del self.evaluateFor[self.loopSymbolName]
+
+        self.attributeWhileEnd.clear()
+
+        self.loopSymbolName = None
+
+        self.in_loop = False
+
+    def enterFor_condition(self, ctx: CnsMRParser.For_conditionContext):  # pylint: disable=unused-argument
+        """ Enter a parse tree produced by CnsMRParser#for_condition.
+        """
+
+    def exitFor_condition(self, ctx: CnsMRParser.For_conditionContext):
+        """ Exit a parse tree produced by CnsMRParser#for_condition.
+        """
+
         symbol_name = None
         if ctx.Symbol_name_CF():
             symbol_name = str(ctx.Symbol_name_CF())
@@ -6145,58 +5958,128 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         if ctx.Integer_CF(0):
             int_list = []
             idx = 0
-            while True:
-                if ctx.Integer_CF(idx):
-                    int_list.append(int(str(ctx.Integer_CF(idx))))
-                    idx += 1
-                else:
-                    break
+            while ctx.Integer_CF(idx):
+                int_list.append(int(str(ctx.Integer_CF(idx))))
+                idx += 1
             if symbol_name is not None:
                 self.evaluateFor[symbol_name] = int_list
 
         if ctx.Real_CF(0):
             real_list = []
             idx = 0
-            while True:
-                if ctx.Real_CF(idx):
-                    real_list.append(float(str(ctx.Real_CF(idx))))
-                    idx += 1
-                else:
-                    break
+            while ctx.Real_CF(idx):
+                real_list.append(float(str(ctx.Real_CF(idx))))
+                idx += 1
             if symbol_name[0] is not None:
                 self.evaluateFor[symbol_name] = real_list
 
         if ctx.Simple_name_CF(0):
             str_list = []
             idx = 0
-            while True:
-                if ctx.Simple_name_CF(idx):
-                    str_list.append(str(ctx.Simple_name_CF(idx)))
-                    idx += 1
-                else:
-                    break
+            while ctx.Simple_name_CF(idx):
+                str_list.append(str(ctx.Simple_name_CF(idx)))
+                idx += 1
             if symbol_name is not None:
                 self.evaluateFor[symbol_name] = str_list
 
         if ctx.Double_quote_string_CF(0):
             str_list = []
             idx = 0
-            while True:
-                if ctx.Double_quote_string_CF(idx):
-                    str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
-                    idx += 1
-                else:
-                    break
+            while ctx.Double_quote_string_CF(idx):
+                str_list.append(str(ctx.Double_quote_string_CF(idx)).strip('"').strip())
+                idx += 1
             if symbol_name is not None:
                 self.evaluateFor[symbol_name] = str_list
 
-    def exitPlane_group_loop(self, ctx: CnsMRParser.Plane_group_loopContext):
-        """ Exit a parse tree produced by CnsMRParser#plane_group_loop.
+        self.loopSymbolName = symbol_name
+
+    def enterWhile_condition(self, ctx: CnsMRParser.While_conditionContext):
+        """ Enter a parse tree produced by CnsMRParser#while_condition.
         """
 
-        if ctx.Symbol_name_CF():
-            symbol_name = str(ctx.Symbol_name_CF())
-            if symbol_name in self.evaluateFor:
-                del self.evaluateFor[symbol_name]
+        symbol_name = None
+        if ctx.Symbol_name_CW():
+            symbol_name = str(ctx.Symbol_name_CW())
 
-        self.in_loop = False
+        self.loopSymbolName = symbol_name
+
+    def exitWhile_condition(self, ctx: CnsMRParser.While_conditionContext):
+        """ Exit a parse tree produced by CnsMRParser#while_condition.
+        """
+
+        if self.loopSymbolName is None:
+            return
+
+        symbol_name = self.loopSymbolName
+        self.evaluateFor[symbol_name] = []
+
+        if symbol_name in self.evaluate:
+            if isinstance(self.evaluate[symbol_name], int):
+                evaluate_while_begin = self.evaluate[symbol_name]
+            else:
+                self.f.append("[Unsupported data] "
+                              f"The symbol {symbol_name!r} is not a integer.")
+                return
+        else:
+            self.f.append("[Unsupported data] "
+                          f"The symbol {symbol_name!r} is not bound before 'while' statement.")
+            return
+
+        if len(self.attributeWhileEnd) == 0:
+            return
+
+        evaluate_while_end = self.attributeWhileEnd[0]
+
+        idx = 0
+        while ctx.Arithmetic_ops_CW(idx):
+            code = str(ctx.Arithmetic_ops_CW(idx))
+            v = self.attributeWhileEnd[idx + 1]
+
+            if code == '+':
+                evaluate_while_end += v
+            else:
+                evaluate_while_end -= v
+
+            idx += 1
+
+        if ctx.Comparison_ops_CW():
+            opCode = str(ctx.Comparison_ops_CW())
+        else:
+            return
+
+        step = 1
+        if self.reasons is not None and 'loop_symbol_abs_step' in self.reasons\
+           and symbol_name in self.reasons['loop_symbol_abs_step']:
+            step = self.reasons['loop_symbol_abs_step'][symbol_name]
+
+        if evaluate_while_begin < evaluate_while_end:
+            if opCode == '<':
+                self.evaluateFor[symbol_name] = list(range(evaluate_while_begin, evaluate_while_end, step))
+            elif opCode in ('<=', '#'):
+                self.evaluateFor[symbol_name] = list(range(evaluate_while_begin, evaluate_while_end + 1, step))
+
+        elif evaluate_while_begin > evaluate_while_end:
+            if opCode == '>':
+                self.evaluateFor[symbol_name] = reversed(list(range(evaluate_while_end + 1, evaluate_while_begin + 1, step)))
+            elif opCode in ('>=', '#'):
+                self.evaluateFor[symbol_name] = reversed(list(range(evaluate_while_end, evaluate_while_begin + 1, step)))
+
+    def enterAttribute_cw(self, ctx: CnsMRParser.Attribute_cwContext):
+        """ Enter a parse tree produced by CnsMRParser#attribute_cw.
+        """
+
+        if ctx.Symbol_name_CW():
+            symbol_name = str(ctx.Symbol_name_CW())
+            if symbol_name in self.evaluate:
+                if isinstance(self.evaluate[symbol_name], int):
+                    self.attributeWhileEnd.append(self.evaluate[symbol_name])
+                else:
+                    self.f.append("[Unsupported data] "
+                                  f"The symbol {symbol_name!r} is not an integer.")
+            else:
+                self.f.append("[Unsupported data] "
+                              f"The symbol {symbol_name!r} is not bound before 'while' statement.")
+
+    def exitAttribute_cw(self, ctx: CnsMRParser.Attribute_cwContext):  # pylint: disable=unused-argument
+        """ Exit a parse tree produced by CnsMRParser#attribute_cw.
+        """

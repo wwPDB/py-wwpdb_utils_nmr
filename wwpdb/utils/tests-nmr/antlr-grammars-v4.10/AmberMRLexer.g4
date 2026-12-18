@@ -32,7 +32,7 @@ RSTWT:			'RSTWT'
 RESTRAINT:		'RESTRAINT';				// = " RestraintFunctionCall " [ , " RestraintFunctionCall " ]*
 
 fragment ATNAM_:	'ATNAM';
-ATNAM_Lp:		ATNAM_ ' '* L_paren
+ATNAM_Lp:		ATNAM_ [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);		// = Quoted_atom_name
 ATNAM:			ATNAM_
 			-> pushMode(QSTR_ARRAY_MODE);		// = Quoted_atom_name [ , Quoted_atom_name ]*
@@ -110,21 +110,21 @@ OUTXYZ:			'OUTXYZ'
 			-> pushMode(BINT_PARAM_MODE);		// = Boolint
 
 fragment GRNAM_:	'GRNAM';
-GRNAM1_Lp:		GRNAM_ '1' ' '* L_paren
+GRNAM1_Lp:		GRNAM_ '1' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);		// = Quoted_atom_name
-GRNAM2_Lp:		GRNAM_ '2' ' '* L_paren
+GRNAM2_Lp:		GRNAM_ '2' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
-GRNAM3_Lp:		GRNAM_ '3' ' '* L_paren
+GRNAM3_Lp:		GRNAM_ '3' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
-GRNAM4_Lp:		GRNAM_ '4' ' '* L_paren
+GRNAM4_Lp:		GRNAM_ '4' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
-GRNAM5_Lp:		GRNAM_ '5' ' '* L_paren
+GRNAM5_Lp:		GRNAM_ '5' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
-GRNAM6_Lp:		GRNAM_ '6' ' '* L_paren
+GRNAM6_Lp:		GRNAM_ '6' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
-GRNAM7_Lp:		GRNAM_ '7' ' '* L_paren
+GRNAM7_Lp:		GRNAM_ '7' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
-GRNAM8_Lp:		GRNAM_ '8' ' '* L_paren
+GRNAM8_Lp:		GRNAM_ '8' [ \t]* L_paren
 			-> pushMode(AQSTR_PARAM_MODE);
 
 GRNAM1:			GRNAM_ '1'
@@ -369,8 +369,7 @@ Residue:		'RESIDUE';
 Mapping:		'MAPPING' -> pushMode(MAP_MODE);
 Ambig:			'AMBIG' -> pushMode(MAP_MODE);
 
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
+EMPTY_COMMENT:		('#' | '!')+ ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#' | '!')+ -> mode(COMMENT_MODE);
 
 fragment INTEGER:	('+' | '-')? DECIMAL;
@@ -404,8 +403,18 @@ L_quot:			'"' -> pushMode(FUNC_CALL_MODE);
 
 Simple_name:		SIMPLE_NAME;
 
+fragment INLINE_COMMENT_MARK:	';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\';
+fragment COMMENT_MARK_EXT:	COMMENT_MARK | '#' | '!';
+fragment COMMENT_CHARS:		'*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS;
+fragment COMMENT_HEADER_EXT:	COMMENT_MARK_EXT | COMMENT_MARK_EXT? COMMENT_CHARS;
+
 SPACE:			[ \t\r\n]+ -> skip;
-SECTION_COMMENT:	('#' | '!' | ';' | '\\' | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+) ' '* [\r\n]+ -> channel(HIDDEN);
+
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;
 
@@ -572,5 +581,5 @@ Equ_op_MP:		'=';
 SPACE_MP:		[ \t]+ -> skip;
 RETURN_MP:		[\r\n]+ -> popMode;
 
-//SECTION_COMMENT_MP:	('#' | '!' | ';' | '\\' | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT_MP:	('#' | '!' | ';' | '\\' | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+) ~[\r\n]* -> channel(HIDDEN);
+//SECTION_COMMENT_MP:	COMMENT_HEADER_EXT [ \t]* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT_MP:	COMMENT_HEADER_EXT ~[\r\n]* -> channel(HIDDEN);

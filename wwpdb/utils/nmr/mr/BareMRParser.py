@@ -10,7 +10,7 @@ else:
 
 def serializedATN():
     return [
-        4,1,15,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
+        4,1,16,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,
         0,14,8,0,1,0,1,0,1,0,3,0,19,8,0,1,0,1,0,5,0,23,8,0,10,0,12,0,26,
         9,0,1,0,1,0,1,1,1,1,4,1,32,8,1,11,1,12,1,33,1,2,4,2,37,8,2,11,2,
         12,2,38,1,2,1,2,1,3,4,3,44,8,3,11,3,12,3,45,1,3,1,3,1,4,1,4,1,5,
@@ -43,10 +43,10 @@ class BareMRParser ( Parser ):
     literalNames = [  ]
 
     symbolicNames = [ "<INVALID>", "Data_block", "Integer", "Float", "Real", 
-                      "SHARP_COMMENT", "EXCLM_COMMENT", "Number_of_name", 
+                      "EMPTY_COMMENT", "SHARP_COMMENT", "Number_of_name", 
                       "Simple_name", "Double_quote_string", "Double_quote_integer", 
-                      "Double_quote_float", "SPACE", "RETURN", "SECTION_COMMENT", 
-                      "LINE_COMMENT" ]
+                      "Double_quote_float", "SPACE", "RETURN", "INLINE_COMMENT", 
+                      "SECTION_COMMENT", "LINE_COMMENT" ]
 
     RULE_bare_mr = 0
     RULE_mr_row_format = 1
@@ -63,8 +63,8 @@ class BareMRParser ( Parser ):
     Integer=2
     Float=3
     Real=4
-    SHARP_COMMENT=5
-    EXCLM_COMMENT=6
+    EMPTY_COMMENT=5
+    SHARP_COMMENT=6
     Number_of_name=7
     Simple_name=8
     Double_quote_string=9
@@ -72,8 +72,9 @@ class BareMRParser ( Parser ):
     Double_quote_float=11
     SPACE=12
     RETURN=13
-    SECTION_COMMENT=14
-    LINE_COMMENT=15
+    INLINE_COMMENT=14
+    SECTION_COMMENT=15
+    LINE_COMMENT=16
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)

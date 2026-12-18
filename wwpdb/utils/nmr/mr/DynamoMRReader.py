@@ -245,6 +245,11 @@ class DynamoMRReader:
 if __name__ == "__main__":
     reader = DynamoMRReader(True)
     reader.setDebugMode(True)
+    reader.parse('../../tests-nmr/mock-data-remediation/2l0x/2l0x-trimmed.mr',
+                 '../../tests-nmr/mock-data-remediation/2l0x/2l0x.cif')
+
+    reader = DynamoMRReader(True)
+    reader.setDebugMode(True)
     reader.parse('../../tests-nmr/mock-data-remediation/6c0a/work/aEF_RDC_Final.txt',
                  '../../tests-nmr/mock-data-remediation/6c0a/6c0a.cif')
 

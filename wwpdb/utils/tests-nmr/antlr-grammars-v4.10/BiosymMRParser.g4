@@ -141,11 +141,12 @@ prochirality_constraint:
 
 mixing_time:
 	Mixing_times
-	(Real_MT | Float_MT | Integer_MT)+
+	(Real_MT | Float_MT | Integer_MT)*
 	RETURN_MT;
 
 /* number expression in restrains */
-number: Float | Float_DecimalComma | Integer;
+number:
+	RETURN? (Float | Float_DecimalComma | Integer);
 
 /* Insight II distance restraint */
 ins_distance_restraints:
@@ -166,7 +167,7 @@ decl_create_dist:
 	RETURN_II;
 
 decl_create_dihed:
-        Restraint Create ins_rst_id Torsion ins_atom_sel ins_atom_sel ins_atom_sel ins_atom_sel
+	Restraint Create ins_rst_id Torsion ins_atom_sel ins_atom_sel ins_atom_sel ins_atom_sel
 	RETURN_II;
 
 decl_function:

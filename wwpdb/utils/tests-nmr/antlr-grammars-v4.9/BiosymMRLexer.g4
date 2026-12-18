@@ -55,10 +55,6 @@ fragment DEC_COM_DEC:	(DECIMAL ',' DECIMAL) | (',' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
-SHARP_COMMENT:		'#'+ ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
-EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Chiral_code:		R | S;
 Atom_selection:		DECIMAL ':' SIMPLE_NAME '_'? ALPHA? DECIMAL ALPHA? ':' SIMPLE_NAME;
 //Simple_name:		SIMPLE_NAME;
@@ -80,20 +76,25 @@ Or:			'+';
 /* Insight II distance restraint */
 Restraint:		'restraint' -> pushMode(INSIGHT_II_MODE);
 
-Mixing_times:		'#mixing_times' [\r\n]+ -> pushMode(MIXING_TIME_MODE);
+Mixing_times:		'#mixing_times' [ \t]* [\r\n]+ -> pushMode(MIXING_TIME_MODE);
+
+fragment INLINE_COMMENT_MARK:	'#' | '!' | ';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | R E M A R K S?;
 
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
 CSTYLE_COMMENT:		'/*' (CSTYLE_COMMENT | .)*? '*/' -> channel(HIDDEN);
-SECTION_COMMENT:	('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		('#' | '!' | ';' | '\\' | '&' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | R E M A R K S?) ~[\r\n]* -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode INSIGHT_II_MODE;
 
-fragment START_CHAR_II: ALPHA_NUM | '_' | '*';
-fragment NAME_CHAR_II:  START_CHAR_II | '\'' | '-' | '+' | '.' | '"' | '#' | ':' | '|';
+fragment START_CHAR_II:	ALPHA_NUM | '_' | '*';
+fragment NAME_CHAR_II:	START_CHAR_II | '\'' | '-' | '+' | '.' | '"' | '#' | ':' | '|';
 
 Integer_II:		Integer;
 Float_II:		Float;
@@ -133,3 +134,5 @@ Period_MT:		'.';
 SPACE_MT:		[ \t]+ -> skip;
 
 RETURN_MT:		[\r\n]+ -> popMode;
+
+LINE_COMMENT_MT:	COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);

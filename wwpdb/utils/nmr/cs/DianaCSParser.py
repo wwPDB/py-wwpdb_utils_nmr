@@ -10,15 +10,15 @@ else:
 
 def serializedATN():
     return [
-        4,1,13,53,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,1,0,5,0,13,
+        4,1,14,53,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,1,0,1,0,5,0,13,
         8,0,10,0,12,0,16,9,0,1,0,1,0,1,1,1,1,5,1,22,8,1,10,1,12,1,25,9,1,
         1,1,1,1,1,2,4,2,30,8,2,11,2,12,2,31,1,3,1,3,1,3,1,3,4,3,38,8,3,11,
         3,12,3,39,1,3,3,3,43,8,3,1,3,3,3,46,8,3,1,4,1,4,1,4,3,4,51,8,4,1,
-        4,0,0,5,0,2,4,6,8,0,1,1,1,13,13,55,0,14,1,0,0,0,2,19,1,0,0,0,4,29,
+        4,0,0,5,0,2,4,6,8,0,1,1,1,14,14,55,0,14,1,0,0,0,2,19,1,0,0,0,4,29,
         1,0,0,0,6,33,1,0,0,0,8,47,1,0,0,0,10,13,3,2,1,0,11,13,3,4,2,0,12,
         10,1,0,0,0,12,11,1,0,0,0,13,16,1,0,0,0,14,12,1,0,0,0,14,15,1,0,0,
         0,15,17,1,0,0,0,16,14,1,0,0,0,17,18,5,0,0,1,18,1,1,0,0,0,19,23,5,
-        4,0,0,20,22,5,11,0,0,21,20,1,0,0,0,22,25,1,0,0,0,23,21,1,0,0,0,23,
+        4,0,0,20,22,5,12,0,0,21,20,1,0,0,0,22,25,1,0,0,0,23,21,1,0,0,0,23,
         24,1,0,0,0,24,26,1,0,0,0,25,23,1,0,0,0,26,27,7,0,0,0,27,3,1,0,0,
         0,28,30,3,6,3,0,29,28,1,0,0,0,30,31,1,0,0,0,31,29,1,0,0,0,31,32,
         1,0,0,0,32,5,1,0,0,0,33,34,5,5,0,0,34,35,5,6,0,0,35,37,5,1,0,0,36,
@@ -42,10 +42,10 @@ class DianaCSParser ( Parser ):
     literalNames = [ "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
                      "<INVALID>", "'SHIFTS'" ]
 
-    symbolicNames = [ "<INVALID>", "Integer", "Float", "SMCLN_COMMENT", 
-                      "COMMENT", "Shifts", "Simple_name", "SPACE", "ENCLOSE_COMMENT", 
-                      "SECTION_COMMENT", "LINE_COMMENT", "Any_name", "SPACE_CM", 
-                      "RETURN_CM" ]
+    symbolicNames = [ "<INVALID>", "Integer", "Float", "EMPTY_COMMENT", 
+                      "COMMENT", "Shifts", "Simple_name", "SPACE", "INLINE_COMMENT", 
+                      "ENCLOSE_COMMENT", "SECTION_COMMENT", "LINE_COMMENT", 
+                      "Any_name", "SPACE_CM", "RETURN_CM" ]
 
     RULE_diana_cs = 0
     RULE_comment = 1
@@ -59,17 +59,18 @@ class DianaCSParser ( Parser ):
     EOF = Token.EOF
     Integer=1
     Float=2
-    SMCLN_COMMENT=3
+    EMPTY_COMMENT=3
     COMMENT=4
     Shifts=5
     Simple_name=6
     SPACE=7
-    ENCLOSE_COMMENT=8
-    SECTION_COMMENT=9
-    LINE_COMMENT=10
-    Any_name=11
-    SPACE_CM=12
-    RETURN_CM=13
+    INLINE_COMMENT=8
+    ENCLOSE_COMMENT=9
+    SECTION_COMMENT=10
+    LINE_COMMENT=11
+    Any_name=12
+    SPACE_CM=13
+    RETURN_CM=14
 
     def __init__(self, input:TokenStream, output:TextIO = sys.stdout):
         super().__init__(input, output)
@@ -206,7 +207,7 @@ class DianaCSParser ( Parser ):
             self.state = 23
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==11:
+            while _la==12:
                 self.state = 20
                 self.match(DianaCSParser.Any_name)
                 self.state = 25
@@ -215,7 +216,7 @@ class DianaCSParser ( Parser ):
 
             self.state = 26
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==13):
+            if not(_la==-1 or _la==14):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

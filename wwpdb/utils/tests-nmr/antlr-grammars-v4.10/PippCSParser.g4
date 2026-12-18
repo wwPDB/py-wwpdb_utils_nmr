@@ -60,4 +60,5 @@ shift_list:
 	Simple_name number number? (Note_begin Note* Note_end)? number? (Note_begin Note* Note_end)? RETURN;
 
 /* number expression in chemical shift */
-number: Float | Integer;
+number:
+	Float | Integer;

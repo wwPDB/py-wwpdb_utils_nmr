@@ -12,9 +12,10 @@
 class  CharmmCRDLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, Double_quote_string = 3, COMMENT = 4, Ext = 5, 
-    Simple_name = 6, SPACE = 7, CONTINUE = 8, ENCLOSE_COMMENT = 9, SECTION_COMMENT = 10, 
-    LINE_COMMENT = 11, Any_name = 12, SPACE_CM = 13, RETURN_CM = 14
+    Integer = 1, Float = 2, Double_quote_string = 3, EMPTY_COMMENT = 4, 
+    COMMENT = 5, Ext = 6, Simple_name = 7, SPACE = 8, CONTINUE = 9, INLINE_COMMENT = 10, 
+    ENCLOSE_COMMENT = 11, SECTION_COMMENT = 12, LINE_COMMENT = 13, Any_name = 14, 
+    SPACE_CM = 15, RETURN_CM = 16
   };
 
   enum {

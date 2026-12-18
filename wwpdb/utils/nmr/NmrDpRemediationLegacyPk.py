@@ -11,7 +11,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import copy
 import os
@@ -21,6 +21,23 @@ from typing import Optional, Tuple
 import pynmrstar
 
 try:
+    __lazy_modules__ = ["wwpdb.utils.nmr.pk.AriaPKReader",
+                        "wwpdb.utils.nmr.pk.BarePKReader",
+                        "wwpdb.utils.nmr.pk.CcpnPKReader",
+                        "wwpdb.utils.nmr.pk.OliviaPKReader",
+                        "wwpdb.utils.nmr.pk.NmrPipePKReader",
+                        "wwpdb.utils.nmr.pk.PonderosaPKReader",
+                        "wwpdb.utils.nmr.pk.NmrViewPKReader",
+                        "wwpdb.utils.nmr.pk.NmrViewNPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyNPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyRPKReader",
+                        "wwpdb.utils.nmr.pk.SparkySPKReader",
+                        "wwpdb.utils.nmr.pk.TopSpinPKReader",
+                        "wwpdb.utils.nmr.pk.VnmrPKReader",
+                        "wwpdb.utils.nmr.pk.XeasyPKReader",
+                        "wwpdb.utils.nmr.pk.XeasyPROTReader",
+                        "wwpdb.utils.nmr.pk.XwinNmrPKReader"]
     from wwpdb.utils.nmr.NmrDpConstant import (AR_FILE_PATH_LIST_KEY,
                                                SF_CATEGORIES,
                                                EMPTY_VALUE,
@@ -59,6 +76,23 @@ try:
     from wwpdb.utils.nmr.pk.XwinNmrPKReader import XwinNmrPKReader
     from wwpdb.utils.nmr.NmrDpRemediationBase import NmrDpRemediationBase
 except ImportError:
+    __lazy_modules__ = ["nmr.pk.AriaPKReader",
+                        "nmr.pk.BarePKReader",
+                        "nmr.pk.CcpnPKReader",
+                        "nmr.pk.OliviaPKReader",
+                        "nmr.pk.NmrPipePKReader",
+                        "nmr.pk.PonderosaPKReader",
+                        "nmr.pk.NmrViewPKReader",
+                        "nmr.pk.NmrViewNPKReader",
+                        "nmr.pk.SparkyPKReader",
+                        "nmr.pk.SparkyNPKReader",
+                        "nmr.pk.SparkyRPKReader",
+                        "nmr.pk.SparkySPKReader",
+                        "nmr.pk.TopSpinPKReader",
+                        "nmr.pk.VnmrPKReader",
+                        "nmr.pk.XeasyPKReader",
+                        "nmr.pk.XeasyPROTReader",
+                        "nmr.pk.XwinNmrPKReader"]
     from nmr.NmrDpConstant import (AR_FILE_PATH_LIST_KEY,
                                    SF_CATEGORIES,
                                    EMPTY_VALUE,
@@ -96,37 +130,6 @@ except ImportError:
     from nmr.pk.XeasyPROTReader import XeasyPROTReader
     from nmr.pk.XwinNmrPKReader import XwinNmrPKReader
     from nmr.NmrDpRemediationBase import NmrDpRemediationBase
-
-# Reader dispatch for the collapsible branches of validateLegacyPk(). The keys
-# beyond 'reader' and 'label' record this format's deviations from the common
-# parse / re-parse sequence:
-#
-#   label=None             the failure message carries no format name
-#   cs_loops=False         parse() is not given csLoops
-#   xml_like               lexer errors are ignored (incomplete XML formats):
-#                          the lexer listener is discarded, the parse result is
-#                          not used to refine _content_subtype, and
-#                          deal_lexer_or_parser_error() is passed None for it
-#   lexer_var              name to unpack the lexer listener into when xml_like
-#   needs_xeasy_dict       the reader takes the XEASY atom number dictionary
-#   reparse_needs_warning  re-parse only if the listener also emitted warnings
-#
-# nm-pea-bar, nm-pea-spa and nm-pea-vie are deliberately absent: they keep their
-# own branches below because their control flow genuinely differs.
-LEGACY_PK_READERS = {
-    'nm-pea-ari': {'reader': AriaPKReader, 'label': 'ARIA', 'xml_like': True},
-    'nm-pea-ccp': {'reader': CcpnPKReader, 'label': 'CCPN'},
-    'nm-pea-oli': {'reader': OliviaPKReader, 'label': 'OLIVIA'},
-    'nm-pea-pip': {'reader': NmrPipePKReader, 'label': 'NMRPIPE'},
-    'nm-pea-pon': {'reader': PonderosaPKReader, 'label': 'PONDEROSA'},
-    'nm-pea-sps': {'reader': SparkySPKReader, 'label': 'SPARKY'},
-    'nm-pea-top': {'reader': TopSpinPKReader, 'label': 'TOPSPIN', 'xml_like': True,
-                   'cs_loops': False},
-    'nm-pea-vnm': {'reader': VnmrPKReader, 'label': 'VNMR'},
-    'nm-pea-xea': {'reader': XeasyPKReader, 'label': 'XEASY',
-                   'needs_xeasy_dict': True, 'reparse_needs_warning': True},
-    'nm-pea-xwi': {'reader': XwinNmrPKReader, 'label': 'XWINNMR', 'cs_loops': False},
-}
 
 
 class NmrDpRemediationLegacyPk(NmrDpRemediationBase):
@@ -218,6 +221,37 @@ class NmrDpRemediationLegacyPk(NmrDpRemediationBase):
     def validateLegacyPk(self) -> bool:
         """ Validate data content of legacy spectral peak files and merge them if possible.
         """
+
+        # Reader dispatch for the collapsible branches of validateLegacyPk(). The keys
+        # beyond 'reader' and 'label' record this format's deviations from the common
+        # parse / re-parse sequence:
+        #
+        #   label=None             the failure message carries no format name
+        #   cs_loops=False         parse() is not given csLoops
+        #   xml_like               lexer errors are ignored (incomplete XML formats):
+        #                          the lexer listener is discarded, the parse result is
+        #                          not used to refine _content_subtype, and
+        #                          deal_lexer_or_parser_error() is passed None for it
+        #   lexer_var              name to unpack the lexer listener into when xml_like
+        #   needs_xeasy_dict       the reader takes the XEASY atom number dictionary
+        #   reparse_needs_warning  re-parse only if the listener also emitted warnings
+        #
+        # nm-pea-bar, nm-pea-spa and nm-pea-vie are deliberately absent: they keep their
+        # own branches below because their control flow genuinely differs.
+        LEGACY_PK_READERS = {
+            'nm-pea-ari': {'reader': AriaPKReader, 'label': 'ARIA', 'xml_like': True},
+            'nm-pea-ccp': {'reader': CcpnPKReader, 'label': 'CCPN'},
+            'nm-pea-oli': {'reader': OliviaPKReader, 'label': 'OLIVIA'},
+            'nm-pea-pip': {'reader': NmrPipePKReader, 'label': 'NMRPIPE'},
+            'nm-pea-pon': {'reader': PonderosaPKReader, 'label': 'PONDEROSA'},
+            'nm-pea-sps': {'reader': SparkySPKReader, 'label': 'SPARKY'},
+            'nm-pea-top': {'reader': TopSpinPKReader, 'label': 'TOPSPIN', 'xml_like': True,
+                           'cs_loops': False},
+            'nm-pea-vnm': {'reader': VnmrPKReader, 'label': 'VNMR'},
+            'nm-pea-xea': {'reader': XeasyPKReader, 'label': 'XEASY',
+                           'needs_xeasy_dict': True, 'reparse_needs_warning': True},
+            'nm-pea-xwi': {'reader': XwinNmrPKReader, 'label': 'XWINNMR', 'cs_loops': False},
+        }
 
         if self._reg.combined_mode and not self._reg.bmrb_only:
             return True

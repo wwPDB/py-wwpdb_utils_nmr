@@ -11,7 +11,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import copy
 import functools
@@ -1901,6 +1901,9 @@ class NmrDpValidationMr(NmrDpValidationBase):
         """ Update _Gen_dist_constraint.ID in NMR-STAR restraint file.
         """
 
+        data_file_name = get_first_sf_tag(sf_item['saveframe'], 'Data_file_name')
+        sf_framecode = get_first_sf_tag(sf_item['saveframe'], 'Sf_framecode')
+
         loop = sf_item['loop']
 
         lp = pynmrstar.Loop.from_scratch(loop.category)
@@ -1933,6 +1936,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
         seq_id_1_col = loop.tags.index('Auth_seq_ID_1')
         comp_id_1_col = loop.tags.index('Auth_comp_ID_1')
         atom_id_1_col = loop.tags.index('Auth_atom_ID_1')
+        atom_name_1_col = loop.tags.index('Auth_atom_name_1')
 
         ref_chain_id_1_col = loop.tags.index('Entity_assembly_ID_1')
         ref_seq_id_1_col = loop.tags.index('Comp_index_ID_1')
@@ -1943,6 +1947,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
         seq_id_2_col = loop.tags.index('Auth_seq_ID_2')
         comp_id_2_col = loop.tags.index('Auth_comp_ID_2')
         atom_id_2_col = loop.tags.index('Auth_atom_ID_2')
+        atom_name_2_col = loop.tags.index('Auth_atom_name_2')
 
         ref_chain_id_2_col = loop.tags.index('Entity_assembly_ID_2')
         ref_seq_id_2_col = loop.tags.index('Comp_index_ID_2')
@@ -1989,6 +1994,20 @@ class NmrDpValidationMr(NmrDpValidationBase):
                 + (str(row[upper_limit_col]) if upper_limit_col != -1 else '')\
                 + (str(row[weight_col]) if weight_col != -1 else '')
 
+        def get_auth_atom_pairs(atom1, atom2, row):
+            return f"{atom1['chain_id']}:{atom1['seq_id']}:{atom1['comp_id']}:{atom1['atom_name']} - "\
+                + f"{atom2['chain_id']}:{atom2['seq_id']}:{atom2['comp_id']}:{atom2['atom_name']}"\
+                + (f', lower_linear_limit: {row[lower_linear_limit_col]}'
+                   if lower_linear_limit_col != -1 and row[lower_linear_limit_col] not in EMPTY_VALUE else '')\
+                + (f', lower_limit: {row[lower_limit_col]}'
+                   if lower_limit_col != -1 and row[lower_limit_col] not in EMPTY_VALUE else '')\
+                + (f', target_val: {row[target_val_col]}'
+                   if target_val_col != -1 and row[target_val_col] not in EMPTY_VALUE else '')\
+                + (f', upper_limit: {row[upper_limit_col]}'
+                   if upper_limit_col != -1 and row[upper_limit_col] not in EMPTY_VALUE else '')\
+                + (f', upper_linear_limit: {row[upper_linear_limit_col]}'
+                   if upper_linear_limit_col != -1 and row[upper_linear_limit_col] not in EMPTY_VALUE else '')
+
         _rest_id = _member_logic_code = _cs_val1 = _cs_val2 = None
         _atom1, _atom2 = {}, {}
         _values = ''
@@ -1997,7 +2016,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
 
         sf_item['id'] = 0
 
-        for row in loop:
+        for idx, row in enumerate(loop):
             _row = row
 
             sf_item['id'] += 1
@@ -2021,6 +2040,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
                              'seq_id': int(row[seq_id_1_col]),
                              'comp_id': row[comp_id_1_col],
                              'atom_id': row[atom_id_1_col],
+                             'atom_name': row[atom_name_1_col],
                              'ref_chain_id': row[ref_chain_id_1_col],
                              'ref_seq_id': int(row[ref_seq_id_1_col]),
                              'ref_comp_id': row[ref_comp_id_1_col],
@@ -2035,6 +2055,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
                              'seq_id': int(row[seq_id_2_col]),
                              'comp_id': row[comp_id_2_col],
                              'atom_id': row[atom_id_2_col],
+                             'atom_name': row[atom_name_2_col],
                              'ref_chain_id': row[ref_chain_id_2_col],
                              'ref_seq_id': int(row[ref_seq_id_2_col]),
                              'ref_comp_id': row[ref_comp_id_2_col],
@@ -2055,7 +2076,7 @@ class NmrDpValidationMr(NmrDpValidationBase):
 
                 elif rest_id != _rest_id and len(atom1) > 0 and len(atom2) > 0:
 
-                    if (member_id in EMPTY_VALUE or member_logic_code == 'OR'):
+                    if member_id in EMPTY_VALUE or member_logic_code == 'OR':
 
                         if atom1['atom_id'][0] in PROTON_BEGIN_CODE and atom2['atom_id'][0] in PROTON_BEGIN_CODE:
 
@@ -2094,12 +2115,143 @@ class NmrDpValidationMr(NmrDpValidationBase):
 
                                         modified = True
 
+                                        if (atom1['atom_name'] != _atom1['atom_name']
+                                            and atom1['atom_id'] in self._reg.dpV.getAtomIdListInXplor(_atom1['comp_id'],
+                                                                                                       _atom1['atom_name']))\
+                                           or (atom2['atom_name'] != _atom2['atom_name']
+                                               and atom2['atom_id'] in self._reg.dpV.getAtomIdListInXplor(_atom2['comp_id'],
+                                                                                                          _atom2['atom_name'])):
+
+                                            warn = f'[Redundant data] '\
+                                                f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\
+                                                f'near index_id: {idx + 1}] '\
+                                                f'Distance restraint {get_auth_atom_pairs(atom1, atom2, row)} '\
+                                                'will be ignored because the preceding restraint '\
+                                                f'{get_auth_atom_pairs(_atom1, _atom2, row)} '\
+                                                f'contains the equivalent information.'
+
+                                            self._reg.report.warning.appendDescription('redundant_mr_data',
+                                                                                       {'file_name': data_file_name,
+                                                                                        'sf_framecode': sf_framecode,
+                                                                                        'category': '_Gen_dist_constraint',
+                                                                                        'description': warn,
+                                                                                        'inheritable': True})
+
+                                            if self._reg.verbose:
+                                                self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
+                                                                    f"++ Warning  - {warn}\n")
+
+                                        elif ambig1 and cs_val1 is not None and ambig2 and cs_val2 is not None:
+
+                                            warn = f'[Potentially redundant data] '\
+                                                f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\
+                                                f'Distance restraint {get_auth_atom_pairs(atom1, atom2, row)} '\
+                                                f'will be merged to the preceding restraint_id {_rest_id} containing '\
+                                                f'{get_auth_atom_pairs(_atom1, _atom2, row)} '\
+                                                'because the both originated from degenerated resonance around '\
+                                                f'{cs_val1}, {cs_val2} ppm. '\
+                                                'Only the restraints involving specific atom pairs are maintained.'
+
+                                            self._reg.report.warning.appendDescription('merged_mr_data_after_parsing',
+                                                                                       {'file_name': data_file_name,
+                                                                                        'sf_framecode': sf_framecode,
+                                                                                        'category': '_Gen_dist_constraint',
+                                                                                        'description': warn,
+                                                                                        'inheritable': True})
+
+                                            if self._reg.verbose:
+                                                self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
+                                                                    f"++ Warning  - {warn}\n")
+
+                                        elif ambig1 and cs_val1 is not None:
+
+                                            warn = f'[Potentially redundant data] '\
+                                                f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\
+                                                f'Distance restraint {get_auth_atom_pairs(atom1, atom2, row)} '\
+                                                f'will be merged to the preceding restraint_id {_rest_id} containing '\
+                                                f'{get_auth_atom_pairs(_atom1, _atom2, row)} '\
+                                                'because the both originated from degenerated resonance around '\
+                                                f'{cs_val1} ppm for the first atom selection. '\
+                                                'Only the restraints involving specific atom pairs are maintained.'
+
+                                            self._reg.report.warning.appendDescription('merged_mr_data_after_parsing',
+                                                                                       {'file_name': data_file_name,
+                                                                                        'sf_framecode': sf_framecode,
+                                                                                        'category': '_Gen_dist_constraint',
+                                                                                        'description': warn,
+                                                                                        'inheritable': True})
+
+                                            if self._reg.verbose:
+                                                self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
+                                                                    f"++ Warning  - {warn}\n")
+
+                                        elif ambig2 and cs_val2 is not None:
+
+                                            warn = f'[Potentially redundant data] '\
+                                                f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\
+                                                f'Distance restraint {get_auth_atom_pairs(atom1, atom2, row)} '\
+                                                f'will be merged to the preceding restraint_id {_rest_id} containing '\
+                                                f'{get_auth_atom_pairs(_atom1, _atom2, row)} '\
+                                                'because the both originated from degenerated resonance around '\
+                                                f'{cs_val2} ppm for the second atom selection. '\
+                                                'Only the restraints involving specific atom pairs are maintained.'
+
+                                            self._reg.report.warning.appendDescription('merged_mr_data_after_parsing',
+                                                                                       {'file_name': data_file_name,
+                                                                                        'sf_framecode': sf_framecode,
+                                                                                        'category': '_Gen_dist_constraint',
+                                                                                        'description': warn,
+                                                                                        'inheritable': True})
+
+                                            if self._reg.verbose:
+                                                self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
+                                                                    f"++ Warning  - {warn}\n")
+
+                                        else:
+
+                                            warn = f'[Potentially redundant data] '\
+                                                f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\
+                                                f'Distance restraint {get_auth_atom_pairs(atom1, atom2, row)} '\
+                                                f'will be merged to the preceding restraint_id {_rest_id} containing '\
+                                                f'{get_auth_atom_pairs(_atom1, _atom2, row)} '\
+                                                'because the both may originate from degenerate resonances, '\
+                                                'for which no plausible chemical shifts have been assigned yet. '\
+                                                'Only the restraints involving specific atom pairs are maintained.'
+
+                                            self._reg.report.warning.appendDescription('merged_mr_data_after_parsing',
+                                                                                       {'file_name': data_file_name,
+                                                                                        'sf_framecode': sf_framecode,
+                                                                                        'category': '_Gen_dist_constraint',
+                                                                                        'description': warn,
+                                                                                        'inheritable': True})
+
+                                            if self._reg.verbose:
+                                                self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
+                                                                    f"++ Warning  - {warn}\n")
+
                         elif values == _values and isIdenticalRestraint(_atoms1, self._reg.nefT)\
                                 and isIdenticalRestraint(_atoms2, self._reg.nefT):
 
                             sf_item['id'] -= 1
 
                             duplicated = True
+
+                            warn = f'[Redundant data] '\
+                                f'[near restraint_id: {rest_id}, index_id: {idx + 1}] '\
+                                f'Distance restraint {get_auth_atom_pairs(atom1, atom2, row)} '\
+                                'will be ignored because it is exact copy of the preceding restraint '\
+                                f'{get_auth_atom_pairs(_atom1, _atom2, row)}.'
+
+                            self._reg.report.warning.appendDescription('redundant_mr_data',
+                                                                       {'file_name': data_file_name,
+                                                                        'sf_framecode': sf_framecode,
+                                                                        'category': '_Gen_dist_constraint',
+                                                                        'description': warn,
+                                                                        'inheritable': True})
+
+                            if self._reg.verbose:
+                                self._reg.log.write(f"+{self.__class_name__}.updateGenDistConstIdInMrStr() "
+                                                    f"++ Warning  - {warn}\n")
 
                 elif member_logic_code != 'AND':
 

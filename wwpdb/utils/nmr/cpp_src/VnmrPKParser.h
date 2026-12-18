@@ -12,9 +12,9 @@
 class  VnmrPKParser : public antlr4::Parser {
 public:
   enum {
-    Peak_id = 1, Format = 2, Integer = 3, Float = 4, Real = 5, COMMENT = 6, 
-    Double_quote_string = 7, EXCLM_COMMENT = 8, SMCLN_COMMENT = 9, Assignment_2d_ex = 10, 
-    Assignment_3d_ex = 11, Assignment_4d_ex = 12, SPACE = 13, RETURN = 14, 
+    Peak_id = 1, Format = 2, Integer = 3, Float = 4, Real = 5, EMPTY_COMMENT = 6, 
+    COMMENT = 7, Double_quote_string = 8, Assignment_2d_ex = 9, Assignment_3d_ex = 10, 
+    Assignment_4d_ex = 11, SPACE = 12, RETURN = 13, INLINE_COMMENT = 14, 
     SECTION_COMMENT = 15, LINE_COMMENT = 16, Dim_0_ppm = 17, Dim_1_ppm = 18, 
     Dim_2_ppm = 19, Dim_3_ppm = 20, Dev_0 = 21, Dev_1 = 22, Dev_2 = 23, 
     Dev_3 = 24, Amplitude_LA = 25, Volume_LA = 26, Assignment = 27, SPACE_LA = 28, 

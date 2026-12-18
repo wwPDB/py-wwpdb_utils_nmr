@@ -35,4 +35,5 @@ shift_list:
 	Simple_name number RETURN?;
 
 /* number expression in chemical shift */
-number: Float | Integer | Simple_name;
+number:
+	Float | Integer | Simple_name;

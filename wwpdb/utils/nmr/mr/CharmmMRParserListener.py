@@ -3,6 +3,10 @@
 # Date: 21-Sep-2022
 #
 # Updates:
+# 10-Dec-2026  M. Yokochi - clear atom selections when entering a NOE or dihedral angle restraint block, so that a block without
+#                           ASSIGN does not reuse the selection of a previous block or file (DAOTHER-7829)
+# 10-Dec-2026  M. Yokochi - process every ASSIGN statement in a NOE block, not only the last one (DAOTHER-7829, 1bp8)
+##
 """ ParserLister class for CHARMM MR files.
     @author: Masashi Yokochi
 """
@@ -17,7 +21,7 @@ import itertools
 import re
 import sys
 from operator import itemgetter
-from typing import IO, List, Optional
+from typing import IO, List, Optional, Tuple
 
 from antlr4 import ParseTreeListener
 
@@ -44,6 +48,7 @@ try:
     from wwpdb.utils.nmr.mr.CharmmMRParser import CharmmMRParser
     from wwpdb.utils.nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (toRegEx,
+                                                       uniqueAtomDicts,
                                                        atomKey,
                                                        translateToStdAtomName,
                                                        hasInterChainRestraint,
@@ -82,6 +87,7 @@ except ImportError:
     from nmr.mr.CharmmMRParser import CharmmMRParser
     from nmr.mr.BaseStackedMRParserListener import BaseStackedMRParserListener, appendUniqueAtoms
     from nmr.mr.ParserListenerUtil import (toRegEx,
+                                           uniqueAtomDicts,
                                            atomKey,
                                            translateToStdAtomName,
                                            hasInterChainRestraint,
@@ -114,6 +120,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
     fMax = None
     # tCon = 0.0
     rExp = -1.0 / 6.0
+    # whether an ASSIGN statement of the current NOE block awaits processing
+    noeAssignPending = False
 
     # dihedral angle
     force = None
@@ -199,9 +207,26 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         if self.createSfDict:
             self.addSf()
 
+        self.atomSelectionSet.clear()
+        self.noeAssignPending = False
+
     def exitDistance_restraint(self, ctx: CharmmMRParser.Distance_restraintContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#distance_restraint.
         """
+
+        if self.noeAssignPending:
+            self.processNoeAssign()
+
+        if self.createSfDict:
+            self.trimSfWoLp()
+
+    def processNoeAssign(self):
+        """ Process the pending ASSIGN statement of a NOE block.
+            The KMIN, RMIN, KMAX, RMAX, FMAX ... options follow the atom selections of the ASSIGN statement,
+            so the restraint is processed when the next ASSIGN statement starts or when the NOE block ends.
+        """
+
+        self.noeAssignPending = False
 
         try:
 
@@ -216,6 +241,9 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 upper_linear_limit = self.rMax + self.rSwitch
 
             if not self.hasPolySeq and not self.hasNonPolySeq:
+                return
+
+            if len(self.atomSelectionSet) < 2:
                 return
 
             self.allowZeroUpperLimit = False
@@ -275,7 +303,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             for atom1, atom2 in itertools.product(self.atomSelectionSet[0],
                                                   self.atomSelectionSet[1]):
                 atoms = [atom1, atom2]
-                if isDefinedSegmentRestraint(atoms):
+                if isDefinedSegmentRestraint(atoms, self.csStat):
                     continue
                 if isIdenticalRestraint(atoms, self.nefT, assert_uniq_segment_id):
                     continue
@@ -330,11 +358,11 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if self.createSfDict and sf is not None and isinstance(memberId, int) and memberId == 1:
                 sf['loop'].data[-1] = resetMemberId(self.cur_subtype, sf['loop'].data[-1])
 
+        except IndexError:
+            self.distRestraints -= 1
+
         finally:
             self.numberSelection.clear()
-
-            if self.createSfDict:
-                self.trimSfWoLp()
 
     def enterPoint_distance_restraint(self, ctx: CharmmMRParser.Point_distance_restraintContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CharmmMRParser#point_distance_restraint.
@@ -354,6 +382,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
         if self.createSfDict:
             self.addSf()
+
+        self.atomSelectionSet.clear()
 
     def exitDihedral_angle_restraint(self, ctx: CharmmMRParser.Dihedral_angle_restraintContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#dihedral_angle_restraint.
@@ -473,6 +503,9 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
 
             if self.createSfDict and sf is not None and isinstance(combinationId, int) and combinationId == 1:
                 sf['loop'].data[-1] = resetCombinationId(self.cur_subtype, sf['loop'].data[-1])
+
+        except IndexError:
+            self.dihedRestraints -= 1
 
         finally:
             self.numberSelection.clear()
@@ -775,10 +808,15 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """ Enter a parse tree produced by CharmmMRParser#noe_assign.
         """
 
+        if self.noeAssignPending:
+            self.processNoeAssign()
+
         self.distRestraints += 1
 
         self.atomSelectionSet.clear()
         self.g.clear()
+
+        self.noeAssignPending = True
 
     def exitNoe_assign(self, ctx: CharmmMRParser.Noe_assignContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#noe_assign.
@@ -810,16 +848,16 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
         """
 
         if ctx.Force():
-            self.force = float(str(ctx.Force()))
+            self.force = self.getNumber_s(ctx.number_s())
 
         elif ctx.Min():
-            self.min = float(str(ctx.Min()))
+            self.min = self.getNumber_s(ctx.number_s())
 
         elif ctx.Width():
-            self.width = float(str(ctx.Width()))
+            self.width = self.getNumber_s(ctx.number_s())
 
         elif ctx.Period():
-            self.period = int(str(ctx.Period()))
+            self.period = int(str(ctx.Integer()))
 
     def exitDihedral_statement(self, ctx: CharmmMRParser.Dihedral_statementContext):  # pylint: disable=unused-argument
         """ Exit a parse tree produced by CharmmMRParser#dihedral_statement.
@@ -1293,9 +1331,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             if _term is not None:
                 _atomSelection.extend(_term)
 
-        atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                        for atom in _atomSelection
-                                                        if isinstance(atom, dict))] if len(_atomSelection) > 1 else _atomSelection
+        atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
         if len(atomSelection) > 0:
             if self.depth == 0 and not self.top_union_expr:
@@ -1356,10 +1392,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 if _term is not None and not isinstance(_term, str):
                     _atomSelection.extend(_term)
 
-            atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                            for atom in _atomSelection
-                                                            if isinstance(atom, dict))]\
-                if len(_atomSelection) > 1 else _atomSelection
+            atomSelection = uniqueAtomDicts(_atomSelection) if len(_atomSelection) > 1 else _atomSelection
 
             if len(atomSelection) > 0:
                 self.stackSelections.append(atomSelection)
@@ -1556,9 +1589,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                 self.log.write(f"+{self.__class_name__}.exitFactor() ++ Error  - {str(e)}")
 
                     if len(self.factor['atom_selection']) > 0:
-                        self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                        for atom in _atomSelection
-                                                                                        if isinstance(atom, dict))]
+                        self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                         if len(self.factor['atom_selection']) == 0:
                             self.factor['atom_id'] = [None]
@@ -1571,22 +1602,17 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 if not self.hasPolySeq and not self.hasNonPolySeq:
                     return
 
-                # these indices are necessary to deal with mixing case of 'Simple_name' and 'Simple_names'
-                simpleNameIndex = simpleNamesIndex = 0
-                if ctx.Simple_name(0):
-                    chainId = str(ctx.Simple_name(0))
-                    self.factor['chain_id'] = [ps['auth_chain_id'] for ps in self.polySeq
-                                               if ps['auth_chain_id'] == self.getRealChainId(chainId, ps['auth_chain_id'])]
-                    if self.hasNonPolySeq:
-                        for np in self.nonPolySeq:
-                            _chainId = np['auth_chain_id']
-                            if _chainId == self.getRealChainId(chainId, _chainId) and _chainId not in self.factor['chain_id']:
-                                self.factor['chain_id'].append(_chainId)
-                    if len(self.factor['chain_id']) > 0:
-                        simpleNameIndex += 1
+                chainId, wildcard_at_chain = self.getSimple_name_f(ctx.simple_name_f(0))
+                atomId, wildcard_at_atom = self.getSimple_name_f(ctx.simple_name_f(1))
 
-                if simpleNameIndex == 0 and ctx.Simple_names(0):
-                    chainId = str(ctx.Simple_names(0))
+                # 1bp8
+                if self.reasons is not None and 'segment_id_resolved_by_mr_map' in self.reasons\
+                   and chainId in self.reasons['segment_id_resolved_by_mr_map']\
+                   and atomId in self.reasons['segment_id_resolved_by_mr_map'][chainId]:
+                    self.factor['chain_id'] = self.reasons['segment_id_resolved_by_mr_map'][chainId][atomId]
+
+                elif wildcard_at_chain:
+
                     if self.reasons is not None and 'segment_id_mismatch' in self.reasons\
                        and chainId in self.reasons['segment_id_mismatch']\
                        and self.reasons['segment_id_mismatch'][chainId] in self.reasons['segment_id_match_stats'][chainId]:
@@ -1603,7 +1629,16 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                 __chainId = np['auth_chain_id']
                                 if re.match(chainId_ex, __chainId) and __chainId not in self.factor['chain_id']:
                                     self.factor['chain_id'].append(__chainId)
-                    simpleNamesIndex += 1
+
+                else:
+
+                    self.factor['chain_id'] = [ps['auth_chain_id'] for ps in self.polySeq
+                                               if ps['auth_chain_id'] == self.getRealChainId(chainId, ps['auth_chain_id'])]
+                    if self.hasNonPolySeq:
+                        for np in self.nonPolySeq:
+                            _chainId = np['auth_chain_id']
+                            if _chainId == self.getRealChainId(chainId, _chainId) and _chainId not in self.factor['chain_id']:
+                                self.factor['chain_id'].append(_chainId)
 
                 if len(self.factor['chain_id']) == 0:
                     if self.monoPolymer and not self.hasBranched and not self.hasNonPoly:
@@ -1661,24 +1696,17 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     self.factor['seq_id'] = list(_seqIdSelect)
 
                 _atomIdSelect = set()
-                if ctx.Simple_name(simpleNameIndex):
-                    atomId = str(ctx.Simple_name(simpleNameIndex))
-                    for chainId in self.factor['chain_id']:
-                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
-                        for ps in psList:
-                            isPolySeq = ps in self.polySeq
-                            for seqId in self.factor['seq_id']:
-                                if seqId in ps['auth_seq_id']:
-                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
-                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
-                                    if self.ccU.updateChemCompDict(compId):
-                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
-                                            _atomIdSelect.add(atomId)
 
-                elif ctx.Simple_names(simpleNamesIndex):
-                    atomId = translateToStdAtomName(str(ctx.Simple_names(simpleNamesIndex)),
-                                                    None if 'comp_id' not in self.factor else self.factor['comp_id'][0],
-                                                    ccU=self.ccU)
+                # 1bp8
+                if self.reasons is not None and 'atom_id_resolved_by_mr_map' in self.reasons\
+                   and chainId in self.reasons['atom_id_resolved_by_mr_map']\
+                   and atomId in self.reasons['atom_id_resolved_by_mr_map'][chainId]:
+                    self.factor['atom_id'] = self.reasons['atom_id_resolved_by_mr_map'][chainId][atomId]
+                    self.factor['alt_atom_id'] = atomId
+                    self.factor['resolved_by_mr_map'] = True
+
+                elif wildcard_at_atom:
+
                     atomId_ex = toRegEx(atomId)
                     for chainId in self.factor['chain_id']:
                         psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
@@ -1695,9 +1723,48 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                 if re.match(atomId_ex, realAtomId):
                                                     _atomIdSelect.add(realAtomId)
 
-                self.factor['atom_id'] = list(_atomIdSelect)
+                    if len(_atomIdSelect) == 0:  # 1bp8
+                        _atomIdSelect.add(atomId)
 
-                self.consumeFactor_expressions("'atom' clause", False)
+                    self.factor['atom_ids'] = list(_atomIdSelect)
+
+                else:
+
+                    for chainId in self.factor['chain_id']:
+                        psList = [ps for ps in self.fullPolySeq if ps['auth_chain_id'] == chainId]
+                        for ps in psList:
+                            isPolySeq = ps in self.polySeq
+                            for seqId in self.factor['seq_id']:
+                                if seqId in ps['auth_seq_id']:
+                                    seqId, compId, _ = self.getRealSeqId(ps, seqId, isPolySeq)
+                                    # compId = ps['comp_id'][ps['auth_seq_id'].index(seqId)]
+                                    if self.ccU.updateChemCompDict(compId):
+                                        if any(True for cca in self.ccU.lastAtomDictList if cca['atom_id'] == atomId):
+                                            _atomIdSelect.add(atomId)
+                                        else:
+                                            atomIds, _, details =\
+                                                self.nefT.get_valid_star_atom(compId, atomId, leave_unmatched=True)
+                                            if details is None:
+                                                _atomIdSelect.update(atomIds)
+                                            else:
+                                                atomIds, _, details =\
+                                                    self.nefT.get_valid_star_atom_in_xplor(compId, atomId, leave_unmatched=True)
+                                                if details is None:
+                                                    _atomIdSelect.update(atomIds)
+                                                else:
+                                                    atomId_ = translateToStdAtomName(atomId, compId, ccU=self.ccU)  # 1bp8
+                                                    atomIds, _, details =\
+                                                        self.nefT.get_valid_star_atom_in_xplor(compId, atomId_,
+                                                                                               leave_unmatched=True)
+                                                    if details is None:
+                                                        _atomIdSelect.update(atomIds)
+
+                    if len(_atomIdSelect) == 0:  # 1bp8
+                        _atomIdSelect.add(atomId)
+
+                    self.factor['atom_id'] = list(_atomIdSelect)
+
+                self.consumeFactor_expressions("'atom' clause", True)  # False -> True (1bp8)
 
             elif ctx.Property():
                 if self.verbose_debug:
@@ -2029,9 +2096,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                         if len(_atom) == 1:
                             _atomSelection.append(_atom[0])
 
-                    self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                    for atom in _atomSelection
-                                                                                    if isinstance(atom, dict))]
+                    self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                     if len(self.factor['atom_selection']) == 0:
                         self.factor['atom_id'] = [None]
@@ -2137,9 +2202,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                                     _atomSelection.append({'chain_id': chainId, 'seq_id': seqId,
                                                                            'comp_id': compId, 'atom_id': _atomId})
 
-                    atomSelection = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                    for atom in _atomSelection
-                                                                    if isinstance(atom, dict))]
+                    atomSelection = uniqueAtomDicts(_atomSelection)
 
                     if len(atomSelection) <= len(self.factor['atom_selection']):
                         self.factor['atom_id'] = [None]
@@ -2203,9 +2266,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                                             _atomSelection.append({'chain_id': chainId, 'seq_id': seqId,
                                                                    'comp_id': compId, 'atom_id': atomId})
 
-                    self.factor['atom_selection'] = [dict(s) for s in dict.fromkeys(frozenset(atom.items())
-                                                                                    for atom in _atomSelection
-                                                                                    if isinstance(atom, dict))]
+                    self.factor['atom_selection'] = uniqueAtomDicts(_atomSelection)
 
                     if len(self.factor['atom_selection']) == 0:
                         self.factor['atom_id'] = [None]
@@ -2226,8 +2287,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 elif ctx.Simple_name(0):
                     self.factor['type_symbol'] = [str(ctx.Simple_name(0)).upper()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['type_symbols'] = [str(ctx.Simple_names(0)).upper()]
+                elif ctx.Simple_names():
+                    self.factor['type_symbols'] = [str(ctx.Simple_names()).upper()]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -2616,8 +2677,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 elif ctx.Simple_name(0):
                     self.factor['comp_id'] = [str(ctx.Simple_name(0)).upper()]
 
-                elif ctx.Simple_names(0):
-                    self.factor['comp_ids'] = [str(ctx.Simple_names(0)).upper()]
+                elif ctx.Simple_names():
+                    self.factor['comp_ids'] = [str(ctx.Simple_names()).upper()]
 
                 elif ctx.Symbol_name():
                     symbol_name = str(ctx.Symbol_name())
@@ -2737,8 +2798,8 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                         self.factor['segment_id'] = chainId
                         if self.factor['chain_id'] != [chainId]:
                             self.factor['alt_chain_id'] = chainId
-                    if ctx.Simple_names(0):
-                        chainId = str(ctx.Simple_names(0))
+                    if ctx.Simple_names():
+                        chainId = str(ctx.Simple_names())
                         if self.reasons is not None and 'segment_id_mismatch' in self.reasons\
                            and chainId in self.reasons['segment_id_mismatch']\
                            and self.reasons['segment_id_mismatch'][chainId] in self.reasons['segment_id_match_stats'][chainId]:
@@ -2904,6 +2965,31 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
             return str(ctx.Symbol_name())
 
         return None
+
+    def enterSimple_name_f(self, ctx: CharmmMRParser.Simple_name_fContext):  # pylint: disable=unused-argument
+        """ Enter a parse tree produced by CharmmMRParser#simple_name_f.
+        """
+
+    def exitSimple_name_f(self, ctx: CharmmMRParser.Simple_name_fContext):  # pylint: disable=unused-argument
+        """ Exit a parse tree produced by CharmmMRParser#simple_name_f.
+        """
+
+    def getSimple_name_f(self, ctx: CharmmMRParser.Simple_name_fContext  # pylint: disable=no-self-use
+                         ) -> Tuple[Optional[str], bool]:
+        """ Retrieve context of Simple_name_f.
+            @return: string, bool (whether the string contains wildcard characters)
+        """
+
+        if ctx is None:
+            return None, False
+
+        if ctx.Simple_name():
+            return str(ctx.Simple_name()), False
+
+        if ctx.Simple_names():
+            return str(ctx.Simple_names()), True
+
+        return None, False
 
     def enterSet_statement(self, ctx: CharmmMRParser.Set_statementContext):  # pylint: disable=unused-argument
         """ Enter a parse tree produced by CharmmMRParser#set_statement.

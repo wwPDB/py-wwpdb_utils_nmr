@@ -30,19 +30,19 @@ def serializedATN():
         1,8,1,8,1,8,1,8,1,8,1,8,3,8,228,8,8,1,8,1,8,1,9,1,9,1,9,1,9,1,9,
         1,9,1,9,1,9,1,9,1,9,1,9,3,9,243,8,9,1,9,1,9,1,10,1,10,1,10,0,0,11,
         0,2,4,6,8,10,12,14,16,18,20,0,7,1,1,51,51,2,0,37,37,41,41,2,0,38,
-        38,42,42,2,0,39,39,43,43,2,0,40,40,44,44,1,1,14,14,1,0,3,5,285,0,
+        38,42,42,2,0,39,39,43,43,2,0,40,40,44,44,1,1,13,13,1,0,3,5,285,0,
         23,1,0,0,0,2,51,1,0,0,0,4,60,1,0,0,0,6,110,1,0,0,0,8,131,1,0,0,0,
         10,156,1,0,0,0,12,185,1,0,0,0,14,207,1,0,0,0,16,218,1,0,0,0,18,231,
-        1,0,0,0,20,246,1,0,0,0,22,24,5,14,0,0,23,22,1,0,0,0,23,24,1,0,0,
+        1,0,0,0,20,246,1,0,0,0,22,24,5,13,0,0,23,22,1,0,0,0,23,24,1,0,0,
         0,24,46,1,0,0,0,25,45,3,2,1,0,26,45,3,4,2,0,27,45,3,12,6,0,28,30,
         3,14,7,0,29,28,1,0,0,0,30,31,1,0,0,0,31,29,1,0,0,0,31,32,1,0,0,0,
         32,45,1,0,0,0,33,35,3,16,8,0,34,33,1,0,0,0,35,36,1,0,0,0,36,34,1,
         0,0,0,36,37,1,0,0,0,37,45,1,0,0,0,38,40,3,18,9,0,39,38,1,0,0,0,40,
-        41,1,0,0,0,41,39,1,0,0,0,41,42,1,0,0,0,42,45,1,0,0,0,43,45,5,14,
+        41,1,0,0,0,41,39,1,0,0,0,41,42,1,0,0,0,42,45,1,0,0,0,43,45,5,13,
         0,0,44,25,1,0,0,0,44,26,1,0,0,0,44,27,1,0,0,0,44,29,1,0,0,0,44,34,
         1,0,0,0,44,39,1,0,0,0,44,43,1,0,0,0,45,48,1,0,0,0,46,44,1,0,0,0,
         46,47,1,0,0,0,47,49,1,0,0,0,48,46,1,0,0,0,49,50,5,0,0,1,50,1,1,0,
-        0,0,51,55,5,6,0,0,52,54,5,49,0,0,53,52,1,0,0,0,54,57,1,0,0,0,55,
+        0,0,51,55,5,7,0,0,52,54,5,49,0,0,53,52,1,0,0,0,54,57,1,0,0,0,55,
         53,1,0,0,0,55,56,1,0,0,0,56,58,1,0,0,0,57,55,1,0,0,0,58,59,7,0,0,
         0,59,3,1,0,0,0,60,61,5,2,0,0,61,62,5,30,0,0,62,63,5,31,0,0,63,65,
         5,32,0,0,64,66,5,33,0,0,65,64,1,0,0,0,65,66,1,0,0,0,66,68,1,0,0,
@@ -62,7 +62,7 @@ def serializedATN():
         5,4,0,0,112,113,5,4,0,0,113,115,3,20,10,0,114,116,3,20,10,0,115,
         114,1,0,0,0,115,116,1,0,0,0,116,118,1,0,0,0,117,119,3,20,10,0,118,
         117,1,0,0,0,118,119,1,0,0,0,119,121,1,0,0,0,120,122,3,20,10,0,121,
-        120,1,0,0,0,121,122,1,0,0,0,122,126,1,0,0,0,123,125,5,7,0,0,124,
+        120,1,0,0,0,121,122,1,0,0,0,122,126,1,0,0,0,123,125,5,8,0,0,124,
         123,1,0,0,0,125,128,1,0,0,0,126,124,1,0,0,0,126,127,1,0,0,0,127,
         129,1,0,0,0,128,126,1,0,0,0,129,130,7,5,0,0,130,7,1,0,0,0,131,132,
         5,3,0,0,132,133,5,4,0,0,133,134,5,4,0,0,134,135,5,4,0,0,135,137,
@@ -70,7 +70,7 @@ def serializedATN():
         140,1,0,0,0,139,141,3,20,10,0,140,139,1,0,0,0,140,141,1,0,0,0,141,
         143,1,0,0,0,142,144,3,20,10,0,143,142,1,0,0,0,143,144,1,0,0,0,144,
         146,1,0,0,0,145,147,3,20,10,0,146,145,1,0,0,0,146,147,1,0,0,0,147,
-        151,1,0,0,0,148,150,5,7,0,0,149,148,1,0,0,0,150,153,1,0,0,0,151,
+        151,1,0,0,0,148,150,5,8,0,0,149,148,1,0,0,0,150,153,1,0,0,0,151,
         149,1,0,0,0,151,152,1,0,0,0,152,154,1,0,0,0,153,151,1,0,0,0,154,
         155,7,5,0,0,155,9,1,0,0,0,156,157,5,3,0,0,157,158,5,4,0,0,158,159,
         5,4,0,0,159,160,5,4,0,0,160,161,5,4,0,0,161,163,3,20,10,0,162,164,
@@ -79,7 +79,7 @@ def serializedATN():
         3,20,10,0,169,168,1,0,0,0,169,170,1,0,0,0,170,172,1,0,0,0,171,173,
         3,20,10,0,172,171,1,0,0,0,172,173,1,0,0,0,173,175,1,0,0,0,174,176,
         3,20,10,0,175,174,1,0,0,0,175,176,1,0,0,0,176,180,1,0,0,0,177,179,
-        5,7,0,0,178,177,1,0,0,0,179,182,1,0,0,0,180,178,1,0,0,0,180,181,
+        5,8,0,0,178,177,1,0,0,0,179,182,1,0,0,0,180,178,1,0,0,0,180,181,
         1,0,0,0,181,183,1,0,0,0,182,180,1,0,0,0,183,184,7,5,0,0,184,11,1,
         0,0,0,185,186,5,1,0,0,186,187,5,17,0,0,187,188,5,21,0,0,188,189,
         5,18,0,0,189,196,5,22,0,0,190,191,5,19,0,0,191,194,5,23,0,0,192,
@@ -89,14 +89,14 @@ def serializedATN():
         203,1,0,0,0,202,204,5,27,0,0,203,202,1,0,0,0,203,204,1,0,0,0,204,
         205,1,0,0,0,205,206,5,29,0,0,206,13,1,0,0,0,207,208,5,3,0,0,208,
         209,5,4,0,0,209,210,5,4,0,0,210,211,5,4,0,0,211,212,5,4,0,0,212,
-        214,3,20,10,0,213,215,5,10,0,0,214,213,1,0,0,0,214,215,1,0,0,0,215,
+        214,3,20,10,0,213,215,5,9,0,0,214,213,1,0,0,0,214,215,1,0,0,0,215,
         216,1,0,0,0,216,217,7,5,0,0,217,15,1,0,0,0,218,219,5,3,0,0,219,220,
         5,4,0,0,220,221,5,4,0,0,221,222,5,4,0,0,222,223,5,4,0,0,223,224,
-        5,4,0,0,224,225,5,4,0,0,225,227,3,20,10,0,226,228,5,11,0,0,227,226,
+        5,4,0,0,224,225,5,4,0,0,225,227,3,20,10,0,226,228,5,10,0,0,227,226,
         1,0,0,0,227,228,1,0,0,0,228,229,1,0,0,0,229,230,7,5,0,0,230,17,1,
         0,0,0,231,232,5,3,0,0,232,233,5,4,0,0,233,234,5,4,0,0,234,235,5,
         4,0,0,235,236,5,4,0,0,236,237,5,4,0,0,237,238,5,4,0,0,238,239,5,
-        4,0,0,239,240,5,4,0,0,240,242,3,20,10,0,241,243,5,12,0,0,242,241,
+        4,0,0,239,240,5,4,0,0,240,242,3,20,10,0,241,243,5,11,0,0,242,241,
         1,0,0,0,242,243,1,0,0,0,243,244,1,0,0,0,244,245,7,5,0,0,245,19,1,
         0,0,0,246,247,7,6,0,0,247,21,1,0,0,0,42,23,31,36,41,44,46,55,65,
         68,72,75,78,81,84,87,90,96,101,106,108,115,118,121,126,137,140,143,
@@ -127,9 +127,9 @@ class VnmrPKParser ( Parser ):
                      "'Label'", "'Comment'" ]
 
     symbolicNames = [ "<INVALID>", "Peak_id", "Format", "Integer", "Float", 
-                      "Real", "COMMENT", "Double_quote_string", "EXCLM_COMMENT", 
-                      "SMCLN_COMMENT", "Assignment_2d_ex", "Assignment_3d_ex", 
-                      "Assignment_4d_ex", "SPACE", "RETURN", "SECTION_COMMENT", 
+                      "Real", "EMPTY_COMMENT", "COMMENT", "Double_quote_string", 
+                      "Assignment_2d_ex", "Assignment_3d_ex", "Assignment_4d_ex", 
+                      "SPACE", "RETURN", "INLINE_COMMENT", "SECTION_COMMENT", 
                       "LINE_COMMENT", "Dim_0_ppm", "Dim_1_ppm", "Dim_2_ppm", 
                       "Dim_3_ppm", "Dev_0", "Dev_1", "Dev_2", "Dev_3", "Amplitude_LA", 
                       "Volume_LA", "Assignment", "SPACE_LA", "RETURN_LA", 
@@ -161,15 +161,15 @@ class VnmrPKParser ( Parser ):
     Integer=3
     Float=4
     Real=5
-    COMMENT=6
-    Double_quote_string=7
-    EXCLM_COMMENT=8
-    SMCLN_COMMENT=9
-    Assignment_2d_ex=10
-    Assignment_3d_ex=11
-    Assignment_4d_ex=12
-    SPACE=13
-    RETURN=14
+    EMPTY_COMMENT=6
+    COMMENT=7
+    Double_quote_string=8
+    Assignment_2d_ex=9
+    Assignment_3d_ex=10
+    Assignment_4d_ex=11
+    SPACE=12
+    RETURN=13
+    INLINE_COMMENT=14
     SECTION_COMMENT=15
     LINE_COMMENT=16
     Dim_0_ppm=17
@@ -307,7 +307,7 @@ class VnmrPKParser ( Parser ):
             self.state = 46
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 16462) != 0):
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 8334) != 0):
                 self.state = 44
                 self._errHandler.sync(self)
                 la_ = self._interp.adaptivePredict(self._input,4,self._ctx)
@@ -834,7 +834,7 @@ class VnmrPKParser ( Parser ):
             self.state = 126
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==7:
+            while _la==8:
                 self.state = 123
                 self.match(VnmrPKParser.Double_quote_string)
                 self.state = 128
@@ -843,7 +843,7 @@ class VnmrPKParser ( Parser ):
 
             self.state = 129
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==13):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -958,7 +958,7 @@ class VnmrPKParser ( Parser ):
             self.state = 151
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==7:
+            while _la==8:
                 self.state = 148
                 self.match(VnmrPKParser.Double_quote_string)
                 self.state = 153
@@ -967,7 +967,7 @@ class VnmrPKParser ( Parser ):
 
             self.state = 154
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==13):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1092,7 +1092,7 @@ class VnmrPKParser ( Parser ):
             self.state = 180
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while _la==7:
+            while _la==8:
                 self.state = 177
                 self.match(VnmrPKParser.Double_quote_string)
                 self.state = 182
@@ -1101,7 +1101,7 @@ class VnmrPKParser ( Parser ):
 
             self.state = 183
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==13):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1306,14 +1306,14 @@ class VnmrPKParser ( Parser ):
             self.state = 214
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==10:
+            if _la==9:
                 self.state = 213
                 self.match(VnmrPKParser.Assignment_2d_ex)
 
 
             self.state = 216
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==13):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1396,14 +1396,14 @@ class VnmrPKParser ( Parser ):
             self.state = 227
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==11:
+            if _la==10:
                 self.state = 226
                 self.match(VnmrPKParser.Assignment_3d_ex)
 
 
             self.state = 229
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==13):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1490,14 +1490,14 @@ class VnmrPKParser ( Parser ):
             self.state = 242
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==12:
+            if _la==11:
                 self.state = 241
                 self.match(VnmrPKParser.Assignment_4d_ex)
 
 
             self.state = 244
             _la = self._input.LA(1)
-            if not(_la==-1 or _la==14):
+            if not(_la==-1 or _la==13):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)

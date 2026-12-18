@@ -13,14 +13,14 @@ class  CcpnPKParser : public antlr4::Parser {
 public:
   enum {
     Num = 1, Id = 2, Assign_F1 = 3, Position_F1 = 4, Shift_F1 = 5, Integer = 6, 
-    Float = 7, Real = 8, EXCLM_COMMENT = 9, SMCLN_COMMENT = 10, Simple_name = 11, 
-    Any_name = 12, SPACE = 13, RETURN = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16, 
-    Id_ = 17, Position_F1_ = 18, Position_F2 = 19, Position_F3 = 20, Position_F4 = 21, 
-    Shift_F1_ = 22, Shift_F2 = 23, Shift_F3 = 24, Shift_F4 = 25, Assign_F1_ = 26, 
-    Assign_F2 = 27, Assign_F3 = 28, Assign_F4 = 29, Height = 30, Volume = 31, 
-    Line_width_F1 = 32, Line_width_F2 = 33, Line_width_F3 = 34, Line_width_F4 = 35, 
-    Merit = 36, Details = 37, Fit_method = 38, Vol_method = 39, SPACE_VARS = 40, 
-    RETURN_VARS = 41
+    Float = 7, Real = 8, Simple_name = 9, Any_name = 10, SPACE = 11, RETURN = 12, 
+    INLINE_COMMENT = 13, SECTION_COMMENT = 14, LINE_COMMENT = 15, Id_ = 16, 
+    Position_F1_ = 17, Position_F2 = 18, Position_F3 = 19, Position_F4 = 20, 
+    Shift_F1_ = 21, Shift_F2 = 22, Shift_F3 = 23, Shift_F4 = 24, Assign_F1_ = 25, 
+    Assign_F2 = 26, Assign_F3 = 27, Assign_F4 = 28, Height = 29, Volume = 30, 
+    Line_width_F1 = 31, Line_width_F2 = 32, Line_width_F3 = 33, Line_width_F4 = 34, 
+    Merit = 35, Details = 36, Fit_method = 37, Vol_method = 38, SPACE_VARS = 39, 
+    RETURN_VARS = 40
   };
 
   enum {

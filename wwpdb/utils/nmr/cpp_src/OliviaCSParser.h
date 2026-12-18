@@ -13,14 +13,13 @@ class  OliviaCSParser : public antlr4::Parser {
 public:
   enum {
     Typedef = 1, Separator = 2, Format = 3, Unformat = 4, Eof = 5, Null_string = 6, 
-    Integer = 7, Float = 8, Real = 9, COMMENT = 10, SHARP_COMMENT = 11, 
-    EXCLM_COMMENT = 12, Simple_name = 13, SPACE = 14, RETURN = 15, SECTION_COMMENT = 16, 
-    LINE_COMMENT = 17, Sequence = 18, Ass_tbl_h2o = 19, Ass_tbl_tro = 20, 
-    Ass_tbl_d2o = 21, SPACE_TD = 22, RETURN_TD = 23, Tab = 24, Comma = 25, 
-    Space = 26, SPACE_SE = 27, RETURN_SE = 28, Chain = 29, Resname = 30, 
-    Seqnum = 31, Atomname = 32, Shift = 33, Stddev = 34, SPACE_FO = 35, 
-    RETURN_FO = 36, Printf_string = 37, SPACE_PF = 38, RETURN_PF = 39, Any_name = 40, 
-    SPACE_CM = 41, RETURN_CM = 42
+    Integer = 7, Float = 8, Real = 9, COMMENT = 10, Simple_name = 11, SPACE = 12, 
+    RETURN = 13, INLINE_COMMENT = 14, SECTION_COMMENT = 15, LINE_COMMENT = 16, 
+    Sequence = 17, Ass_tbl_h2o = 18, Ass_tbl_tro = 19, Ass_tbl_d2o = 20, 
+    SPACE_TD = 21, RETURN_TD = 22, Tab = 23, Comma = 24, Space = 25, SPACE_SE = 26, 
+    RETURN_SE = 27, Chain = 28, Resname = 29, Seqnum = 30, Atomname = 31, 
+    Shift = 32, Stddev = 33, SPACE_FO = 34, RETURN_FO = 35, Printf_string = 36, 
+    SPACE_PF = 37, RETURN_PF = 38, Any_name = 39, SPACE_CM = 40, RETURN_CM = 41
   };
 
   enum {

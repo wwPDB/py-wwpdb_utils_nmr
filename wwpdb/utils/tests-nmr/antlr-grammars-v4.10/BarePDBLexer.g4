@@ -34,6 +34,7 @@ fragment PDB_IGNORED:	'HEADER' DECIMAL? | 'OBSLTE' DECIMAL? | 'TITLE' DECIMAL? |
 			| 'SCALE2' DECIMAL? | 'SCALE3' DECIMAL? | 'MTRIX1' DECIMAL? | 'MTRIX2' DECIMAL? | 'MTRIX3' DECIMAL? | 'MODEL'
 			| 'ANISOU' DECIMAL? | 'ENDMDL' DECIMAL? | 'CONECT' DECIMAL? | 'MASTER' DECIMAL?;
 
+EMPTY_COMMENT:		('#' | '!')+ ([ \t]* | COMMENT_CHARS) [\r\n]+ -> channel(HIDDEN);
 COMMENT:		('#'+ | '!'+ | PDB_IGNORED) -> mode(COMMENT_MODE);
 
 Hetatm_decimal:		'HETATM' DECIMAL;
@@ -57,10 +58,17 @@ fragment START_CHAR:	ALPHA_NUM | '_' | '\'';
 fragment NAME_CHAR:	START_CHAR | '\'' | '/' | '-' | '+' | '.' | ',' | ':' | '"' | '*';
 fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 
+fragment INLINE_COMMENT_MARK:	';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS;
+
 SPACE:			[ \t\r\n]+ -> skip;
+
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
 ENCLOSE_COMMENT:	'{' (ENCLOSE_COMMENT | .)*? '}' -> channel(HIDDEN);
-SECTION_COMMENT:	(';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+) ' '* [\r\n]+ -> channel(HIDDEN);
-LINE_COMMENT:		(';' | '\\' | '/' '/'+ | '*' '*'+ | '-' '-'+ | '+' '+'+ | '=' '='+ | '>' '>'+) ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* [\r\n]+ -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* -> channel(HIDDEN);
 
 mode COMMENT_MODE;
 

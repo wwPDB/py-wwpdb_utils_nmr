@@ -11,7 +11,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import copy
 import os
@@ -20,6 +20,27 @@ from operator import itemgetter
 from typing import Optional, Tuple
 
 try:
+    __lazy_modules__ = ["wwpdb.utils.nmr.mr.AmberMRReader",
+                        "wwpdb.utils.nmr.mr.AmberPTReader",
+                        "wwpdb.utils.nmr.mr.AriaMRReader",
+                        "wwpdb.utils.nmr.mr.AriaMRXReader",
+                        "wwpdb.utils.nmr.mr.BareMRReader",
+                        "wwpdb.utils.nmr.mr.BarePDBReader",
+                        "wwpdb.utils.nmr.mr.BiosymMRReader",
+                        "wwpdb.utils.nmr.mr.CharmmCRDReader",
+                        "wwpdb.utils.nmr.mr.CharmmMRReader",
+                        "wwpdb.utils.nmr.mr.CnsMRReader",
+                        "wwpdb.utils.nmr.mr.CyanaMRReader",
+                        "wwpdb.utils.nmr.mr.CyanaNOAReader",
+                        "wwpdb.utils.nmr.mr.DynamoMRReader",
+                        "wwpdb.utils.nmr.mr.GromacsMRReader",
+                        "wwpdb.utils.nmr.mr.GromacsPTReader",
+                        "wwpdb.utils.nmr.mr.IsdMRReader",
+                        "wwpdb.utils.nmr.mr.NmrStar2MRReader",
+                        "wwpdb.utils.nmr.mr.RosettaMRReader",
+                        "wwpdb.utils.nmr.mr.SchrodingerMRReader",
+                        "wwpdb.utils.nmr.mr.SybylMRReader",
+                        "wwpdb.utils.nmr.mr.XplorMRReader"]
     from wwpdb.utils.nmr.NmrDpConstant import (AR_FILE_PATH_LIST_KEY,
                                                EMPTY_VALUE,
                                                WORK_MODEL_FILE_NAME_PAT,
@@ -54,12 +75,34 @@ try:
     from wwpdb.utils.nmr.mr.GromacsMRReader import GromacsMRReader
     from wwpdb.utils.nmr.mr.GromacsPTReader import GromacsPTReader
     from wwpdb.utils.nmr.mr.IsdMRReader import IsdMRReader
+    from wwpdb.utils.nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from wwpdb.utils.nmr.mr.RosettaMRReader import RosettaMRReader
     from wwpdb.utils.nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from wwpdb.utils.nmr.mr.SybylMRReader import SybylMRReader
     from wwpdb.utils.nmr.mr.XplorMRReader import XplorMRReader
     from wwpdb.utils.nmr.NmrDpRemediationBase import NmrDpRemediationBase
 except ImportError:
+    __lazy_modules__ = ["nmr.mr.AmberMRReader",
+                        "nmr.mr.AmberPTReader",
+                        "nmr.mr.AriaMRReader",
+                        "nmr.mr.AriaMRXReader",
+                        "nmr.mr.BareMRReader",
+                        "nmr.mr.BarePDBReader",
+                        "nmr.mr.BiosymMRReader",
+                        "nmr.mr.CharmmCRDReader",
+                        "nmr.mr.CharmmMRReader",
+                        "nmr.mr.CnsMRReader",
+                        "nmr.mr.CyanaMRReader",
+                        "nmr.mr.CyanaNOAReader",
+                        "nmr.mr.DynamoMRReader",
+                        "nmr.mr.GromacsMRReader",
+                        "nmr.mr.GromacsPTReader",
+                        "nmr.mr.IsdMRReader",
+                        "nmr.mr.NmrStar2MRReader",
+                        "nmr.mr.RosettaMRReader",
+                        "nmr.mr.SchrodingerMRReader",
+                        "nmr.mr.SybylMRReader",
+                        "nmr.mr.XplorMRReader"]
     from nmr.NmrDpConstant import (AR_FILE_PATH_LIST_KEY,
                                    EMPTY_VALUE,
                                    WORK_MODEL_FILE_NAME_PAT,
@@ -94,24 +137,12 @@ except ImportError:
     from nmr.mr.GromacsMRReader import GromacsMRReader
     from nmr.mr.GromacsPTReader import GromacsPTReader
     from nmr.mr.IsdMRReader import IsdMRReader
+    from nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from nmr.mr.RosettaMRReader import RosettaMRReader
     from nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from nmr.mr.SybylMRReader import SybylMRReader
     from nmr.mr.XplorMRReader import XplorMRReader
     from nmr.NmrDpRemediationBase import NmrDpRemediationBase
-
-# Reader dispatch for the seven uniform branches of validateLegacyMr(). Every
-# other format needs extra reader configuration, a different source of re-parse
-# reasons, or its own bookkeeping, and keeps an explicit branch below.
-LEGACY_MR_READERS = {
-    'nm-res-ari': (AriaMRReader, 'ARIA'),
-    'nm-res-arx': (AriaMRXReader, 'ARIA'),
-    'nm-res-bar': (BareMRReader, 'Bare WSV/TSV/CSV'),
-    'nm-res-bio': (BiosymMRReader, 'BIOSYM'),
-    'nm-res-dyn': (DynamoMRReader, 'DYNAMO/PALES/TALOS'),
-    'nm-res-isd': (IsdMRReader, 'ISD'),
-    'nm-res-syb': (SybylMRReader, 'SYBYL'),
-}
 
 
 class NmrDpRemediationLegacyMr(NmrDpRemediationBase):
@@ -170,6 +201,20 @@ class NmrDpRemediationLegacyMr(NmrDpRemediationBase):
     def validateLegacyMr(self) -> bool:
         """ Validate data content of legacy restraint files.
         """
+
+        # Reader dispatch for the seven uniform branches of validateLegacyMr(). Every
+        # other format needs extra reader configuration, a different source of re-parse
+        # reasons, or its own bookkeeping, and keeps an explicit branch below.
+        LEGACY_MR_READERS = {
+            'nm-res-ari': (AriaMRReader, 'ARIA'),
+            'nm-res-arx': (AriaMRXReader, 'ARIA'),
+            'nm-res-bar': (BareMRReader, 'Bare WSV/TSV/CSV'),
+            'nm-res-bio': (BiosymMRReader, 'BIOSYM'),
+            'nm-res-dyn': (DynamoMRReader, 'DYNAMO/PALES/TALOS'),
+            'nm-res-isd': (IsdMRReader, 'ISD'),
+            'nm-res-st2': (NmrStar2MRReader, 'NMR-STAR V2'),
+            'nm-res-syb': (SybylMRReader, 'SYBYL'),
+        }
 
         if self._reg.combined_mode and not self._reg.bmrb_only:
             return True

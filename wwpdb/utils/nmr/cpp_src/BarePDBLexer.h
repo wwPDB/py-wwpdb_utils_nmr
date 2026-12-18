@@ -12,11 +12,11 @@
 class  BarePDBLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, COMMENT = 3, Hetatm_decimal = 4, Integer_concat_alt = 5, 
-    Float_concat_2 = 6, Float_concat_3 = 7, Atom = 8, Hetatm = 9, Ter = 10, 
-    End = 11, Simple_name = 12, Null_value = 13, SPACE = 14, ENCLOSE_COMMENT = 15, 
-    SECTION_COMMENT = 16, LINE_COMMENT = 17, Any_name = 18, SPACE_CM = 19, 
-    RETURN_CM = 20
+    Integer = 1, Float = 2, EMPTY_COMMENT = 3, COMMENT = 4, Hetatm_decimal = 5, 
+    Integer_concat_alt = 6, Float_concat_2 = 7, Float_concat_3 = 8, Atom = 9, 
+    Hetatm = 10, Ter = 11, End = 12, Simple_name = 13, Null_value = 14, 
+    SPACE = 15, INLINE_COMMENT = 16, ENCLOSE_COMMENT = 17, SECTION_COMMENT = 18, 
+    LINE_COMMENT = 19, Any_name = 20, SPACE_CM = 21, RETURN_CM = 22
   };
 
   enum {

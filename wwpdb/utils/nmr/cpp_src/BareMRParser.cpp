@@ -57,13 +57,14 @@ void baremrparserParserInitialize() {
     std::vector<std::string>{
     },
     std::vector<std::string>{
-      "", "Data_block", "Integer", "Float", "Real", "SHARP_COMMENT", "EXCLM_COMMENT", 
+      "", "Data_block", "Integer", "Float", "Real", "EMPTY_COMMENT", "SHARP_COMMENT", 
       "Number_of_name", "Simple_name", "Double_quote_string", "Double_quote_integer", 
-      "Double_quote_float", "SPACE", "RETURN", "SECTION_COMMENT", "LINE_COMMENT"
+      "Double_quote_float", "SPACE", "RETURN", "INLINE_COMMENT", "SECTION_COMMENT", 
+      "LINE_COMMENT"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,15,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,0,14,
+  	4,1,16,54,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,3,0,14,
   	8,0,1,0,1,0,1,0,3,0,19,8,0,1,0,1,0,5,0,23,8,0,10,0,12,0,26,9,0,1,0,1,
   	0,1,1,1,1,4,1,32,8,1,11,1,12,1,33,1,2,4,2,37,8,2,11,2,12,2,38,1,2,1,2,
   	1,3,4,3,44,8,3,11,3,12,3,45,1,3,1,3,1,4,1,4,1,5,1,5,1,5,0,0,6,0,2,4,6,

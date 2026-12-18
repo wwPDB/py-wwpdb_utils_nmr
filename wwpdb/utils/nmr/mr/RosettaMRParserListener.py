@@ -1506,28 +1506,28 @@ class RosettaMRParserListener(ParseTreeListener):
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower limit value='{lower_limit}' "
-                                    f"must be less than the target value '{target_value}'.")
+                                    f"must be less than the target value='{target_value}'.")
 
             if lower_linear_limit is not None:
                 if lower_linear_limit > target_value:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower linear limit value='{lower_linear_limit}' "
-                                    f"must be less than the target value '{target_value}'.")
+                                    f"must be less than the target value='{target_value}'.")
 
             if upper_limit is not None:
                 if upper_limit < target_value:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the upper limit value='{upper_limit}' "
-                                    f"must be greater than the target value '{target_value}'.")
+                                    f"must be greater than the target value='{target_value}'.")
 
             if upper_linear_limit is not None:
                 if upper_linear_limit < target_value:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the upper linear limit value='{upper_linear_limit}' "
-                                    f"must be greater than the target value '{target_value}'.")
+                                    f"must be greater than the target value='{target_value}'.")
 
         else:
 
@@ -1536,42 +1536,56 @@ class RosettaMRParserListener(ParseTreeListener):
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower limit value='{lower_limit}' "
-                                    f"must be less than the upper limit value '{upper_limit}'.")
+                                    f"must be less than the upper limit value='{upper_limit}'.")
 
             if None not in (lower_linear_limit, upper_limit):
                 if lower_linear_limit > upper_limit:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower linear limit value='{lower_linear_limit}' "
-                                    f"must be less than the upper limit value '{upper_limit}'.")
+                                    f"must be less than the upper limit value='{upper_limit}'.")
 
             if None not in (lower_limit, upper_linear_limit):
                 if lower_limit > upper_linear_limit:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower limit value='{lower_limit}' "
-                                    f"must be less than the upper limit value '{upper_linear_limit}'.")
+                                    f"must be less than the upper limit value='{upper_linear_limit}'.")
 
             if None not in (lower_linear_limit, upper_linear_limit):
                 if lower_linear_limit > upper_linear_limit:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower linear limit value='{lower_linear_limit}' "
-                                    f"must be less than the upper limit value '{upper_linear_limit}'.")
+                                    f"must be less than the upper limit value='{upper_linear_limit}'.")
 
             if None not in (lower_limit, lower_linear_limit):
                 if lower_linear_limit > lower_limit:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the lower linear limit value='{lower_linear_limit}' "
-                                    f"must be less than the lower limit value '{lower_limit}'.")
+                                    f"must be less than the lower limit value='{lower_limit}'.")
 
             if None not in (upper_limit, upper_linear_limit):
                 if upper_limit > upper_linear_limit:
                     validRange = False
                     self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                     f"{srcFunc}, the upper limit value='{upper_limit}' "
-                                    f"must be less than the upper linear limit value '{upper_linear_limit}'.")
+                                    f"must be less than the upper linear limit value='{upper_linear_limit}'.")
+
+        if None not in (lower_limit, upper_limit) and lower_limit == upper_limit:
+            self.__f.append(f"[Range value warning] {self.__getCurrentRestraint()}"
+                            f"{srcFunc}, the lower limit value='{lower_limit}' "
+                            f"must not equal to the upper limit value='{upper_limit}'.")
+
+        if None not in (lower_limit, upper_limit)\
+           and lower_limit <= DIST_AMBIG_LOW and upper_limit <= DIST_AMBIG_LOW:
+            self.__f.append(f"[Range value warning] {self.__getCurrentRestraint()}"
+                            f"{srcFunc}, the upper limit value='{upper_limit}' "
+                            f"must be greater than {DIST_AMBIG_LOW}.")
+            if target_value is None:
+                dstFunc['lower_limit'] = dstFunc['upper_limit']
+            dstFunc['upper_limit'] = None
 
         if not validRange:
             return None
@@ -3160,14 +3174,14 @@ class RosettaMRParserListener(ParseTreeListener):
                 validRange = False
                 self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                 f"{srcFunc}, the lower linear limit value='{lower_linear_limit}' "
-                                f"must be less than the lower limit value '{lower_limit}'.")
+                                f"must be less than the lower limit value='{lower_limit}'.")
 
         if None not in (upper_limit, upper_linear_limit):
             if upper_limit > upper_linear_limit:
                 validRange = False
                 self.__f.append(f"[Range value error] {self.__getCurrentRestraint()}"
                                 f"{srcFunc}, the upper limit value='{upper_limit}' "
-                                f"must be less than the upper linear limit value '{upper_linear_limit}'.")
+                                f"must be less than the upper linear limit value='{upper_linear_limit}'.")
 
         if not validRange:
             return None

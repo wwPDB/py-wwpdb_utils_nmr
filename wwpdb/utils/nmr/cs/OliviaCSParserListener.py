@@ -120,6 +120,8 @@ class OliviaCSParserListener(ParseTreeListener, BaseCSParserListener):
                 self.__entityAssembly[str(entity_assembly_id)] = {'entity_id': entity_assembly_id, 'auth_asym_id': chain_id}
                 self.predictSequenceNumberOffsetByFirstResidue(chain_id, seq_id, comp_id)
 
+                super().__init__(False, sys.stdout, self.__polySeq, self.__entityAssembly, self.nefT, self.reasons)
+
             ps['seq_id'].append(seq_id)
             ps['comp_id'].append(comp_id)
 

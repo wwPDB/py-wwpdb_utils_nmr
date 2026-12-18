@@ -13,14 +13,14 @@ class  NmrPipeCSLexer : public antlr4::Lexer {
 public:
   enum {
     Data = 1, Vars = 2, Format = 3, Integer = 4, Float = 5, Float_DecimalComma = 6, 
-    SHARP_COMMENT = 7, EXCLM_COMMENT = 8, SMCLN_COMMENT = 9, Simple_name = 10, 
-    SPACE = 11, ENCLOSE_COMMENT = 12, CSTYLE_COMMENT = 13, SECTION_COMMENT = 14, 
-    LINE_COMMENT = 15, First_resid = 16, Sequence = 17, Db_name = 18, Tab_name = 19, 
-    Tab_id = 20, Integer_DA = 21, Simple_name_DA = 22, SPACE_DA = 23, RETURN_DA = 24, 
-    LINE_COMMENT_DA = 25, One_letter_code = 26, SPACE_SQ = 27, RETURN_SQ = 28, 
-    LINE_COMMENT_SQ = 29, Segname = 30, Resid = 31, Resname = 32, Atomname = 33, 
-    Shift = 34, SPACE_VA = 35, RETURN_VA = 36, LINE_COMMENT_VA = 37, Format_code = 38, 
-    SPACE_FO = 39, RETURN_FO = 40, LINE_COMMENT_FO = 41
+    Simple_name = 7, SPACE = 8, INLINE_COMMENT = 9, ENCLOSE_COMMENT = 10, 
+    CSTYLE_COMMENT = 11, SECTION_COMMENT = 12, LINE_COMMENT = 13, First_resid = 14, 
+    Sequence = 15, Db_name = 16, Tab_name = 17, Tab_id = 18, Integer_DA = 19, 
+    Simple_name_DA = 20, SPACE_DA = 21, RETURN_DA = 22, LINE_COMMENT_DA = 23, 
+    One_letter_code = 24, SPACE_SQ = 25, RETURN_SQ = 26, LINE_COMMENT_SQ = 27, 
+    Segname = 28, Resid = 29, Resname = 30, Atomname = 31, Shift = 32, SPACE_VA = 33, 
+    RETURN_VA = 34, LINE_COMMENT_VA = 35, Format_code = 36, SPACE_FO = 37, 
+    RETURN_FO = 38, LINE_COMMENT_FO = 39
   };
 
   enum {

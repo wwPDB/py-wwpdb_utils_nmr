@@ -13,16 +13,16 @@ class  SparkyNPKParser : public antlr4::Parser {
 public:
   enum {
     Assignment = 1, W1 = 2, Integer = 3, Float = 4, Real = 5, Real_vol = 6, 
-    SHARP_COMMENT = 7, EXCLM_COMMENT = 8, SMCLN_COMMENT = 9, Assignment_2d_ex = 10, 
-    Assignment_3d_ex = 11, Assignment_4d_ex = 12, Note_2d_ex = 13, Note_3d_ex = 14, 
-    Note_4d_ex = 15, Note_ex = 16, Simple_name = 17, SPACE = 18, RETURN = 19, 
-    ENCLOSE_COMMENT = 20, CSTYLE_COMMENT = 21, SECTION_COMMENT = 22, LINE_COMMENT = 23, 
-    W1_Hz_LA = 24, W2_Hz_LA = 25, W3_Hz_LA = 26, W4_Hz_LA = 27, Lw1_Hz_LA = 28, 
-    Lw2_Hz_LA = 29, Lw3_Hz_LA = 30, Lw4_Hz_LA = 31, W1_LA = 32, W2_LA = 33, 
-    W3_LA = 34, W4_LA = 35, Dev_w1_LA = 36, Dev_w2_LA = 37, Dev_w3_LA = 38, 
-    Dev_w4_LA = 39, Dummy_H_LA = 40, Height_LA = 41, Volume_LA = 42, Dummy_Rms_LA = 43, 
-    S_N_LA = 44, Atom1_LA = 45, Atom2_LA = 46, Atom3_LA = 47, Atom4_LA = 48, 
-    Distance_LA = 49, Note_LA = 50, SPACE_LA = 51, RETURN_LA = 52
+    Assignment_2d_ex = 7, Assignment_3d_ex = 8, Assignment_4d_ex = 9, Note_2d_ex = 10, 
+    Note_3d_ex = 11, Note_4d_ex = 12, Note_ex = 13, Simple_name = 14, SPACE = 15, 
+    RETURN = 16, INLINE_COMMENT = 17, ENCLOSE_COMMENT = 18, CSTYLE_COMMENT = 19, 
+    SECTION_COMMENT = 20, LINE_COMMENT = 21, W1_Hz_LA = 22, W2_Hz_LA = 23, 
+    W3_Hz_LA = 24, W4_Hz_LA = 25, Lw1_Hz_LA = 26, Lw2_Hz_LA = 27, Lw3_Hz_LA = 28, 
+    Lw4_Hz_LA = 29, W1_LA = 30, W2_LA = 31, W3_LA = 32, W4_LA = 33, Dev_w1_LA = 34, 
+    Dev_w2_LA = 35, Dev_w3_LA = 36, Dev_w4_LA = 37, Dummy_H_LA = 38, Height_LA = 39, 
+    Volume_LA = 40, Dummy_Rms_LA = 41, S_N_LA = 42, Atom1_LA = 43, Atom2_LA = 44, 
+    Atom3_LA = 45, Atom4_LA = 46, Distance_LA = 47, Note_LA = 48, SPACE_LA = 49, 
+    RETURN_LA = 50
   };
 
   enum {

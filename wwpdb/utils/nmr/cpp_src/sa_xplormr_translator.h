@@ -112,9 +112,11 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     PyObject *TermContext_cls = NULL;
     PyObject *FactorContext_cls = NULL;
     PyObject *NumberContext_cls = NULL;
+    PyObject *IntegerContext_cls = NULL;
     PyObject *Number_fContext_cls = NULL;
     PyObject *Number_sContext_cls = NULL;
     PyObject *Number_aContext_cls = NULL;
+    PyObject *Simple_name_fContext_cls = NULL;
     PyObject *ClassificationContext_cls = NULL;
     PyObject *Class_nameContext_cls = NULL;
     PyObject *Flag_statementContext_cls = NULL;
@@ -143,6 +145,9 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     PyObject *Hbond_assign_loopContext_cls = NULL;
     PyObject *Hbond_db_assign_loopContext_cls = NULL;
     PyObject *Planar_group_loopContext_cls = NULL;
+    PyObject *For_conditionContext_cls = NULL;
+    PyObject *While_conditionContext_cls = NULL;
+    PyObject *Attribute_cwContext_cls = NULL;
 
     public:
     SA_XplorMRTranslator(speedy_antlr::Translator *translator);
@@ -347,11 +352,15 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
 
     antlrcpp::Any visitNumber(XplorMRParser::NumberContext *ctx);
 
+    antlrcpp::Any visitInteger(XplorMRParser::IntegerContext *ctx);
+
     antlrcpp::Any visitNumber_f(XplorMRParser::Number_fContext *ctx);
 
     antlrcpp::Any visitNumber_s(XplorMRParser::Number_sContext *ctx);
 
     antlrcpp::Any visitNumber_a(XplorMRParser::Number_aContext *ctx);
+
+    antlrcpp::Any visitSimple_name_f(XplorMRParser::Simple_name_fContext *ctx);
 
     antlrcpp::Any visitClassification(XplorMRParser::ClassificationContext *ctx);
 
@@ -408,5 +417,11 @@ class SA_XplorMRTranslator : public XplorMRParserBaseVisitor {
     antlrcpp::Any visitHbond_db_assign_loop(XplorMRParser::Hbond_db_assign_loopContext *ctx);
 
     antlrcpp::Any visitPlanar_group_loop(XplorMRParser::Planar_group_loopContext *ctx);
+
+    antlrcpp::Any visitFor_condition(XplorMRParser::For_conditionContext *ctx);
+
+    antlrcpp::Any visitWhile_condition(XplorMRParser::While_conditionContext *ctx);
+
+    antlrcpp::Any visitAttribute_cw(XplorMRParser::Attribute_cwContext *ctx);
 
 };

@@ -16,7 +16,7 @@ __docformat__ = "restructuredtext en"
 __author__ = "Masashi Yokochi"
 __email__ = "yokochi@protein.osaka-u.ac.jp"
 __license__ = "Apache License 2.0"
-__version__ = "5.4.10"
+__version__ = "5.5.1"
 
 import codecs
 import copy
@@ -32,6 +32,41 @@ import chardet
 from striprtf.striprtf import rtf_to_text
 
 try:
+    __lazy_modules__ = ["wwpdb.utils.nmr.mr.AmberMRReader",
+                        "wwpdb.utils.nmr.mr.AmberPTReader",
+                        "wwpdb.utils.nmr.mr.AriaMRReader",
+                        "wwpdb.utils.nmr.mr.AriaMRXReader",
+                        "wwpdb.utils.nmr.mr.BareMRReader",
+                        "wwpdb.utils.nmr.mr.BarePDBReader",
+                        "wwpdb.utils.nmr.mr.BiosymMRReader",
+                        "wwpdb.utils.nmr.mr.CharmmCRDReader",
+                        "wwpdb.utils.nmr.mr.CharmmMRReader",
+                        "wwpdb.utils.nmr.mr.CnsMRReader",
+                        "wwpdb.utils.nmr.mr.CyanaMRReader",
+                        "wwpdb.utils.nmr.mr.CyanaNOAReader",
+                        "wwpdb.utils.nmr.mr.DynamoMRReader",
+                        "wwpdb.utils.nmr.mr.GromacsMRReader",
+                        "wwpdb.utils.nmr.mr.GromacsPTReader",
+                        "wwpdb.utils.nmr.mr.IsdMRReader",
+                        "wwpdb.utils.nmr.mr.NmrStar2MRReader",
+                        "wwpdb.utils.nmr.mr.RosettaMRReader",
+                        "wwpdb.utils.nmr.mr.SchrodingerMRReader",
+                        "wwpdb.utils.nmr.mr.SybylMRReader",
+                        "wwpdb.utils.nmr.mr.XplorMRReader",
+                        "wwpdb.utils.nmr.pk.AriaPKReader",
+                        "wwpdb.utils.nmr.pk.BarePKReader",
+                        "wwpdb.utils.nmr.pk.CcpnPKReader",
+                        "wwpdb.utils.nmr.pk.OliviaPKReader",
+                        "wwpdb.utils.nmr.pk.NmrPipePKReader",
+                        "wwpdb.utils.nmr.pk.PonderosaPKReader",
+                        "wwpdb.utils.nmr.pk.NmrViewPKReader",
+                        "wwpdb.utils.nmr.pk.SparkyPKReader",
+                        "wwpdb.utils.nmr.pk.SparkySPKReader",
+                        "wwpdb.utils.nmr.pk.TopSpinPKReader",
+                        "wwpdb.utils.nmr.pk.VnmrPKReader",
+                        "wwpdb.utils.nmr.pk.XeasyPKReader",
+                        "wwpdb.utils.nmr.pk.XeasyPROTReader",
+                        "wwpdb.utils.nmr.pk.XwinNmrPKReader"]
     from wwpdb.utils.nmr.NmrDpConstant import (MR_FILE_PATH_LIST_KEY,
                                                AR_FILE_PATH_LIST_KEY,
                                                MR_MAX_SPACER_LINES,
@@ -99,6 +134,7 @@ try:
     from wwpdb.utils.nmr.mr.GromacsMRReader import GromacsMRReader
     from wwpdb.utils.nmr.mr.GromacsPTReader import GromacsPTReader
     from wwpdb.utils.nmr.mr.IsdMRReader import IsdMRReader
+    from wwpdb.utils.nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from wwpdb.utils.nmr.mr.RosettaMRReader import RosettaMRReader
     from wwpdb.utils.nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from wwpdb.utils.nmr.mr.SybylMRReader import SybylMRReader
@@ -118,6 +154,41 @@ try:
     from wwpdb.utils.nmr.pk.XeasyPROTReader import XeasyPROTReader
     from wwpdb.utils.nmr.pk.XwinNmrPKReader import XwinNmrPKReader
 except ImportError:
+    __lazy_modules__ = ["nmr.mr.AmberMRReader",
+                        "nmr.mr.AmberPTReader",
+                        "nmr.mr.AriaMRReader",
+                        "nmr.mr.AriaMRXReader",
+                        "nmr.mr.BareMRReader",
+                        "nmr.mr.BarePDBReader",
+                        "nmr.mr.BiosymMRReader",
+                        "nmr.mr.CharmmCRDReader",
+                        "nmr.mr.CharmmMRReader",
+                        "nmr.mr.CnsMRReader",
+                        "nmr.mr.CyanaMRReader",
+                        "nmr.mr.CyanaNOAReader",
+                        "nmr.mr.DynamoMRReader",
+                        "nmr.mr.GromacsMRReader",
+                        "nmr.mr.GromacsPTReader",
+                        "nmr.mr.IsdMRReader",
+                        "nmr.mr.NmrStar2MRReader",
+                        "nmr.mr.RosettaMRReader",
+                        "nmr.mr.SchrodingerMRReader",
+                        "nmr.mr.SybylMRReader",
+                        "nmr.mr.XplorMRReader",
+                        "nmr.pk.AriaPKReader",
+                        "nmr.pk.BarePKReader",
+                        "nmr.pk.CcpnPKReader",
+                        "nmr.pk.OliviaPKReader",
+                        "nmr.pk.NmrPipePKReader",
+                        "nmr.pk.PonderosaPKReader",
+                        "nmr.pk.NmrViewPKReader",
+                        "nmr.pk.SparkyPKReader",
+                        "nmr.pk.SparkySPKReader",
+                        "nmr.pk.TopSpinPKReader",
+                        "nmr.pk.VnmrPKReader",
+                        "nmr.pk.XeasyPKReader",
+                        "nmr.pk.XeasyPROTReader",
+                        "nmr.pk.XwinNmrPKReader"]
     from nmr.NmrDpConstant import (MR_FILE_PATH_LIST_KEY,
                                    AR_FILE_PATH_LIST_KEY,
                                    MR_MAX_SPACER_LINES,
@@ -185,6 +256,7 @@ except ImportError:
     from nmr.mr.GromacsMRReader import GromacsMRReader
     from nmr.mr.GromacsPTReader import GromacsPTReader
     from nmr.mr.IsdMRReader import IsdMRReader
+    from nmr.mr.NmrStar2MRReader import NmrStar2MRReader
     from nmr.mr.RosettaMRReader import RosettaMRReader
     from nmr.mr.SchrodingerMRReader import SchrodingerMRReader
     from nmr.mr.SybylMRReader import SybylMRReader
@@ -1605,7 +1677,8 @@ def is_pdb_mr_footer(line: str) -> bool:
     """
 
     return 'Submitted Coord H atom name' in line or 'Entry H atom name' in line\
-        or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line
+        or 'Start of MODEL' in line or 'THE ENTRY HAS NO H ATOM COORDINATES' in line\
+        or line.startswith('There are no H atom coordinates')
 
 
 class NmrDpMrSplitter:
@@ -2885,7 +2958,7 @@ class NmrDpMrSplitter:
                     or len(self.__reg.inputParamDict[MR_FILE_PATH_LIST_KEY]) == 0):
 
                 err = 'Discrepancy was found in the internal input source. '\
-                    'Please verify that the auxiliary STAR-format file is valid.'
+                    'Please verify file permissions and auxiliary STAR-like file, if it exists.'
 
                 self.__reg.report.error.appendDescription('internal_error',
                                                           f"+{self.__class_name__}.detectContentSubTypeOfLegacyMr() "
@@ -3619,13 +3692,16 @@ class NmrDpMrSplitter:
                             col = line.split()
                             len_col = len(col)
                             if len_col == 10:
+                                original_atom_id = col[4].upper()
+                                if original_atom_id[0].isdigit():
+                                    original_atom_id = original_atom_id[1:] + original_atom_id[0]  # 1bp8
                                 original_comp_id = col[5].upper()
                                 if original_comp_id not in STD_MON_DICT:  # extract non-standard residues
                                     try:
                                         atom_map = {'auth_atom_id': col[1],
                                                     'auth_comp_id': col[2],
                                                     'auth_seq_id': int(col[3]),
-                                                    'original_atom_id': col[4].upper(),
+                                                    'original_atom_id': original_atom_id,
                                                     'original_comp_id': original_comp_id,
                                                     'original_seq_id': int(col[6])}
                                         if atom_map not in self.__reg.mr_atom_name_mapping:
@@ -3650,24 +3726,30 @@ class NmrDpMrSplitter:
                                     auth_comp_id, auth_seq_id = split_concat_comp_id_seq_id(col[2])
 
                                     if len(col[4]) > 4 and len_col == 8:
+                                        original_atom_id = col[3].upper()
+                                        if original_atom_id[0].isdigit():
+                                            original_atom_id = original_atom_id[1:] + original_atom_id[0]  # 1bp8
                                         orig_comp_id, orig_seq_id = split_concat_comp_id_seq_id(col[4])
                                         if auth_comp_id is not None and orig_comp_id is not None\
                                            and orig_comp_id.upper() not in STD_MON_DICT:
                                             atom_map = {'auth_atom_id': col[1],
                                                         'auth_comp_id': auth_comp_id,
                                                         'auth_seq_id': auth_seq_id,
-                                                        'original_atom_id': col[3].upper(),
+                                                        'original_atom_id': original_atom_id,
                                                         'original_comp_id': orig_comp_id.upper(),
                                                         'original_seq_id': orig_seq_id}
                                             if atom_map not in self.__reg.mr_atom_name_mapping:
                                                 self.__reg.mr_atom_name_mapping.append(atom_map)
                                     elif len_col == 9:
+                                        original_atom_id = col[3].upper()
+                                        if original_atom_id[0].isdigit():
+                                            original_atom_id = original_atom_id[1:] + original_atom_id[0]  # abp8
                                         if auth_comp_id is not None and col[4] not in STD_MON_DICT:
                                             try:
                                                 atom_map = {'auth_atom_id': col[1],
                                                             'auth_comp_id': auth_comp_id,
                                                             'auth_seq_id': auth_seq_id,
-                                                            'original_atom_id': col[3].upper(),
+                                                            'original_atom_id': original_atom_id,
                                                             'original_comp_id': col[4].upper(),
                                                             'original_seq_id': int(col[5])}
                                                 if atom_map not in self.__reg.mr_atom_name_mapping:
@@ -3675,13 +3757,16 @@ class NmrDpMrSplitter:
                                             except ValueError:
                                                 pass
                                 elif len(col[5]) > 4 and len_col == 9:
+                                    original_atom_id = col[4].upper()
+                                    if original_atom_id[0].isdigit():
+                                        original_atom_id = original_atom_id[1:] + original_atom_id[0]  # 1bp8
                                     orig_comp_id, orig_seq_id = split_concat_comp_id_seq_id(col[5])
                                     if orig_comp_id is not None and orig_comp_id.upper() not in STD_MON_DICT:
                                         try:
                                             atom_map = {'auth_atom_id': col[1],
                                                         'auth_comp_id': col[2],
                                                         'auth_seq_id': int(col[3]),
-                                                        'original_atom_id': col[4].upper(),
+                                                        'original_atom_id': original_atom_id,
                                                         'original_comp_id': orig_comp_id.upper(),
                                                         'original_seq_id': orig_seq_id}
                                             if atom_map not in self.__reg.mr_atom_name_mapping:
@@ -6048,6 +6133,11 @@ class NmrDpMrSplitter:
                                          self.__reg.ccU, self.__reg.csStat, self.__reg.nefT,
                                          reasons)
             reader.setSllPredMode(sll_pred)
+            return reader
+        if file_type == 'nm-res-st2':
+            reader = NmrStar2MRReader(verbose, self.__reg.log, None, None, None, None, None,
+                                      self.__reg.ccU, self.__reg.csStat, self.__reg.nefT,
+                                      reasons)
             return reader
         if file_type == 'nm-res-syb':
             return SybylMRReader(verbose, self.__reg.log, None, None, None, None, None,

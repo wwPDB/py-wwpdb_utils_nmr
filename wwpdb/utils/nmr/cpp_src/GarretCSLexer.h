@@ -12,9 +12,8 @@
 class  GarretCSLexer : public antlr4::Lexer {
 public:
   enum {
-    Integer = 1, Float = 2, SHARP_COMMENT = 3, EXCLM_COMMENT = 4, SMCLN_COMMENT = 5, 
-    Simple_name = 6, SPACE = 7, RETURN = 8, CSTYLE_COMMENT = 9, SECTION_COMMENT = 10, 
-    LINE_COMMENT = 11
+    Integer = 1, Float = 2, Simple_name = 3, SPACE = 4, RETURN = 5, INLINE_COMMENT = 6, 
+    CSTYLE_COMMENT = 7, SECTION_COMMENT = 8, LINE_COMMENT = 9
   };
 
   explicit GarretCSLexer(antlr4::CharStream *input);

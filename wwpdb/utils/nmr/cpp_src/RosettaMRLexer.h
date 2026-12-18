@@ -23,9 +23,9 @@ public:
     CONSTANTFUNC = 32, IDENTITY = 33, SCALARWEIGHTEDFUNC = 34, SUMFUNC = 35, 
     SPLINE = 36, NONE = 37, FADE = 38, SIGMOID = 39, SQUARE_WELL = 40, SQUARE_WELL2 = 41, 
     DEGREES = 42, LINEAR_PENALTY = 43, KARPLUS = 44, SOEDINGFUNC = 45, TOPOUT = 46, 
-    ETABLE = 47, USOG = 48, SOG = 49, Integer = 50, Float = 51, SHARP_COMMENT = 52, 
-    EXCLM_COMMENT = 53, COMMENT = 54, Capital_integer = 55, Integer_capital = 56, 
-    Simple_name = 57, SPACE = 58, ENCLOSE_COMMENT = 59, SECTION_COMMENT = 60, 
+    ETABLE = 47, USOG = 48, SOG = 49, Integer = 50, Float = 51, EMPTY_COMMENT = 52, 
+    COMMENT = 53, Capital_integer = 54, Integer_capital = 55, Simple_name = 56, 
+    SPACE = 57, INLINE_COMMENT = 58, ENCLOSE_COMMENT = 59, SECTION_COMMENT = 60, 
     LINE_COMMENT = 61, Atom_pair_selection = 62, Atom_selection = 63, Any_name = 64, 
     SPACE_CM = 65, RETURN_CM = 66
   };

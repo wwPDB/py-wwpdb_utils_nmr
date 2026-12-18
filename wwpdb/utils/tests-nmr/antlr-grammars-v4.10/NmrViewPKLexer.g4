@@ -25,10 +25,6 @@ fragment DEC_DOT_DEC:	(DECIMAL '.' DECIMAL) | ('.' DECIMAL);
 fragment DEC_DIGIT:	[0-9];
 fragment DECIMAL:	DEC_DIGIT+;
 
-SHARP_COMMENT:		'#'+ ~[\r\n]* '#'* ~[\r\n]* -> channel(HIDDEN);
-EXCLM_COMMENT:		'!'+ ~[\r\n]* '!'* ~[\r\n]* -> channel(HIDDEN);
-SMCLN_COMMENT:		';'+ ~[\r\n]* ';'* ~[\r\n]* -> channel(HIDDEN);
-
 Simple_name:		SIMPLE_NAME;
 //Residue_number:	Integer;
 //Residue_name:		SIMPLE_NAME;
@@ -44,12 +40,16 @@ fragment SIMPLE_NAME:	START_CHAR NAME_CHAR*;
 SPACE:			[ \t]+ -> skip;
 RETURN:			[\r\n]+;
 
-fragment COMMENT_START_CHAR:	('#' | '!' | ';' | '\\' | '&' | '/' | '*' | '=');
+fragment INLINE_COMMENT_MARK:	'#' | '!' | ';';
+fragment COMMENT_MARK:		INLINE_COMMENT_MARK | '\\' | '&';
+fragment COMMENT_CHARS:		'/' '/'+ | '*' '*'+ | '-' '-'+ | '=' '='+;
+fragment COMMENT_HEADER:	COMMENT_MARK | COMMENT_MARK? COMMENT_CHARS | 'REMARK' 'S'?;
 
 L_brace:		'{'+ -> pushMode(ENCLOSE_DATA_MODE);
 
-SECTION_COMMENT:	(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ' '* RETURN -> channel(HIDDEN);
-LINE_COMMENT:		(COMMENT_START_CHAR | COMMENT_START_CHAR '/'+ | COMMENT_START_CHAR '*'+ | COMMENT_START_CHAR '='+ | 'REMARK' 'S'?) ~[\r\n]* RETURN -> channel(HIDDEN);
+INLINE_COMMENT:		INLINE_COMMENT_MARK+ ~[\r\n]* INLINE_COMMENT_MARK* ~[\r\n]* -> channel(HIDDEN);
+SECTION_COMMENT:	COMMENT_HEADER [ \t]* RETURN -> channel(HIDDEN);
+LINE_COMMENT:		COMMENT_HEADER ~[\r\n]* RETURN -> channel(HIDDEN);
 
 /* NMRView: Peak list format
  See also https://github.com/onemoonsci/nmrfxprocessordocs/blob/master/pages/02.viewer/08.refcmds/01.ref/docs.md
@@ -74,7 +74,7 @@ Vol:			'vol';
 Int:			'int';
 Stat:			'stat';
 Comment:		'comment';
-Flag0:			'flag0' ' '* ('flag' [1-9] ' '*)* [\r\n]+ -> popMode;
+Flag0:			'flag0' [ \t]* ('flag' [1-9] [ \t]*)* [\r\n]+ -> popMode;
 
 Simple_name_LA:		SIMPLE_NAME;
 Float_LA:		Float;
@@ -83,7 +83,7 @@ SPACE_LA:		[ \t\r]+ -> skip;
 
 SINGLE_NL_LA:		'\n';
 
-ENCLOSE_DATA_LA:	'{' ' '* (Float | (SIMPLE_NAME | ' ')*?) ' '* '}';
+ENCLOSE_DATA_LA:	'{' [ \t]* (Float | (SIMPLE_NAME | ' ')*?) [ \t]* '}';
 
 mode ENCLOSE_DATA_MODE;
 

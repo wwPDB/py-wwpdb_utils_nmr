@@ -37,15 +37,15 @@ public:
     Resname = 129, IGroup = 130, Type = 131, Chemical = 132, Atom = 133, 
     Property = 134, Point = 135, Initial = 136, Lone = 137, Hydrogen = 138, 
     User = 139, Previous = 140, Recall = 141, All = 142, NONE = 143, Integer = 144, 
-    Real = 145, Double_quote_string = 146, SMCLN_COMMENT = 147, COMMENT = 148, 
+    Real = 145, Double_quote_string = 146, EMPTY_COMMENT = 147, COMMENT = 148, 
     Simple_name = 149, Simple_names = 150, Integers = 151, L_paren = 152, 
     R_paren = 153, Colon = 154, Equ_op = 155, Lt_op = 156, Gt_op = 157, 
     Leq_op = 158, Geq_op = 159, Neq_op = 160, Aeq_op = 161, Symbol_name = 162, 
-    SPACE = 163, CONTINUE = 164, ENCLOSE_COMMENT = 165, SECTION_COMMENT = 166, 
-    LINE_COMMENT = 167, Equ_op_VE = 168, Integer_VE = 169, Real_VE = 170, 
-    Simple_name_VE = 171, SPACE_VE = 172, RETURN_VE = 173, Any_name = 174, 
-    SPACE_CM = 175, RETURN_CM = 176, Abs = 177, Attr_properties = 178, Comparison_ops = 179, 
-    SPACE_AP = 180
+    SPACE = 163, CONTINUE = 164, INLINE_COMMENT = 165, ENCLOSE_COMMENT = 166, 
+    SECTION_COMMENT = 167, LINE_COMMENT = 168, Equ_op_VE = 169, Integer_VE = 170, 
+    Real_VE = 171, Simple_name_VE = 172, SPACE_VE = 173, RETURN_VE = 174, 
+    Any_name = 175, SPACE_CM = 176, RETURN_CM = 177, Abs = 178, Attr_properties = 179, 
+    Comparison_ops = 180, SPACE_AP = 181
   };
 
   enum {
@@ -65,7 +65,7 @@ public:
     RuleRmsd_force_const_spec = 38, RuleRmsd_coordinate_spec = 39, RuleGyration_statement = 40, 
     RuleDistance_matrix_statement = 41, RuleSelection = 42, RuleSelection_expression = 43, 
     RuleTerm = 44, RuleFactor = 45, RuleNumber = 46, RuleNumber_f = 47, 
-    RuleNumber_s = 48, RuleSet_statement = 49
+    RuleNumber_s = 48, RuleSimple_name_f = 49, RuleSet_statement = 50
   };
 
   explicit CharmmMRParser(antlr4::TokenStream *input);
@@ -134,6 +134,7 @@ public:
   class NumberContext;
   class Number_fContext;
   class Number_sContext;
+  class Simple_name_fContext;
   class Set_statementContext; 
 
   class  Charmm_mrContext : public antlr4::ParserRuleContext {
@@ -425,6 +426,7 @@ public:
   public:
     Noe_statementContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    CommentContext *comment();
     Noe_assignContext *noe_assign();
     antlr4::tree::TerminalNode *Reset();
     antlr4::tree::TerminalNode *KMin();
@@ -482,6 +484,7 @@ public:
   public:
     Pnoe_statementContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    CommentContext *comment();
     Pnoe_assignContext *pnoe_assign();
     antlr4::tree::TerminalNode *Reset();
     antlr4::tree::TerminalNode *KMin();
@@ -1014,10 +1017,8 @@ public:
     antlr4::tree::TerminalNode *R_paren();
     antlr4::tree::TerminalNode *All();
     antlr4::tree::TerminalNode *Atom();
-    std::vector<antlr4::tree::TerminalNode *> Simple_names();
-    antlr4::tree::TerminalNode* Simple_names(size_t i);
-    std::vector<antlr4::tree::TerminalNode *> Simple_name();
-    antlr4::tree::TerminalNode* Simple_name(size_t i);
+    std::vector<Simple_name_fContext *> simple_name_f();
+    Simple_name_fContext* simple_name_f(size_t i);
     antlr4::tree::TerminalNode *Integers();
     std::vector<antlr4::tree::TerminalNode *> Integer();
     antlr4::tree::TerminalNode* Integer(size_t i);
@@ -1032,6 +1033,9 @@ public:
     antlr4::tree::TerminalNode *ByGroup();
     antlr4::tree::TerminalNode *ByRes();
     antlr4::tree::TerminalNode *Type();
+    antlr4::tree::TerminalNode *Simple_names();
+    std::vector<antlr4::tree::TerminalNode *> Simple_name();
+    antlr4::tree::TerminalNode* Simple_name(size_t i);
     antlr4::tree::TerminalNode *Symbol_name();
     antlr4::tree::TerminalNode *Colon();
     antlr4::tree::TerminalNode *Chemical();
@@ -1108,6 +1112,20 @@ public:
   };
 
   Number_sContext* number_s();
+
+  class  Simple_name_fContext : public antlr4::ParserRuleContext {
+  public:
+    Simple_name_fContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *Simple_name();
+    antlr4::tree::TerminalNode *Simple_names();
+
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Simple_name_fContext* simple_name_f();
 
   class  Set_statementContext : public antlr4::ParserRuleContext {
   public:

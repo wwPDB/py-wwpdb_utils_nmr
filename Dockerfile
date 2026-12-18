@@ -10,9 +10,15 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV PIP_ROOT_USER_ACTION=ignore
 
 # Minimal build deps
+# cmake, bison and flex are needed only because mmcif and wwpdb.utils.align publish no
+# cp315 wheels yet, so pip builds them from sdist (CMake + pybind11; mmcif also generates
+# its CIF/DIC parsers with bison/flex). Drop them once upstream ships cp315 wheels.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         build-essential \
+        cmake \
+        bison \
+        flex \
         ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 

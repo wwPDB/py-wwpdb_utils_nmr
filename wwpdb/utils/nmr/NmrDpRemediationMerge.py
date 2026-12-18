@@ -278,7 +278,7 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                     ar_file_type = input_source_dic['file_type']
 
-                    if not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
+                    if ar_file_type is None or not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
                         continue
 
                     if 'original_file_name' in ar and ar['original_file_name'] not in EMPTY_VALUE:
@@ -1616,7 +1616,7 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                 fileListId += 1
 
-                if mr_file_type != 'nm-res-oth':
+                if mr_file_type is None or mr_file_type != 'nm-res-oth':
                     continue
 
                 original_file_name = None
@@ -1871,7 +1871,8 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                                         ar_file_type = input_source_dic['file_type']
 
-                                        if not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
+                                        if ar_file_type is None or not ar_file_type.startswith('nm-res')\
+                                           or ar_file_type == 'nm-res-mr':
                                             continue
 
                                         if 'original_file_name' in ar and ar['original_file_name'] not in EMPTY_VALUE:
@@ -1975,7 +1976,8 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                                                     ar_file_type = input_source_dic['file_type']
 
-                                                    if not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
+                                                    if ar_file_type is None or not ar_file_type.startswith('nm-res')\
+                                                       or ar_file_type == 'nm-res-mr':
                                                         continue
 
                                                     if 'original_file_name' in ar and ar['original_file_name'] not in EMPTY_VALUE:
@@ -2061,7 +2063,8 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                                         ar_file_type = input_source_dic['file_type']
 
-                                        if not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
+                                        if ar_file_type is None or not ar_file_type.startswith('nm-res')\
+                                           or ar_file_type == 'nm-res-mr':
                                             continue
 
                                         if 'original_file_name' in ar and ar['original_file_name'] not in EMPTY_VALUE:
@@ -2122,7 +2125,7 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                 ar_file_type = input_source_dic['file_type']
 
-                if not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
+                if ar_file_type is None or not ar_file_type.startswith('nm-res') or ar_file_type == 'nm-res-mr':
                     continue
 
                 if 'original_file_name' in ar and ar['original_file_name'] not in EMPTY_VALUE:
@@ -2302,7 +2305,7 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                     file_type = input_source_dic['file_type']
 
-                    if file_type != 'nmr-star':
+                    if file_type is None or file_type != 'nmr-star':
                         continue
 
                     mr_file_names.append(os.path.basename(input_source_dic['file_name']))
@@ -2320,7 +2323,7 @@ class NmrDpRemediationMerge(NmrDpRemediationBase):
 
                         fileListId += 1
 
-                        if file_type in ('nm-res-mr', 'nm-aux-pdb'):
+                        if file_type is None or file_type in ('nm-res-mr', 'nm-aux-pdb'):
                             continue
 
                         mr_file_names.append(os.path.basename(input_source_dic['file_name']))

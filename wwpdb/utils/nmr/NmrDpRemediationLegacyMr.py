@@ -144,20 +144,6 @@ except ImportError:
     from nmr.mr.XplorMRReader import XplorMRReader
     from nmr.NmrDpRemediationBase import NmrDpRemediationBase
 
-# Reader dispatch for the seven uniform branches of validateLegacyMr(). Every
-# other format needs extra reader configuration, a different source of re-parse
-# reasons, or its own bookkeeping, and keeps an explicit branch below.
-LEGACY_MR_READERS = {
-    'nm-res-ari': (AriaMRReader, 'ARIA'),
-    'nm-res-arx': (AriaMRXReader, 'ARIA'),
-    'nm-res-bar': (BareMRReader, 'Bare WSV/TSV/CSV'),
-    'nm-res-bio': (BiosymMRReader, 'BIOSYM'),
-    'nm-res-dyn': (DynamoMRReader, 'DYNAMO/PALES/TALOS'),
-    'nm-res-isd': (IsdMRReader, 'ISD'),
-    'nm-res-st2': (NmrStar2MRReader, 'NMR-STAR V2'),
-    'nm-res-syb': (SybylMRReader, 'SYBYL'),
-}
-
 
 class NmrDpRemediationLegacyMr(NmrDpRemediationBase):
     """ Validation of legacy restraint files during NMR data remediation.
@@ -215,6 +201,20 @@ class NmrDpRemediationLegacyMr(NmrDpRemediationBase):
     def validateLegacyMr(self) -> bool:
         """ Validate data content of legacy restraint files.
         """
+
+        # Reader dispatch for the seven uniform branches of validateLegacyMr(). Every
+        # other format needs extra reader configuration, a different source of re-parse
+        # reasons, or its own bookkeeping, and keeps an explicit branch below.
+        LEGACY_MR_READERS = {
+            'nm-res-ari': (AriaMRReader, 'ARIA'),
+            'nm-res-arx': (AriaMRXReader, 'ARIA'),
+            'nm-res-bar': (BareMRReader, 'Bare WSV/TSV/CSV'),
+            'nm-res-bio': (BiosymMRReader, 'BIOSYM'),
+            'nm-res-dyn': (DynamoMRReader, 'DYNAMO/PALES/TALOS'),
+            'nm-res-isd': (IsdMRReader, 'ISD'),
+            'nm-res-st2': (NmrStar2MRReader, 'NMR-STAR V2'),
+            'nm-res-syb': (SybylMRReader, 'SYBYL'),
+        }
 
         if self._reg.combined_mode and not self._reg.bmrb_only:
             return True

@@ -105,28 +105,6 @@ except ImportError:
     from nmr.cs.XeasyCSReader import XeasyCSReader
     from nmr.NmrDpRemediationBase import NmrDpRemediationBase
 
-# Reader dispatch for validateLegacyCs() and validateLegacyCsp(). Both run the
-# same nine-format sequence over the same readers and labels; only the CSP mode
-# flag and the reporting method name differ, so one table serves both.
-_CS_READERS = {
-    'ari': (AriaCSReader, 'ARIA'),
-    'bar': (BareCSReader, 'Bare WSV/TSV/CSV or Sparky resonance list'),
-    'dia': (DianaCSReader, 'DIANA'),
-    'gar': (GarretCSReader, 'GARRET'),
-    'npi': (NmrPipeCSReader, 'NMRPIPE'),
-    'oli': (OliviaCSReader, 'OLIVIA'),
-    'pip': (PippCSReader, 'PIPP'),
-    'ppm': (PpmCSReader, 'PPM'),
-    'st2': (NmrStar2CSReader, 'NMR-STAR V2.1'),
-    'xea': (XeasyCSReader, 'XEASY'),
-}
-
-LEGACY_CS_READERS = {f'nm-shi-{k}': v for k, v in _CS_READERS.items()}
-# an XEASY PROT file may arrive as an auxiliary file
-LEGACY_CS_READERS['nm-aux-xea'] = _CS_READERS['xea']
-
-LEGACY_CSP_READERS = {f'nm-csp-{k}': v for k, v in _CS_READERS.items()}
-
 
 class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
     """ Validation of legacy chemical shift files during NMR data remediation.
@@ -192,6 +170,26 @@ class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
     def validateLegacyCs(self) -> bool:
         """ Validate data content of legacy NMR chemical shift files and merge them if possible.
         """
+
+        # Reader dispatch for validateLegacyCs() and validateLegacyCsp(). Both run the
+        # same nine-format sequence over the same readers and labels; only the CSP mode
+        # flag and the reporting method name differ, so one table serves both.
+        _CS_READERS = {
+            'ari': (AriaCSReader, 'ARIA'),
+            'bar': (BareCSReader, 'Bare WSV/TSV/CSV or Sparky resonance list'),
+            'dia': (DianaCSReader, 'DIANA'),
+            'gar': (GarretCSReader, 'GARRET'),
+            'npi': (NmrPipeCSReader, 'NMRPIPE'),
+            'oli': (OliviaCSReader, 'OLIVIA'),
+            'pip': (PippCSReader, 'PIPP'),
+            'ppm': (PpmCSReader, 'PPM'),
+            'st2': (NmrStar2CSReader, 'NMR-STAR V2.1'),
+            'xea': (XeasyCSReader, 'XEASY'),
+        }
+
+        LEGACY_CS_READERS = {f'nm-shi-{k}': v for k, v in _CS_READERS.items()}
+        # an XEASY PROT file may arrive as an auxiliary file
+        LEGACY_CS_READERS['nm-aux-xea'] = _CS_READERS['xea']
 
         if self._reg.combined_mode or (not self._reg.conversion_server and not self._reg.permit_missing_cs_file):
             return True
@@ -735,6 +733,24 @@ class NmrDpRemediationLegacyCs(NmrDpRemediationBase):
     def validateLegacyCsp(self) -> bool:
         """ Validate data content of legacy NMR chemical shift perturbation files and merge them if possible.
         """
+
+        # Reader dispatch for validateLegacyCs() and validateLegacyCsp(). Both run the
+        # same nine-format sequence over the same readers and labels; only the CSP mode
+        # flag and the reporting method name differ, so one table serves both.
+        _CS_READERS = {
+            'ari': (AriaCSReader, 'ARIA'),
+            'bar': (BareCSReader, 'Bare WSV/TSV/CSV or Sparky resonance list'),
+            'dia': (DianaCSReader, 'DIANA'),
+            'gar': (GarretCSReader, 'GARRET'),
+            'npi': (NmrPipeCSReader, 'NMRPIPE'),
+            'oli': (OliviaCSReader, 'OLIVIA'),
+            'pip': (PippCSReader, 'PIPP'),
+            'ppm': (PpmCSReader, 'PPM'),
+            'st2': (NmrStar2CSReader, 'NMR-STAR V2.1'),
+            'xea': (XeasyCSReader, 'XEASY'),
+        }
+
+        LEGACY_CSP_READERS = {f'nm-csp-{k}': v for k, v in _CS_READERS.items()}
 
         if not self._reg.combined_mode or not self._reg.conversion_server:
             return True

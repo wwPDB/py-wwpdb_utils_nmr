@@ -9039,7 +9039,7 @@ class NefTranslator:
 
             except IndexError:
                 pass
-            
+
             except re.error:
                 if self.__verbose:
                     self.__log.write(f"+{self.__class_name__}.get_star_atom() "

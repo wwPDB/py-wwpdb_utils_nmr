@@ -30,6 +30,7 @@
 
 ## Other
 - Python 3.15 explicit lazy imports (PEP 810): `NmrDpMrSplitter` and `NmrDpRemediationLegacy{Cs,Mr,Pk}` list their reader modules in `__lazy_modules__`, in both branches of the dual-import idiom. Older Pythons ignore it.
+- Docker base image is updated to python:3.15-slim.
 - BMRB chemical-shift statistics updated.
 - `__version__` bumped to 5.5.1: a patch release; the report JSON schema is unchanged.
 

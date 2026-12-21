@@ -959,6 +959,124 @@ class BaseLinearMRParserListener():
                                            and k == poly_seq_model['auth_seq_id'][poly_seq_model['seq_id'].index(v)]):
                                 seqIdRemap.append({'chain_id': test_chain_id, 'seq_id_dict': seq_id_mapping})
 
+                        # 2roz
+                        if len(seqIdRemap) == 1 and self.__lenPolySeq > len(self.__polySeqRst)\
+                           and self.__lenPolySeq == len(self.__seqAlign)\
+                           and all(True for sa in self.__seqAlign if sa['conflict'] == 0)\
+                           and all(True for ps in self.polySeq if 'identical_chain_id' not in ps and 'gap_in_auth_seq' not in ps):
+                            _seqIdRemap = []
+
+                            balanced = True
+                            chain_id_mapping = {}
+
+                            for sa in self.__seqAlign:
+                                ref_chain_id = sa['ref_chain_id']
+                                test_chain_id = sa['test_chain_id']
+
+                                poly_seq_model = next(ps for ps in self.polySeq
+                                                      if ps['auth_chain_id'] == ref_chain_id)
+                                poly_seq_rst = next(ps for ps in self.__polySeqRst
+                                                    if ps['chain_id'] == test_chain_id)
+
+                                seq_id_mapping = {}
+                                for ref_seq_id, mid_code, test_seq_id\
+                                        in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
+                                    if test_seq_id is None:
+                                        continue
+                                    if mid_code == '|':
+                                        try:
+                                            seq_id_mapping[test_seq_id] =\
+                                                next(auth_seq_id for auth_seq_id, seq_id
+                                                     in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
+                                                     if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            chain_id_mapping[test_seq_id] = ref_chain_id
+                                        except StopIteration:
+                                            pass
+
+                                offset = None
+                                offsets = [v - k for k, v in seq_id_mapping.items()]
+                                if len(offsets) > 0:
+                                    offsets = collections.Counter(offsets).most_common()
+                                    if len(offsets) > 1:
+                                        offset = offsets[0][0]
+                                        for k, v in seq_id_mapping.items():
+                                            if v - k != offset and k + offset in poly_seq_model['auth_seq_id']:
+                                                seq_id_mapping[k] = k + offset
+
+                                if offset is not None and len(seq_id_mapping) > 0:
+                                    for ref_seq_id, mid_code, test_seq_id, ref_code, test_code\
+                                            in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id'],
+                                                   sa['ref_code'], sa['test_code']):
+                                        if test_seq_id is None:
+                                            continue
+                                        if mid_code == '|' and test_seq_id not in seq_id_mapping:
+                                            seq_id_mapping[test_seq_id] = test_seq_id + offset
+                                            chain_id_mapping[test_seq_id] = ref_chain_id
+                                        elif ref_code != '.' and test_code == '.'\
+                                                and test_seq_id + offset in poly_seq_model['auth_seq_id']:
+                                            seq_id_mapping[test_seq_id] = test_seq_id + offset
+
+                                if len(seq_id_mapping) == 0:  # 2rol
+                                    balanced = False
+
+                            if balanced:
+
+                                for sa in self.__seqAlign:
+                                    ref_chain_id = sa['ref_chain_id']
+                                    test_chain_id = sa['test_chain_id']
+
+                                    poly_seq_model = next(ps for ps in self.polySeq
+                                                          if ps['auth_chain_id'] == ref_chain_id)
+                                    poly_seq_rst = next(ps for ps in self.__polySeqRst
+                                                        if ps['chain_id'] == test_chain_id)
+
+                                    seq_id_mapping = {}
+                                    for ref_seq_id, mid_code, test_seq_id\
+                                            in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
+                                        if test_seq_id is None:
+                                            continue
+                                        if mid_code == '|':
+                                            try:
+                                                seq_id_mapping[test_seq_id] =\
+                                                    next(auth_seq_id for auth_seq_id, seq_id
+                                                         in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
+                                                         if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            except StopIteration:
+                                                pass
+
+                                    offset = None
+                                    offsets = [v - k for k, v in seq_id_mapping.items()]
+                                    if len(offsets) > 0:
+                                        offsets = collections.Counter(offsets).most_common()
+                                        if len(offsets) > 1:
+                                            offset = offsets[0][0]
+                                            for k, v in seq_id_mapping.items():
+                                                if v - k != offset and k + offset in poly_seq_model['auth_seq_id']\
+                                                   and (k not in chain_id_mapping
+                                                        or chain_id_mapping[k] == ref_chain_id):
+                                                    seq_id_mapping[k] = k + offset
+
+                                    if offset is not None and len(seq_id_mapping) > 0:
+                                        for ref_seq_id, mid_code, test_seq_id, ref_code, test_code\
+                                                in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id'],
+                                                       sa['ref_code'], sa['test_code']):
+                                            if test_seq_id is None:
+                                                continue
+                                            if mid_code == '|' and test_seq_id not in seq_id_mapping:
+                                                seq_id_mapping[test_seq_id] = test_seq_id + offset
+                                            elif ref_code != '.' and test_code == '.'\
+                                                    and test_seq_id + offset in poly_seq_model['auth_seq_id']\
+                                                    and (test_seq_id not in chain_id_mapping
+                                                         or chain_id_mapping[test_seq_id] == ref_chain_id):
+                                                seq_id_mapping[test_seq_id] = test_seq_id + offset
+
+                                    _seqIdRemap.append({'chain_id': ref_chain_id, 'seq_id_dict': seq_id_mapping,
+                                                        'comp_id_set': list(set(poly_seq_model['comp_id']))})
+
+                                if len(_seqIdRemap) > 0:
+                                    self.reasonsForReParsing['chain_seq_id_remap'] = _seqIdRemap
+                                    seqIdRemap = []
+
                         if len(seqIdRemap) > 0:
                             if 'seq_id_remap' not in self.reasonsForReParsing:
                                 self.reasonsForReParsing['seq_id_remap'] = seqIdRemap

@@ -666,6 +666,10 @@ def translateToStdAtomNameNoRef(atomId: str, refCompId: Optional[str] = None,
             if atomId == 'CA':
                 return 'CH3'
 
+        elif refCompId == 'AIB':
+            if atomId == 'HA':  # 1gq0
+                return 'HB1'
+
         elif refCompId == 'A2G' and atomId == 'HNA':
             return 'HN2'  # 2mk7
 
@@ -1428,6 +1432,10 @@ def translateToStdAtomNameWithRef(atomId: str, refCompId: Optional[str] = None,
                 return 'H%'
             if atomId == 'CA':
                 return 'CH3'
+
+        elif refCompId == 'AIB':
+            if atomId == 'HA':  # 1gq0
+                return 'HB1'
 
         elif refCompId == 'A2G' and atomId == 'HNA':
             return 'HN2'  # 2mk7

@@ -2234,7 +2234,7 @@ class BaseLinearMRParserListener():
                             if self.__nonPoly[0]['comp_id'][0] in ELEMENT_SYMBOLS:
                                 compId = _compId = self.__nonPoly[0]['comp_id'][0]
                                 ligands = 1
-                if self.reasons is None and atomId in self.__uniqAtomIdToSeqKey:
+                if self.reasons is None and atomId in self.__uniqAtomIdToSeqKey and len(chainAssign) == 0:
                     seqKey = self.__uniqAtomIdToSeqKey[atomId]
                     if _seqId != seqKey[1]:
                         r = self.__getNamedReasonsForReparsing('non_poly_remap')
@@ -2932,7 +2932,7 @@ class BaseLinearMRParserListener():
                             if self.__nonPoly[0]['comp_id'][0] in ELEMENT_SYMBOLS:
                                 compId = _compId = self.__nonPoly[0]['comp_id'][0]
                                 ligands = 1
-                if self.reasons is None and atomId in self.__uniqAtomIdToSeqKey:
+                if self.reasons is None and atomId in self.__uniqAtomIdToSeqKey and len(chainAssign) == 0:
                     seqKey = self.__uniqAtomIdToSeqKey[atomId]
                     if _seqId != seqKey[1]:
                         r = self.__getNamedReasonsForReparsing('non_poly_remap')
@@ -3923,7 +3923,7 @@ class BaseLinearMRParserListener():
                             if self.__nonPoly[0]['comp_id'][0] in ELEMENT_SYMBOLS:
                                 compId = _compId = self.__nonPoly[0]['comp_id'][0]
                                 ligands = 1
-                if self.reasons is None and atomId in self.__uniqAtomIdToSeqKey:
+                if self.reasons is None and atomId in self.__uniqAtomIdToSeqKey and len(chainAssign) == 0:
                     seqKey = self.__uniqAtomIdToSeqKey[atomId]
                     if _seqId != seqKey[1]:
                         r = self.__getNamedReasonsForReparsing('non_poly_remap')

@@ -1454,6 +1454,8 @@ class BasePKParserListener():
                             poly_seq_rst = next(ps for ps in self.polySeqRst
                                                 if ps['chain_id'] == test_chain_id)
 
+                            gap_filled = False  # 1s7e
+
                             seq_id_mapping = {}
                             offset = None
                             for ref_seq_id, mid_code, test_seq_id in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
@@ -1477,6 +1479,7 @@ class BasePKParserListener():
                                                 next(auth_seq_id for auth_seq_id, seq_id
                                                      in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
                                                      if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            gap_filled = True
                                         except StopIteration:
                                             pass
 
@@ -1487,6 +1490,7 @@ class BasePKParserListener():
                                 for test_seq_id in range(min_test_seq_id + 1, max_test_seq_id):
                                     if test_seq_id not in seq_id_mapping:
                                         seq_id_mapping[test_seq_id] = test_seq_id + offset
+                                        gap_filled = True
 
                             if ref_chain_id not in cyclicPolymer:
                                 cyclicPolymer[ref_chain_id] =\
@@ -1513,7 +1517,7 @@ class BasePKParserListener():
                                         if seq_id is not None and seq_id not in seq_id_mapping:
                                             seq_id_mapping[seq_id] = seq_id - offset
 
-                            if any(True for k, v in seq_id_mapping.items() if k != v)\
+                            if (gap_filled or any(True for k, v in seq_id_mapping.items() if k != v))\
                                and not any(True for k, v in seq_id_mapping.items()
                                            if v in poly_seq_model['seq_id']
                                            and k == poly_seq_model['auth_seq_id'][poly_seq_model['seq_id'].index(v)]):

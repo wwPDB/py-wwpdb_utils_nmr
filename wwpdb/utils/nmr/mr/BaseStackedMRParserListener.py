@@ -3029,7 +3029,7 @@ class BaseStackedMRParserListener():
         if lower_limit is not None and upper_limit is not None and lower_limit == upper_limit:
             self.f.append(f"[Range value warning] {self.getCurrentRestraint()}"
                           f"The lower limit value='{lower_limit:.3f}' "
-                          f"must not equal to the upper limit value='{upper_limit:.3f}'.")
+                          f"should not equal to the upper limit value='{upper_limit:.3f}'.")
 
         if lower_limit is not None and upper_limit is not None\
            and lower_limit <= DIST_AMBIG_LOW and upper_limit <= DIST_AMBIG_LOW:

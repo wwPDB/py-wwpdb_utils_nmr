@@ -1725,7 +1725,7 @@ class RosettaMRParserListener(ParseTreeListener):
         if None not in (lower_limit, upper_limit) and lower_limit == upper_limit:
             self.__f.append(f"[Range value warning] {self.__getCurrentRestraint()}"
                             f"{srcFunc}, the lower limit value='{lower_limit}' "
-                            f"must not equal to the upper limit value='{upper_limit}'.")
+                            f"should not equal to the upper limit value='{upper_limit}'.")
 
         if None not in (lower_limit, upper_limit)\
            and lower_limit <= DIST_AMBIG_LOW and upper_limit <= DIST_AMBIG_LOW:

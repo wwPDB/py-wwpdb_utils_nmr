@@ -695,7 +695,7 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                     try:
                         _atomId = f"{atomId[:-1]}'"
                         next(cca for cca in self.ccU.lastAtomDictList if cca['atom_id'] == _atomId)
-                        atomId = f"{atomId[:-1]}'"
+                        atomId = _atomId
                         try:
                             _atomId = atomId + "'"
                             next(cca for cca in self.ccU.lastAtomDictList

@@ -4557,6 +4557,27 @@ class BaseStackedMRParserListener():
                         nucleotide = self.csStat.getTypeOfCompId(compId)[1]
                         refAtomIdList = [cca['atom_id'] for cca in self.ccU.lastAtomDictList]
                         tmpAtomId = _factor['atom_ids'][0].upper()
+                        if tmpAtomId[0] in ('1', '2', '3'):
+                            tmpAtomId = tmpAtomId[1:] + tmpAtomId[0]
+                        # https://github.com/yokochi47/bmrb-extract/issues/138
+                        if nucleotide:
+                            atomId = _factor['atom_ids'][0]
+                            if atomId[0] in ('1', '2', '3'):
+                                atomId = atomId[1:] + atomId[0]
+                            if atomId.endswith('*'):
+                                _atomId = f"{atomId[:-1]}'"
+                                if _atomId in refAtomIdList:
+                                    _atomIdSelect.add(_atomId)
+                                    _atomId = f"{_atomId}'"
+                                    if _atomId in refAtomIdList:
+                                        _atomIdSelect.add(_atomId)
+                                    continue
+                            elif '*' in atomId:
+                                _atomId = atomId.replace("*", "'")
+                                _atomId_ = translateToStdAtomName(_atomId, compId, ccU=self.ccU, unambig=True)
+                                if _atomId_ in refAtomIdList:
+                                    _atomIdSelect.add(_atomId_)
+                                    continue
                         if lenAtomIds == 1:
                             atomId = _atomId = translateToStdAtomName(tmpAtomId, compId, refAtomIdList,
                                                                       ccU=self.ccU, unambig=unambig)
@@ -4829,6 +4850,27 @@ class BaseStackedMRParserListener():
                         nucleotide = self.csStat.getTypeOfCompId(compId)[1]
                         refAtomIdList = [cca['atom_id'] for cca in self.ccU.lastAtomDictList]
                         tmpAtomId = _factor['atom_ids'][0].upper()
+                        if tmpAtomId[0] in ('1', '2', '3'):
+                            tmpAtomId = tmpAtomId[1:] + tmpAtomId[0]
+                        # https://github.com/yokochi47/bmrb-extract/issues/138
+                        if nucleotide:
+                            atomId = _factor['atom_ids'][0]
+                            if atomId[0] in ('1', '2', '3'):
+                                atomId = atomId[1:] + atomId[0]
+                            if atomId.endswith('*'):
+                                _atomId = f"{atomId[:-1]}'"
+                                if _atomId in refAtomIdList:
+                                    _atomIdSelect.add(_atomId)
+                                    _atomId = f"{_atomId}'"
+                                    if _atomId in refAtomIdList:
+                                        _atomIdSelect.add(_atomId)
+                                    continue
+                            elif '*' in atomId:
+                                _atomId = atomId.replace("*", "'")
+                                _atomId_ = translateToStdAtomName(_atomId, compId, ccU=self.ccU, unambig=True)
+                                if _atomId_ in refAtomIdList:
+                                    _atomIdSelect.add(_atomId_)
+                                    continue
                         if lenAtomIds == 1:
                             atomId = _atomId = translateToStdAtomName(tmpAtomId, compId, refAtomIdList,
                                                                       ccU=self.ccU, unambig=unambig)

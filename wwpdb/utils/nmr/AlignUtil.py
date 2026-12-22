@@ -3167,7 +3167,7 @@ def splitPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[d
                         return None, None
                     beg += 1
                     if beg == end:
-                        return None, None
+                        return splitSymmPolySeqRstForMultimers(pA, polySeqModel, polySeqRst, chainAssign)
 
                 end = beg + len(ref_ps['seq_id']) + half_gap
 
@@ -3182,7 +3182,7 @@ def splitPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[d
                         return None, None
                     end -= 1
                     if end == beg:
-                        return None, None
+                        return splitSymmPolySeqRstForMultimers(pA, polySeqModel, polySeqRst, chainAssign)
 
                 _test_ps_ = {'chain_id': ref_chain_id,
                              'seq_id': _test_ps['seq_id'][beg:end],
@@ -3244,6 +3244,171 @@ def splitPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[d
                 split = True
 
                 offset = end + half_gap
+
+    if not split:
+        return None, None
+
+    return _polySeqRst, _chainIdMapping
+
+
+def splitSymmPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[dict], chainAssign: List[dict]
+                                    ) -> Tuple[Optional[List[dict]], Optional[dict]]:
+    """ Split polymer sequence of the current MR file for multimers symmetrically.
+    """
+
+    if None in (polySeqModel, polySeqRst, chainAssign):
+        return None, None
+
+    target_chain_id = None
+    ref_chain_ids = set()
+    for ca in chainAssign:
+        if ca['conflict'] == 0 and ca['unmapped'] > 0:
+            ref_chain_id = ca['ref_chain_id']
+            if target_chain_id is None:
+                target_chain_id = ca['test_chain_id']
+            ref_chain_ids.add(ref_chain_id)
+        elif ca['conflict'] > 0 and ca['unmapped'] > 0:
+            ref_chain_id = ca['ref_chain_id']
+            if target_chain_id is None:
+                target_chain_id = ca['test_chain_id']
+            ref_ps = next(ps for ps in polySeqModel if ps['auth_chain_id'] == ref_chain_id)
+            len_ident_chain_id = 0 if 'identical_chain_id' not in ref_ps else len(ref_ps['identical_chain_id'])
+            if ca['conflict'] <= len_ident_chain_id // 5:
+                ref_chain_ids.add(ref_chain_id)
+
+    if len(ref_chain_ids) == 0:
+        return None, None
+
+    ref_chain_ids = sorted(list(ref_chain_ids))
+
+    split = False
+
+    _polySeqRst = copy.copy(polySeqRst)
+    _chainIdMapping = {}
+
+    total_gaps = len(ref_chain_ids) - 1
+
+    if total_gaps == 0:
+        return None, None
+
+    len_ref_ps = []
+
+    for ref_chain_id in ref_chain_ids:
+        ref_ps = next(ps for ps in polySeqModel if ps['auth_chain_id'] == ref_chain_id)
+        len_ref_ps.append(len(ref_ps['seq_id']))
+
+    sum_len_ref_ps = sum(len_ref_ps)
+
+    test_ps = next(ps for ps in _polySeqRst if ps['chain_id'] == target_chain_id)
+    len_test_ps = len(test_ps['seq_id'])
+
+    if sum_len_ref_ps < len_test_ps or len_test_ps > sum_len_ref_ps / len(ref_chain_ids):
+        half_gap = (len_test_ps - sum_len_ref_ps) // (total_gaps * 2) if sum_len_ref_ps < len_test_ps else 0
+
+        _test_ps = copy.copy(test_ps)
+
+        _polySeqRst.remove(test_ps)
+
+        offset = 0
+
+        for idx, ref_chain_id in enumerate(ref_chain_ids):
+            ref_ps = next(ps for ps in polySeqModel if ps['auth_chain_id'] == ref_chain_id)
+            half_len_ref_ps = len(ref_ps['seq_id']) // 2
+
+            beg = offset
+            end = offset + len(ref_ps['seq_id'])
+
+            if len_test_ps - end < half_len_ref_ps or idx == total_gaps:
+                end = len_test_ps
+
+            if beg >= len(_test_ps['seq_id']):
+                break
+
+            while True:
+                try:
+                    if _test_ps['comp_id'][beg] != '.':
+                        break
+                except IndexError:
+                    return None, None
+                beg += 1
+                if beg == end:
+                    return None, None
+
+            end = beg + len(ref_ps['seq_id']) + half_gap
+
+            if len_test_ps - end < half_len_ref_ps or idx == total_gaps:
+                end = len_test_ps
+
+            while True:
+                try:
+                    if _test_ps['comp_id'][end - 1] != '.':
+                        break
+                except IndexError:
+                    return None, None
+                end -= 1
+                if end == beg:
+                    return None, None
+
+            _test_ps_ = {'chain_id': ref_chain_id,
+                         'seq_id': _test_ps['seq_id'][beg:end],
+                         'comp_id': _test_ps['comp_id'][beg:end]}
+
+            pA.clear()
+            pA.setReferenceSequence(ref_ps['comp_id'], f'REF{ref_chain_id}')
+            pA.addTestSequence(_test_ps_['comp_id'], ref_chain_id)
+            pA.doAlign()
+
+            myAlign = pA.getAlignment(ref_chain_id)
+
+            length = len(myAlign)
+
+            if length == 0:
+                return None, None
+
+            _polySeqRst.append(_test_ps_)
+
+            ref_seq_ids, test_seq_ids = [], []
+            idx1 = idx2 = 0
+            for i in range(length):
+                myPr0, myPr1 = str(myAlign[i][0]), str(myAlign[i][1])
+
+                if myPr0 != '.':
+                    while idx1 < len(ref_ps['auth_seq_id']):
+                        if ref_ps['comp_id'][idx1] == myPr0:
+                            ref_seq_ids.append(ref_ps['auth_seq_id'][idx1])
+                            idx1 += 1
+                            break
+                        idx1 += 1
+                else:
+                    ref_seq_ids.append(None)
+
+                if myPr1 != '.':
+                    while idx2 < len(_test_ps_['seq_id']):
+                        if _test_ps_['comp_id'][idx2] == myPr1:
+                            test_seq_ids.append(_test_ps_['seq_id'][idx2])
+                            idx2 += 1
+                            break
+                        idx2 += 1
+                else:
+                    test_seq_ids.append(None)
+
+            offset_in_chain = next((test_seq_id - ref_seq_id for ref_seq_id, test_seq_id
+                                    in zip(ref_seq_ids, test_seq_ids)
+                                    if ref_seq_id is not None and test_seq_id is not None), None)
+            for ref_seq_id, test_seq_id in zip(ref_seq_ids, test_seq_ids):
+                if ref_seq_id is not None:
+                    if test_seq_id is not None:
+                        offset_in_chain = test_seq_id - ref_seq_id
+                        _chainIdMapping[test_seq_id] = {'chain_id': ref_chain_id,
+                                                        'seq_id': ref_seq_id}
+                    elif offset_in_chain is not None:
+                        test_seq_id = ref_seq_id + offset_in_chain
+                        _chainIdMapping[test_seq_id] = {'chain_id': ref_chain_id,
+                                                        'seq_id': ref_seq_id}
+
+            split = True
+
+            offset = end + half_gap
 
     if not split:
         return None, None

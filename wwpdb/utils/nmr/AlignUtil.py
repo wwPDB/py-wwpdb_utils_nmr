@@ -3167,7 +3167,7 @@ def splitPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[d
                         return None, None
                     beg += 1
                     if beg == end:
-                        return splitSymmPolySeqRstForMultimers(pA, polySeqModel, polySeqRst, chainAssign)
+                        return splitPolySeqRstForSymmMultimers(pA, polySeqModel, polySeqRst, chainAssign)
 
                 end = beg + len(ref_ps['seq_id']) + half_gap
 
@@ -3182,7 +3182,7 @@ def splitPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[d
                         return None, None
                     end -= 1
                     if end == beg:
-                        return splitSymmPolySeqRstForMultimers(pA, polySeqModel, polySeqRst, chainAssign)
+                        return splitPolySeqRstForSymmMultimers(pA, polySeqModel, polySeqRst, chainAssign)
 
                 _test_ps_ = {'chain_id': ref_chain_id,
                              'seq_id': _test_ps['seq_id'][beg:end],
@@ -3251,9 +3251,9 @@ def splitPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[d
     return _polySeqRst, _chainIdMapping
 
 
-def splitSymmPolySeqRstForMultimers(pA, polySeqModel: List[dict], polySeqRst: List[dict], chainAssign: List[dict]
+def splitPolySeqRstForSymmMultimers(pA, polySeqModel: List[dict], polySeqRst: List[dict], chainAssign: List[dict]
                                     ) -> Tuple[Optional[List[dict]], Optional[dict]]:
-    """ Split polymer sequence of the current MR file for multimers symmetrically.
+    """ Split polymer sequence of the current MR file for symmetrical multimers.
     """
 
     if None in (polySeqModel, polySeqRst, chainAssign):

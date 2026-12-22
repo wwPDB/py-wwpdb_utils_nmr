@@ -269,6 +269,13 @@ if __name__ == "__main__":
     reader = CyanaMRReader(False)
     reader.setDebugMode(False)
     reader_listener, _, _ =\
+        reader.parse('../../tests-nmr/mock-data-remediation/1txp/1txp-corrected.mr',
+                     '../../tests-nmr/mock-data-remediation/1txp/1txp.cif')
+    print(reader_listener.getReasonsForReparsing())
+
+    reader = CyanaMRReader(False)
+    reader.setDebugMode(False)
+    reader_listener, _, _ =\
         reader.parse('../../tests-nmr/mock-data-remediation/1s7e/1s7e-corrected.mr',
                      '../../tests-nmr/mock-data-remediation/1s7e/1s7e.cif')
     print(reader_listener.getReasonsForReparsing())

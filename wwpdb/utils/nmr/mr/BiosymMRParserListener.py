@@ -40,6 +40,7 @@ try:
     from wwpdb.utils.nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
                                                                convertAtomNameToList)
     from wwpdb.utils.nmr.mr.ParserListenerUtil import (getTypeOfDihedralRestraint,
+                                                       translateToStdAtomName,
                                                        fixBackboneAtomsOfDihedralRestraint,
                                                        isIdenticalRestraint,
                                                        hasInterChainRestraint,
@@ -76,6 +77,7 @@ except ImportError:
     from nmr.mr.BaseLinearMRParserListener import (BaseLinearMRParserListener,
                                                    convertAtomNameToList)
     from nmr.mr.ParserListenerUtil import (getTypeOfDihedralRestraint,
+                                           translateToStdAtomName,
                                            fixBackboneAtomsOfDihedralRestraint,
                                            isIdenticalRestraint,
                                            hasInterChainRestraint,
@@ -687,6 +689,31 @@ class BiosymMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                             if _compId.startswith(compId_):
                                 compId = _compId
                                 break
+
+            if self.csStat.getTypeOfCompId(compId)[1] and self.ccU.updateChemCompDict(compId):  # 1fl8
+                if atomId.endswith('*'):
+                    try:
+                        _atomId = f"{atomId[:-1]}'"
+                        next(cca for cca in self.ccU.lastAtomDictList if cca['atom_id'] == _atomId)
+                        atomId = f"{atomId[:-1]}'"
+                        try:
+                            _atomId = atomId + "'"
+                            next(cca for cca in self.ccU.lastAtomDictList
+                                 if cca['atom_id'] == _atomId)
+                            atomId = f"{atomId}*"
+                        except StopIteration:
+                            pass
+                    except StopIteration:
+                        pass
+
+                elif '*' in atomId:
+                    try:
+                        _atomId = atomId.replace("*", "'")
+                        _atomId_ = translateToStdAtomName(_atomId, compId, ccU=self.ccU)
+                        next(cca for cca in self.ccU.lastAtomDictList if cca['atom_id'] == _atomId_)
+                        atomId = _atomId
+                    except StopIteration:
+                        pass
 
             return chainId, seqId, compId, atomId
 

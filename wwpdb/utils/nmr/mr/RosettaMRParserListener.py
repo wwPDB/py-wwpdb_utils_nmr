@@ -683,16 +683,43 @@ class RosettaMRParserListener(ParseTreeListener):
                             poly_seq_rst = next(ps for ps in self.__polySeqRst
                                                 if ps['chain_id'] == test_chain_id)
 
+                            gap_filled = False  # 1s7e
+
                             seq_id_mapping = {}
+                            offset = None
                             for ref_seq_id, mid_code, test_seq_id in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
-                                if mid_code == '|' and test_seq_id is not None:
+                                if test_seq_id is None:
+                                    continue
+                                if mid_code == '|':
                                     try:
                                         seq_id_mapping[test_seq_id] =\
                                             next(auth_seq_id for auth_seq_id, seq_id
                                                  in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
                                                  if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                        if offset is None:
+                                            offset = seq_id_mapping[test_seq_id] - test_seq_id
                                     except StopIteration:
                                         pass
+                                elif mid_code == ' ' and test_seq_id in poly_seq_rst['seq_id']:
+                                    idx = poly_seq_rst['seq_id'].index(test_seq_id)
+                                    if poly_seq_rst['comp_id'][idx] == '.' and poly_seq_rst['auth_comp_id'][idx] not in EMPTY_VALUE:
+                                        try:
+                                            seq_id_mapping[test_seq_id] =\
+                                                next(auth_seq_id for auth_seq_id, seq_id
+                                                     in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
+                                                     if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            gap_filled = True
+                                        except StopIteration:
+                                            pass
+
+                            if offset is not None and all(v - k == offset for k, v in seq_id_mapping.items()):
+                                test_seq_id_list = list(seq_id_mapping.keys())
+                                min_test_seq_id = min(test_seq_id_list)
+                                max_test_seq_id = max(test_seq_id_list)
+                                for test_seq_id in range(min_test_seq_id + 1, max_test_seq_id):
+                                    if test_seq_id not in seq_id_mapping:
+                                        seq_id_mapping[test_seq_id] = test_seq_id + offset
+                                        gap_filled = True
 
                             if ref_chain_id not in cyclicPolymer:
                                 cyclicPolymer[ref_chain_id] =\
@@ -719,7 +746,7 @@ class RosettaMRParserListener(ParseTreeListener):
                                         if seq_id is not None and seq_id not in seq_id_mapping:
                                             seq_id_mapping[seq_id] = seq_id - offset
 
-                            if any(True for k, v in seq_id_mapping.items() if k != v)\
+                            if (gap_filled or any(True for k, v in seq_id_mapping.items() if k != v))\
                                and not any(True for k, v in seq_id_mapping.items()
                                            if v in poly_seq_model['seq_id']
                                            and k == poly_seq_model['auth_seq_id'][poly_seq_model['seq_id'].index(v)]):
@@ -727,23 +754,143 @@ class RosettaMRParserListener(ParseTreeListener):
                             else:
                                 _seqIdRemap.append({'chain_id': test_chain_id, 'seq_id_dict': seq_id_mapping})
 
+                        # 2roz
+                        if len(seqIdRemap) == 1 and self.__lenPolySeq > len(self.__polySeqRst)\
+                           and self.__lenPolySeq == len(self.__seqAlign)\
+                           and all(True for sa in self.__seqAlign if sa['conflict'] == 0)\
+                           and all(True for ps in self.__polySeq if 'identical_chain_id' not in ps and 'gap_in_auth_seq' not in ps):
+                            chanSeqIdRemap = []
+
+                            balanced = True
+                            chain_id_mapping = {}
+
+                            for sa in self.__seqAlign:
+                                ref_chain_id = sa['ref_chain_id']
+                                test_chain_id = sa['test_chain_id']
+
+                                poly_seq_model = next(ps for ps in self.__polySeq
+                                                      if ps['auth_chain_id'] == ref_chain_id)
+                                poly_seq_rst = next(ps for ps in self.__polySeqRst
+                                                    if ps['chain_id'] == test_chain_id)
+
+                                seq_id_mapping = {}
+                                for ref_seq_id, mid_code, test_seq_id\
+                                        in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
+                                    if test_seq_id is None:
+                                        continue
+                                    if mid_code == '|':
+                                        try:
+                                            seq_id_mapping[test_seq_id] =\
+                                                next(auth_seq_id for auth_seq_id, seq_id
+                                                     in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
+                                                     if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            chain_id_mapping[test_seq_id] = ref_chain_id
+                                        except StopIteration:
+                                            pass
+
+                                offset = None
+                                offsets = [v - k for k, v in seq_id_mapping.items()]
+                                if len(offsets) > 0:
+                                    offsets = collections.Counter(offsets).most_common()
+                                    if len(offsets) > 1:
+                                        offset = offsets[0][0]
+                                        for k, v in seq_id_mapping.items():
+                                            if v - k != offset and k + offset in poly_seq_model['auth_seq_id']:
+                                                seq_id_mapping[k] = k + offset
+
+                                if offset is not None and len(seq_id_mapping) > 0:
+                                    for ref_seq_id, mid_code, test_seq_id, ref_code, test_code\
+                                            in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id'],
+                                                   sa['ref_code'], sa['test_code']):
+                                        if test_seq_id is None:
+                                            continue
+                                        if mid_code == '|' and test_seq_id not in seq_id_mapping:
+                                            seq_id_mapping[test_seq_id] = test_seq_id + offset
+                                            chain_id_mapping[test_seq_id] = ref_chain_id
+                                        elif ref_code != '.' and test_code == '.'\
+                                                and test_seq_id + offset in poly_seq_model['auth_seq_id']:
+                                            seq_id_mapping[test_seq_id] = test_seq_id + offset
+
+                                if len(seq_id_mapping) == 0:  # 2rol
+                                    balanced = False
+
+                            if balanced:
+
+                                for sa in self.__seqAlign:
+                                    ref_chain_id = sa['ref_chain_id']
+                                    test_chain_id = sa['test_chain_id']
+
+                                    poly_seq_model = next(ps for ps in self.__polySeq
+                                                          if ps['auth_chain_id'] == ref_chain_id)
+                                    poly_seq_rst = next(ps for ps in self.__polySeqRst
+                                                        if ps['chain_id'] == test_chain_id)
+
+                                    seq_id_mapping = {}
+                                    for ref_seq_id, mid_code, test_seq_id\
+                                            in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id']):
+                                        if test_seq_id is None:
+                                            continue
+                                        if mid_code == '|':
+                                            try:
+                                                seq_id_mapping[test_seq_id] =\
+                                                    next(auth_seq_id for auth_seq_id, seq_id
+                                                         in zip(poly_seq_model['auth_seq_id'], poly_seq_model['seq_id'])
+                                                         if seq_id == ref_seq_id and isinstance(auth_seq_id, int))
+                                            except StopIteration:
+                                                pass
+
+                                    offset = None
+                                    offsets = [v - k for k, v in seq_id_mapping.items()]
+                                    if len(offsets) > 0:
+                                        offsets = collections.Counter(offsets).most_common()
+                                        if len(offsets) > 1:
+                                            offset = offsets[0][0]
+                                            for k, v in seq_id_mapping.items():
+                                                if v - k != offset and k + offset in poly_seq_model['auth_seq_id']\
+                                                   and (k not in chain_id_mapping
+                                                        or chain_id_mapping[k] == ref_chain_id):
+                                                    seq_id_mapping[k] = k + offset
+
+                                    if offset is not None and len(seq_id_mapping) > 0:
+                                        for ref_seq_id, mid_code, test_seq_id, ref_code, test_code\
+                                                in zip(sa['ref_seq_id'], sa['mid_code'], sa['test_seq_id'],
+                                                       sa['ref_code'], sa['test_code']):
+                                            if test_seq_id is None:
+                                                continue
+                                            if mid_code == '|' and test_seq_id not in seq_id_mapping:
+                                                seq_id_mapping[test_seq_id] = test_seq_id + offset
+                                            elif ref_code != '.' and test_code == '.'\
+                                                    and test_seq_id + offset in poly_seq_model['auth_seq_id']\
+                                                    and (test_seq_id not in chain_id_mapping
+                                                         or chain_id_mapping[test_seq_id] == ref_chain_id):
+                                                seq_id_mapping[test_seq_id] = test_seq_id + offset
+
+                                    chanSeqIdRemap.append({'chain_id': ref_chain_id, 'seq_id_dict': seq_id_mapping,
+                                                           'comp_id_set': list(set(poly_seq_model['comp_id']))})
+
+                                if len(chanSeqIdRemap) > 0:
+                                    self.reasonsForReParsing['chain_seq_id_remap'] = chanSeqIdRemap
+                                    seqIdRemap = []
+
                         if len(seqIdRemap) > 0:
                             if 'seq_id_remap' not in self.reasonsForReParsing:
                                 self.reasonsForReParsing['seq_id_remap'] = seqIdRemap
 
                         if any(True for ps in self.__polySeq if 'identical_chain_id' in ps):
-                            polySeqRst, chainIdMapping = splitPolySeqRstForMultimers(self.__pA, self.__polySeq, self.__polySeqRst,
-                                                                                     self.__chainAssign)
+                            polySeqRst, chainIdMapping =\
+                                splitPolySeqRstForMultimers(self.__pA, self.__polySeq, self.__polySeqRst,
+                                                            self.__chainAssign)
 
-                            if polySeqRst is not None\
-                               and (not self.__hasNonPoly or self.__lenPolySeq // self.__lenNonPoly in (1, 2)):
+                            if polySeqRst is not None and (not self.__hasNonPoly
+                                                           or self.__lenPolySeq // self.__lenNonPoly in (1, 2)):
                                 self.__polySeqRst = polySeqRst
                                 if 'chain_id_remap' not in self.reasonsForReParsing and len(chainIdMapping) > 0:
                                     self.reasonsForReParsing['chain_id_remap'] = chainIdMapping
 
                         if self.__monoPolymer and len(self.__polySeqRst) == 1:
                             polySeqRst, chainIdMapping, modelChainIdExt =\
-                                splitPolySeqRstForExactNoes(self.__pA, self.__polySeq, self.__polySeqRst, self.__chainAssign)
+                                splitPolySeqRstForExactNoes(self.__pA, self.__polySeq, self.__polySeqRst,
+                                                            self.__chainAssign)
 
                             if polySeqRst is not None:
                                 self.__polySeqRst = polySeqRst
@@ -753,25 +900,28 @@ class RosettaMRParserListener(ParseTreeListener):
                                     self.reasonsForReParsing['model_chain_id_ext'] = modelChainIdExt
 
                         if self.__hasNonPoly:
-                            polySeqRst, nonPolyMapping = splitPolySeqRstForNonPoly(self.__ccU, self.__nonPoly, self.__polySeqRst,
-                                                                                   self.__seqAlign, self.__chainAssign)
+                            polySeqRst, nonPolyMapping =\
+                                splitPolySeqRstForNonPoly(self.__ccU, self.__nonPoly, self.__polySeqRst,
+                                                          self.__seqAlign, self.__chainAssign)
 
                             if polySeqRst is not None:
                                 self.__polySeqRst = polySeqRst
                                 if 'non_poly_remap' not in self.reasonsForReParsing and len(nonPolyMapping) > 0:
                                     self.reasonsForReParsing['non_poly_remap'] = nonPolyMapping
                                 else:
+                                    r = self.reasonsForReParsing['non_poly_remap']
                                     for k, v in nonPolyMapping.items():
-                                        if k not in self.reasonsForReParsing['non_poly_remap']:
-                                            self.reasonsForReParsing['non_poly_remap'][k] = v
+                                        if k not in r:
+                                            r[k] = v
                                         else:
                                             for k2, v2 in v.items():
-                                                if k2 not in self.reasonsForReParsing['non_poly_remap'][k]:
-                                                    self.reasonsForReParsing['non_poly_remap'][k][k2] = v2
+                                                if k2 not in r[k]:
+                                                    r[k][k2] = v2
 
                         if self.__hasBranched:
-                            polySeqRst, branchedMapping = splitPolySeqRstForBranched(self.__pA, self.__polySeq, self.__branched,
-                                                                                     self.__polySeqRst, self.__chainAssign)
+                            polySeqRst, branchedMapping =\
+                                splitPolySeqRstForBranched(self.__pA, self.__polySeq, self.__branched, self.__polySeqRst,
+                                                           self.__chainAssign)
 
                             if polySeqRst is not None:
                                 self.__polySeqRst = polySeqRst
@@ -927,8 +1077,8 @@ class RosettaMRParserListener(ParseTreeListener):
 
                                     offset = None
                                     offsets = [v - k for k, v in seq_id_mapping.items()]
-                                    if len(offsets) > 0 and ('gap_in_auth_seq' not in poly_seq_model
-                                                             or not poly_seq_model['gap_in_auth_seq']):
+                                    if len(offsets) > 0\
+                                       and ('gap_in_auth_seq' not in poly_seq_model or not poly_seq_model['gap_in_auth_seq']):
                                         offsets = collections.Counter(offsets).most_common()
                                         if len(offsets) > 1:
                                             offset = offsets[0][0]
@@ -1001,10 +1151,9 @@ class RosettaMRParserListener(ParseTreeListener):
 
                                     if len(seqIdRemapFailed) > 0:
                                         if 'ext_chain_seq_id_remap' not in self.reasonsForReParsing:
-                                            seqIdRemap =\
-                                                self.reasonsForReParsing['seq_id_remap']\
-                                                if 'seq_id_remap' in self.reasonsForReParsing\
-                                                else []
+                                            seqIdRemap = []
+                                            if 'seq_id_remap' in self.reasonsForReParsing:
+                                                seqIdRemap = self.reasonsForReParsing['seq_id_remap']
                                             if len(seqIdRemap) != len(seqIdRemapFailed)\
                                                or seqIdRemap[0]['chain_id'] != seqIdRemapFailed[0]['chain_id']\
                                                or not all(src_seq_id in seqIdRemap[0] for src_seq_id in seqIdRemapFailed[0]):

@@ -968,7 +968,7 @@ class BaseLinearMRParserListener():
                            and self.__lenPolySeq == len(self.__seqAlign)\
                            and all(True for sa in self.__seqAlign if sa['conflict'] == 0)\
                            and all(True for ps in self.polySeq if 'identical_chain_id' not in ps and 'gap_in_auth_seq' not in ps):
-                            _seqIdRemap = []
+                            chanSeqIdRemap = []
 
                             balanced = True
                             chain_id_mapping = {}
@@ -1074,11 +1074,11 @@ class BaseLinearMRParserListener():
                                                          or chain_id_mapping[test_seq_id] == ref_chain_id):
                                                 seq_id_mapping[test_seq_id] = test_seq_id + offset
 
-                                    _seqIdRemap.append({'chain_id': ref_chain_id, 'seq_id_dict': seq_id_mapping,
-                                                        'comp_id_set': list(set(poly_seq_model['comp_id']))})
+                                    chanSeqIdRemap.append({'chain_id': ref_chain_id, 'seq_id_dict': seq_id_mapping,
+                                                           'comp_id_set': list(set(poly_seq_model['comp_id']))})
 
-                                if len(_seqIdRemap) > 0:
-                                    self.reasonsForReParsing['chain_seq_id_remap'] = _seqIdRemap
+                                if len(chanSeqIdRemap) > 0:
+                                    self.reasonsForReParsing['chain_seq_id_remap'] = chanSeqIdRemap
                                     seqIdRemap = []
 
                         if len(seqIdRemap) > 0:

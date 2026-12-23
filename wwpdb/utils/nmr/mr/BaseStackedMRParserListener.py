@@ -4621,13 +4621,7 @@ class BaseStackedMRParserListener():
                             if atomId[0] in ('1', '2', '3'):
                                 atomId = atomId[1:] + atomId[0]
                             if atomId.endswith('*'):
-                                _atomId = f"{atomId[:-1]}'"
-                                if _atomId in refAtomIdList:
-                                    _atomIdSelect.add(_atomId)
-                                    _atomId = f"{_atomId}'"
-                                    if _atomId in refAtomIdList:
-                                        _atomIdSelect.add(_atomId)
-                                    continue
+                                pass  # D_1300052942
                             elif '*' in atomId:
                                 _atomId = atomId.replace("*", "'")
                                 _atomId_ = translateToStdAtomName(_atomId, compId, ccU=self.ccU, unambig=True)
@@ -4913,14 +4907,8 @@ class BaseStackedMRParserListener():
                             atomId = _factor['atom_ids'][0]
                             if atomId[0] in ('1', '2', '3'):
                                 atomId = atomId[1:] + atomId[0]
-                            if atomId.endswith('*'):
-                                _atomId = f"{atomId[:-1]}'"
-                                if _atomId in refAtomIdList:
-                                    _atomIdSelect.add(_atomId)
-                                    _atomId = f"{_atomId}'"
-                                    if _atomId in refAtomIdList:
-                                        _atomIdSelect.add(_atomId)
-                                    continue
+                            if atomId.endswith('"'):
+                                pass  # D_1300052942
                             elif '*' in atomId:
                                 _atomId = atomId.replace("*", "'")
                                 _atomId_ = translateToStdAtomName(_atomId, compId, ccU=self.ccU, unambig=True)

@@ -2530,7 +2530,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     print("  " * self.depth + "--> bynumber")
 
                 if ctx.Colon():  # range expression
-                    self.factor['atom_num'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(0))) + 1))
+                    self.factor['atom_num'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(1))) + 1))
 
                 elif ctx.Integer(0):
                     self.factor['atom_num'] = [int(str(ctx.Integer(0)))]
@@ -2582,7 +2582,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     print("  " * self.depth + "--> ires")
 
                 if ctx.Colon():  # range expression
-                    self.factor['seq_id'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(0))) + 1))
+                    self.factor['seq_id'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(1))) + 1))
 
                 elif ctx.Integer(0):
                     self.factor['seq_id'] = [int(str(ctx.Integer(0)))]
@@ -2617,7 +2617,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     self.factor = {}
 
                 if ctx.Colon():  # range expression
-                    self.factor['seq_id'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(0))) + 1))
+                    self.factor['seq_id'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(1))) + 1))
 
                 elif ctx.Integer(0):
                     self.factor['seq_id'] = [int(str(ctx.Integer(0)))]
@@ -2711,7 +2711,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                     print("  " * self.depth + "--> iseg")
 
                 if ctx.Colon():  # range expression
-                    self.factor['chain_id'] = [str(id) for id in range(int(str(ctx.Integer(0))), int(str(ctx.Integer(0))) + 1)]
+                    self.factor['chain_id'] = [str(id) for id in range(int(str(ctx.Integer(0))), int(str(ctx.Integer(1))) + 1)]
 
                 elif ctx.Integer(0):
                     self.factor['chain_id'] = [str(ctx.Integer(0))]

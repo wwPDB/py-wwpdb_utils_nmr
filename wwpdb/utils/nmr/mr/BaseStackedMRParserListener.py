@@ -7469,6 +7469,7 @@ class BaseStackedMRParserListener():
         """
 
         seqKey = (chainId, seqId)
+
         if asis:
             if cifCheck and compId is not None:
                 _seqKey = (chainId, seqId, compId)

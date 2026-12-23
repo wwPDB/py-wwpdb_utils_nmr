@@ -8086,7 +8086,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 __factor = None
                 if 'atom_id' in self.factor or 'atom_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'name' clause", False)
+                    self.consumeFactor_expressions("'name' clause", self.in_loop)
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -8437,14 +8437,14 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'seq_id' in self.factor or 'seq_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'residue' clause", False)
+                    self.consumeFactor_expressions("'residue' clause", self.in_loop)
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
                     self.factor = {}
 
                 if ctx.Colon():  # range expression
-                    self.factor['seq_id'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(0))) + 1))
+                    self.factor['seq_id'] = list(range(int(str(ctx.Integer(0))), int(str(ctx.Integer(1))) + 1))
 
                 elif ctx.Integer(0):
                     self.factor['seq_id'] = [int(str(ctx.Integer(0)))]
@@ -8514,7 +8514,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'comp_id' in self.factor or 'comp_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'resname' clause", False)
+                    self.consumeFactor_expressions("'resname' clause", self.in_loop)
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -8584,7 +8584,7 @@ class XplorMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'chain_id' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'segidentifier' clause", False)
+                    self.consumeFactor_expressions("'segidentifier' clause", self.in_loop)
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:

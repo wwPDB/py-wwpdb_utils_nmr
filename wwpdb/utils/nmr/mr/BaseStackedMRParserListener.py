@@ -436,6 +436,36 @@ def zipLoopAtomSelections(selections: List[list], offsets: List[Optional[Any]]) 
         Return None if the iterations cannot be told apart, so that the caller keeps pairing the selections by position.
     """
 
+    # https://github.com/yokochi47/bmrb-extract/issues/140 (nested-two-by-two)
+    if all('evaluate_for' in atoms[0] for atoms in selections):
+        eval_for_set = set(atoms[0]['evaluate_for'] for atoms in selections)
+
+        if len(eval_for_set) > 1:  # nested
+
+            iter_dict = {eval_for: list(range(next(len(atoms) for atoms in selections if atoms[0]['evaluate_for'] == eval_for)))
+                         for eval_for in sorted(list(eval_for_set))}
+
+            iter_list = []
+            for k, v in iter_dict.items():
+                iter_list.append(tuple(f'{k}_{i}' for i in v))
+
+            tuples = []
+
+            for eval_for_pairs in itertools.product(*iter_list):
+                atom_sel = []
+                for atoms in selections:
+                    eval_for = atoms[0]['evaluate_for']
+                    try:
+                        sel_idx = next(int(_eval_for.split('_')[1]) for _eval_for in eval_for_pairs
+                                       if _eval_for.startswith(eval_for))
+                        atom_sel.append(atoms[sel_idx])
+                    except (StopIteration, ValueError, TypeError):
+                        return None
+
+                tuples.append(atom_sel)
+
+            return tuples
+
     if len(selections) != len(offsets) or AMBIGUOUS_LOOP_SEQ_OFFSET in offsets or all(o is None for o in offsets):
         return None
 
@@ -3821,17 +3851,19 @@ class BaseStackedMRParserListener():
             if isinstance(atom_sel0, str) and atom_sel0 == '*':
                 return _factor
 
-        factor_has_is_poly = factor_has_auth_atom_id = factor_has_segment_id =\
-            atomsel_has_is_poly = atomsel_has_auth_atom_id = atomsel_has_segment_id = None
+        factor_has_is_poly = factor_has_auth_atom_id = factor_has_segment_id = factor_has_eval_for =\
+            atomsel_has_is_poly = atomsel_has_auth_atom_id = atomsel_has_segment_id = atomsel_has_eval_for = None
         if len(_factor['atom_selection']) > 0:
             _atom_sel0 = _factor['atom_selection'][0]
             factor_has_is_poly = 'is_poly' in _atom_sel0
             factor_has_auth_atom_id = 'auth_atom_id' in _atom_sel0
             factor_has_segment_id = 'segment_id' in _atom_sel0
+            factor_has_eval_for = 'evaluate_for' in _atom_sel0
         if atomSelection is not None and len(atomSelection) > 0:
             atomsel_has_is_poly = 'is_poly' in atom_sel0
             atomsel_has_auth_atom_id = 'auth_atom_id' in atom_sel0
             atomsel_has_segment_id = 'segment_id' in atom_sel0
+            atomsel_has_eval_for = 'evaluate_for' in atom_sel0
 
         refAtomSelection = _factor['atom_selection']
         if factor_has_is_poly != atomsel_has_is_poly\
@@ -3873,6 +3905,17 @@ class BaseStackedMRParserListener():
                     segment_id = atom_sel0['segment_id']
                     for _atom in refAtomSelection:
                         _atom['segment_id'] = segment_id
+                    _factor['atom_selection'] = refAtomSelection
+            # https://github.com/yokochi47/bmrb-extract/issues/140 (nested-two-by-two)
+            if factor_has_eval_for != atomsel_has_eval_for:
+                if factor_has_eval_for:
+                    evaluate_for = _atom_sel0['evaluate_for']
+                    for _atom in atomSelection:
+                        _atom['evaluate_for'] = evaluate_for
+                if atomsel_has_eval_for:
+                    evaluate_for = atom_sel0['evaluate_for']
+                    for _atom in refAtomSelection:
+                        _atom['evaluate_for'] = evaluate_for
                     _factor['atom_selection'] = refAtomSelection
 
         # hashed index of atomSelection once the inputs are large, built after the in-place edits above;
@@ -3951,6 +3994,8 @@ class BaseStackedMRParserListener():
         hasAuthAtomId2 = any(True for _atom in slice2 if 'auth_atom_id' in _atom)
         hasSegmentId1 = any(True for _atom in slice1 if 'segment_id' in _atom)
         hasSegmentId2 = any(True for _atom in slice2 if 'segment_id' in _atom)
+        hasEvalFor1 = any(True for _atom in slice1 if 'evaluate_for' in _atom)
+        hasEvalFor2 = any(True for _atom in slice2 if 'evaluate_for' in _atom)
 
         if hasSegmentId1 != hasSegmentId2:
             if hasSegmentId1:
@@ -3961,6 +4006,17 @@ class BaseStackedMRParserListener():
                 segmentId = next(_atom['segment_id'] for _atom in _selection2 if 'segment_id' in _atom)
                 for _atom in _selection1:
                     _atom['segment_id'] = segmentId
+
+        # https://github.com/yokochi47/bmrb-extract/issues/140 (nested-two-by-two)
+        if hasEvalFor1 != hasEvalFor2:
+            if hasEvalFor1:
+                evalFor = next(_atom['evaluate_for'] for _atom in _selection1 if 'evaluate_for' in _atom)
+                for _atom in _selection2:
+                    _atom['evaluate_for'] = evalFor
+            else:
+                evalFor = next(_atom['evaluate_for'] for _atom in _selection2 if 'evaluate_for' in _atom)
+                for _atom in _selection1:
+                    _atom['evaluate_for'] = evalFor
 
         # Delegate to a size-adaptive helper: a plain O(N*M) list scan for the common small
         # selections, an O(N+M) hashed index once the inputs are large (these can reach ~1e5
@@ -5302,6 +5358,8 @@ class BaseStackedMRParserListener():
 
         if 'segment_id' in _factor:
             del _factor['segment_id']
+        if 'evaluate_for' in _factor:
+            del _factor['evaluate_for']
         if 'atom_ids' in _factor:
             del _factor['atom_ids']
         if 'atom_not_specified' in _factor:
@@ -6252,6 +6310,9 @@ class BaseStackedMRParserListener():
                                                      'atom_id': _atomId, 'is_poly': isPolySeq}
                                         if 'alt_chain_id' in _factor and not self.cur_union_expr:
                                             selection['segment_id'] = _factor['alt_chain_id']
+                                        # https://github.com/yokochi47/bmrb-extract/issues/140 (nested-two-by-two)
+                                        if 'evaluate_for' in _factor and not self.cur_union_expr:
+                                            selection['evaluate_for'] = _factor['evaluate_for']
                                         if len(self.__cur_auth_atom_id) > 0:
                                             selection['auth_atom_id'] = self.__cur_auth_atom_id
                                         if not atomSpecified or not seqSpecified:

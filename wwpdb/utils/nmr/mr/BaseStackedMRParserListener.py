@@ -6310,7 +6310,6 @@ class BaseStackedMRParserListener():
                                                      'atom_id': _atomId, 'is_poly': isPolySeq}
                                         if 'alt_chain_id' in _factor and not self.cur_union_expr:
                                             selection['segment_id'] = _factor['alt_chain_id']
-                                        # https://github.com/yokochi47/bmrb-extract/issues/140 (nested-two-by-two)
                                         if 'evaluate_for' in _factor and not self.cur_union_expr:
                                             selection['evaluate_for'] = _factor['evaluate_for']
                                         if len(self.__cur_auth_atom_id) > 0:

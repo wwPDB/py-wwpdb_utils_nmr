@@ -4629,7 +4629,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 __factor = None
                 if 'atom_id' in self.factor or 'atom_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'name' clause", self.in_loop)
+                    self.consumeFactor_expressions("'name' clause", self.in_loop or ctx.Colon() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -4981,7 +4981,8 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'seq_id' in self.factor or 'seq_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'residue' clause", self.in_loop)
+                    self.consumeFactor_expressions("'residue' clause",
+                                                   self.in_loop or ctx.Colon() or ctx.Integers() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -5054,7 +5055,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'comp_id' in self.factor or 'comp_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'resname' clause", self.in_loop)
+                    self.consumeFactor_expressions("'resname' clause", self.in_loop or ctx.Colon() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -5120,7 +5121,7 @@ class CnsMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'chain_id' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'segidentifier' clause", self.in_loop)
+                    self.consumeFactor_expressions("'segidentifier' clause", self.in_loop or ctx.Colon() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:

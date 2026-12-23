@@ -2610,7 +2610,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 __factor = None
                 if 'seq_id' in self.factor or 'seq_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'residue' clause", False)
+                    self.consumeFactor_expressions("'residue' clause", ctx.Colon() or ctx.Integers() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -2665,7 +2665,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'comp_id' in self.factor or 'comp_ids' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'resname' clause", False)
+                    self.consumeFactor_expressions("'resname' clause", ctx.Colon() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:
@@ -2740,7 +2740,7 @@ class CharmmMRParserListener(ParseTreeListener, BaseStackedMRParserListener):
                 eval_factor = False
                 if 'chain_id' in self.factor:
                     __factor = copy.copy(self.factor)
-                    self.consumeFactor_expressions("'segidentifier' clause", False)
+                    self.consumeFactor_expressions("'segidentifier' clause", ctx.Colon() or ctx.Symbol_name())
                     eval_factor = True
 
                 if not eval_factor and 'atom_selection' in self.factor:

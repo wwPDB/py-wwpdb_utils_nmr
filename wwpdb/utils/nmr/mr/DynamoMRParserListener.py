@@ -2710,6 +2710,11 @@ class DynamoMRParserListener(ParseTreeListener, BaseLinearMRParserListener):
                 return
 
             if _class not in TALOS_PREDICTION_MIN_CLASSES:  # ignore suspicious predictions
+                self.f.append(f"[Unsupported data] {self.getCurrentRestraint()}"
+                              f"The dihedral angle restraint based on prediction with low reliability classified as {_class!r} "
+                              "is excluded because such prediction lacks power necessary to validate the refined structure. "
+                              "If you wish to maintain the restraint within the archive, "
+                              f"please increase the confidence level using one of {TALOS_PREDICTION_MIN_CLASSES}.")
                 return
 
             if not self.hasPolySeq and not self.hasNonPolySeq:

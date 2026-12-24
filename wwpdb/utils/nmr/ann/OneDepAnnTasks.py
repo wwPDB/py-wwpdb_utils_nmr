@@ -1666,6 +1666,8 @@ class OneDepAnnTasks:
 
                     if page not in NMRIF_LP_CATEGORIES or sf_tag_prefix not in NMRIF_LP_CATEGORIES[page]:
                         if reset and has_uniq_sf_tag:
+                            if any(True for _sf in master_entry.frame_list if _sf.name == sf.name):
+                                master_entry.remove_saveframe(sf.name)
                             master_entry.add_saveframe(sf)
                         else:
                             if self.__reg.verbose:
@@ -1674,6 +1676,8 @@ class OneDepAnnTasks:
                         continue
 
                     if reset and has_uniq_sf_tag:
+                        if any(True for _sf in master_entry.frame_list if _sf.name == sf.name):
+                            master_entry.remove_saveframe(sf.name)
                         master_entry.add_saveframe(sf)
 
                     for lp_category, new_flag in zip(NMRIF_LP_CATEGORIES[page][sf_tag_prefix],

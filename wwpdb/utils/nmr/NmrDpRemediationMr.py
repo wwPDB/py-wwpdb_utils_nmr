@@ -293,9 +293,9 @@ class NmrDpRemediationMr(NmrDpRemediationBase):
                     lower_limit = float(lower_limit)
                     upper_limit = float(upper_limit)
 
-                    if -3.12 < target_value < 3.12\
-                       and 0.0 <= target_value - lower_limit < 1.0\
-                       and 0.0 <= upper_limit - target_value < 1.0:
+                    if -3.1 < target_value < 3.1\
+                       and 0.0 <= target_value - lower_limit < 1.2\
+                       and 0.0 <= upper_limit - target_value < 1.2:
                         is_rad = True
                         idx_rad.append(idx)
 

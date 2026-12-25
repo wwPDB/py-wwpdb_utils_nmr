@@ -470,6 +470,7 @@ try:
                                                BMRB_ID_PAT,
                                                CNV_ID_PAT,
                                                WORK_MODEL_FILE_NAME_PAT,
+                                               ANNOT_WORK_MODEL_FILE_NAME_PAT,
                                                CHK_DESC_PAT,
                                                CHK_DESC_ONE_PAT,
                                                CHK_DESC_MAND_PAT,
@@ -611,6 +612,7 @@ except ImportError:
                                    BMRB_ID_PAT,
                                    CNV_ID_PAT,
                                    WORK_MODEL_FILE_NAME_PAT,
+                                   ANNOT_WORK_MODEL_FILE_NAME_PAT,
                                    CHK_DESC_PAT,
                                    CHK_DESC_ONE_PAT,
                                    CHK_DESC_MAND_PAT,
@@ -9984,15 +9986,20 @@ class NmrDpUtility:
 
             if len(self.__reg.internal_atom_name_mapping) == 0:
                 cif_file_name = os.path.basename(self.__reg.cifPath)
+                after_annot = WORK_MODEL_FILE_NAME_PAT.match(cif_file_name)
 
-                if WORK_MODEL_FILE_NAME_PAT.match(cif_file_name):
+                if after_annot or ANNOT_WORK_MODEL_FILE_NAME_PAT.match(cif_file_name):
 
                     try:
 
                         import subprocess  # pylint: disable=import-outside-toplevel
 
                         cur_dir_path = self.__reg.cR.getDirPath()
-                        dep_id = WORK_MODEL_FILE_NAME_PAT.search(cif_file_name).groups()[0]
+                        if after_annot:
+                            dep_id = WORK_MODEL_FILE_NAME_PAT.search(cif_file_name).groups()[0]
+                        else:
+                            dep_id = ANNOT_WORK_MODEL_FILE_NAME_PAT.search(cif_file_name).groups()[0]
+
                         internal_cif_file = os.path.join(cur_dir_path, self.__reg.cacheDirPath, f'{dep_id}_model-upload_P1.cif.V1')
 
                         if not os.path.exists(internal_cif_file):

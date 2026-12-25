@@ -696,7 +696,8 @@ class BaseCSParserListener():
                                         pass
                                 elif mid_code == ' ' and test_seq_id in poly_seq_rst['seq_id']:
                                     idx = poly_seq_rst['seq_id'].index(test_seq_id)
-                                    if poly_seq_rst['comp_id'][idx] == '.' and poly_seq_rst['auth_comp_id'][idx] not in EMPTY_VALUE:
+                                    if poly_seq_rst['comp_id'][idx] == '.'\
+                                       and poly_seq_rst['auth_comp_id'][idx] not in EMPTY_VALUE:
                                         try:
                                             seq_id_mapping[test_seq_id] =\
                                                 next(auth_seq_id for auth_seq_id, seq_id
@@ -721,7 +722,8 @@ class BaseCSParserListener():
                                             pass
                                     elif mid_code == ' ' and test_seq_id in poly_seq_rst['seq_id']:
                                         idx = poly_seq_rst['seq_id'].index(test_seq_id)
-                                        if poly_seq_rst['comp_id'][idx] == '.' and poly_seq_rst['auth_comp_id'][idx] not in EMPTY_VALUE:
+                                        if poly_seq_rst['comp_id'][idx] == '.'\
+                                           and poly_seq_rst['auth_comp_id'][idx] not in EMPTY_VALUE:
                                             try:
                                                 seq_id_mapping[test_seq_id] =\
                                                     next(auth_seq_id for auth_seq_id, seq_id

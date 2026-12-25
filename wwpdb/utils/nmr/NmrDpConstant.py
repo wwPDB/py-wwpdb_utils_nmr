@@ -619,12 +619,14 @@ INTNL_CS_FILE_NAME_PAT = re.compile(r'^D_[1-9]\d{5,9}_cs-(\S+)_P1\.cif\.V(\d+)')
 INTNL_MR_FILE_NAME_PAT = re.compile(r'^D_[1-9]\d{5,9}_mr-(\S+)_P(\d+)\.(\S+)\.V(\d+)$')
 INTNL_PK_FILE_NAME_PAT = re.compile(r'^D_[1-9]\d{5,9}_nmr-peaks-upload_P(\d+)\.dat\.V(\d+)$')
 
-INTNL_EXT_MODEL_FILE_NAME_PAT = re.compile(r'^D_[1-9]\d{5,9}_model-upload_P(\d+)\.dat\.V(\d+)$')
 INTNL_ANY_MR_FILE_NAME_PAT = re.compile(r'^D_[1-9]\d{5,9}_mr(-(upload|upload-convert|deposit|annotate|release|review))?_P\d+\.'
                                         r'(amber|aria|biosym|charmm|cns|cyana|dynamo|gromacs|isd|rosetta|schrodinger|sybyl|xplor-nih)'  # noqa: E501, pylint: disable=line-too-long
                                         r'\.V\d+$')
 INTNL_ANY_FILE_NAME_PAT = re.compile(r'^D_[1-9]\d{5,9}_\S+(-(upload|upload-convert|deposit|annotate|release|review))?_P\d+'
                                      r'\.\S+\.V\d+$')
+
+ANNOT_WORK_MODEL_FILE_NAME_PAT = re.compile(r'^(D_[1-9]\d{5,9})_model(-(upload|upload-convert|deposit|annotate|release|review))?_'
+                                            r'P1.cif\.V\d+$')
 
 DATABLOCK_PAT = re.compile(r'\s*data_(\S+)\s*')
 SF_ANONYMOUS_PAT = re.compile(r'\s*save_\S+\s*')
